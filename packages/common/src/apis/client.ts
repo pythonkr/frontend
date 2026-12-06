@@ -54,6 +54,11 @@ export class BackendAPIClientError extends Error {
   isRequiredAuth(): boolean {
     return this.status === 401 || this.status === 403;
   }
+
+  // 백엔드가 constance 토글로 기능을 일부러 꺼 둔 응답(core.authz.route_toggle.RouteDisabled)
+  isRouteDisabled(): boolean {
+    return this.detail.errors.some(({ code }) => code === "route_disabled");
+  }
 }
 
 /**
@@ -94,6 +99,7 @@ const buildNonSchemaErrorDetail = (data: unknown): ErrorResponseSchema => {
 // 실제로 확인이 필요한 서버 오류만 상태·엔드포인트 컨텍스트를 붙여 여기서 직접 보고한다.
 const reportServerError = (error: BackendAPIClientError): void => {
   if (error.detail.type === "cloudflare_challenge") return;
+  if (error.isRouteDisabled()) return;
   if (error.status < 500 && error.detail.type !== "html_response") return;
 
   const config = axios.isAxiosError(error.originalError) ? error.originalError.config : undefined;

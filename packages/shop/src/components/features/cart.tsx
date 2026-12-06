@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { isArray } from "remeda";
 
-import { formatBackendErrorMessage } from "@frontend/shop/apis";
+import { BackendAPIClientError, formatBackendErrorMessage } from "@frontend/shop/apis";
 import {
   CustomerInfoFormDialog,
   OrderProductRelationOptionInput,
@@ -103,6 +103,10 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
   const succeededToRemoveItemFromCartStr = language === "ko" ? "장바구니에서 상품을 삭제했습니다." : "Item has been removed from the cart.";
   const errorWhileLoadingCartStr =
     language === "ko" ? "장바구니 정보를 불러오는 중 문제가 발생했습니다." : "An error occurred while loading the cart information.";
+  const cartDisabledStr =
+    language === "ko"
+      ? "지금은 장바구니를 이용할 수 없습니다. 파이콘 한국 준비위원회(pyconkr@pycon.kr)로 문의해주세요."
+      : "The cart is currently unavailable. Please contact the PyCon Korea organizing committee (pyconkr@pycon.kr).";
   const errorWhilePreparingOrderStr =
     language === "ko"
       ? "장바구니 결제 준비 중 문제가 발생했습니다.\n잠시 후 다시 시도해주세요."
@@ -184,7 +188,9 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
 
   return (
     <SignInGuard>
-      <ErrorBoundary fallback={errorWhileLoadingCartStr}>
+      <ErrorBoundary
+        fallback={({ error }) => (error instanceof BackendAPIClientError && error.isRouteDisabled() ? cartDisabledStr : errorWhileLoadingCartStr)}
+      >
         <Suspense fallback={<CircularProgress />}>
           <WrappedShopCartList />
         </Suspense>
