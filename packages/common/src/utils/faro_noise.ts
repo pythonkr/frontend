@@ -26,6 +26,8 @@ const IGNORED_VALUE_PATTERNS: RegExp[] = [
   /\.at is not a function/, // Array.prototype.at 미지원 구형 브라우저
   /알 수 없는 이유로 스크립트 실행에 실패하였습니다/, // iamport 결제 SDK 내부 console.error
   /__reactFiber\$/, // React fiber 를 JSON.stringify 하려는 외부 주입 스크립트(확장·번역기). 우리 코드는 DOM 을 직렬화하지 않는다.
+  /^(Failed to fetch|Load failed|NetworkError when attempting to fetch resource\.?)$/, // fetch 네트워크 실패(브라우저별 문구). 메시지만으론 사용자 회선 문제와 구분 불가.
+  /Cannot read properties of null \(reading '(getItem|setItem|removeItem)'\)/, // 저장소가 꺼진 웹뷰(localStorage === null)
 ];
 
 // JS 를 실행하는 크롤러·링크 스캐너. 실제 사용자 UA 에는 나타나지 않는 토큰만 사용한다.
