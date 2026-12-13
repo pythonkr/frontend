@@ -11,7 +11,7 @@ import { createRequire } from 'node:module'
 import { basename, dirname, resolve } from 'node:path'
 
 import docgen from 'react-docgen-typescript'
-import { defaultOptions } from 'react-docgen-typescript/lib/parser.js'
+import ts from 'typescript'
 
 const require = createRequire(import.meta.url)
 const repoRoot = process.cwd()
@@ -63,9 +63,9 @@ const entries = [...registry.matchAll(/^\s*([A-Z][A-Za-z0-9_]*__[A-Za-z0-9_]+)\s
 
 const isInNodeModules = (fileName) => /node_modules/.test(fileName)
 
-// TS 6부터 strict 기본값이 true라 선택 prop 타입에 `| undefined`가 붙으므로 이전 기본값 유지
+// react-docgen-typescript 기본 옵션 + strict 고정(TS 6부터 기본값이 true라 선택 prop 타입에 `| undefined`가 붙음)
 const parser = docgen.withCompilerOptions(
-  { ...defaultOptions, strict: false },
+  { jsx: ts.JsxEmit.React, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.Latest, esModuleInterop: true, strict: false },
   {
     shouldExtractLiteralValuesFromEnum: true,
     shouldRemoveUndefinedFromOptional: true,

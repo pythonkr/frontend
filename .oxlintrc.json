@@ -57,7 +57,6 @@
     ],
     "react/incompatible-library": "warn",
     "react/unsupported-syntax": "warn",
-    "jsx-a11y/alt-text": "error",
     "react/no-children-prop": "off",
     "jsx-a11y/anchor-has-content": "warn",
     "jsx-a11y/anchor-is-valid": "warn",
@@ -78,7 +77,6 @@
     "typescript/no-redundant-type-constituents": "warn",
     "typescript/no-useless-default-assignment": "warn",
     "typescript/restrict-template-expressions": "warn",
-    "typescript/unbound-method": "warn",
     "unicorn/no-new-array": "warn"
   },
   "overrides": [
@@ -139,7 +137,7 @@
           {
             "patterns": [
               {
-                "group": ["@apps/pyconkr-2026/**", "@apps/pyconkr-admin/**", "@apps/pyconkr-participant-portal/**"],
+                "group": ["@apps/**", "!@apps/pyconkr-2025/**"],
                 "message": "앱끼리는 서로 import할 수 없습니다."
               }
             ]
@@ -155,7 +153,7 @@
           {
             "patterns": [
               {
-                "group": ["@apps/pyconkr-2025/**", "@apps/pyconkr-admin/**", "@apps/pyconkr-participant-portal/**"],
+                "group": ["@apps/**", "!@apps/pyconkr-2026/**"],
                 "message": "앱끼리는 서로 import할 수 없습니다."
               }
             ]
@@ -171,7 +169,7 @@
           {
             "patterns": [
               {
-                "group": ["@apps/pyconkr-2025/**", "@apps/pyconkr-2026/**", "@apps/pyconkr-participant-portal/**"],
+                "group": ["@apps/**", "!@apps/pyconkr-admin/**"],
                 "message": "앱끼리는 서로 import할 수 없습니다."
               }
             ]
@@ -187,7 +185,7 @@
           {
             "patterns": [
               {
-                "group": ["@apps/pyconkr-2025/**", "@apps/pyconkr-2026/**", "@apps/pyconkr-admin/**"],
+                "group": ["@apps/**", "!@apps/pyconkr-participant-portal/**"],
                 "message": "앱끼리는 서로 import할 수 없습니다."
               }
             ]

@@ -187,7 +187,7 @@ export class BackendAPIClient {
     return getCookie(this.sessionCookieName)
   }
 
-  async _safe<R>(request: () => Promise<R>): Promise<R> {
+  private async _safe<R>(request: () => Promise<R>): Promise<R> {
     try {
       return await request()
     } catch (error) {

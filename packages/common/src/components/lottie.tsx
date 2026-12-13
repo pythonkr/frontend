@@ -37,48 +37,47 @@ const applyPlayState = (anim: AnimationItem, playState: PlayState) => {
   else anim.stop()
 }
 
-type LottieAnimationProps = {
-  data: unknown
-  playState: PlayState
-  loop: boolean
-  rendererSettings: SVGRendererConfig
-  style?: CSSProperties
-}
-
-const LottieAnimation: FC<LottieAnimationProps> = ({ data, playState, loop, rendererSettings, style }) => {
+/**
+ * Lottie 애니메이션 JSON 데이터를 받아 재생하는 플레이어.
+ * 정적으로 import 한(또는 이미 메모리에 있는) 애니메이션 데이터를 직접 렌더할 때 사용한다.
+ * 원격 URL 에서 불러오려면 NetworkLottie 컴포넌트를 사용한다.
+ * @example <Common__Components__Lottie data={animationData} style={{ width: 240 }} />
+ */
+export const LottiePlayer: FC<LottiePlayerProps> = ({ data, playState = 'playing', disableLoop = false, renderSettings, style }) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const animRef = useRef<AnimationItem | null>(null)
-  const playStateRef = useRef(playState)
   // 렌더마다 새로 만들어지는 설정 객체 때문에 애니메이션을 다시 불러오지 않도록 내용으로 비교
-  const settingsKey = JSON.stringify(rendererSettings)
+  const settingsKey = JSON.stringify(renderSettings ?? {})
 
   useEffect(() => {
     if (!containerRef.current) return
     const anim = lottie.loadAnimation({
       container: containerRef.current,
       renderer: 'svg',
-      loop,
       autoplay: false,
       animationData: data,
-      rendererSettings: JSON.parse(settingsKey) as SVGRendererConfig,
+      rendererSettings: { preserveAspectRatio: 'xMidYMid slice', ...(JSON.parse(settingsKey) as SVGRendererConfig) },
     })
     animRef.current = anim
-    applyPlayState(anim, playStateRef.current)
     return () => {
       anim.destroy()
       animRef.current = null
     }
-  }, [data, loop, settingsKey])
+  }, [data, settingsKey])
+
+  // 애니메이션을 다시 불러온 경우(data, settingsKey 변경)에도 반복·재생 상태를 다시 적용
+  useEffect(() => {
+    animRef.current?.setLoop(!disableLoop)
+  }, [disableLoop, data, settingsKey])
 
   useEffect(() => {
-    playStateRef.current = playState
     if (animRef.current) applyPlayState(animRef.current, playState)
-  }, [playState])
+  }, [playState, data, settingsKey])
 
   return <div ref={containerRef} style={{ width: '100%', height: '100%', overflow: 'hidden', margin: '0 auto', outline: 'none', ...style }} />
 }
 
-export const LottieDebugPanel: FC<LottiePlayerProps> = ({ data, playState = 'playing', disableLoop = false, renderSettings = {}, style }) => {
+export const LottieDebugPanel: FC<LottiePlayerProps> = ({ data, playState = 'playing', disableLoop = false, renderSettings, style }) => {
   const [playerState, setPlayerState] = useState<LottieDebugPanelStateType>({
     playState,
     loop: !disableLoop,
@@ -94,13 +93,7 @@ export const LottieDebugPanel: FC<LottiePlayerProps> = ({ data, playState = 'pla
   return (
     <Stack direction="column">
       <Box>
-        <LottieAnimation
-          data={data}
-          playState={playerState.playState}
-          loop={playerState.loop}
-          rendererSettings={{ preserveAspectRatio: 'xMidYMid slice', ...renderSettings }}
-          style={style}
-        />
+        <LottiePlayer data={data} playState={playerState.playState} disableLoop={!playerState.loop} renderSettings={renderSettings} style={style} />
       </Box>
       <Stack direction="row" spacing={2}>
         <IconButton onClick={togglePause} children={!isPlaying ? <PlayArrow /> : <Pause />} />
@@ -110,22 +103,6 @@ export const LottieDebugPanel: FC<LottiePlayerProps> = ({ data, playState = 'pla
     </Stack>
   )
 }
-
-/**
- * Lottie 애니메이션 JSON 데이터를 받아 재생하는 플레이어.
- * 정적으로 import 한(또는 이미 메모리에 있는) 애니메이션 데이터를 직접 렌더할 때 사용한다.
- * 원격 URL 에서 불러오려면 NetworkLottie 컴포넌트를 사용한다.
- * @example <Common__Components__Lottie data={animationData} style={{ width: 240 }} />
- */
-export const LottiePlayer: FC<LottiePlayerProps> = ({ data, playState = 'playing', disableLoop = false, renderSettings = {}, style }) => (
-  <LottieAnimation
-    data={data}
-    playState={playState}
-    loop={!disableLoop}
-    rendererSettings={{ preserveAspectRatio: 'xMidYMid slice', ...renderSettings }}
-    style={style}
-  />
-)
 
 type NetworkLottiePlayerProps = Omit<LottiePlayerProps, 'data'> & {
   /** Lottie 애니메이션 JSON 을 받아올 HTTP(S) URL. */

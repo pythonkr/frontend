@@ -90,14 +90,11 @@ const CustomMDXComponents: MDXComponents = {
   h4: (props) => <h4 style={{ margin: 0 }} {...props} />,
   h5: (props) => <h5 style={{ margin: 0 }} {...props} />,
   h6: (props) => <h6 style={{ margin: 0 }} {...props} />,
-  strong: (props) => <strong {...props} />,
   a: (props) => <MDXLink {...props} />,
   hr: (props) => <StyledDivider {...props} />,
   img: (props) => <img style={{ maxWidth: '100%' }} alt="" {...props} />,
-  em: (props) => <em {...props} />,
   ul: (props) => <StyledUl {...props} />,
   ol: (props) => <StyledOl {...props} />,
-  li: (props) => <li {...props} />,
   table: (props) => (
     <TableContainer>
       <Table {...props} />
@@ -113,7 +110,7 @@ const CustomMDXComponents: MDXComponents = {
   // 아래는 지원 종료된 mui-mdx-components에서 옮긴 기본 매핑
   p: (props) => <Typography {...props} component="p" variant="body1" />,
   blockquote: (props) => (
-    <Paper {...props} component="blockquote" square elevation={1} sx={{ pl: 1, pt: 0.5, pb: 0.5, pr: 0.5, color: 'text.secondary', borderLeft: 3 }} />
+    <Paper {...props} component="blockquote" square elevation={1} sx={{ p: 0.5, pl: 1, color: 'text.secondary', borderLeft: 3 }} />
   ),
   pre: MDXPre,
   code: MDXCode,

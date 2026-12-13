@@ -14,10 +14,7 @@ type RequestPayParams = {
 
 type RequestPayResponse = {
   success?: boolean
-  error_code?: string
   error_msg?: string
-  imp_uid: string | null
-  merchant_uid: string
 }
 
 declare global {

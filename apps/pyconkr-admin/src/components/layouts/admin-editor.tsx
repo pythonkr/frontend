@@ -219,6 +219,12 @@ const ReadOnlyValueField: FC<{
     })()
   }, [value, name, uiSchema])
 
+  // 렌더마다 파싱하면 새 객체가 넘어가 Lottie 애니메이션이 매번 다시 로드된다
+  const lottieData = useMemo(
+    () => (fieldState.blob?.type.startsWith('application/json') && fieldState.blobText ? (JSON.parse(fieldState.blobText) as unknown) : null),
+    [fieldState.blob, fieldState.blobText]
+  )
+
   if (fieldState.loading) return <CircularProgress />
 
   if (uiSchema?.[name]?.['ui:field'] === 'file' && fieldState.blob) {
@@ -231,9 +237,9 @@ const ReadOnlyValueField: FC<{
         {fieldState.blob.type.startsWith('image/') && fieldState.objectUrl && (
           <img src={fieldState.objectUrl} alt={name} style={{ maxWidth: '600px', objectFit: 'contain' }} />
         )}
-        {fieldState.blob.type.startsWith('application/json') && fieldState.blobText && (
+        {lottieData !== null && (
           <Box sx={{ maxWidth: '600px', overflow: 'auto' }}>
-            <LottieDebugPanel data={JSON.parse(fieldState.blobText)} />
+            <LottieDebugPanel data={lottieData} />
           </Box>
         )}
         <a href={value as string}>링크</a>
