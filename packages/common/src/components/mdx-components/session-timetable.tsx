@@ -1,25 +1,24 @@
-import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material'
-import { Chip, Stack, styled, Table, TableBody, TableCell, TableHead, Typography } from '@mui/material'
+import { Stack, styled, Table, TableBody, TableCell, TableHead, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
-import { type FC, useState } from 'react'
-import { Link, useLocation } from 'react-router'
-import { isArray, isEmpty, isString } from 'remeda'
+import type { FC } from 'react'
+import { Link } from 'react-router'
+import { isArray, isEmpty } from 'remeda'
 
 import { CenteredLoadingPage } from '@frontend/common/components/centered-page'
 import { ErrorFallback } from '@frontend/common/components/error-handler'
-import { BackendAPI, Common } from '@frontend/common/hooks'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { getSessionDetailUrl } from '@frontend/common/utils'
 
-import { getRoomOrders, getRooms, getTimeTableData, TIME_COL_WIDTH, useHorizontalOverflow } from './session-timetable-data'
+import { getRooms, TIME_COL_WIDTH, useHorizontalOverflow, useTimetableSessions } from './session-timetable-data'
 import {
   BreakTime,
-  ScrollHintEdge,
+  ScrollHintEdges,
   SessionBox,
   SessionDateSelector,
   SessionTableContainer,
   SessionTableRow,
   SessionTableScroll,
+  SessionSpeakerChips,
   SessionTableScrollWrapper,
   SessionTitle,
   TimetableHeader,
@@ -49,37 +48,13 @@ const SessionColumn: FC<{
           state={{ selectedDate: selectedDate }}>
           <SessionBox className="clickable" sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
             <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
-            <Stack
-              direction="row"
-              sx={{
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '100%',
-                flexWrap: 'wrap',
-                gap: 0.5,
-              }}>
-              {session.speakers.map((speaker) => (
-                <Chip key={speaker.id} size="small" label={speaker.nickname} />
-              ))}
-            </Stack>
+            <SessionSpeakerChips speakers={session.speakers} />
           </SessionBox>
         </Link>
       ) : (
         <SessionBox sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
           <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
-          <Stack
-            direction="row"
-            sx={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '100%',
-              flexWrap: 'wrap',
-              gap: 0.5,
-            }}>
-            {session.speakers.map((speaker) => (
-              <Chip key={speaker.id} size="small" label={speaker.nickname} />
-            ))}
-          </Stack>
+          <SessionSpeakerChips speakers={session.speakers} />
         </SessionBox>
       )}
     </SessionTableCell>
@@ -103,27 +78,17 @@ type SessionTimeTablePropType = {
 export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with(
   { fallback: ErrorFallback },
   Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ event, types, rowHeight = TD_HEIGHT }) => {
-    // 라우터 state로 넘어온 선택 날짜가 있으면 우선한다
-    const stateSelectedDate = (useLocation().state as { selectedDate?: string } | null)?.selectedDate
     const tdHeight = Number(rowHeight) || TD_HEIGHT // MDX에서 문자열로 들어와도 안전하게 처리
     const { scrollRef, canScrollLeft, canScrollRight, scrollByViewport } = useHorizontalOverflow()
+    const { language, linkable, sessionList, timeTableData, dates, roomOrders, selectedDate, setSelectedDate } = useTimetableSessions({
+      event,
+      types,
+    })
 
-    const [confDate, setConfDate] = useState<string>(stateSelectedDate ?? '')
-
-    const { language, appType } = Common.useCommonContext()
-    const linkable = appType === 'main'
-    const backendAPIClient = BackendAPI.useBackendClient()
-    const params = { ...(event && { event }), ...(types && { types: isString(types) ? types : types.join(',') }) }
-    const { data: sessionList } = BackendAPI.useSessionsQuery(backendAPIClient, params)
-
-    const timeTableData = getTimeTableData(sessionList)
-    const dates = Object.keys(timeTableData).sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
     const rooms: { [room: string]: number } = getRooms(sessionList).reduce((acc, room) => ({ ...acc, [room]: 0 }), {})
     const roomCount = Object.keys(rooms).length
-    const roomOrders = getRoomOrders(sessionList)
     const sortedRoomList = Object.keys(rooms).sort((a, b) => roomOrders[a] - roomOrders[b] || a.localeCompare(b))
 
-    const [selectedDate, setSelectedDate] = useState<string>(stateSelectedDate ?? (confDate || dates[0]))
     const selectedTableData = timeTableData[selectedDate] ?? {}
 
     let breakCount = 0
@@ -131,15 +96,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
     return (
       <Stack direction="column" sx={{ width: '100%' }}>
         <TimetableHeader language={language} scrollable={canScrollLeft || canScrollRight} />
-        <SessionDateSelector
-          language={language}
-          dates={dates}
-          selectedDate={selectedDate}
-          onSelect={(date) => {
-            setConfDate(date)
-            setSelectedDate(date)
-          }}
-        />
+        <SessionDateSelector language={language} dates={dates} selectedDate={selectedDate} onSelect={setSelectedDate} />
         <SessionTableContainer>
           <SessionTableScrollWrapper>
             <SessionTableScroll ref={scrollRef}>
@@ -267,25 +224,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                 </SessionTableBody>
               </SessionTable>
             </SessionTableScroll>
-            {/* 표가 화면보다 넓을 때만 좌우 스크롤 가능 방향을 페이드+화살표로 안내하고, 누르면 한 화면씩 스크롤한다. */}
-            <ScrollHintEdge
-              type="button"
-              className="left"
-              data-visible={canScrollLeft || undefined}
-              disabled={!canScrollLeft}
-              onClick={() => scrollByViewport('left')}
-              aria-label={language === 'ko' ? '이전 화면으로 스크롤' : 'Scroll left'}>
-              <KeyboardArrowLeft fontSize="small" />
-            </ScrollHintEdge>
-            <ScrollHintEdge
-              type="button"
-              className="right"
-              data-visible={canScrollRight || undefined}
-              disabled={!canScrollRight}
-              onClick={() => scrollByViewport('right')}
-              aria-label={language === 'ko' ? '다음 화면으로 스크롤' : 'Scroll right'}>
-              <KeyboardArrowRight fontSize="small" />
-            </ScrollHintEdge>
+            <ScrollHintEdges language={language} canScrollLeft={canScrollLeft} canScrollRight={canScrollRight} onScroll={scrollByViewport} />
           </SessionTableScrollWrapper>
         </SessionTableContainer>
       </Stack>

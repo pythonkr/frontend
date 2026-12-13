@@ -1,6 +1,9 @@
 import { DateTime } from 'luxon'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router'
+import { isString } from 'remeda'
 
+import { BackendAPI, Common } from '@frontend/common/hooks'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { KOREA_TIME_ZONE } from '@frontend/common/utils'
 
@@ -151,4 +154,28 @@ export const getTimeTableData: (data: SessionSchema[]) => TimeTableData = (data)
   })
 
   return timeTableData
+}
+
+/** 시간표의 세션 조회와 선택 날짜. 라우터 state로 넘어온 선택 날짜가 있으면 그 날짜로 시작한다. */
+export const useTimetableSessions = ({ event, types }: { event?: string; types?: string | string[] }) => {
+  const stateSelectedDate = (useLocation().state as { selectedDate?: string } | null)?.selectedDate
+  const { language, appType } = Common.useCommonContext()
+  const backendAPIClient = BackendAPI.useBackendClient()
+  const params = { ...(event && { event }), ...(types && { types: isString(types) ? types : types.join(',') }) }
+  const { data: sessionList } = BackendAPI.useSessionsQuery(backendAPIClient, params)
+
+  const timeTableData = getTimeTableData(sessionList)
+  const dates = Object.keys(timeTableData).sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
+  const [selectedDate, setSelectedDate] = useState<string>(stateSelectedDate ?? dates[0])
+
+  return {
+    language,
+    linkable: appType === 'main',
+    sessionList,
+    timeTableData,
+    dates,
+    roomOrders: getRoomOrders(sessionList),
+    selectedDate,
+    setSelectedDate,
+  }
 }

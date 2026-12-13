@@ -1,8 +1,9 @@
-import { SwapHoriz } from '@mui/icons-material'
-import { Button, keyframes, Stack, styled, TableRow, Typography } from '@mui/material'
+import { KeyboardArrowLeft, KeyboardArrowRight, SwapHoriz } from '@mui/icons-material'
+import { Button, Chip, keyframes, Stack, styled, type SxProps, TableRow, type Theme, Typography } from '@mui/material'
 import { DateTime } from 'luxon'
 import type { FC } from 'react'
 
+import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { KOREA_TIME_ZONE } from '@frontend/common/utils'
 
 import { TIME_COL_WIDTH } from './session-timetable-data'
@@ -126,7 +127,7 @@ export const SessionTableScrollWrapper = styled('div')({
 
 // 표가 화면 폭을 넘칠 때 해당 방향으로 더 스크롤할 수 있음을 알리는 페이드+화살표.
 // data-visible 이 있을 때만 나타나고 클릭 가능해지며, 이때 눌러 한 화면씩 스크롤할 수 있다.
-export const ScrollHintEdge = styled('button')(({ theme }) => ({
+const ScrollHintEdge = styled('button')(({ theme }) => ({
   position: 'absolute',
   top: 0,
   bottom: 0,
@@ -299,3 +300,54 @@ export const SessionDateSelector: FC<SessionDateSelectorProps> = ({ language, da
       <StyledDivider />
     </>
   ) : null
+
+export const SessionSpeakerChips: FC<{ speakers: SessionSchema['speakers'] }> = ({ speakers }) => (
+  <Stack
+    direction="row"
+    sx={{
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: '100%',
+      flexWrap: 'wrap',
+      gap: 0.5,
+    }}>
+    {speakers.map((speaker) => (
+      <Chip key={speaker.id} size="small" label={speaker.nickname} />
+    ))}
+  </Stack>
+)
+
+type ScrollHintEdgesProps = {
+  language: 'ko' | 'en'
+  canScrollLeft: boolean
+  canScrollRight: boolean
+  onScroll: (direction: 'left' | 'right') => void
+  leftSx?: SxProps<Theme>
+  rightSx?: SxProps<Theme>
+}
+
+/** 표가 화면보다 넓을 때만 좌우 스크롤 가능 방향을 페이드+화살표로 안내하고, 누르면 한 화면씩 스크롤한다. */
+export const ScrollHintEdges: FC<ScrollHintEdgesProps> = ({ language, canScrollLeft, canScrollRight, onScroll, leftSx, rightSx }) => (
+  <>
+    <ScrollHintEdge
+      type="button"
+      className="left"
+      data-visible={canScrollLeft || undefined}
+      disabled={!canScrollLeft}
+      onClick={() => onScroll('left')}
+      aria-label={language === 'ko' ? '이전 화면으로 스크롤' : 'Scroll left'}
+      sx={leftSx}>
+      <KeyboardArrowLeft fontSize="small" />
+    </ScrollHintEdge>
+    <ScrollHintEdge
+      type="button"
+      className="right"
+      data-visible={canScrollRight || undefined}
+      disabled={!canScrollRight}
+      onClick={() => onScroll('right')}
+      aria-label={language === 'ko' ? '다음 화면으로 스크롤' : 'Scroll right'}
+      sx={rightSx}>
+      <KeyboardArrowRight fontSize="small" />
+    </ScrollHintEdge>
+  </>
+)

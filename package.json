@@ -27,7 +27,7 @@
     "build:@apps/pyconkr-participant-portal": "tsc -b ./apps/pyconkr-participant-portal && vite build ./apps/pyconkr-participant-portal",
     "preview:@apps/pyconkr-participant-portal": "vite preview ./apps/pyconkr-participant-portal",
     "typecheck": "pnpm -r -F \"./apps/*\" -F \"./packages/*\" --no-bail exec tsc",
-    "lint": "oxlint --max-warnings 74 && oxfmt --check",
+    "lint": "oxlint --max-warnings 73 && oxfmt --check",
     "format": "oxlint --fix && oxfmt",
     "prepare": "husky",
     "spellcheck": "cspell --no-progress --no-must-find-files \"apps/*/src/**\" \"packages/*/src/**\" \"scripts/*.mjs\" vite.shared.ts"
