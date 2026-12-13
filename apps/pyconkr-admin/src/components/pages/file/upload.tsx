@@ -17,7 +17,6 @@ const FILE_DROP_MESSAGES: FileDropMessages = {
   fileNotInClipboard: '클립보드에 파일이 없습니다. 파일을 선택해주세요.',
   acceptedFileNotInClipboard: '클립보드에 이미지 또는 JSON 파일이 없습니다. 이미지 또는 JSON 파일을 선택해주세요.',
   fileReadError: '파일을 읽는 중 오류가 발생했습니다.',
-  fileInputNotFound: '파일 선택 버튼을 찾을 수 없습니다.',
   fileSelected: (name) => `파일 ${name} 선택 완료`,
 }
 

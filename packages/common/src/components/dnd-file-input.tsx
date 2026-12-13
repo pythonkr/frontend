@@ -36,7 +36,6 @@ export const DndFileInput: FC<DndFileInputProps> = ({ onFileChange, language }) 
       fileIsEmpty: language === 'ko' ? '파일을 찾을 수 없거나, 파일 크기가 0입니다.' : 'File not found or file is empty.',
       fileNotAccepted: language === 'ko' ? '이미지 파일만 업로드가 가능합니다.' : 'Only image file can be uploaded.',
       fileReadError: language === 'ko' ? '파일을 읽는 중 오류가 발생했습니다.' : 'An error occurred while reading the file.',
-      fileInputNotFound: '파일 선택 버튼을 찾을 수 없습니다.',
       fileSelected: (name) => (language === 'ko' ? `파일 ${name} 선택 완료` : `File ${name} selected successfully`),
     }),
     [language]

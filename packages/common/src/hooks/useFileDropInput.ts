@@ -1,7 +1,7 @@
 import { enqueueSnackbar, type VariantType } from 'notistack'
 import { type BaseSyntheticEvent, type ChangeEvent, type DragEvent, useCallback, useEffect, useRef, useState } from 'react'
 
-export const ignoreEvent = (e: BaseSyntheticEvent | Event) => {
+const ignoreEvent = (e: BaseSyntheticEvent | Event) => {
   e.preventDefault()
   e.stopPropagation()
 }
@@ -16,7 +16,6 @@ export type FileDropMessages = {
   fileNotInClipboard: string
   acceptedFileNotInClipboard: string
   fileReadError: string
-  fileInputNotFound: string
   fileSelected: (fileName: string) => string
 }
 
@@ -96,7 +95,7 @@ export const useFileDropInput = ({ isAcceptable, messages, onFileChange }: UseFi
 
   const openFilePicker = () => {
     if (fileInputRef.current) fileInputRef.current.click()
-    else notify(messages.fileInputNotFound, 'error')
+    else notify('파일 선택 버튼을 찾을 수 없습니다.', 'error')
   }
 
   const onDragEnter = (e: DragEvent<HTMLDivElement>) => {

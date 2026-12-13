@@ -17,7 +17,7 @@ import { PyConKRMDXComponents } from './consts/mdx-components'
 import { AppContextProvider } from './contexts/app-context-provider'
 import { RegisteredRoutes, RouteDefinitions } from './routes'
 
-const queryClient = createQueryClient({ invalidateOnSuccess: true })
+const queryClient = createQueryClient()
 
 const CommonOptions = buildCommonContextOptions({
   appType: 'admin',
