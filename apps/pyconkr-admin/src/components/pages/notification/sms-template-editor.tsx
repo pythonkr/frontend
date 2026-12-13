@@ -7,6 +7,7 @@ import { useNavigate, useParams } from 'react-router'
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
 import { NotificationPageHeader, TemplatePreview, TemplateVariables } from '@apps/pyconkr-admin/components/pages/notification/_common/components'
+import { textFieldBinder } from '@apps/pyconkr-admin/utils/form'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useCreateMutation, useRetrieveQuery, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
 
@@ -65,7 +66,7 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
     const createMutation = useCreateMutation<SMSTemplateFormData>(backendAdminClient, APP, RESOURCE)
     const updateMutation = useUpdateMutation<SMSTemplateFormData>(backendAdminClient, APP, RESOURCE, id || '')
 
-    const setField = <K extends keyof SMSTemplateFormData>(key: K, value: SMSTemplateFormData[K]) => setFormData((p) => ({ ...p, [key]: value }))
+    const bind = textFieldBinder(formData, setFormData)
     const onClose = () => void navigate(`/${APP}/${RESOURCE}`)
 
     const isPending = createMutation.isPending || updateMutation.isPending
@@ -100,20 +101,12 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
         <NotificationPageHeader title={title} onClose={onClose} />
         <Stack spacing={2} sx={{ my: 2 }}>
-          <TextField label="code" value={formData.code} onChange={(e) => setField('code', e.target.value)} fullWidth />
-          <TextField label="title" value={formData.title} onChange={(e) => setField('title', e.target.value)} fullWidth />
-          <TextField
-            label="description"
-            value={formData.description}
-            onChange={(e) => setField('description', e.target.value)}
-            multiline
-            minRows={2}
-            fullWidth
-          />
+          <TextField label="code" {...bind('code')} fullWidth />
+          <TextField label="title" {...bind('title')} fullWidth />
+          <TextField label="description" {...bind('description')} multiline minRows={2} fullWidth />
           <TextField
             label="sent_from"
-            value={formData.sent_from}
-            onChange={(e) => setField('sent_from', e.target.value)}
+            {...bind('sent_from')}
             helperText="발신 휴대폰번호 (최대 13자)"
             fullWidth
             slotProps={{
@@ -122,8 +115,7 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
           />
           <TextField
             label="data"
-            value={formData.data}
-            onChange={(e) => setField('data', e.target.value)}
+            {...bind('data')}
             error={!!dataError}
             helperText={
               dataError
@@ -137,7 +129,7 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
 
           <TemplateVariables variables={retrievedData?.template_variables} />
 
-          {id && <TemplatePreview app={APP} resource={RESOURCE} id={id} frameTitle="SMS 템플릿 미리보기" frameHeight={300} />}
+          {id && <TemplatePreview resource={RESOURCE} id={id} frameTitle="SMS 템플릿 미리보기" frameHeight={300} />}
         </Stack>
         <Stack direction="row" spacing={2} sx={{ justifyContent: 'flex-end' }}>
           <Button variant="contained" color="primary" onClick={handleSubmit} disabled={isPending} startIcon={id ? <Save /> : <Add />}>

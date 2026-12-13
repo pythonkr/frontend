@@ -46,7 +46,6 @@ export const TemplateVariables: FC<{ variables?: string[] }> = ({ variables }) =
   ) : null
 
 type TemplatePreviewProps = {
-  app: string
   resource: string
   id: string
   frameTitle: string
@@ -55,7 +54,6 @@ type TemplatePreviewProps = {
 }
 
 export const TemplatePreview: FC<TemplatePreviewProps> = ({
-  app,
   resource,
   id,
   frameTitle,
@@ -63,7 +61,7 @@ export const TemplatePreview: FC<TemplatePreviewProps> = ({
   idleHint = '미리보기 갱신 버튼을 눌러주세요.',
 }) => {
   const backendAdminClient = useBackendAdminClient()
-  const renderMutation = useRenderTemplateMutation(backendAdminClient, app, resource)
+  const renderMutation = useRenderTemplateMutation(backendAdminClient, 'notification', resource)
   const [contextJson, setContextJson] = useState('{}')
   const jsonValid = isValidJson(contextJson)
 

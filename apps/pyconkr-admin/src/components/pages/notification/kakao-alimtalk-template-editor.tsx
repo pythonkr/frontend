@@ -54,7 +54,7 @@ const InnerAdminKakaoAlimTalkTemplateEditor: FC = ErrorBoundary.with(
 
           <TemplateVariables variables={retrievedData?.template_variables} />
 
-          {id && <TemplatePreview app={APP} resource={RESOURCE} id={id} frameTitle="카카오 알림톡 템플릿 미리보기" frameHeight={400} />}
+          {id && <TemplatePreview resource={RESOURCE} id={id} frameTitle="카카오 알림톡 템플릿 미리보기" frameHeight={400} />}
         </Stack>
       </Box>
     )

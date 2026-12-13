@@ -31,7 +31,7 @@ import { useMutation } from '@tanstack/react-query'
 import { type FC, useEffect, useState } from 'react'
 
 import { DeleteIconButton, EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
-import { formatSoldCount } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
+import { formatPrice, formatSoldCount } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
 import type { OptionAdmin, OptionGroupAdmin, OptionGroupPlaceholderMode } from '@apps/pyconkr-admin/components/pages/shop/product/types'
 import { textFieldBinder } from '@apps/pyconkr-admin/utils/form'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
@@ -530,7 +530,7 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
                       {options.map((option) => (
                         <TableRow key={option.id} hover>
                           <TableCell>{option.name_ko}</TableCell>
-                          <TableCell align="right">₩{option.additional_price.toLocaleString()}</TableCell>
+                          <TableCell align="right">{formatPrice(option.additional_price)}</TableCell>
                           <TableCell align="right">{option.stock === 0 ? '무한대' : option.stock.toLocaleString()}</TableCell>
                           <TableCell align="right">{formatSoldCount(option.sold_count)}</TableCell>
                           <TableCell align="right">{formatLeftover(option.leftover_stock)}</TableCell>

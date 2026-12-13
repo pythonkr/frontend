@@ -78,13 +78,12 @@ export const PreviewTextField: FC<PreviewFieldProps> = ({ originalDataset, previ
   }
   const modifiedTextFieldProps: TextFieldProps = { ...textFieldProps, sx: { ...textFieldSx, backgroundColor: MODIFIED_BACKGROUND } }
   const originalTextFieldProps: TextFieldProps = { ...textFieldProps, sx: { ...textFieldSx, backgroundColor: ORIGINAL_BACKGROUND } }
-  const isModified = originalDataset[name] !== previewDataset[name]
 
   return originalDataset[name] === previewDataset[name] ? (
     <TextField {...textFieldProps} sx={{ ...textFieldSx, my: 1 }} />
   ) : (
     <ModifiedValueAccordion
-      modified={<TextField {...(isModified ? modifiedTextFieldProps : textFieldProps)} />}
+      modified={<TextField {...modifiedTextFieldProps} />}
       original={<TextField {...originalTextFieldProps} value={originalDataset[name] || '(값 없음)'} />}
       hint="기존 값을 보려면 여기를 클릭해주세요."
     />

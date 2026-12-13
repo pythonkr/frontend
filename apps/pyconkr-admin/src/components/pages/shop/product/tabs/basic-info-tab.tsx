@@ -1,8 +1,9 @@
-import { Autocomplete, Box, Chip, Divider, MenuItem, Stack, Tab, Tabs, TextField, Typography } from '@mui/material'
+import { Autocomplete, Box, Chip, Divider, Stack, Tab, Tabs, TextField, Typography } from '@mui/material'
 import { type FC, useMemo, useState } from 'react'
 
 import { ChoicePicker, type ChoicePickerOption } from '@apps/pyconkr-admin/components/elements/choice-picker'
 import { MarkdownFieldset, MarkdownPreviewBox } from '@apps/pyconkr-admin/components/elements/markdown-fieldset'
+import { groupedCategoryMenuItems } from '@apps/pyconkr-admin/components/pages/shop/_common/category-menu-items'
 import type { ProductFormValues, SetField } from '@apps/pyconkr-admin/components/pages/shop/product/form'
 import type { CategoryGroupAdminWithCategories, TagAdmin } from '@apps/pyconkr-admin/components/pages/shop/product/types'
 import { IMAGE_FILE_EXTENSIONS } from '@apps/pyconkr-admin/consts/file-extensions'
@@ -38,16 +39,7 @@ export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, ta
       />
 
       <TextField select label="카테고리" required value={values.category} onChange={(e) => setField('category', e.target.value)} fullWidth>
-        {groups.flatMap((group) => [
-          <MenuItem key={`group-${group.id}`} disabled sx={{ fontWeight: 600, opacity: '0.8 !important' }}>
-            {group.name}
-          </MenuItem>,
-          ...(group.categories ?? []).map((c) => (
-            <MenuItem key={c.id} value={c.id} sx={{ pl: 4 }}>
-              {c.name}
-            </MenuItem>
-          )),
-        ])}
+        {groupedCategoryMenuItems(groups)}
       </TextField>
 
       <Autocomplete

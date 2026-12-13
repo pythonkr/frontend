@@ -1,6 +1,7 @@
 import { MenuItem, Select } from '@mui/material'
 import type { FC } from 'react'
 
+import { groupedCategoryMenuItems } from '@apps/pyconkr-admin/components/pages/shop/_common/category-menu-items'
 import type { CategoryGroupAdminWithCategories } from '@apps/pyconkr-admin/components/pages/shop/product/types'
 
 type CategoryFilterSelectsProps = {
@@ -24,16 +25,7 @@ export const CategoryFilterSelects: FC<CategoryFilterSelectsProps> = ({ groups, 
     </Select>
     <Select size="small" value={categoryId} onChange={(e) => onCategoryChange(e.target.value)} displayEmpty sx={{ minWidth: 200 }}>
       <MenuItem value="">전체 카테고리</MenuItem>
-      {(groupId ? groups.filter((g) => g.id === groupId) : groups).flatMap((group) => [
-        <MenuItem key={`group-${group.id}`} disabled sx={{ fontWeight: 600, opacity: '0.8 !important' }}>
-          {group.name}
-        </MenuItem>,
-        ...(group.categories ?? []).map((c) => (
-          <MenuItem key={c.id} value={c.id} sx={{ pl: 4 }}>
-            {c.name}
-          </MenuItem>
-        )),
-      ])}
+      {groupedCategoryMenuItems(groupId ? groups.filter((g) => g.id === groupId) : groups)}
     </Select>
   </>
 )

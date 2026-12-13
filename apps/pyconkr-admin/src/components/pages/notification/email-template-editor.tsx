@@ -9,6 +9,7 @@ import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
 import { NotificationPageHeader, TemplatePreview, TemplateVariables } from '@apps/pyconkr-admin/components/pages/notification/_common/components'
 import { DEFAULT_INITIAL_DOCUMENT } from '@apps/pyconkr-admin/components/pages/notification/email-template-default-document'
+import { textFieldBinder } from '@apps/pyconkr-admin/utils/form'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useCreateMutation, useRetrieveQuery, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
 
@@ -76,8 +77,7 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
     const createMutation = useCreateMutation<EmailTemplatePayload>(backendAdminClient, APP, RESOURCE)
     const updateMutation = useUpdateMutation<EmailTemplatePayload>(backendAdminClient, APP, RESOURCE, id || '')
 
-    const setField = <K extends keyof EmailTemplateMetaFormData>(key: K, value: EmailTemplateMetaFormData[K]) =>
-      setMeta((p) => ({ ...p, [key]: value }))
+    const bind = textFieldBinder(meta, setMeta)
     const onClose = () => void navigate(`/${APP}/${RESOURCE}`)
 
     const isPending = createMutation.isPending || updateMutation.isPending
@@ -159,23 +159,10 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
         <NotificationPageHeader title={title} onClose={onClose} />
         <Stack spacing={2} sx={{ my: 2 }}>
-          <TextField label="code" value={meta.code} onChange={(e) => setField('code', e.target.value)} fullWidth />
-          <TextField label="title" value={meta.title} onChange={(e) => setField('title', e.target.value)} fullWidth />
-          <TextField
-            label="description"
-            value={meta.description}
-            onChange={(e) => setField('description', e.target.value)}
-            multiline
-            minRows={2}
-            fullWidth
-          />
-          <TextField
-            label="sent_from"
-            value={meta.sent_from}
-            onChange={(e) => setField('sent_from', e.target.value)}
-            helperText="발신 이메일 주소"
-            fullWidth
-          />
+          <TextField label="code" {...bind('code')} fullWidth />
+          <TextField label="title" {...bind('title')} fullWidth />
+          <TextField label="description" {...bind('description')} multiline minRows={2} fullWidth />
+          <TextField label="sent_from" {...bind('sent_from')} helperText="발신 이메일 주소" fullWidth />
 
           {isEditorSourceMissing && (
             <Alert severity="warning">
@@ -211,7 +198,6 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
 
           {id && (
             <TemplatePreview
-              app={APP}
               resource={RESOURCE}
               id={id}
               frameTitle="이메일 템플릿 미리보기"
