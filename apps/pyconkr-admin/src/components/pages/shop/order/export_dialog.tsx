@@ -1,5 +1,3 @@
-import { useBackendAdminClient, useExportOrdersMutation } from "@frontend/common/hooks/useAdminAPI";
-import { timestampedFilename, triggerBlobDownload } from "@frontend/common/utils";
 import { FileDownload } from "@mui/icons-material";
 import {
   Button,
@@ -22,6 +20,8 @@ import { type FC, useState } from "react";
 import { ChoicePicker } from "@apps/pyconkr-admin/components/elements/choice_picker";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { useBackendAdminClient, useExportOrdersMutation } from "@frontend/common/hooks/useAdminAPI";
+import { timestampedFilename, triggerBlobDownload } from "@frontend/common/utils";
 
 type Scope = "event" | "categorygroup" | "category" | "product";
 
@@ -66,7 +66,7 @@ const ExportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallb
         <Stack spacing={2} sx={{ pt: 1 }}>
           <FormControl size="small" fullWidth>
             <InputLabel id="order-export-scope">범위</InputLabel>
-            <Select labelId="order-export-scope" label="범위" value={scope} onChange={(e) => changeScope(e.target.value as Scope)}>
+            <Select labelId="order-export-scope" label="범위" value={scope} onChange={(e) => changeScope(e.target.value)}>
               {SCOPES.map((s) => (
                 <MenuItem key={s.value} value={s.value}>
                   {s.label}

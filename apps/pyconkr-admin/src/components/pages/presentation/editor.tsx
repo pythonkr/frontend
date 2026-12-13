@@ -1,14 +1,3 @@
-import { Fieldset, MDXRenderer, MarkdownEditor } from "@frontend/common/components";
-import {
-  useBackendAdminClient,
-  useCreateMutation,
-  useFieldSelectablesQuery,
-  useListPaginatedQuery,
-  useRemovePreparedMutation,
-  useSchemaQuery,
-  useUpdatePreparedMutation,
-} from "@frontend/common/hooks/useAdminAPI";
-import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
 import { Autocomplete, Box, Button, Card, CardContent, CircularProgress, Stack, styled, Tab, Tabs, TextField, Typography } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterLuxon } from "@mui/x-date-pickers/AdapterLuxon";
@@ -21,6 +10,17 @@ import { useParams } from "react-router-dom";
 
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { AdminEditor } from "@apps/pyconkr-admin/components/layouts/admin_editor";
+import { Fieldset, MDXRenderer, MarkdownEditor } from "@frontend/common/components";
+import {
+  useBackendAdminClient,
+  useCreateMutation,
+  useFieldSelectablesQuery,
+  useListPaginatedQuery,
+  useRemovePreparedMutation,
+  useSchemaQuery,
+  useUpdatePreparedMutation,
+} from "@frontend/common/hooks/useAdminAPI";
+import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
 
 const DUMMY_UUID = "00000000-0000-4000-8000-000000000000";
 
@@ -361,7 +361,7 @@ export const AdminPresentationEditor: FC = ErrorBoundary.with(
       addSnackbar("발표자 정보를 저장하는 중입니다...", "info");
       const newSpeakers = editorState.speakers;
       const editorSpeakerIds = newSpeakers.filter((s) => s.id).map((s) => s.id!);
-      const deletedSpeakerIds = speakerInitialData.filter((s) => !editorSpeakerIds.includes(s.id)).map((s) => s.id!);
+      const deletedSpeakerIds = speakerInitialData.filter((s) => !editorSpeakerIds.includes(s.id)).map((s) => s.id);
 
       const deleteMut = deletedSpeakerIds.map((id) => speakerDeleteMutation.mutateAsync(id));
       const createMut = newSpeakers.filter((s) => s.id === undefined).map((s) => speakerCreateMutation.mutateAsync(s));
@@ -375,7 +375,7 @@ export const AdminPresentationEditor: FC = ErrorBoundary.with(
       addSnackbar("스케줄 정보를 저장하는 중입니다...", "info");
       const newSchedules = editorState.schedules;
       const editorScheduleIds = newSchedules.filter((s) => s.id).map((s) => s.id!);
-      const deletedScheduleIds = scheduleInitialData.filter((s) => !editorScheduleIds.includes(s.id)).map((s) => s.id!);
+      const deletedScheduleIds = scheduleInitialData.filter((s) => !editorScheduleIds.includes(s.id)).map((s) => s.id);
 
       const deleteMut = deletedScheduleIds.map((id) => scheduleDeleteMutation.mutateAsync(id));
       const createMut = newSchedules.filter((s) => s.id === undefined).map((s) => scheduleCreateMutation.mutateAsync(s));

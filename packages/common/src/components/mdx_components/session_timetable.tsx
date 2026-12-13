@@ -49,7 +49,7 @@ const SessionColumn: FC<{
     <SessionTableCell rowSpan={rowSpan} colSpan={colSpan}>
       {clickable ? (
         <Link
-          to={sessionUrl!}
+          to={sessionUrl}
           style={{ textDecoration: "none", display: "block", height: "100%", minHeight: sessionBoxMinHeight }}
           state={{ selectedDate: selectedDate }}
         >

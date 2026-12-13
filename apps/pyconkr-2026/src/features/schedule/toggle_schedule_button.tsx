@@ -1,6 +1,3 @@
-import { useBackendClient } from "@frontend/common/hooks/useAPI";
-import type { SessionSchema } from "@frontend/common/schemas/backendAPI";
-import { useShopClient, useUserStatus } from "@frontend/shop/hooks";
 import EventAvailableRoundedIcon from "@mui/icons-material/EventAvailableRounded";
 import EventBusyRoundedIcon from "@mui/icons-material/EventBusyRounded";
 import { Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
@@ -10,6 +7,9 @@ import { useNavigate } from "react-router-dom";
 
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
 import { useMyScheduleQuery, useToggleMyScheduleMutation } from "@apps/pyconkr-2026/features/schedule/use_my_schedule";
+import { useBackendClient } from "@frontend/common/hooks/useAPI";
+import type { SessionSchema } from "@frontend/common/schemas/backendAPI";
+import { useShopClient, useUserStatus } from "@frontend/shop/hooks";
 
 export type ToggleScheduleState = { kind: "add" } | { kind: "remove" } | { kind: "pending"; was: "add" | "remove" };
 

@@ -14,8 +14,7 @@ import type { BackendAPIClient } from "./client";
 export const me = (client: BackendAPIClient) => async () => {
   try {
     return await client.get<UserSchema>("v1/participant-portal/user/me/");
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (_) {
+  } catch {
     return null;
   }
 };
@@ -59,8 +58,7 @@ export const listModificationAudits = (client: BackendAPIClient) => () =>
 export const previewModificationAudit = (client: BackendAPIClient, id: string) => () => {
   try {
     return client.get<ModificationAuditPreviewSchema>(`v1/participant-portal/modification-audit/${id}/preview/`);
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (_) {
+  } catch {
     return Promise.resolve(null);
   }
 };

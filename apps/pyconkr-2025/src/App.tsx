@@ -1,9 +1,10 @@
-import { useBackendClient, useFlattenSiteMapQuery, useSponsorQuery } from "@frontend/common/hooks/useAPI";
-import type { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
-import { buildNestedSiteMap } from "@frontend/common/utils";
 import { type FC, useEffect } from "react";
 import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { isEmpty, isNullish } from "remeda";
+
+import { useBackendClient, useFlattenSiteMapQuery, useSponsorQuery } from "@frontend/common/hooks/useAPI";
+import type { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
+import { buildNestedSiteMap } from "@frontend/common/utils";
 
 import { EVENT_NAME } from "./consts";
 import { useAppContext } from "./contexts/app_context";

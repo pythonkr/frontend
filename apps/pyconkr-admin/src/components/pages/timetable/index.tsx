@@ -1,4 +1,3 @@
-import { dayTabLabel } from "@frontend/common/utils";
 import { Add, Save } from "@mui/icons-material";
 import {
   Alert,
@@ -25,6 +24,7 @@ import { ChoicePicker } from "@apps/pyconkr-admin/components/elements/choice_pic
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { useAppContext } from "@apps/pyconkr-admin/contexts/app_context";
 import { resourceLabel } from "@apps/pyconkr-admin/utils/label";
+import { dayTabLabel } from "@frontend/common/utils";
 
 import { TimetablePalette } from "./components/palette";
 import { RoomDialog } from "./components/room_dialog";

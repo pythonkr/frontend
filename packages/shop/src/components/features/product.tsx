@@ -1,6 +1,3 @@
-import { FallbackImage, MDXRenderer } from "@frontend/common/components";
-import { OneDetailsOpener, PrimaryStyledDetails } from "@frontend/common/components/mdx_components";
-import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
 import { Add, Close } from "@mui/icons-material";
 import {
   type AccordionProps,
@@ -33,6 +30,9 @@ import { type FieldErrors, useForm, type UseFormRegister } from "react-hook-form
 import { useNavigate } from "react-router-dom";
 import { isEmpty, isNullish, isNumber, isString } from "remeda";
 
+import { FallbackImage, MDXRenderer } from "@frontend/common/components";
+import { OneDetailsOpener, PrimaryStyledDetails } from "@frontend/common/components/mdx_components";
+import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
 import { formatBackendErrorMessage } from "@frontend/shop/apis";
 import { CustomerInfoFormDialog, OptionGroupInput, PriceDisplay, SignInGuard } from "@frontend/shop/components/common";
 import { useAddItemToCartMutation, usePrepareOneItemOrderMutation, useProducts, useShopClient, useShopContext } from "@frontend/shop/hooks";
@@ -316,8 +316,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
   const possibleDonationAmountStr =
     language === "ko" ? (
       <>
-        최소 <PriceDisplay price={product.donation_min_price || 0} />
-        , 최대 <PriceDisplay price={product.donation_max_price || 0} />
+        최소 <PriceDisplay price={product.donation_min_price || 0} />, 최대 <PriceDisplay price={product.donation_max_price || 0} />
         까지 입력할 수 있습니다.
       </>
     ) : (

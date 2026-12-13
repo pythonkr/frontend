@@ -1,4 +1,3 @@
-import type { DashboardChartParam, DashboardDateRangeValue, DashboardParamOption } from "@frontend/common/schemas/backendAdminAPI";
 import {
   Box,
   Checkbox,
@@ -15,6 +14,8 @@ import {
   Typography,
 } from "@mui/material";
 import type { FC } from "react";
+
+import type { DashboardChartParam, DashboardDateRangeValue, DashboardParamOption } from "@frontend/common/schemas/backendAdminAPI";
 
 import type { ParamValue, ParamValues } from "./params";
 
@@ -72,14 +73,7 @@ export const ParamControl: FC<ParamControlProps> = ({ param, value, values, onCh
     case "select": {
       const options = visibleOptions(param, values);
       return (
-        <TextField
-          select
-          size={size}
-          label={param.label}
-          value={(value as string) ?? ""}
-          onChange={(e) => set(e.target.value)}
-          sx={{ minWidth: 160 }}
-        >
+        <TextField select size={size} label={param.label} value={value ?? ""} onChange={(e) => set(e.target.value)} sx={{ minWidth: 160 }}>
           {!param.required && param.default == null && (
             <MenuItem value="">
               <em>전체</em>
@@ -108,7 +102,7 @@ export const ParamControl: FC<ParamControlProps> = ({ param, value, values, onCh
             onChange={(e) => set(typeof e.target.value === "string" ? e.target.value.split(",") : e.target.value)}
             renderValue={(vals) => (
               <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
-                {(vals as string[]).map((v) => (
+                {vals.map((v) => (
                   <Chip key={v} label={labelFor(v)} size="small" />
                 ))}
               </Box>
@@ -142,7 +136,7 @@ export const ParamControl: FC<ParamControlProps> = ({ param, value, values, onCh
           size={size}
           type="number"
           label={param.label}
-          value={value === undefined || value === null ? "" : (value as number)}
+          value={value === undefined || value === null ? "" : value}
           onChange={(e) => set(e.target.value === "" ? "" : Number(e.target.value))}
           sx={{ minWidth: 140 }}
         />
@@ -154,7 +148,7 @@ export const ParamControl: FC<ParamControlProps> = ({ param, value, values, onCh
           size={size}
           type="date"
           label={param.label}
-          value={(value as string) ?? ""}
+          value={value ?? ""}
           onChange={(e) => set(e.target.value)}
           slotProps={{ inputLabel: { shrink: true } }}
           sx={{ minWidth: 160 }}
@@ -163,8 +157,6 @@ export const ParamControl: FC<ParamControlProps> = ({ param, value, values, onCh
 
     case "text":
     default:
-      return (
-        <TextField size={size} label={param.label} value={(value as string) ?? ""} onChange={(e) => set(e.target.value)} sx={{ minWidth: 180 }} />
-      );
+      return <TextField size={size} label={param.label} value={value ?? ""} onChange={(e) => set(e.target.value)} sx={{ minWidth: 180 }} />;
   }
 };

@@ -1,9 +1,9 @@
-import { SocialSignInPanel } from "@frontend/common/components";
 import { Typography } from "@mui/material";
 import { type FC, useEffect } from "react";
 
 import { PageLayout } from "@apps/pyconkr-2026/components/layout/PageLayout";
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
+import { SocialSignInPanel } from "@frontend/common/components";
 
 export const ShopSignInPage: FC = () => {
   const { setAppContext, language } = useAppContext();

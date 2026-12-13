@@ -1,4 +1,3 @@
-import type { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
 import { ArrowForwardIos, OpenInNew } from "@mui/icons-material";
 import { Box, Button, CircularProgress, Divider, Stack, styled, type SxProps, type Theme, Typography, useMediaQuery, useTheme } from "@mui/material";
 import type { MUIStyledCommonProps } from "@mui/system";
@@ -10,6 +9,7 @@ import { CartBadgeButton } from "@apps/pyconkr-2026/components/layout/CartBadgeB
 import LanguageSelector from "@apps/pyconkr-2026/components/layout/LanguageSelector";
 import { UserMenuButton } from "@apps/pyconkr-2026/components/layout/UserMenuButton";
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
+import type { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
 
 import { PyConLogo } from "../../pycon_logo";
 import { MobileHeader } from "./Mobile/MobileHeader";

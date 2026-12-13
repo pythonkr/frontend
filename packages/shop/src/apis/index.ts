@@ -1,5 +1,4 @@
 import type { BackendAPIClient } from "@frontend/common/apis/client";
-
 import type {
   Cart,
   CartItemAppendRequest,
@@ -37,8 +36,7 @@ export const signInWithEmail = (client: BackendAPIClient) => (data: EmailSignInR
 export const signOut = (client: BackendAPIClient) => async () => {
   try {
     await client.delete<void>("authn/social/browser/v1/auth/session");
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (_) {
+  } catch {
     return Promise.resolve({});
   }
 };
@@ -55,8 +53,7 @@ export const retrieveUserInfo = (client: BackendAPIClient) => async () => {
     } else {
       throw new Error("User is not authenticated");
     }
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (_) {
+  } catch {
     return Promise.resolve(null);
   }
 };

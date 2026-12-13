@@ -1,4 +1,3 @@
-import { useBackendAdminClient, useResetUserPasswordMutation } from "@frontend/common/hooks/useAdminAPI";
 import { KeyOff } from "@mui/icons-material";
 import { Button, type ButtonProps, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
@@ -8,6 +7,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { AdminEditor } from "@apps/pyconkr-admin/components/layouts/admin_editor";
 import { addErrorSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { useBackendAdminClient, useResetUserPasswordMutation } from "@frontend/common/hooks/useAdminAPI";
 
 import { EmailAddressSection } from "./email_address_section";
 import { McpTokenSection } from "./mcp_token_section";

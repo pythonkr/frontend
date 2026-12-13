@@ -1,10 +1,10 @@
-import { useBackendAdminClient, useListAllQuery } from "@frontend/common/hooks/useAdminAPI";
-import type { PresentationSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { DragIndicator } from "@mui/icons-material";
 import { Box, Checkbox, Chip, FormControl, FormControlLabel, InputLabel, MenuItem, Paper, Select, Stack, TextField, Typography } from "@mui/material";
 import { type DragEvent, type FC, useMemo, useState } from "react";
 
 import { resourceLabel } from "@apps/pyconkr-admin/utils/label";
+import { useBackendAdminClient, useListAllQuery } from "@frontend/common/hooks/useAdminAPI";
+import type { PresentationSchema } from "@frontend/common/schemas/backendAdminAPI";
 
 import { APP, TIMETABLE_DIM_OPACITY, TIMETABLE_PALETTE_DROP_ATTR, TIMETABLE_PRESENTATION_DND_MIME } from "../const";
 import { useTimetable } from "../contexts/use_timetable";

@@ -1,9 +1,9 @@
-import type { UserMergeHistoryListSchema, UserMergeUserSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { Chip, Stack } from "@mui/material";
 import type { FC } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
 import { AdminList, type AdminListColumn } from "@apps/pyconkr-admin/components/layouts/admin_list";
+import type { UserMergeHistoryListSchema, UserMergeUserSchema } from "@frontend/common/schemas/backendAdminAPI";
 
 const USER_SOURCE = { app: "user", resource: "userext" };
 const UserCell: FC<{ user?: UserMergeUserSchema }> = ({ user }) => {

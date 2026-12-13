@@ -1,7 +1,8 @@
-import { dayBoundsMs, formatMs, stepsBetween } from "@frontend/common/utils";
 import { UnfoldMore } from "@mui/icons-material";
 import { Box, Chip, Paper, Stack, Typography } from "@mui/material";
 import { type FC, useMemo, useRef } from "react";
+
+import { dayBoundsMs, formatMs, stepsBetween } from "@frontend/common/utils";
 
 import {
   TIMETABLE_DEFAULT_DAY_END_HOUR,
@@ -14,8 +15,6 @@ import {
   TIMETABLE_ROW_H,
   TIMETABLE_SLOT_MS,
 } from "../const";
-import { RoomHeaderCell } from "./room_header_cell";
-import { TimetableBlock } from "./timetable_block";
 import { useTimetable } from "../contexts/use_timetable";
 import { useBlockDrag } from "../hooks/use_block_drag";
 import { useEdgeAutoScroll } from "../hooks/use_edge_auto_scroll";
@@ -24,6 +23,8 @@ import { useRoomReorder } from "../hooks/use_room_reorder";
 import type { GridBounds } from "../types";
 import { geomOf } from "../utils/grid";
 import { groupSchedulesToBlocks, opsForBlockDelete } from "../utils/schedule";
+import { RoomHeaderCell } from "./room_header_cell";
+import { TimetableBlock } from "./timetable_block";
 
 const GRID_LINES =
   `repeating-linear-gradient(to bottom, rgba(0,0,0,0.11) 0, rgba(0,0,0,0.11) 1px, transparent 1px, transparent ${TIMETABLE_HOUR_ROWS * TIMETABLE_ROW_H}px),` +

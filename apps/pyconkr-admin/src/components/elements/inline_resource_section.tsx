@@ -1,12 +1,3 @@
-import { BackendAPIClientError } from "@frontend/common/apis/client";
-import {
-  useBackendAdminClient,
-  useCreateMutation,
-  useListPaginatedQuery,
-  useRemovePreparedMutation,
-  useUpdatePreparedMutation,
-} from "@frontend/common/hooks/useAdminAPI";
-import { isHexColor } from "@frontend/common/utils";
 import { Add, ArrowDownward, ArrowUpward, Delete, Edit } from "@mui/icons-material";
 import {
   Box,
@@ -32,6 +23,15 @@ import { type FC, type FormEvent, type ReactNode, useEffect, useMemo, useState }
 import { ColorInput } from "@apps/pyconkr-admin/components/elements/color_input";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { BackendAPIClientError } from "@frontend/common/apis/client";
+import {
+  useBackendAdminClient,
+  useCreateMutation,
+  useListPaginatedQuery,
+  useRemovePreparedMutation,
+  useUpdatePreparedMutation,
+} from "@frontend/common/hooks/useAdminAPI";
+import { isHexColor } from "@frontend/common/utils";
 
 export type ResourceRow = {
   id: string;
@@ -183,7 +183,7 @@ const ResourceDialog: FC<ResourceDialogProps> = ({ open, onClose, app, resource,
       },
     };
     if (item) updateMutation.mutate({ id: item.id, ...payload } as unknown as ResourceRow & { id: string }, handlers);
-    else createMutation.mutate(payload as unknown as ResourceRow, handlers);
+    else createMutation.mutate(payload, handlers);
   };
 
   const itemName = firstTranslatedName(columns, item);
@@ -340,9 +340,9 @@ export const InlineResourceSection: FC<InlineResourceSectionProps> = ErrorBounda
 
       setReordering(true);
       try {
-        await updateMutation.mutateAsync({ ...item, [orderField]: tempOrder } as unknown as ResourceRow & { id: string });
-        await updateMutation.mutateAsync({ ...target, [orderField]: itemOrder } as unknown as ResourceRow & { id: string });
-        await updateMutation.mutateAsync({ ...item, [orderField]: targetOrder } as unknown as ResourceRow & { id: string });
+        await updateMutation.mutateAsync({ ...item, [orderField]: tempOrder });
+        await updateMutation.mutateAsync({ ...target, [orderField]: itemOrder });
+        await updateMutation.mutateAsync({ ...item, [orderField]: targetOrder });
       } catch (e) {
         addErrorSnackbar(e as Error);
       } finally {

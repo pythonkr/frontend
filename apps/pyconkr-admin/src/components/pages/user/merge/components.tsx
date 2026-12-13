@@ -1,10 +1,10 @@
-import type { UserMergeObjectSchema, UserMergeUserSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { ArrowRightAlt } from "@mui/icons-material";
 import { Box, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material";
 import type { FC } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
 import { adminDetailPathFor } from "@apps/pyconkr-admin/routes";
+import type { UserMergeObjectSchema, UserMergeUserSchema } from "@frontend/common/schemas/backendAdminAPI";
 
 export const UserSummaryCard: FC<{ title: string; user: UserMergeUserSchema; emphasize?: boolean }> = ({ title, user, emphasize }) => (
   <Box

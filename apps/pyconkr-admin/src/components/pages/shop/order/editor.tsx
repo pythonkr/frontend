@@ -1,5 +1,3 @@
-import { useBackendAdminClient, useRetrieveQuery, useUpdateMutation } from "@frontend/common/hooks/useAdminAPI";
-import { canRefundOrder, canRefundProduct } from "@frontend/shop/utils";
 import { CurrencyExchange, NotificationsActive, Save } from "@mui/icons-material";
 import {
   Alert,
@@ -27,6 +25,8 @@ import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { ORDER_PRODUCT_STATUS_LABEL, PAYMENT_STATUS_LABEL } from "@apps/pyconkr-admin/components/pages/shop/_common/status_labels";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { useBackendAdminClient, useRetrieveQuery, useUpdateMutation } from "@frontend/common/hooks/useAdminAPI";
+import { canRefundOrder, canRefundProduct } from "@frontend/shop/utils";
 
 import { OrderNotificationDialog } from "./notification_dialog";
 import { OrderProductTags } from "./product_tags";
@@ -58,10 +58,13 @@ const CustomerInfoTab: FC<{ order: OrderAdmin }> = ({ order }) => {
       addSnackbar("이름, 연락처, 이메일은 필수입니다.", "error");
       return;
     }
-    updateMutation.mutate({ customer_info: { name, phone, email, organization: organization || null } } as { customer_info: SimpleCustomerInfo }, {
-      onSuccess: () => addSnackbar("고객 정보를 수정했습니다.", "success"),
-      onError: addErrorSnackbar,
-    });
+    updateMutation.mutate(
+      { customer_info: { name, phone, email, organization: organization || null } },
+      {
+        onSuccess: () => addSnackbar("고객 정보를 수정했습니다.", "success"),
+        onError: addErrorSnackbar,
+      }
+    );
   };
 
   return (

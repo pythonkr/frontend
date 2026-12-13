@@ -1,10 +1,10 @@
-import type { PresentationSchema } from "@frontend/common/schemas/backendAdminAPI";
-import { formatMs, stepsBetween } from "@frontend/common/utils";
 import { Close } from "@mui/icons-material";
 import { Box, IconButton, Typography } from "@mui/material";
 import type { PointerEvent as ReactPointerEvent, FC } from "react";
 
 import { resourceLabel } from "@apps/pyconkr-admin/utils/label";
+import type { PresentationSchema } from "@frontend/common/schemas/backendAdminAPI";
+import { formatMs, stepsBetween } from "@frontend/common/utils";
 
 import { TIMETABLE_DIM_OPACITY, TIMETABLE_HANDLE, TIMETABLE_ROW_H, TIMETABLE_SLOT_MS } from "../const";
 import type { Block, DragMode, Geometry } from "../types";

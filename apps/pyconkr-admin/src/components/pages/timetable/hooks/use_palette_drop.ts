@@ -1,8 +1,8 @@
-import type { TimetableScheduleSchema, TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
-import { clamp } from "@frontend/common/utils";
 import { type DragEvent, type RefObject, useEffect, useState } from "react";
 
 import { addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import type { TimetableScheduleSchema, TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
+import { clamp } from "@frontend/common/utils";
 
 import { TIMETABLE_DEFAULT_DURATION_MS, TIMETABLE_PRESENTATION_DND_MIME, TIMETABLE_SLOT_MS } from "../const";
 import type { GridBounds, ScheduleOp } from "../types";

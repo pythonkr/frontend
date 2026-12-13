@@ -1,5 +1,3 @@
-import { useAssignOrderProductTagMutation, useBackendAdminClient, useListAllQuery } from "@frontend/common/hooks/useAdminAPI";
-import type { OrderProductTagAssignAction, OrderProductTagSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { Add } from "@mui/icons-material";
 import { Button, Chip, CircularProgress, Menu, MenuItem, Stack, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
@@ -8,6 +6,8 @@ import { type FC, useState } from "react";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import type { SimpleOrderProductRelation } from "@apps/pyconkr-admin/components/pages/shop/order/types";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { useAssignOrderProductTagMutation, useBackendAdminClient, useListAllQuery } from "@frontend/common/hooks/useAdminAPI";
+import type { OrderProductTagAssignAction, OrderProductTagSchema } from "@frontend/common/schemas/backendAdminAPI";
 
 const ACTION_LABEL: Record<OrderProductTagAssignAction, string> = { assign: "부착", unassign: "해제" };
 

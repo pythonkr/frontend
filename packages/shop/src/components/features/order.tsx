@@ -1,5 +1,3 @@
-import { OneDetailsOpener, PrimaryStyledDetails } from "@frontend/common/components/mdx_components";
-import { useBackendContext } from "@frontend/common/hooks/useAPI";
 import {
   type AccordionProps,
   Button,
@@ -20,6 +18,8 @@ import type { FC, ReactNode } from "react";
 import { useForm, type UseFormRegister } from "react-hook-form";
 import { isEmpty, isNullish } from "remeda";
 
+import { OneDetailsOpener, PrimaryStyledDetails } from "@frontend/common/components/mdx_components";
+import { useBackendContext } from "@frontend/common/hooks/useAPI";
 import { formatBackendErrorMessage } from "@frontend/shop/apis";
 import { OrderProductRelationOptionInput, PriceDisplay, SignInGuard, TicketInfoDisplay } from "@frontend/shop/components/common";
 import {

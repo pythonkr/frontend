@@ -135,7 +135,7 @@ export const MDXRenderer: FC<MDXRendererPropType> = ({ text, resetKey, format, b
         setRenderResult(
           <RenderResult
             components={muiComponents({
-              overrides: { ...CustomMDXComponents, ...(mdxComponents || {}) },
+              overrides: { ...CustomMDXComponents, ...mdxComponents },
             })}
           />
         );

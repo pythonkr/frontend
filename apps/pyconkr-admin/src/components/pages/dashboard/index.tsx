@@ -1,10 +1,10 @@
-import { useBackendAdminClient, useDashboardChartsQuery } from "@frontend/common/hooks/useAdminAPI";
 import { Box, CircularProgress, Stack, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { type FC, useMemo, useState } from "react";
 
 import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
+import { useBackendAdminClient, useDashboardChartsQuery } from "@frontend/common/hooks/useAdminAPI";
 
 import { MetricCard, SeriesCard } from "./chart_card";
 import { SharedFilterBar } from "./filter_bar";

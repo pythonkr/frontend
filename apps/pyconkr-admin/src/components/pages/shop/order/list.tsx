@@ -1,4 +1,3 @@
-import { useBackendAdminClient, useListPaginatedQuery } from "@frontend/common/hooks/useAdminAPI";
 import { FileDownload, FileUpload, LocalOffer, RestartAlt, Send } from "@mui/icons-material";
 import {
   Button,
@@ -29,6 +28,7 @@ import { OrderImportDialog } from "@apps/pyconkr-admin/components/pages/shop/ord
 import { OrderNotificationDialog } from "@apps/pyconkr-admin/components/pages/shop/order/notification_dialog";
 import { OrderProductTagDialog } from "@apps/pyconkr-admin/components/pages/shop/order/tag_dialog";
 import type { CategoryGroupAdminWithCategories } from "@apps/pyconkr-admin/components/pages/shop/product/types";
+import { useBackendAdminClient, useListPaginatedQuery } from "@frontend/common/hooks/useAdminAPI";
 
 import type { OrderListAdmin, PaymentStatus } from "./types";
 
@@ -207,7 +207,7 @@ const InnerOrderList: FC = ErrorBoundary.with(
           </AdminFilterFieldset>
 
           <AdminFilterFieldset label="분류">
-            <Select size="small" value={filters.status} onChange={(e) => setFilter("status", e.target.value as StatusFilter)} sx={{ minWidth: 140 }}>
+            <Select size="small" value={filters.status} onChange={(e) => setFilter("status", e.target.value)} sx={{ minWidth: 140 }}>
               <MenuItem value="all">전체 상태</MenuItem>
               <MenuItem value="pending">대기</MenuItem>
               <MenuItem value="completed">완료</MenuItem>

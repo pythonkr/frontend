@@ -1,7 +1,7 @@
-import { MDXPreview } from "@frontend/common/components";
 import type { FC } from "react";
 
 import { useAppContext } from "@apps/pyconkr-2025/contexts/app_context";
+import { MDXPreview } from "@frontend/common/components";
 
 export const MDXPreviewPage: FC = () => {
   const { setAppContext } = useAppContext();

@@ -1,11 +1,3 @@
-import {
-  useBackendAdminClient,
-  useCreateMutation,
-  useListPaginatedQuery,
-  useRemoveMutation,
-  useRetrieveQuery,
-  useUpdateMutation,
-} from "@frontend/common/hooks/useAdminAPI";
 import { Add, Delete, Edit } from "@mui/icons-material";
 import {
   Box,
@@ -29,6 +21,14 @@ import { useNavigate, useParams } from "react-router-dom";
 import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import {
+  useBackendAdminClient,
+  useCreateMutation,
+  useListPaginatedQuery,
+  useRemoveMutation,
+  useRetrieveQuery,
+  useUpdateMutation,
+} from "@frontend/common/hooks/useAdminAPI";
 
 import { buildDefaultFormValues, type ProductFormValues, toPayload } from "./form";
 import { BasicInfoTab } from "./tabs/basic_info_tab";
@@ -107,7 +107,7 @@ const InnerProductEditor: FC = ErrorBoundary.with(
         createMutation.mutate(payload as unknown as ProductAdmin, {
           onSuccess: (data) => {
             addSnackbar("상품을 생성했습니다.", "success");
-            navigate(`/shop/product/${(data as unknown as ProductAdmin).id}`);
+            navigate(`/shop/product/${data.id}`);
           },
           onError: addErrorSnackbar,
         });

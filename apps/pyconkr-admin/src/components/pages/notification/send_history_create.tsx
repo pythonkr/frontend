@@ -1,6 +1,3 @@
-import { Fieldset } from "@frontend/common/components";
-import { useBackendAdminClient, useCreateMutation, useListPaginatedQuery, useRenderTemplateMutation } from "@frontend/common/hooks/useAdminAPI";
-import type { NotificationTemplateSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { Add, Close, Delete, Send, Visibility } from "@mui/icons-material";
 import {
   Box,
@@ -29,6 +26,9 @@ import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import type { NotificationChannel, NotificationChannelKind } from "@apps/pyconkr-admin/components/pages/notification/channels";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { Fieldset } from "@frontend/common/components";
+import { useBackendAdminClient, useCreateMutation, useListPaginatedQuery, useRenderTemplateMutation } from "@frontend/common/hooks/useAdminAPI";
+import type { NotificationTemplateSchema } from "@frontend/common/schemas/backendAdminAPI";
 
 type AdminNotificationHistoryCreateProps = {
   channel: NotificationChannel;
@@ -285,7 +285,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
       createMutation.mutate(buildPayload(), {
         onSuccess: (data) => {
           addSnackbar("발송 요청을 완료했습니다.", "success");
-          const newId = (data as NotificationHistoryCreateRequest).id;
+          const newId = data.id;
           if (newId) navigate(`/${app}/${historyResource}/${newId}`);
         },
         onError: addErrorSnackbar,
@@ -309,7 +309,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
                   labelId="template-select-label"
                   label="template"
                   value={formData.template ?? ""}
-                  onChange={(e) => onTemplateChange((e.target.value as string) || null)}
+                  onChange={(e) => onTemplateChange(e.target.value || null)}
                 >
                   <MenuItem value="">
                     <em>(없음)</em>

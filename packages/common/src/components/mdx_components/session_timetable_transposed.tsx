@@ -92,7 +92,7 @@ const buildTransposedModel = (selectedTableData: TimeTableData[string], sortedRo
   // 열 모델: 활성 슬롯은 시간 열 1개씩, 연속된 빈 구간은 휴식 열 1개로 접는다.
   const columns: TransposedColumn[] = [];
   const slotToCol = new Array<number>(times.length).fill(-1);
-  for (let i = 0; i < times.length; ) {
+  for (let i = 0; i < times.length;) {
     if (isActive[i]) {
       slotToCol[i] = columns.length;
       columns.push({ kind: "time", time: times[i] });
@@ -163,7 +163,7 @@ const SessionCellTransposed: FC<{
   return (
     <TransposedBodyCell rowSpan={rowSpan} colSpan={colSpan} sx={{ padding: "0.15rem" }}>
       {clickable ? (
-        <Link to={sessionUrl!} style={{ textDecoration: "none", display: "block" }} state={{ selectedDate }} children={content} />
+        <Link to={sessionUrl} style={{ textDecoration: "none", display: "block" }} state={{ selectedDate }} children={content} />
       ) : (
         content
       )}

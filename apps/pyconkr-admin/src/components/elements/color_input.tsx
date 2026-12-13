@@ -1,7 +1,8 @@
-import { isHexColor } from "@frontend/common/utils";
 import { Clear } from "@mui/icons-material";
 import { IconButton, Stack, styled, TextField, Tooltip } from "@mui/material";
 import type { FC, FocusEventHandler } from "react";
+
+import { isHexColor } from "@frontend/common/utils";
 
 /** 미지정 상태에서 색상 선택기를 열었을 때의 시작 색상. 값으로 저장되지는 않는다. */
 const PICKER_START_COLOR = "#3498db";

@@ -1,8 +1,8 @@
-import { Confetti, StyledFullWidthButton } from "@frontend/common/components/mdx_components";
 import { Stack, Typography } from "@mui/material";
 import { type FC, useEffect } from "react";
 
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
+import { Confetti, StyledFullWidthButton } from "@frontend/common/components/mdx_components";
 
 export const StoreThankYouPage: FC = () => {
   const { setAppContext, language } = useAppContext();

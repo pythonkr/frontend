@@ -1,9 +1,9 @@
-import { isHexColor } from "@frontend/common/utils";
 import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, type TypographyProps, alpha, darken, styled } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { Link } from "react-router-dom";
 
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
+import { isHexColor } from "@frontend/common/utils";
 
 const LogoHeight: React.CSSProperties["height"] = "8rem";
 const LogoWidth: React.CSSProperties["width"] = "15rem";

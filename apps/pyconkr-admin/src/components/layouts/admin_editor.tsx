@@ -1,12 +1,3 @@
-import { retrieve } from "@frontend/common/apis/admin_api";
-import { LottieDebugPanel, MarkdownEditor, MDXRenderer } from "@frontend/common/components";
-import { useBackendAdminClient, useCreateMutation, useRemoveMutation, useSchemaQuery, useUpdateMutation } from "@frontend/common/hooks/useAdminAPI";
-import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
-import {
-  filterPropertiesByLanguageInJsonSchema,
-  filterReadOnlyPropertiesInJsonSchema,
-  filterWritablePropertiesInJsonSchema,
-} from "@frontend/common/utils";
 import { Add, Close, Delete, Edit } from "@mui/icons-material";
 import {
   Box,
@@ -55,6 +46,15 @@ import { ColorPickerWidget } from "@apps/pyconkr-admin/components/elements/color
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { IMAGE_FILE_EXTENSIONS, type UploadProfileName } from "@apps/pyconkr-admin/consts/file_extensions";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { retrieve } from "@frontend/common/apis/admin_api";
+import { LottieDebugPanel, MarkdownEditor, MDXRenderer } from "@frontend/common/components";
+import { useBackendAdminClient, useCreateMutation, useRemoveMutation, useSchemaQuery, useUpdateMutation } from "@frontend/common/hooks/useAdminAPI";
+import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
+import {
+  filterPropertiesByLanguageInJsonSchema,
+  filterReadOnlyPropertiesInJsonSchema,
+  filterWritablePropertiesInJsonSchema,
+} from "@frontend/common/utils";
 
 type EditorFormDataEventType = IChangeEvent<Record<string, string>, RJSFSchema, { [k in string]: unknown }>;
 type onSubmitType = (data: Record<string, string>, event: FormEvent<unknown>) => void;
@@ -400,7 +400,7 @@ const InnerAdminEditor: FC<AppResourceIdType & AdminEditorPropsType> = ErrorBoun
           const opts = (fieldUi as UiSchema | undefined)?.["ui:options"] as { choiceResource?: string } | undefined;
           const prop = props?.[fieldName];
           if (!opts?.choiceResource || !prop || prop.type === "array") continue;
-          enriched[fieldName] = { ...(enriched[fieldName] ?? {}), "ui:widget": "choice_picker" };
+          enriched[fieldName] = { ...enriched[fieldName], "ui:widget": "choice_picker" };
         }
         return enriched;
       }, [schemaInfo.schema, baseUiSchema]);

@@ -6,7 +6,7 @@ export const getCookie = (name: string) => {
   document.cookie.split(";").forEach((cookie) => {
     if (isEmpty(cookie) || !cookie.includes("=")) return;
     const [key, value] = cookie.split("=", 2);
-    if (key.trim() === name) cookieValue = decodeURIComponent(value) as string;
+    if (key.trim() === name) cookieValue = decodeURIComponent(value);
   });
   return cookieValue;
 };

@@ -3,11 +3,11 @@ import { type FC, useState } from "react";
 import { Link } from "react-router-dom";
 
 import LanguageSelector from "@apps/pyconkr-2026/components/layout/LanguageSelector";
+import { PyConLogo } from "@apps/pyconkr-2026/components/pycon_logo";
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
 
 import { HamburgerButton } from "./HamburgerButton";
 import { MobileNavigation } from "./MobileNavigation";
-import { PyConLogo } from "@apps/pyconkr-2026/components/pycon_logo";
 
 export const MobileHeader: FC = () => {
   const { siteMapNode } = useAppContext();

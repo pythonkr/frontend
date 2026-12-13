@@ -1,4 +1,3 @@
-import { useBackendAdminClient, useListPaginatedQuery, useRetrieveQuery } from "@frontend/common/hooks/useAdminAPI";
 import { Add, Delete, Edit } from "@mui/icons-material";
 import {
   Button,
@@ -31,6 +30,7 @@ import { useParams } from "react-router-dom";
 
 import { AdminEditor } from "@apps/pyconkr-admin/components/layouts/admin_editor";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { useBackendAdminClient, useListPaginatedQuery, useRetrieveQuery } from "@frontend/common/hooks/useAdminAPI";
 
 type Category = {
   id?: string;
@@ -89,7 +89,7 @@ const CategoryDialog: FC<CategoryDialogProps> = ({ open, onClose, group, categor
   const mutation = useMutation({
     mutationFn: async () => {
       const payload: Category = {
-        ...(category ?? {}),
+        ...category,
         group: group.id,
         name: values.name,
         priority: Number(values.priority) || 0,

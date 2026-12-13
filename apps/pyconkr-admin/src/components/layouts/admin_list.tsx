@@ -1,13 +1,3 @@
-import {
-  useBackendAdminClient,
-  useFieldSelectablesQuery,
-  useListPaginatedQuery,
-  useOpenApiSchemaQuery,
-  useRemovePreparedMutation,
-  useSelectablesQueries,
-} from "@frontend/common/hooks/useAdminAPI";
-import type { ChoicesResponse } from "@frontend/common/schemas/backendAdminAPI";
-import { extractQueryParameters } from "@frontend/common/utils";
 import { Add, Delete, Edit } from "@mui/icons-material";
 import { Box, Button, CircularProgress, IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
@@ -20,6 +10,16 @@ import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fal
 import { ListPagination } from "@apps/pyconkr-admin/components/elements/list_pagination";
 import { PAGINATION_PARAM_KEYS, usePaginationParams } from "@apps/pyconkr-admin/components/elements/pagination";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import {
+  useBackendAdminClient,
+  useFieldSelectablesQuery,
+  useListPaginatedQuery,
+  useOpenApiSchemaQuery,
+  useRemovePreparedMutation,
+  useSelectablesQueries,
+} from "@frontend/common/hooks/useAdminAPI";
+import type { ChoicesResponse } from "@frontend/common/schemas/backendAdminAPI";
+import { extractQueryParameters } from "@frontend/common/utils";
 
 type ListRowType = {
   id: string;
@@ -108,7 +108,7 @@ const InnerAdminList: FC<AdminListProps> = ErrorBoundary.with(
 
       const labelForRow = (item: ListRowType & Record<string, unknown>): string => {
         if (hasCustomColumns) {
-          const firstField = columns![0].field;
+          const firstField = columns[0].field;
           const value = item[firstField];
           if (typeof value === "string" && value.length > 0) return value;
         }
@@ -139,7 +139,7 @@ const InnerAdminList: FC<AdminListProps> = ErrorBoundary.with(
             <TableHead>
               <TableRow>
                 {hasCustomColumns ? (
-                  columns!.map((col) => (
+                  columns.map((col) => (
                     <TableCell key={col.field} sx={{ width: col.width }} align={col.align}>
                       {col.header}
                     </TableCell>
@@ -159,7 +159,7 @@ const InnerAdminList: FC<AdminListProps> = ErrorBoundary.with(
               {items.map((item) => (
                 <TableRow key={item.id} hover>
                   {hasCustomColumns ? (
-                    columns!.map((col, idx) => {
+                    columns.map((col, idx) => {
                       if (col.render) {
                         return (
                           <TableCell key={col.field} align={col.align}>

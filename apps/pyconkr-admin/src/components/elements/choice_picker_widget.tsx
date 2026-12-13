@@ -1,4 +1,4 @@
-import type { EnumOptionsType, WidgetProps } from "@rjsf/utils";
+import type { WidgetProps } from "@rjsf/utils";
 import { type FC, useMemo } from "react";
 
 import { ChoicePicker, type ChoicePickerOption } from "@apps/pyconkr-admin/components/elements/choice_picker";
@@ -13,7 +13,7 @@ export const ChoicePickerWidget: FC<WidgetProps> = (props) => {
 
   const pickerOptions = useMemo<ChoicePickerOption[]>(() => {
     if (source) return [];
-    const fromRjsf = options.enumOptions as EnumOptionsType[] | undefined;
+    const fromRjsf = options.enumOptions;
     return fromRjsf?.map((o) => ({ value: o.value, label: o.label || String(o.value) })) ?? [];
   }, [source, options.enumOptions]);
 

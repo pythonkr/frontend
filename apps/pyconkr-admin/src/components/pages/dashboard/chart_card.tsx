@@ -1,8 +1,9 @@
+import { Alert, Box, Checkbox, Chip, CircularProgress, FormControlLabel, Paper, Stack, Typography } from "@mui/material";
+import { type FC, useMemo, useState } from "react";
+
 import { formatBackendErrorMessage } from "@frontend/common/apis/client";
 import { useBackendAdminClient, useDashboardChartDataQuery } from "@frontend/common/hooks/useAdminAPI";
 import { type DashboardChartDefinition, isMetricChartData } from "@frontend/common/schemas/backendAdminAPI";
-import { Alert, Box, Checkbox, Chip, CircularProgress, FormControlLabel, Paper, Stack, Typography } from "@mui/material";
-import { type FC, useMemo, useState } from "react";
 
 import { MetricView, SeriesChartView } from "./chart_views";
 import { ParamControl } from "./param_control";

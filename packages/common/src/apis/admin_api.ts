@@ -32,8 +32,7 @@ import { type BackendAPIClient, BackendAPIClientError } from "./client";
 export const me = (client: BackendAPIClient) => async () => {
   try {
     return await client.get<UserSchema>("v1/admin-api/user/userext/me/");
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  } catch (_) {
+  } catch {
     return null;
   }
 };

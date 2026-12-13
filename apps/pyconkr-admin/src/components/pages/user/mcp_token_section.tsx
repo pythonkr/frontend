@@ -1,4 +1,3 @@
-import { useBackendAdminClient, useListPaginatedQuery, useRemovePreparedMutation, useRetrieveQuery } from "@frontend/common/hooks/useAdminAPI";
 import { ContentCopy, Delete, VpnKey } from "@mui/icons-material";
 import {
   Alert,
@@ -29,6 +28,7 @@ import { type FC, useState } from "react";
 
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { useBackendAdminClient, useListPaginatedQuery, useRemovePreparedMutation, useRetrieveQuery } from "@frontend/common/hooks/useAdminAPI";
 
 type McpTokenRow = {
   id: string;

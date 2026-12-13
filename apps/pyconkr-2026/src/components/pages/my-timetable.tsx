@@ -1,6 +1,3 @@
-import { useBackendClient, useSessionsQuery } from "@frontend/common/hooks/useAPI";
-import { getSessionDetailUrl, KOREA_TIME_ZONE } from "@frontend/common/utils";
-import { useShopClient, useUserStatus } from "@frontend/shop/hooks";
 import { Button, CircularProgress, Stack, Typography } from "@mui/material";
 import { DateTime } from "luxon";
 import { type FC, useEffect, useMemo } from "react";
@@ -11,6 +8,9 @@ import { EVENT_NAME } from "@apps/pyconkr-2026/consts";
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
 import { MyTimetableGrid, type TimetablePlacement, TRACKS } from "@apps/pyconkr-2026/features/schedule/my_timetable_grid";
 import { useMyScheduleQuery } from "@apps/pyconkr-2026/features/schedule/use_my_schedule";
+import { useBackendClient, useSessionsQuery } from "@frontend/common/hooks/useAPI";
+import { getSessionDetailUrl, KOREA_TIME_ZONE } from "@frontend/common/utils";
+import { useShopClient, useUserStatus } from "@frontend/shop/hooks";
 
 export const MyTimetablePage: FC = () => {
   const { language, setAppContext } = useAppContext();

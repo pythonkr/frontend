@@ -1,4 +1,3 @@
-import { useBackendAdminClient, useCreateMutation, useUpdateMutation } from "@frontend/common/hooks/useAdminAPI";
 import { Add, Delete, Edit, ExpandMore } from "@mui/icons-material";
 import {
   Accordion,
@@ -33,6 +32,7 @@ import { type FC, useEffect, useState } from "react";
 
 import type { OptionAdmin, OptionGroupAdmin, OptionGroupPlaceholderMode } from "@apps/pyconkr-admin/components/pages/shop/product/types";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { useBackendAdminClient, useCreateMutation, useUpdateMutation } from "@frontend/common/hooks/useAdminAPI";
 
 // 백엔드 OptionGroup.PlaceholderMode 와 동일한 라벨.
 const PLACEHOLDER_MODE_OPTIONS: { value: OptionGroupPlaceholderMode; label: string }[] = [
@@ -434,7 +434,7 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
                 labelId="placeholder-mode-label"
                 label='"선택해주세요" 옵션'
                 value={values.placeholder_mode}
-                onChange={(e) => setValues((p) => ({ ...p, placeholder_mode: e.target.value as OptionGroupPlaceholderMode }))}
+                onChange={(e) => setValues((p) => ({ ...p, placeholder_mode: e.target.value }))}
               >
                 {PLACEHOLDER_MODE_OPTIONS.map((opt) => (
                   <MenuItem key={opt.value} value={opt.value}>

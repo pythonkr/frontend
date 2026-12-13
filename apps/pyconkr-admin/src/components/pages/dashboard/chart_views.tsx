@@ -1,15 +1,16 @@
-import type {
-  DashboardChartDefinition,
-  MetricChartDataResponse,
-  SeriesChartDataPoint,
-  SeriesChartDataResponse,
-} from "@frontend/common/schemas/backendAdminAPI";
 import { ArrowDownward, ArrowUpward, Remove } from "@mui/icons-material";
 import { Stack, Typography } from "@mui/material";
 import { BarChart } from "@mui/x-charts/BarChart";
 import { LineChart } from "@mui/x-charts/LineChart";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { type FC, memo } from "react";
+
+import type {
+  DashboardChartDefinition,
+  MetricChartDataResponse,
+  SeriesChartDataPoint,
+  SeriesChartDataResponse,
+} from "@frontend/common/schemas/backendAdminAPI";
 
 import { formatWithUnit, numberFormatter } from "./params";
 

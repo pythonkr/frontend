@@ -1,4 +1,3 @@
-import type { ChoicesResponse, OpenAPIParameterSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { Add, Clear, FilterList, RestartAlt } from "@mui/icons-material";
 import {
   Autocomplete,
@@ -19,6 +18,7 @@ import {
 import { type FC, useEffect, useMemo, useState } from "react";
 
 import { AdminFilterFieldset } from "@apps/pyconkr-admin/components/elements/admin_filter_fieldset";
+import type { ChoicesResponse, OpenAPIParameterSchema } from "@frontend/common/schemas/backendAdminAPI";
 
 // django-filter range/lookup suffixes — params sharing a root after stripping these belong together
 // (e.g. date_joined_after + date_joined_before → "date_joined", price_min + price_max → "price").
@@ -312,7 +312,7 @@ const ArrayFilterField: FC<ArrayFilterFieldProps> = ({ name, items, value, onCha
           <Stack key={index} direction="row" spacing={0.5} alignItems="center">
             {items?.enum ? (
               <FormControl size="small" sx={{ minWidth: 150 }}>
-                <Select value={v} onChange={(e) => handleItemChange(index, e.target.value as string)} displayEmpty>
+                <Select value={v} onChange={(e) => handleItemChange(index, e.target.value)} displayEmpty>
                   <MenuItem value="">
                     <em>선택</em>
                   </MenuItem>

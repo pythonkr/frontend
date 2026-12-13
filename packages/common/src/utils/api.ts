@@ -52,5 +52,5 @@ export const parseCss = (t: unknown): React.CSSProperties => {
   } catch (e) {
     console.warn("Failed to parse CSS string:", t, e);
   }
-  return {} as React.CSSProperties;
+  return {};
 };

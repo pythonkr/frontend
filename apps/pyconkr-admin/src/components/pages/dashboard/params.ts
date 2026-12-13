@@ -1,5 +1,6 @@
-import type { DashboardChartDefinition, DashboardChartParam, DashboardDateRangeValue } from "@frontend/common/schemas/backendAdminAPI";
 import { format as d3Format } from "d3-format";
+
+import type { DashboardChartDefinition, DashboardChartParam, DashboardDateRangeValue } from "@frontend/common/schemas/backendAdminAPI";
 
 export type ParamValue = unknown;
 export type ParamValues = Record<string, ParamValue>;

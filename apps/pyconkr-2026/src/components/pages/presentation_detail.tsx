@@ -1,7 +1,3 @@
-import { CenteredPage, ErrorFallback, FallbackImage, LinkHandler, MDXRenderer } from "@frontend/common/components";
-import { useBackendClient, useSessionQuery } from "@frontend/common/hooks/useAPI";
-import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
-import { KOREA_TIME_ZONE } from "@frontend/common/utils";
 import { Box, Chip, CircularProgress, Divider, Stack, styled, Table, TableBody, TableCell, TableRow, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { DateTime } from "luxon";
@@ -11,6 +7,10 @@ import { isString } from "remeda";
 
 import { PageLayout } from "@apps/pyconkr-2026/components/layout/PageLayout";
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
+import { CenteredPage, ErrorFallback, FallbackImage, LinkHandler, MDXRenderer } from "@frontend/common/components";
+import { useBackendClient, useSessionQuery } from "@frontend/common/hooks/useAPI";
+import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
+import { KOREA_TIME_ZONE } from "@frontend/common/utils";
 
 const PROFILE_IMAGE_SIZE = "7rem";
 const PROFILE_FALLBACK_IMAGE_STYLE: CSSProperties = { width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" };
@@ -284,7 +284,7 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
             <Typography variant="h5" fontWeight="bold" sx={{ width: "100%", px: 2, py: 4 }} children={speakersStr} />
             <Stack spacing={2} sx={{ width: "100%", px: 3 }}>
               {presentation.speakers.map((speaker) => (
-                <PresentationSpeakerItem key={speaker.id} speaker={speaker as SimplifiedSpeakerSchema} fallbackImage={speakerFallbackImage} />
+                <PresentationSpeakerItem key={speaker.id} speaker={speaker} fallbackImage={speakerFallbackImage} />
               ))}
             </Stack>
           </>

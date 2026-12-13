@@ -1,6 +1,7 @@
-import { SocialSignInPanel } from "@frontend/common/components";
 import { Stack, Typography } from "@mui/material";
 import type { FC } from "react";
+
+import { SocialSignInPanel } from "@frontend/common/components";
 
 export const SignInPage: FC = () => (
   <Stack sx={{ flexGrow: 1, width: "100%" }} alignItems="center" justifyContent="center" spacing={2}>

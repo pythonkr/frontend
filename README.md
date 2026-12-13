@@ -27,12 +27,12 @@ pnpm install
 
 기본값은 `dotenv/.env.development`(원격 dev 백엔드)와 `dotenv/.env.production`에 들어 있고, 그대로 둬도 dev는 동작합니다.
 
-| 키 | 설명 |
-|---|---|
-| `VITE_PYCONKR_BACKEND_API_DOMAIN` | 백엔드 API 도메인. dev 서버에서는 vite proxy(`/v1`, `/api`)의 target으로 쓰이고, prod 빌드에서는 브라우저가 직접 호출합니다. |
-| `VITE_PYCONKR_BACKEND_CSRF_COOKIE_NAME` | 백엔드 CSRF 토큰 쿠키 이름. 환경(prod / dev / local)별로 prefix가 달라서 분리되어 있습니다. |
-| `VITE_PYCONKR_FRONTEND_DOMAIN` | 프론트엔드의 외부 도메인. 관리자 페이지의 외부 링크 생성 등에 사용됩니다. |
-| `VITE_PYCONKR_SHOP_IMP_ACCOUNT_ID` | PortOne(아임포트) 가맹점 식별자. 결제 모듈 초기화에 사용됩니다. |
+| 키                                      | 설명                                                                                                                         |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_PYCONKR_BACKEND_API_DOMAIN`       | 백엔드 API 도메인. dev 서버에서는 vite proxy(`/v1`, `/api`)의 target으로 쓰이고, prod 빌드에서는 브라우저가 직접 호출합니다. |
+| `VITE_PYCONKR_BACKEND_CSRF_COOKIE_NAME` | 백엔드 CSRF 토큰 쿠키 이름. 환경(prod / dev / local)별로 prefix가 달라서 분리되어 있습니다.                                  |
+| `VITE_PYCONKR_FRONTEND_DOMAIN`          | 프론트엔드의 외부 도메인. 관리자 페이지의 외부 링크 생성 등에 사용됩니다.                                                    |
+| `VITE_PYCONKR_SHOP_IMP_ACCOUNT_ID`      | PortOne(아임포트) 가맹점 식별자. 결제 모듈 초기화에 사용됩니다.                                                              |
 
 로컬에서 값을 덮어쓰고 싶다면 **`dotenv/.env.development.local`**(gitignored)을 만들어 사용하세요. 예: 로컬에서 직접 띄운 백엔드를 쓰고 싶을 때 —
 
@@ -67,10 +67,11 @@ pnpm preview:@apps/pyconkr-2025
 
 ```bash
 pnpm typecheck      # 모든 앱과 패키지
-pnpm lint
-pnpm format         # 자동 수정
-pnpm format:check   # 검사만
+pnpm lint           # oxlint + oxfmt 검사
+pnpm format         # oxlint 자동 수정 + oxfmt
 ```
+
+린트는 [oxlint](https://oxc.rs/docs/guide/usage/linter)(타입 기반 규칙은 oxlint-tsgolint), 포맷은 [oxfmt](https://oxc.rs/docs/guide/usage/formatter)를 씁니다. 설정은 `.oxlintrc.json`, `.oxfmtrc.json`에 있습니다. 앱끼리, 또는 패키지에서 앱을 import하면 `no-restricted-imports`가 막습니다.
 
 ## 자주 마주치는 이슈
 
