@@ -69,9 +69,12 @@ pnpm preview:@apps/pyconkr-2025
 pnpm typecheck      # 모든 앱과 패키지
 pnpm lint           # oxlint + oxfmt 검사
 pnpm format         # oxlint 자동 수정 + oxfmt
+pnpm spellcheck     # cspell 철자 검사
 ```
 
 린트는 [oxlint](https://oxc.rs/docs/guide/usage/linter)(타입 기반 규칙은 oxlint-tsgolint), 포맷은 [oxfmt](https://oxc.rs/docs/guide/usage/formatter)를 씁니다. 설정은 `.oxlintrc.json`, `.oxfmtrc.json`에 있습니다. 앱끼리, 또는 패키지에서 앱을 import하면 `no-restricted-imports`가 막습니다.
+
+커밋할 때 husky pre-commit 훅이 `pnpm lint`를 실행합니다. 철자 검사에 걸리는 도메인 용어는 `cspell.json`의 `words`에 추가하세요.
 
 ## 자주 마주치는 이슈
 
