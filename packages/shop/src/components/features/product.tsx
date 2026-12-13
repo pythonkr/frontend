@@ -727,111 +727,111 @@ type ProductListProps = {
   category?: string
 }
 
+const ProductListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
+  const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const { language, shopImpAccountId } = useShopContext()
+  const shopAPIClient = useShopClient()
+  const oneItemOrderStartMutation = usePrepareOneItemOrderMutation(shopAPIClient)
+  const { data } = useProducts(shopAPIClient, qs)
+
+  const [state, setState] = useState<ProductListStateType>(() => ({
+    openDialog: false,
+    openBackdrop: false,
+    resetKey: Math.random().toString(36).substring(2),
+  }))
+
+  const foldAll = () => setState((ps) => ({ ...ps, resetKey: Math.random().toString(36).substring(2) }))
+  const openDialog = () => setState((ps) => ({ ...ps, openDialog: true }))
+  const closeDialog = () => setState((ps) => ({ ...ps, openDialog: false }))
+  const openBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: true }))
+  const closeBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: false }))
+  const setProductDataAndOpenDialog = (oneItemOrderData: CartItemAppendRequest) => {
+    // 부모 리렌더링에 따른 form 상태 초기화를 숨기기 위해 accordion을 닫습니다.
+    // TODO: FIXME: form 상태가 애초에 초기화되면 안됩니다. form 내부 값을 초기화되지 않도록 막고, 접히지 않도록 하세요.
+    foldAll()
+    setState((ps) => ({ ...ps, oneItemOrderData }))
+    openDialog()
+  }
+
+  const pleaseRetryStr = language === 'ko' ? '\n잠시 후 다시 시도해주세요.' : '\nPlease try again later.'
+  const failedToOrderStr = language === 'ko' ? `결제에 실패했습니다.${pleaseRetryStr}\n` : `Failed to complete the payment.${pleaseRetryStr}\n`
+  const orderErrorStr =
+    language === 'ko' ? `결제 준비 중 문제가 발생했습니다,${pleaseRetryStr}` : `An error occurred while preparing the payment,${pleaseRetryStr}`
+
+  const onFormSubmit = (customer_info: CustomerInfo) => {
+    if (!state.oneItemOrderData) return
+
+    closeDialog()
+    openBackdrop()
+    oneItemOrderStartMutation.mutate(
+      { ...state.oneItemOrderData, customer_info: customer_info },
+      {
+        onSuccess: (order: Cart) => {
+          startPortOnePurchase(
+            shopImpAccountId,
+            order,
+            () => {
+              void queryClient.invalidateQueries()
+              void queryClient.resetQueries()
+              void navigate('/store/thank-you-for-your-purchase')
+            },
+            (response) => alert(failedToOrderStr + response.error_msg),
+            closeBackdrop
+          )
+        },
+        onError: (error) => {
+          alert(formatBackendErrorMessage(error, orderErrorStr))
+          closeBackdrop()
+        },
+      }
+    )
+  }
+
+  const noProductsStr = language === 'ko' ? '상품이 없어요!' : 'No products available.'
+
+  if (isEmpty(data)) {
+    return (
+      <Typography variant="body1" color="error">
+        {noProductsStr}
+      </Typography>
+    )
+  }
+
+  return (
+    <>
+      <CustomerInfoFormDialog
+        open={state.openDialog}
+        closeFunc={closeDialog}
+        onSubmit={onFormSubmit}
+        defaultValue={ticketInfoToCustomerInfo(state.oneItemOrderData?.ticket_info)}
+      />
+      <OneDetailsOpener resetKey={state.resetKey}>
+        {data.map((p) => (
+          <FoldableProductItem
+            disabled={oneItemOrderStartMutation.isPending}
+            language={language}
+            key={p.id}
+            product={p}
+            startPurchaseProcess={setProductDataAndOpenDialog}
+          />
+        ))}
+      </OneDetailsOpener>
+    </>
+  )
+}
+
 /**
  * 상품 목록을 접이식(아코디언) 형태로 보여주는 컴포넌트. 각 상품을 펼치면 설명·옵션 선택·기부 금액 입력이 나오고,
  * 장바구니 담기와 즉시 구매를 처리한다.
  * @example <Shop__Feature__ProductList category="tshirt" />
  */
 export const ProductList: FC<ProductListProps> = (qs) => {
-  const WrappedProductList: FC = () => {
-    const queryClient = useQueryClient()
-    const navigate = useNavigate()
-    const { language, shopImpAccountId } = useShopContext()
-    const shopAPIClient = useShopClient()
-    const oneItemOrderStartMutation = usePrepareOneItemOrderMutation(shopAPIClient)
-    const { data } = useProducts(shopAPIClient, qs)
-
-    const [state, setState] = useState<ProductListStateType>(() => ({
-      openDialog: false,
-      openBackdrop: false,
-      resetKey: Math.random().toString(36).substring(2),
-    }))
-
-    const foldAll = () => setState((ps) => ({ ...ps, resetKey: Math.random().toString(36).substring(2) }))
-    const openDialog = () => setState((ps) => ({ ...ps, openDialog: true }))
-    const closeDialog = () => setState((ps) => ({ ...ps, openDialog: false }))
-    const openBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: true }))
-    const closeBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: false }))
-    const setProductDataAndOpenDialog = (oneItemOrderData: CartItemAppendRequest) => {
-      // 부모 리렌더링에 따른 form 상태 초기화를 숨기기 위해 accordion을 닫습니다.
-      // TODO: FIXME: form 상태가 애초에 초기화되면 안됩니다. form 내부 값을 초기화되지 않도록 막고, 접히지 않도록 하세요.
-      foldAll()
-      setState((ps) => ({ ...ps, oneItemOrderData }))
-      openDialog()
-    }
-
-    const pleaseRetryStr = language === 'ko' ? '\n잠시 후 다시 시도해주세요.' : '\nPlease try again later.'
-    const failedToOrderStr = language === 'ko' ? `결제에 실패했습니다.${pleaseRetryStr}\n` : `Failed to complete the payment.${pleaseRetryStr}\n`
-    const orderErrorStr =
-      language === 'ko' ? `결제 준비 중 문제가 발생했습니다,${pleaseRetryStr}` : `An error occurred while preparing the payment,${pleaseRetryStr}`
-
-    const onFormSubmit = (customer_info: CustomerInfo) => {
-      if (!state.oneItemOrderData) return
-
-      closeDialog()
-      openBackdrop()
-      oneItemOrderStartMutation.mutate(
-        { ...state.oneItemOrderData, customer_info: customer_info },
-        {
-          onSuccess: (order: Cart) => {
-            startPortOnePurchase(
-              shopImpAccountId,
-              order,
-              () => {
-                void queryClient.invalidateQueries()
-                void queryClient.resetQueries()
-                void navigate('/store/thank-you-for-your-purchase')
-              },
-              (response) => alert(failedToOrderStr + response.error_msg),
-              closeBackdrop
-            )
-          },
-          onError: (error) => {
-            alert(formatBackendErrorMessage(error, orderErrorStr))
-            closeBackdrop()
-          },
-        }
-      )
-    }
-
-    const noProductsStr = language === 'ko' ? '상품이 없어요!' : 'No products available.'
-
-    if (isEmpty(data)) {
-      return (
-        <Typography variant="body1" color="error">
-          {noProductsStr}
-        </Typography>
-      )
-    }
-
-    return (
-      <>
-        <CustomerInfoFormDialog
-          open={state.openDialog}
-          closeFunc={closeDialog}
-          onSubmit={onFormSubmit}
-          defaultValue={ticketInfoToCustomerInfo(state.oneItemOrderData?.ticket_info)}
-        />
-        <OneDetailsOpener resetKey={state.resetKey}>
-          {data.map((p) => (
-            <FoldableProductItem
-              disabled={oneItemOrderStartMutation.isPending}
-              language={language}
-              key={p.id}
-              product={p}
-              startPurchaseProcess={setProductDataAndOpenDialog}
-            />
-          ))}
-        </OneDetailsOpener>
-      </>
-    )
-  }
-
   return (
     <ErrorBoundary fallback={<div>상품 목록을 불러오는 중 문제가 발생했습니다.</div>}>
       <Suspense fallback={<CircularProgress />}>
         <Stack spacing={2}>
-          <WrappedProductList />
+          <ProductListContent qs={qs} />
         </Stack>
       </Suspense>
     </ErrorBoundary>
@@ -846,116 +846,116 @@ type ProductImageCardListStateType = {
   oneItemOrderData?: CartItemAppendRequest
 }
 
+const ProductImageCardListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
+  const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const { language, shopImpAccountId } = useShopContext()
+  const shopAPIClient = useShopClient()
+  const oneItemOrderStartMutation = usePrepareOneItemOrderMutation(shopAPIClient)
+  const { data } = useProducts(shopAPIClient, qs)
+
+  const [state, setState] = useState<ProductImageCardListStateType>({
+    openProductDialog: false,
+    openCustomerInfoDialog: false,
+    openBackdrop: false,
+  })
+
+  const openProductDialog = (product: Product) => setState((ps) => ({ ...ps, product, openProductDialog: true }))
+  const closeProductDialog = () => setState((ps) => ({ ...ps, openProductDialog: false }))
+  const openCustomerInfoDialog = () => setState((ps) => ({ ...ps, openCustomerInfoDialog: true }))
+  const closeCustomerInfoDialog = () => setState((ps) => ({ ...ps, openCustomerInfoDialog: false }))
+  const openBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: true }))
+  const closeBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: false }))
+  const setProductDataAndOpenDialog = (oneItemOrderData: CartItemAppendRequest) => {
+    closeProductDialog()
+    setState((ps) => ({ ...ps, oneItemOrderData }))
+    openCustomerInfoDialog()
+  }
+
+  const pleaseRetryStr = language === 'ko' ? '\n잠시 후 다시 시도해주세요.' : '\nPlease try again later.'
+  const failedToOrderStr = language === 'ko' ? `결제에 실패했습니다.${pleaseRetryStr}\n` : `Failed to complete the payment.${pleaseRetryStr}\n`
+  const orderErrorStr =
+    language === 'ko' ? `결제 준비 중 문제가 발생했습니다,${pleaseRetryStr}` : `An error occurred while preparing the payment,${pleaseRetryStr}`
+
+  const onFormSubmit = (customer_info: CustomerInfo) => {
+    if (!state.oneItemOrderData) return
+
+    closeCustomerInfoDialog()
+    openBackdrop()
+    oneItemOrderStartMutation.mutate(
+      { ...state.oneItemOrderData, customer_info: customer_info },
+      {
+        onSuccess: (order: Cart) => {
+          startPortOnePurchase(
+            shopImpAccountId,
+            order,
+            () => {
+              void queryClient.invalidateQueries()
+              void queryClient.resetQueries()
+              void navigate('/store/thank-you-for-your-purchase')
+            },
+            (response) => alert(failedToOrderStr + response.error_msg),
+            closeBackdrop
+          )
+        },
+        onError: (error) => {
+          alert(formatBackendErrorMessage(error, orderErrorStr))
+          closeBackdrop()
+        },
+      }
+    )
+  }
+
+  const noProductsStr = language === 'ko' ? '상품이 없어요!' : 'No products available.'
+
+  if (isEmpty(data)) {
+    return (
+      <Typography variant="body1" color="error">
+        {noProductsStr}
+      </Typography>
+    )
+  }
+
+  return (
+    <>
+      <CustomerInfoFormDialog
+        open={state.openCustomerInfoDialog}
+        closeFunc={closeCustomerInfoDialog}
+        onSubmit={onFormSubmit}
+        defaultValue={ticketInfoToCustomerInfo(state.oneItemOrderData?.ticket_info)}
+      />
+      <DialogedProductItem
+        open={state.openProductDialog}
+        onClose={closeProductDialog}
+        language={language}
+        product={state.product}
+        startPurchaseProcess={setProductDataAndOpenDialog}
+      />
+      <Grid>
+        {data.map((p) => (
+          <ProductImageCard
+            disabled={oneItemOrderStartMutation.isPending}
+            language={language}
+            key={p.id}
+            product={p}
+            showDetail={openProductDialog}
+          />
+        ))}
+      </Grid>
+    </>
+  )
+}
+
 /**
  * 상품 목록을 이미지 카드 그리드로 보여주는 컴포넌트. 카드를 누르면 상세 다이얼로그가 열려 옵션 선택·구매가 가능하다.
  * @example <Shop__Feature__ProductImageCardList category_group="merch" />
  */
 export const ProductImageCardList: FC<ProductListProps> = (qs) => {
-  const WrappedProductImageCardList: FC = () => {
-    const queryClient = useQueryClient()
-    const navigate = useNavigate()
-    const { language, shopImpAccountId } = useShopContext()
-    const shopAPIClient = useShopClient()
-    const oneItemOrderStartMutation = usePrepareOneItemOrderMutation(shopAPIClient)
-    const { data } = useProducts(shopAPIClient, qs)
-
-    const [state, setState] = useState<ProductImageCardListStateType>({
-      openProductDialog: false,
-      openCustomerInfoDialog: false,
-      openBackdrop: false,
-    })
-
-    const openProductDialog = (product: Product) => setState((ps) => ({ ...ps, product, openProductDialog: true }))
-    const closeProductDialog = () => setState((ps) => ({ ...ps, openProductDialog: false }))
-    const openCustomerInfoDialog = () => setState((ps) => ({ ...ps, openCustomerInfoDialog: true }))
-    const closeCustomerInfoDialog = () => setState((ps) => ({ ...ps, openCustomerInfoDialog: false }))
-    const openBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: true }))
-    const closeBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: false }))
-    const setProductDataAndOpenDialog = (oneItemOrderData: CartItemAppendRequest) => {
-      closeProductDialog()
-      setState((ps) => ({ ...ps, oneItemOrderData }))
-      openCustomerInfoDialog()
-    }
-
-    const pleaseRetryStr = language === 'ko' ? '\n잠시 후 다시 시도해주세요.' : '\nPlease try again later.'
-    const failedToOrderStr = language === 'ko' ? `결제에 실패했습니다.${pleaseRetryStr}\n` : `Failed to complete the payment.${pleaseRetryStr}\n`
-    const orderErrorStr =
-      language === 'ko' ? `결제 준비 중 문제가 발생했습니다,${pleaseRetryStr}` : `An error occurred while preparing the payment,${pleaseRetryStr}`
-
-    const onFormSubmit = (customer_info: CustomerInfo) => {
-      if (!state.oneItemOrderData) return
-
-      closeCustomerInfoDialog()
-      openBackdrop()
-      oneItemOrderStartMutation.mutate(
-        { ...state.oneItemOrderData, customer_info: customer_info },
-        {
-          onSuccess: (order: Cart) => {
-            startPortOnePurchase(
-              shopImpAccountId,
-              order,
-              () => {
-                void queryClient.invalidateQueries()
-                void queryClient.resetQueries()
-                void navigate('/store/thank-you-for-your-purchase')
-              },
-              (response) => alert(failedToOrderStr + response.error_msg),
-              closeBackdrop
-            )
-          },
-          onError: (error) => {
-            alert(formatBackendErrorMessage(error, orderErrorStr))
-            closeBackdrop()
-          },
-        }
-      )
-    }
-
-    const noProductsStr = language === 'ko' ? '상품이 없어요!' : 'No products available.'
-
-    if (isEmpty(data)) {
-      return (
-        <Typography variant="body1" color="error">
-          {noProductsStr}
-        </Typography>
-      )
-    }
-
-    return (
-      <>
-        <CustomerInfoFormDialog
-          open={state.openCustomerInfoDialog}
-          closeFunc={closeCustomerInfoDialog}
-          onSubmit={onFormSubmit}
-          defaultValue={ticketInfoToCustomerInfo(state.oneItemOrderData?.ticket_info)}
-        />
-        <DialogedProductItem
-          open={state.openProductDialog}
-          onClose={closeProductDialog}
-          language={language}
-          product={state.product}
-          startPurchaseProcess={setProductDataAndOpenDialog}
-        />
-        <Grid>
-          {data.map((p) => (
-            <ProductImageCard
-              disabled={oneItemOrderStartMutation.isPending}
-              language={language}
-              key={p.id}
-              product={p}
-              showDetail={openProductDialog}
-            />
-          ))}
-        </Grid>
-      </>
-    )
-  }
-
   return (
     <ErrorBoundary fallback={<div>상품 목록을 불러오는 중 문제가 발생했습니다.</div>}>
       <Suspense fallback={<CircularProgress />}>
         <Stack spacing={2}>
-          <WrappedProductImageCardList />
+          <ProductImageCardListContent qs={qs} />
         </Stack>
       </Suspense>
     </ErrorBoundary>

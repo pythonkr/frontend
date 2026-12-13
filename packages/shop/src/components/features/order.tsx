@@ -484,70 +484,70 @@ type OrderListProps = {
   groupByYear?: boolean
 }
 
+const OrderListContent: FC<{ groupByYear: boolean }> = ({ groupByYear }) => {
+  const { language } = useShopContext()
+  const shopAPIClient = useShopClient()
+  const { data } = useOrders(shopAPIClient)
+
+  const noOrdersStr = language === 'ko' ? '주문 내역이 없어요!' : 'No orders yet.'
+
+  if (isEmpty(data)) {
+    return (
+      <Typography variant="body1" color="error">
+        {noOrdersStr}
+      </Typography>
+    )
+  }
+
+  if (!groupByYear) {
+    return (
+      <OneDetailsOpener>
+        {data.map((item) => (
+          <OrderItem key={item.id} order={item} />
+        ))}
+      </OneDetailsOpener>
+    )
+  }
+
+  const ordersByYear = new Map<number, Order[]>()
+  for (const order of data) {
+    const year = new Date(order.first_paid_at).getFullYear()
+    if (!ordersByYear.has(year)) ordersByYear.set(year, [])
+    ordersByYear.get(year)!.push(order)
+  }
+  const sortedYears = [...ordersByYear.keys()].sort((a, b) => b - a)
+
+  return (
+    <Stack spacing={4}>
+      {sortedYears.map((year) => (
+        <Stack key={year} spacing={1}>
+          <Typography variant="h5" sx={{ fontWeight: 700 }}>
+            {year}
+          </Typography>
+          <Divider />
+          <OneDetailsOpener>
+            {ordersByYear.get(year)!.map((item) => (
+              <OrderItem key={item.id} order={item} />
+            ))}
+          </OneDetailsOpener>
+        </Stack>
+      ))}
+    </Stack>
+  )
+}
+
 /**
  * 로그인 사용자의 주문 내역 목록. 각 주문을 접이식으로 펼쳐 주문 정보·고객 정보·상품 목록을 보여주고,
  * 환불(전체/단일)·영수증·참가확인서 발급·티켓 참가자 정보 수정을 처리한다. 비로그인 시 로그인 안내를 보여준다.
  * @example <Shop__Feature__OrderList groupByYear />
  */
 export const OrderList: FC<OrderListProps> = ({ groupByYear = false }) => {
-  const WrappedOrderList: FC = () => {
-    const { language } = useShopContext()
-    const shopAPIClient = useShopClient()
-    const { data } = useOrders(shopAPIClient)
-
-    const noOrdersStr = language === 'ko' ? '주문 내역이 없어요!' : 'No orders yet.'
-
-    if (isEmpty(data)) {
-      return (
-        <Typography variant="body1" color="error">
-          {noOrdersStr}
-        </Typography>
-      )
-    }
-
-    if (!groupByYear) {
-      return (
-        <OneDetailsOpener>
-          {data.map((item) => (
-            <OrderItem key={item.id} order={item} />
-          ))}
-        </OneDetailsOpener>
-      )
-    }
-
-    const ordersByYear = new Map<number, Order[]>()
-    for (const order of data) {
-      const year = new Date(order.first_paid_at).getFullYear()
-      if (!ordersByYear.has(year)) ordersByYear.set(year, [])
-      ordersByYear.get(year)!.push(order)
-    }
-    const sortedYears = [...ordersByYear.keys()].sort((a, b) => b - a)
-
-    return (
-      <Stack spacing={4}>
-        {sortedYears.map((year) => (
-          <Stack key={year} spacing={1}>
-            <Typography variant="h5" sx={{ fontWeight: 700 }}>
-              {year}
-            </Typography>
-            <Divider />
-            <OneDetailsOpener>
-              {ordersByYear.get(year)!.map((item) => (
-                <OrderItem key={item.id} order={item} />
-              ))}
-            </OneDetailsOpener>
-          </Stack>
-        ))}
-      </Stack>
-    )
-  }
-
   return (
     <SignInGuard>
       <ErrorBoundary fallback={<div>주문 내역을 불러오는 중 문제가 발생했습니다.</div>}>
         <Suspense fallback={<CircularProgress />}>
           <Stack spacing={2}>
-            <WrappedOrderList />
+            <OrderListContent groupByYear={groupByYear} />
           </Stack>
         </Suspense>
       </ErrorBoundary>

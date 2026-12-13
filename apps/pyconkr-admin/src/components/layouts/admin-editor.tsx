@@ -136,7 +136,7 @@ const MUIStyledFieldset = styled('fieldset')(({ theme }) => ({
   color: theme.palette.text.secondary,
   margin: 0,
 
-  border: `1px solid ${theme.palette.info}`,
+  border: `1px solid ${theme.palette.info.main}`,
   borderRadius: theme.shape.borderRadius,
 }))
 
