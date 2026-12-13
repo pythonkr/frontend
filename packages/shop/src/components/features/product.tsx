@@ -46,6 +46,7 @@ import type { CartItemAppendRequest, CustomerInfo, OptionGroup, Product, TicketI
 import {
   getCannotAddMoreOptionGroupReason,
   getOptionGroupNotOrderableReason,
+  getTicketFieldLabels,
   isOptionGroupSoldOut,
   isOptionSoldOut,
   isTicketFormFieldKey,
@@ -100,10 +101,9 @@ const TicketInfoFormSection: FC<{
   errors: FieldErrors<Record<string, string>>
   disabled?: boolean
 }> = ({ language, product, register, errors, disabled }) => {
-  const sectionTitle = language === 'ko' ? '참가자 정보' : 'Participant Information'
+  const labels = getTicketFieldLabels(language)
   const helpStr = language === 'ko' ? '티켓에 기재될 참가자 정보를 입력해주세요.' : "Please enter the participant's information for this ticket."
   const nameLabel = language === 'ko' ? '참가자 성명' : 'Participant Name'
-  const orgLabel = language === 'ko' ? '소속' : 'Organization'
   const emailLabel = language === 'ko' ? '이메일 주소' : 'Email Address'
   const phoneLabel = language === 'ko' ? '전화번호 (예: 010-1234-5678 또는 +821012345678)' : 'Phone Number (e.g., 010-1234-5678 or +821012345678)'
   const contributionLabel = language === 'ko' ? '후원자 한마디 (선택)' : 'Supporter Message (optional)'
@@ -125,7 +125,7 @@ const TicketInfoFormSection: FC<{
   return (
     <Stack spacing={2}>
       <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-        {sectionTitle}
+        {labels.title}
       </Typography>
       <Typography
         variant="body2"
@@ -144,7 +144,7 @@ const TicketInfoFormSection: FC<{
         error={!!nameError}
         helperText={nameError}
       />
-      <TextField inputRef={orgRef} {...orgRest} label={orgLabel} disabled={disabled} fullWidth />
+      <TextField inputRef={orgRef} {...orgRest} label={labels.organization} disabled={disabled} fullWidth />
       <TextField
         inputRef={emailRef}
         {...emailRest}
