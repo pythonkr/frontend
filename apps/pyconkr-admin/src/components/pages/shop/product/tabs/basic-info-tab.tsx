@@ -1,4 +1,4 @@
-import { Autocomplete, Box, Chip, Divider, Stack, Tab, Tabs, TextField, Typography } from '@mui/material'
+import { Autocomplete, Box, Chip, Divider, Stack, styled, Tab, Tabs, TextField, Typography } from '@mui/material'
 import { type FC, useMemo, useState } from 'react'
 
 import { ChoicePicker, type ChoicePickerOption } from '@apps/pyconkr-admin/components/elements/choice-picker'
@@ -17,6 +17,8 @@ type Props = {
   groups: CategoryGroupAdminWithCategories[]
   tags: TagAdmin[]
 }
+
+const DividerFieldset = styled(MarkdownFieldset)(({ theme }) => ({ borderColor: theme.palette.divider }))
 
 export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, tags }) => {
   const [langTab, setLangTab] = useState<'ko' | 'en'>('ko')
@@ -79,7 +81,7 @@ export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, ta
             onChange={(e) => setField(nameKey, e.target.value)}
             fullWidth
           />
-          <MarkdownFieldset sx={{ borderColor: 'divider' }}>
+          <DividerFieldset>
             <Typography variant="subtitle2" component="legend">
               상품 설명 {isKo ? '(한국어)' : '(영어)'}
             </Typography>
@@ -91,7 +93,7 @@ export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, ta
                 <MDXRenderer text={values[descKey]} format="mdx" baseUrl={baseUrl} mdxComponents={mdxComponents} />
               </MarkdownPreviewBox>
             </Stack>
-          </MarkdownFieldset>
+          </DividerFieldset>
         </Stack>
       </Stack>
     </Stack>

@@ -1,7 +1,8 @@
-import { Close, Visibility } from '@mui/icons-material'
-import { Box, Button, Chip, CircularProgress, IconButton, Stack, TextField, Typography } from '@mui/material'
+import { Visibility } from '@mui/icons-material'
+import { Box, Button, Chip, Stack, TextField, Typography } from '@mui/material'
 import { type FC, useState } from 'react'
 
+import { TemplateRenderResult } from '@apps/pyconkr-admin/components/elements/template-render-result'
 import { useBackendAdminClient, useRenderTemplateMutation } from '@frontend/common/hooks/useAdminAPI'
 
 const isValidJson = (s: string): boolean => {
@@ -13,17 +14,6 @@ const isValidJson = (s: string): boolean => {
     return false
   }
 }
-
-export const NotificationPageHeader: FC<{ title: string; onClose: () => void }> = ({ title, onClose }) => (
-  <Stack
-    direction="row"
-    sx={{
-      justifyContent: 'space-between',
-    }}>
-    <Typography variant="h5">{title}</Typography>
-    <IconButton onClick={onClose} children={<Close />} />
-  </Stack>
-)
 
 export const TemplateVariables: FC<{ variables?: string[] }> = ({ variables }) =>
   variables && variables.length > 0 ? (
@@ -90,25 +80,7 @@ export const TemplatePreview: FC<TemplatePreviewProps> = ({
         <Button variant="outlined" startIcon={<Visibility />} onClick={handlePreview} disabled={renderMutation.isPending || !jsonValid}>
           미리보기 갱신
         </Button>
-        {renderMutation.isPending ? (
-          <CircularProgress size={20} />
-        ) : renderMutation.error ? (
-          <Typography color="error">미리보기를 불러오지 못했습니다.</Typography>
-        ) : renderMutation.data ? (
-          <iframe
-            srcDoc={renderMutation.data}
-            style={{ width: '100%', height: frameHeight, border: '1px solid #ccc', borderRadius: 4 }}
-            title={frameTitle}
-          />
-        ) : (
-          <Typography
-            variant="body2"
-            sx={{
-              color: 'text.secondary',
-            }}>
-            {idleHint}
-          </Typography>
-        )}
+        <TemplateRenderResult render={renderMutation} frameTitle={frameTitle} frameStyle={{ height: frameHeight }} idleHint={idleHint} />
       </Stack>
     </Box>
   )

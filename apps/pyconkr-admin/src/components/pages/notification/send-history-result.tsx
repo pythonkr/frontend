@@ -28,7 +28,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
-import { NotificationPageHeader } from '@apps/pyconkr-admin/components/pages/notification/_common/components'
+import { PageHeader } from '@apps/pyconkr-admin/components/elements/page-header'
 import type { NotificationChannel } from '@apps/pyconkr-admin/components/pages/notification/channels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import {
@@ -196,7 +196,7 @@ const InnerAdminNotificationHistoryEditor: FC<AdminNotificationHistoryEditorProp
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <NotificationPageHeader title={`${app.toUpperCase()} > ${historyResource.toUpperCase()} > 발송 이력`} onClose={onClose} />
+        <PageHeader title={`${app.toUpperCase()} > ${historyResource.toUpperCase()} > 발송 이력`} onClose={onClose} />
         {id && (
           <>
             <Table>

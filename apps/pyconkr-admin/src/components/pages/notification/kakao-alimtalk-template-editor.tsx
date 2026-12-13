@@ -5,7 +5,8 @@ import { useNavigate, useParams } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
-import { NotificationPageHeader, TemplatePreview, TemplateVariables } from '@apps/pyconkr-admin/components/pages/notification/_common/components'
+import { PageHeader } from '@apps/pyconkr-admin/components/elements/page-header'
+import { TemplatePreview, TemplateVariables } from '@apps/pyconkr-admin/components/pages/notification/_common/components'
 import { useBackendAdminClient, useRetrieveQuery } from '@frontend/common/hooks/useAdminAPI'
 
 const APP = 'notification'
@@ -44,7 +45,7 @@ const InnerAdminKakaoAlimTalkTemplateEditor: FC = ErrorBoundary.with(
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <NotificationPageHeader title={title} onClose={onClose} />
+        <PageHeader title={title} onClose={onClose} />
         <Stack spacing={2} sx={{ my: 2 }}>
           <TextField label="code" value={retrievedData.code} disabled fullWidth />
           <TextField label="title" value={retrievedData.title} disabled fullWidth />

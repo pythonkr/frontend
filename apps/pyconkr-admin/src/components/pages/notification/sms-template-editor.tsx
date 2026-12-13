@@ -6,7 +6,8 @@ import { useNavigate, useParams } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
-import { NotificationPageHeader, TemplatePreview, TemplateVariables } from '@apps/pyconkr-admin/components/pages/notification/_common/components'
+import { PageHeader } from '@apps/pyconkr-admin/components/elements/page-header'
+import { TemplatePreview, TemplateVariables } from '@apps/pyconkr-admin/components/pages/notification/_common/components'
 import { textFieldBinder } from '@apps/pyconkr-admin/utils/form'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useCreateMutation, useRetrieveQuery, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
@@ -99,7 +100,7 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <NotificationPageHeader title={title} onClose={onClose} />
+        <PageHeader title={title} onClose={onClose} />
         <Stack spacing={2} sx={{ my: 2 }}>
           <TextField label="code" {...bind('code')} fullWidth />
           <TextField label="title" {...bind('title')} fullWidth />

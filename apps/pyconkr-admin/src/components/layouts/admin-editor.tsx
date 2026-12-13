@@ -1,11 +1,11 @@
-import { Add, Close, Delete, Edit } from '@mui/icons-material'
+import { Add, Delete, Edit } from '@mui/icons-material'
 import {
   Box,
   Button,
   type ButtonProps,
   CircularProgress,
-  IconButton,
   Stack,
+  styled,
   Tab,
   Table,
   TableBody,
@@ -44,6 +44,7 @@ import { ChoicePickerWidget } from '@apps/pyconkr-admin/components/elements/choi
 import { ColorPickerWidget } from '@apps/pyconkr-admin/components/elements/color-picker-widget'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
 import { MarkdownFieldset, MarkdownPreviewBox } from '@apps/pyconkr-admin/components/elements/markdown-fieldset'
+import { PageHeader } from '@apps/pyconkr-admin/components/elements/page-header'
 import { IMAGE_FILE_EXTENSIONS, type UploadProfileName } from '@apps/pyconkr-admin/consts/file-extensions'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { retrieve } from '@frontend/common/apis/admin-api'
@@ -132,6 +133,8 @@ const M2MSelect: Field = ErrorBoundary.with(
   })
 )
 
+const WhitePreviewBox = styled(MarkdownPreviewBox)({ backgroundColor: '#fff' })
+
 const MDEditorField: Field = ErrorBoundary.with({ fallback: ErrorFallback }, ({ disabled, formData, name, fieldPathId, onChange: rawOnChange }) => {
   const { baseUrl, mdxComponents } = useCommonContext()
   const [valueState, setValueState] = useState<string | undefined>(String(formData ?? ''))
@@ -146,9 +149,9 @@ const MDEditorField: Field = ErrorBoundary.with({ fallback: ErrorFallback }, ({ 
         <Box sx={{ width: '50%', maxWidth: '50%' }}>
           <MarkdownEditor disabled={disabled} name={name} value={valueState} onChange={onChange} extraCommands={[]} />
         </Box>
-        <MarkdownPreviewBox sx={{ backgroundColor: '#fff' }}>
+        <WhitePreviewBox>
           <MDXRenderer text={valueState || ''} format="md" baseUrl={baseUrl} mdxComponents={mdxComponents} />
-        </MarkdownPreviewBox>
+        </WhitePreviewBox>
       </Stack>
     </MarkdownFieldset>
   )
@@ -428,14 +431,7 @@ const InnerAdminEditor: FC<AppResourceIdType & AdminEditorPropsType> = ErrorBoun
 
       return (
         <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-          <Stack
-            direction="row"
-            sx={{
-              justifyContent: 'space-between',
-            }}>
-            <Typography variant="h5">{title}</Typography>
-            {onClose && <Box children={<IconButton children={<Close />} />} onClick={onClose} />}
-          </Stack>
+          <PageHeader title={title} onClose={onClose} />
           <Stack direction="row" spacing={2} sx={{ width: '100%', height: '100%', maxWidth: '100%' }}>
             <Tabs orientation="vertical" value={editorState.tab} onChange={setTab} scrollButtons={false}>
               <Tab wrapped label="한국어" />

@@ -32,6 +32,7 @@ import { type FC, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { TemplateRenderResult } from '@apps/pyconkr-admin/components/elements/template-render-result'
 import { CHANNEL_BY_VALUE, NOTIFICATION_CHANNELS, type NotificationChannel } from '@apps/pyconkr-admin/components/pages/notification/channels'
 import {
   EMPTY_PRODUCT_FILTER,
@@ -358,23 +359,13 @@ const NotificationDialogBody: FC<NotificationDialogBodyProps> = ({ scope, onClos
 
             <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
               <Typography variant="subtitle2">템플릿 미리보기</Typography>
-              {renderMutation.isPending ? (
-                <CircularProgress size={20} />
-              ) : renderMutation.data ? (
-                <iframe
-                  srcDoc={renderMutation.data}
-                  style={{ width: '100%', height: '100%', minHeight: 480, border: '1px solid #ccc', borderRadius: 4 }}
-                  title="알림 렌더 미리보기"
-                />
-              ) : (
-                <Typography
-                  variant="body2"
-                  sx={{
-                    color: 'text.secondary',
-                  }}>
-                  {renderMutation.isError ? '렌더 미리보기를 불러오지 못했습니다.' : '미리보기를 누르면 첫 대상 기준으로 렌더한 결과가 표시됩니다.'}
-                </Typography>
-              )}
+              <TemplateRenderResult
+                render={renderMutation}
+                frameTitle="알림 렌더 미리보기"
+                frameStyle={{ height: '100%', minHeight: 480 }}
+                idleHint="미리보기를 누르면 첫 대상 기준으로 렌더한 결과가 표시됩니다."
+                errorText="렌더 미리보기를 불러오지 못했습니다."
+              />
             </Stack>
           </Stack>
 
