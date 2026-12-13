@@ -2,13 +2,14 @@ import { Box } from '@mui/material'
 import type { FC } from 'react'
 
 import { MobilePageTitle } from '@apps/pyconkr-2026/components/layout/MobilePageTitle'
+import { useAppTranslation } from '@apps/pyconkr-2026/locales'
 import { CartStatus } from '@frontend/shop/components/features'
 import { PageLayout } from '@frontend/site/components/page-layout'
-import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
+import { usePageMeta } from '@frontend/site/contexts/app-context'
 
 export const StoreCartPage: FC = () => {
-  const { language } = useAppContext()
-  const title = language === 'ko' ? '장바구니' : 'Cart'
+  const { t } = useAppTranslation()
+  const title = t('store.cart.title')
 
   usePageMeta(title, { titleBanner: true, sponsorBanner: true })
 

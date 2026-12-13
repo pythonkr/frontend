@@ -2,6 +2,7 @@ import { Box, Chip, Divider, Stack, styled, Table, TableBody, TableCell, TableRo
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { DateTime } from 'luxon'
 import type { CSSProperties, FC, ReactNode } from 'react'
+import { Trans } from 'react-i18next'
 import { Navigate, useParams } from 'react-router'
 import { isString } from 'remeda'
 
@@ -13,6 +14,7 @@ import { KOREA_TIME_ZONE } from '@frontend/common/utils'
 import { DescriptionBox } from '@frontend/site/components/description-box'
 import { PageLayout } from '@frontend/site/components/page-layout'
 import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
+import { useSiteTranslation } from '@frontend/site/locales'
 
 const PROFILE_IMAGE_SIZE = '7rem'
 const PROFILE_FALLBACK_IMAGE_STYLE: CSSProperties = { width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }
@@ -123,23 +125,9 @@ const PresentationSpeakerItem: FC<{ speaker: SimplifiedSpeakerSchema; fallbackIm
   )
 }
 
-const PresentationImageFallback: FC<{ language: 'ko' | 'en' }> = ({ language }) => {
-  const message =
-    language === 'ko' ? (
-      <>
-        지금은 발표 사진을 불러올 수 없어요
-        <br />
-        잠시 후 다시 시도해 주세요.
-      </>
-    ) : (
-      <>
-        Unable to load the presentation image at the moment.
-        <br />
-        Please try again later.
-      </>
-    )
-
-  return <Typography variant="caption" color="textSecondary" children={message} />
+const PresentationImageFallback: FC = () => {
+  const { t } = useSiteTranslation()
+  return <Typography variant="caption" color="textSecondary" children={<Trans t={t} i18nKey="presentation.imageLoadFailed" />} />
 }
 
 export const PresentationDetailPage: FC = ErrorBoundary.with(
@@ -147,6 +135,7 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
   Suspense.with({ fallback: <CenteredLoadingPage /> }, () => {
     const { id } = useParams()
     const { language } = useAppContext()
+    const { t } = useSiteTranslation()
     const { baseUrl, mdxComponents } = useCommonContext()
     const backendClient = useBackendClient()
     const { data: presentation } = useSessionQuery(backendClient, id || '')
@@ -157,16 +146,6 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
     const speakerFallbackImage = presentationEvent.logo ? (
       <img src={presentationEvent.logo} alt={presentationEvent.name} style={PROFILE_FALLBACK_IMAGE_STYLE} />
     ) : undefined
-
-    const descriptionFallback = language === 'ko' ? '해당 발표의 설명은 준비 중이에요!' : 'Description of the presentation is under preparation!'
-    const categoriesStr = language === 'ko' ? '카테고리' : 'Categories'
-    const speakersStr = language === 'ko' ? '발표자' : 'Speakers'
-    const slideShowStr = language === 'ko' ? '발표 슬라이드' : 'Presentation Slideshow'
-    const slideShowLinkStr = language === 'ko' ? '링크' : 'Link'
-
-    const datetimeLabel = language === 'ko' ? '발표 시각 (KST)' : 'Presentation Time (KST)'
-    const datetimeSeparator = language === 'ko' ? ' ~ ' : ' - '
-    const minText = language === 'ko' ? '분' : 'min.'
 
     // 동일 시간별로 모아서 보여줌. 단, 방은 콤마(,)로 join해서 보여줌
     const scheduleMap: Record<string, string[]> = presentation.room_schedules.reduce(
@@ -180,7 +159,7 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
         // 동일 일자인 경우, 시간만 표시
         const endAtFormatted = endAt.toLocaleString(startAt.hasSame(endAt, 'day') ? DateTime.TIME_SIMPLE : DateTime.DATETIME_MED)
 
-        const key = `${startAtFormatted} ${datetimeSeparator} ${endAtFormatted} (${duration}${minText})`
+        const key = t('presentation.schedule', { start: startAtFormatted, end: endAtFormatted, duration })
         const roomText = schedule.room_name.replace('\\n', '\n')
         if (!acc[key]) acc[key] = [roomText]
         else acc[key].push(roomText)
@@ -189,7 +168,7 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
       {} as Record<string, string[]>
     )
 
-    usePageMeta(language === 'ko' ? '발표 상세' : 'Presentation Detail', { titleBanner: false, sponsorBanner: true })
+    usePageMeta(t('presentation.pageTitle'), { titleBanner: false, sponsorBanner: true })
 
     return (
       <PageLayout>
@@ -214,7 +193,7 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
                       <HeaderTableCell rowSpan={Object.keys(scheduleMap).length}>
                         <Typography
                           variant="subtitle1"
-                          children={datetimeLabel}
+                          children={t('presentation.datetime')}
                           sx={{
                             fontWeight: 'bold',
                           }}
@@ -248,7 +227,7 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
                   children={
                     <Typography
                       variant="subtitle1"
-                      children={categoriesStr}
+                      children={t('presentation.categories')}
                       sx={{
                         fontWeight: 'bold',
                       }}
@@ -270,7 +249,7 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
                   children={
                     <Typography
                       variant="subtitle1"
-                      children={slideShowStr}
+                      children={t('presentation.slideShow')}
                       sx={{
                         fontWeight: 'bold',
                       }}
@@ -278,28 +257,29 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
                   }
                 />
                 <TableCell sx={(theme) => ({ color: theme.palette.primary.main, textDecoration: 'underline' })}>
-                  <LinkHandler href={presentation.public_slideshow_file} children={slideShowLinkStr} />
+                  <LinkHandler href={presentation.public_slideshow_file} children={t('presentation.slideShowLink')} />
                 </TableCell>
               </TableRow>
             ) : null}
           </TableBody>
         </Table>
         {presentation.image && (
-          <StyledPresentationImage
-            alt="Presentation Image"
-            src={presentation.image}
-            errorFallback={<PresentationImageFallback language={language} />}
-          />
+          <StyledPresentationImage alt="Presentation Image" src={presentation.image} errorFallback={<PresentationImageFallback />} />
         )}
         <DescriptionBox>
-          <MDXRenderer text={presentation.description || descriptionFallback} format="md" baseUrl={baseUrl} mdxComponents={mdxComponents} />
+          <MDXRenderer
+            text={presentation.description || t('presentation.descriptionFallback')}
+            format="md"
+            baseUrl={baseUrl}
+            mdxComponents={mdxComponents}
+          />
         </DescriptionBox>
         <Divider flexItem />
         {presentation.speakers && (
           <>
             <Typography
               variant="h5"
-              children={speakersStr}
+              children={t('presentation.speakers')}
               sx={{
                 fontWeight: 'bold',
                 width: '100%',

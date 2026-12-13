@@ -6,15 +6,15 @@ import { Link as RouterLink } from 'react-router'
 import { EVENT_NAME } from '@apps/pyconkr-2026/consts'
 import { MyTimetableGrid, type TimetablePlacement, TRACKS } from '@apps/pyconkr-2026/features/schedule/my-timetable-grid'
 import { useMyScheduleQuery } from '@apps/pyconkr-2026/features/schedule/use-my-schedule'
+import { useAppTranslation } from '@apps/pyconkr-2026/locales'
 import { useBackendClient, useSessionsQuery } from '@frontend/common/hooks/useAPI'
 import { getSessionDetailUrl, KOREA_TIME_ZONE } from '@frontend/common/utils'
 import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
 import { PageLayout } from '@frontend/site/components/page-layout'
-import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
+import { usePageMeta } from '@frontend/site/contexts/app-context'
 
 export const MyTimetablePage: FC = () => {
-  const { language } = useAppContext()
-  const isKo = language === 'ko'
+  const { t } = useAppTranslation()
   const backendClient = useBackendClient()
   const { data: user } = useUserStatus(useShopClient())
   const isAuthenticated = user?.meta.is_authenticated === true
@@ -49,7 +49,7 @@ export const MyTimetablePage: FC = () => {
     )
   }, [bookmarks, sessions])
 
-  usePageMeta(isKo ? '내 시간표' : 'My Schedule', { titleBanner: true, sponsorBanner: false })
+  usePageMeta(t('myTimetable.title'), { titleBanner: true, sponsorBanner: false })
 
   if (!isAuthenticated) {
     return (
@@ -63,18 +63,18 @@ export const MyTimetablePage: FC = () => {
           }}>
           <Typography
             variant="h5"
-            children={isKo ? '로그인이 필요해요' : 'Sign in required'}
+            children={t('myTimetable.signInRequired')}
             sx={{
               fontWeight: 800,
             }}
           />
           <Typography
-            children={isKo ? '나의 세션 시간표를 보려면 로그인해 주세요.' : 'Sign in to view your session schedule.'}
+            children={t('myTimetable.signInToView')}
             sx={{
               color: 'text.secondary',
             }}
           />
-          <Button component={RouterLink} to="/account/sign-in" variant="contained" children={isKo ? '로그인하기' : 'Sign in'} />
+          <Button component={RouterLink} to="/account/sign-in" variant="contained" children={t('myTimetable.signIn')} />
         </Stack>
       </PageLayout>
     )

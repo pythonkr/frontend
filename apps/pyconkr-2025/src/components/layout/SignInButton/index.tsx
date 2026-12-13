@@ -3,8 +3,8 @@ import { Button, Stack } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { Link as RouterLink } from 'react-router'
 
+import { useAppTranslation } from '@apps/pyconkr-2025/locales'
 import { useShopClient, useSignOutMutation, useUserStatus } from '@frontend/shop/hooks'
-import { useAppContext } from '@frontend/site/contexts/app-context'
 
 type InnerSignInButtonImplPropType = {
   loading?: boolean
@@ -23,10 +23,10 @@ const InnerSignInButtonImpl: React.FC<InnerSignInButtonImplPropType> = ({
   isMainPath = true,
   onClose,
 }) => {
-  const { language } = useAppContext()
+  const { t } = useAppTranslation()
 
-  const signInBtnStr = language === 'ko' ? '로그인' : 'Sign In'
-  const signOutBtnStr = language === 'ko' ? '로그아웃' : 'Sign Out'
+  const signInBtnStr = t('signInButton.signIn')
+  const signOutBtnStr = t('signInButton.signOut')
 
   // 로그인 상태에 따라: 로그아웃은 클릭 액션, 로그인은 Ctrl+클릭(새 탭)이 동작하도록 Link로 이동.
   const navProps = signedIn

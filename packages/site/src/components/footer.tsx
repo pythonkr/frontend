@@ -5,7 +5,7 @@ import { type FC, Fragment } from 'react'
 
 import { useEmail } from '@frontend/common/hooks/useEmail'
 import FlickrIcon from '@frontend/site/assets/flickr.svg?react'
-import { useAppContext } from '@frontend/site/contexts/app-context'
+import { useSiteTranslation } from '@frontend/site/locales'
 
 type FooterIconItem = {
   icon: FC<{ width?: number; height?: number }>
@@ -24,14 +24,16 @@ const FOOTER_SOCIAL_ICONS: FooterIconItem[] = [
   { icon: FlickrIcon, alt: 'Flickr', href: 'https://www.flickr.com/photos/126829363@N08/' },
 ]
 
-const getFooterLinks = (language: 'ko' | 'en') => [
-  {
-    text: language === 'ko' ? '파이콘 한국 행동 강령(CoC)' : 'PyCon Korea Code of Conduct',
-    href: 'https://pythonkr.github.io/pycon-code-of-conduct/ko/coc/a_intent_and_purpose.html',
-  },
-  { text: language === 'ko' ? '서비스 이용 약관' : 'Terms of Service', href: '/about/terms-of-service' },
-  { text: language === 'ko' ? '개인 정보 처리 방침' : 'Privacy Policy', href: '/about/privacy-policy' },
-]
+const FOOTER_LINKS = [
+  { key: 'codeOfConduct', href: 'https://pythonkr.github.io/pycon-code-of-conduct/ko/coc/a_intent_and_purpose.html' },
+  { key: 'termsOfService', href: '/about/terms-of-service' },
+  { key: 'privacyPolicy', href: '/about/privacy-policy' },
+] as const
+
+const useFooterLinks = () => {
+  const { t } = useSiteTranslation()
+  return FOOTER_LINKS.map(({ key, href }) => ({ text: t(`footer.links.${key}`), href }))
+}
 
 const Bar: FC = () => <div style={{ display: 'inline-block', padding: '0 0.25rem' }}>|</div>
 
@@ -53,35 +55,32 @@ const FooterSocialIcons: FC = () => {
 
 /** 데스크톱 푸터 본문(사업자 정보·약관 링크·SNS·저작권). 배경 등 바깥 컨테이너는 앱이 감싼다. */
 export const DesktopFooterContent: FC<{ year: number }> = ({ year }) => {
-  const { language } = useAppContext()
-  const isKo = language === 'ko'
-  const links = getFooterLinks(language)
+  const { t } = useSiteTranslation()
+  const links = useFooterLinks()
 
   return (
     <FooterContent>
       <FooterText>
-        <strong>{isKo ? '사단법인 파이썬사용자모임' : 'Python Korea'}</strong>
+        <strong>{t('footer.organization')}</strong>
         <br />
-        {isKo ? '서울특별시 강남구 강남대로84길 24-4' : '24-4, Gangnam-daero 84-gil, Gangnam-gu, Seoul, Republic of Korea'}
+        {t('footer.address')}
         <Bar />
-        {isKo ? '대표자명 : 배권한' : 'Representative : Kwon-Han Bae'}
+        {t('footer.representative')}
         <Bar />
-        {isKo
-          ? '대표 전화 번호 : 031-261-2203, 010-5298-6622, 010-8259-3013 (문자)'
-          : 'Phone Number : 031-261-2203, 010-5298-6622, 010-8259-3013 (SMS)'}
+        {t('footer.phone')}
         <Bar />
-        {isKo ? '사업자 등록 번호 : 338-82-00046' : 'Business Registration Number : 338-82-00046'}
+        {t('footer.businessRegistrationNumber')}
         <a href="http://www.ftc.go.kr/bizCommPop.do?wrkr_no=3388200046" target="_blank" rel="noreferrer">
           <Button variant="outlined" startIcon={<OpenInNew sx={{ fontSize: '7pt' }} />}>
-            {isKo ? '사업자 정보 확인' : 'Check Business Registration Information'}
+            {t('footer.checkBusinessRegistration')}
           </Button>
         </a>
         <br />
-        {isKo ? '통신 판매 번호 : 2023-서울강남-03501' : 'Mail Order Sales Registration Number : 2023-SEOUL-GANGNAM-03501'}
+        {t('footer.mailOrderSalesNumber')}
         <Bar />
-        {isKo ? '호스팅 제공자 : (주) 스마일서브 (iwinv)' : 'Hosting Provider : SMILESERV Co., Ltd. (iwinv)'}
+        {t('footer.hostingProvider')}
         <Bar />
-        {isKo ? '문의: ' : 'Contact: '}
+        {t('footer.contact')}
         <a href="mailto:pyconkr@pycon.kr">pyconkr@pycon.kr</a>
       </FooterText>
       <FooterLinks>
@@ -95,17 +94,15 @@ export const DesktopFooterContent: FC<{ year: number }> = ({ year }) => {
         ))}
       </FooterLinks>
       <FooterSocialIcons />
-      <FooterSlogan>
-        {isKo ? `© ${year}, 사단법인 파이썬사용자모임, All rights reserved.` : `© ${year}, Python Korea, All rights reserved.`}
-      </FooterSlogan>
+      <FooterSlogan>{t('footer.copyright', { year })}</FooterSlogan>
     </FooterContent>
   )
 }
 
 /** 모바일 푸터 본문. 링크·아이콘 색은 앱 컨테이너의 color를 따른다. */
 export const MobileFooterContent: FC<{ title: string; committeeTitle: string }> = ({ title, committeeTitle }) => {
-  const { language } = useAppContext()
-  const links = getFooterLinks(language)
+  const { t } = useSiteTranslation()
+  const links = useFooterLinks()
 
   return (
     <FooterContent>
@@ -115,9 +112,7 @@ export const MobileFooterContent: FC<{ title: string; committeeTitle: string }> 
         <br />
         <FooterNormalText children={committeeTitle} />
         <br />
-        <FooterNormalText
-          children={language === 'ko' ? '파이썬 웹 프레임워크 Django로 만들었습니다' : 'Built with the Django web framework for Python'}
-        />
+        <FooterNormalText children={t('footer.builtWithDjango')} />
         <br />
       </FooterSlogan>
       <MobileFooterLinks>

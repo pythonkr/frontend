@@ -1,20 +1,14 @@
 import styled from '@emotion/styled'
 
+import { useAppTranslation } from '@apps/pyconkr-2026/locales'
 import { MobileFooterContent } from '@frontend/site/components/footer'
-import { useAppContext } from '@frontend/site/contexts/app-context'
 
 export default function MobileFooter() {
-  const { language } = useAppContext()
-
-  const title = language === 'ko' ? '파이콘 한국 2026' : 'PyCon Korea 2026'
-  const committeeTitle =
-    language === 'ko'
-      ? '파이콘 한국 2026은 파이콘 한국 준비위원회가 만들고 있습니다'
-      : 'PyCon Korea 2026 is organized by the PyCon Korea Organizing Team'
+  const { t } = useAppTranslation()
 
   return (
     <FooterContainer>
-      <MobileFooterContent title={title} committeeTitle={committeeTitle} />
+      <MobileFooterContent title={t('footer.title')} committeeTitle={t('footer.committee')} />
     </FooterContainer>
   )
 }

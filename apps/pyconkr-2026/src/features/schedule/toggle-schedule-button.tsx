@@ -6,23 +6,23 @@ import { type FC, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { useMyScheduleQuery, useToggleMyScheduleMutation } from '@apps/pyconkr-2026/features/schedule/use-my-schedule'
+import { useAppTranslation } from '@apps/pyconkr-2026/locales'
 import { useBackendClient } from '@frontend/common/hooks/useAPI'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
-import { useAppContext } from '@frontend/site/contexts/app-context'
 
 export type ToggleScheduleState = { kind: 'add' } | { kind: 'remove' } | { kind: 'pending'; was: 'add' | 'remove' }
 
 const VIEW = {
-  add: { variant: 'contained', label: { ko: '추가', en: 'Add' }, Icon: EventAvailableRoundedIcon },
-  remove: { variant: 'outlined', label: { ko: '빼기', en: 'Remove' }, Icon: EventBusyRoundedIcon },
+  add: { variant: 'contained', Icon: EventAvailableRoundedIcon },
+  remove: { variant: 'outlined', Icon: EventBusyRoundedIcon },
 } as const
 
 export const ToggleScheduleButton: FC<{ state: ToggleScheduleState; onClick?: () => void }> = ({ state, onClick }) => {
-  const { language } = useAppContext()
-  const isKo = language === 'ko'
+  const { t } = useAppTranslation()
   const pending = state.kind === 'pending'
-  const view = VIEW[pending ? state.was : state.kind]
+  const kind = pending ? state.was : state.kind
+  const view = VIEW[kind]
 
   return (
     <Button
@@ -32,13 +32,13 @@ export const ToggleScheduleButton: FC<{ state: ToggleScheduleState; onClick?: ()
       disabled={pending}
       startIcon={pending ? <CircularProgress size={16} color="inherit" /> : <view.Icon fontSize="small" />}
       sx={{ minWidth: '4.5rem', fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}
-      children={isKo ? view.label.ko : view.label.en}
+      children={t(`scheduleToggle.button.${kind}`)}
     />
   )
 }
 
 export const SessionScheduleToggleButton: FC<{ session: SessionSchema }> = ({ session }) => {
-  const { language } = useAppContext()
+  const { t } = useAppTranslation()
   const navigate = useNavigate()
   const [loginDialogOpen, setLoginDialogOpen] = useState(false)
   const backendClient = useBackendClient()
@@ -50,7 +50,6 @@ export const SessionScheduleToggleButton: FC<{ session: SessionSchema }> = ({ se
   const isSaved = data?.presentation_ids.includes(session.id) ?? false
   const action = isSaved ? 'remove' : 'add'
   const state: ToggleScheduleState = mutation.isPending ? { kind: 'pending', was: mutation.variables?.action ?? action } : { kind: action }
-  const isKo = language === 'ko'
 
   const handleClick = () => {
     if (!isAuthenticated) {
@@ -62,20 +61,10 @@ export const SessionScheduleToggleButton: FC<{ session: SessionSchema }> = ({ se
       { presentationId: session.id, action },
       {
         onSuccess: () =>
-          enqueueSnackbar(
-            action === 'add'
-              ? isKo
-                ? '내 시간표에 담았어요'
-                : 'Added to your schedule'
-              : isKo
-                ? '내 시간표에서 삭제되었습니다'
-                : 'Removed from your schedule',
-            { variant: action === 'add' ? 'success' : 'info' }
-          ),
-        onError: () =>
-          enqueueSnackbar(isKo ? '문제가 발생했어요. 잠시 후 다시 시도해 주세요.' : 'Something went wrong. Please try again.', {
-            variant: 'error',
+          enqueueSnackbar(action === 'add' ? t('scheduleToggle.added') : t('scheduleToggle.removed'), {
+            variant: action === 'add' ? 'success' : 'info',
           }),
+        onError: () => enqueueSnackbar(t('scheduleToggle.failed'), { variant: 'error' }),
       }
     )
   }
@@ -84,21 +73,19 @@ export const SessionScheduleToggleButton: FC<{ session: SessionSchema }> = ({ se
     <>
       <ToggleScheduleButton state={state} onClick={handleClick} />
       <Dialog open={loginDialogOpen} onClose={() => setLoginDialogOpen(false)} maxWidth="xs" fullWidth>
-        <DialogTitle children={isKo ? '로그인이 필요해요' : 'Sign in required'} />
+        <DialogTitle children={t('scheduleToggle.signInRequired')} />
         <DialogContent>
-          <DialogContentText
-            children={isKo ? '세션을 내 시간표에 담으려면 로그인이 필요합니다.' : 'You need to sign in to add sessions to your schedule.'}
-          />
+          <DialogContentText children={t('scheduleToggle.signInDescription')} />
         </DialogContent>
         <DialogActions>
-          <Button color="inherit" onClick={() => setLoginDialogOpen(false)} children={isKo ? '취소' : 'Cancel'} />
+          <Button color="inherit" onClick={() => setLoginDialogOpen(false)} children={t('scheduleToggle.cancel')} />
           <Button
             variant="contained"
             onClick={() => {
               setLoginDialogOpen(false)
               void navigate('/account/sign-in')
             }}
-            children={isKo ? '로그인하러 가기' : 'Go to sign in'}
+            children={t('scheduleToggle.goToSignIn')}
           />
         </DialogActions>
       </Dialog>
