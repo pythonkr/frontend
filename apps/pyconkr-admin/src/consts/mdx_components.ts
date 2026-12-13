@@ -101,6 +101,7 @@ import {
   Stepper,
   SvgIcon,
   SwipeableDrawer,
+  type SwipeableDrawerProps,
   Switch,
   Tab,
   TabScrollButton,
@@ -124,6 +125,7 @@ import {
   Zoom,
 } from '@mui/material'
 import type { MDXComponents } from 'mdx/types.js'
+import type { FC } from 'react'
 
 // 후대의 개발자님께 : 컴포넌트 맨 첫글자가 대문자로 시작하지 않으면 JSX 컴포넌트가 아니라 일반 HTML 태그로 인식합니다. 제발 대문자로 시작해주세요.
 import { LottiePlayer, NetworkLottiePlayer } from '@frontend/common/components'
@@ -244,7 +246,8 @@ const MUIMDXComponents: MDXComponents = {
   Mui__material__StepLabel: StepLabel,
   Mui__material__Stepper: Stepper,
   Mui__material__SvgIcon: SvgIcon,
-  Mui__material__SwipeableDrawer: SwipeableDrawer,
+  // React 19.3 타입에서 클래스형 컴포넌트 시그니처가 MDXComponents와 맞지 않음 (MUI 9에서 해소)
+  Mui__material__SwipeableDrawer: SwipeableDrawer as FC<SwipeableDrawerProps>,
   Mui__material__Switch: Switch,
   Mui__material__Tab: Tab,
   Mui__material__Table: Table,

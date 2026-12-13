@@ -20,7 +20,7 @@ const TextEditorStyle: CSSProperties = {
   overflowWrap: 'break-word',
 
   fieldSizing: 'content',
-} as CSSProperties
+}
 
 export const MarkdownEditor: FC<MDEditorProps> = ({ disabled, name, defaultValue, value, onChange, extraCommands }) => (
   <Stack direction="column" spacing={2} sx={{ width: '100%', height: '100%', maxWidth: '100%' }}>

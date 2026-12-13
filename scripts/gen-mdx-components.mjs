@@ -54,9 +54,9 @@ const muiDocUrl = (name) =>
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
     .toLowerCase()}/`
 
-// 레지스트리 `Key: Identifier,` 라인에서 태그명과 JS 식별자 추출
+// 레지스트리 `Key: Identifier,`(`as 타입` 단언 허용) 라인에서 태그명과 JS 식별자 추출
 const registry = readFileSync(resolve(appDir, 'src/consts/mdx_components.ts'), 'utf8')
-const entries = [...registry.matchAll(/^\s*([A-Z][A-Za-z0-9_]*__[A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_.]+)\s*,/gm)].map((m) => ({
+const entries = [...registry.matchAll(/^\s*([A-Z][A-Za-z0-9_]*__[A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_.]+)(?:\s+as\s+[^,\n]+)?\s*,/gm)].map((m) => ({
   name: m[1],
   valueId: m[2].split('.').pop(),
 }))

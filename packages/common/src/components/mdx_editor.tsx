@@ -32,7 +32,7 @@ const TextEditorStyle: CSSProperties = {
   overflowWrap: 'break-word',
 
   fieldSizing: 'content',
-} as CSSProperties
+}
 
 // const calculateMD5FromFileBase64 = (fileBase64: string): string => CryptoJS.MD5(CryptoJS.enc.Base64.parse(fileBase64)).toString();
 

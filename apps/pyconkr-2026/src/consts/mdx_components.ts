@@ -101,6 +101,7 @@ import {
   Stepper,
   SvgIcon,
   SwipeableDrawer,
+  type SwipeableDrawerProps,
   Switch,
   Tab,
   TabScrollButton,
@@ -252,7 +253,8 @@ const MUIMDXComponents: MDXComponents = {
   Mui__material__StepLabel: StepLabel,
   Mui__material__Stepper: Stepper,
   Mui__material__SvgIcon: SvgIcon,
-  Mui__material__SwipeableDrawer: SwipeableDrawer,
+  // React 19.3 타입에서 클래스형 컴포넌트 시그니처가 MDXComponents와 맞지 않음 (MUI 9에서 해소)
+  Mui__material__SwipeableDrawer: SwipeableDrawer as FC<SwipeableDrawerProps>,
   Mui__material__Switch: Switch,
   Mui__material__Tab: Tab,
   Mui__material__Table: Table,
