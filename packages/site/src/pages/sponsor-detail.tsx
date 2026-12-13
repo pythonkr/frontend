@@ -20,7 +20,8 @@ const LogoImageContainer = styled(Stack)(({ theme }) => ({
   justifyContent: 'center',
   alignItems: 'center',
 
-  backgroundColor: '#ddd4ee',
+  // 어두운 테마에서도 로고가 잘 보이도록 테마 색을 흰색에 섞은 밝은 바탕을 쓴다.
+  backgroundColor: `color-mix(in srgb, ${theme.palette.primary.light} 45%, #fff)`,
 
   border: `1px solid ${theme.palette.primary.dark}`,
   borderRadius: '0.5rem',
@@ -28,7 +29,7 @@ const LogoImageContainer = styled(Stack)(({ theme }) => ({
   transition: 'all 0.3s ease-in-out',
 
   '&:hover': {
-    backgroundColor: '#e9e3f3',
+    backgroundColor: `color-mix(in srgb, ${theme.palette.primary.light} 30%, #fff)`,
     border: `1px solid ${theme.palette.primary.light}`,
     boxShadow: theme.shadows[3],
   },
