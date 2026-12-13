@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.base.json",
-  "include": ["apps", "packages", "types", "eslint.config.js"]
+  "include": ["apps", "packages", "types", "eslint.config.js", "vite.shared.ts"]
 }
