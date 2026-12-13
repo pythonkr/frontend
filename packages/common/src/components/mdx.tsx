@@ -75,14 +75,7 @@ const MDXWrapper = styled('div')(({ theme }) => ({
 const HEADING_TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const
 
 const NoMarginHeadings: MDXComponents = Object.fromEntries(
-  HEADING_TAGS.map((Tag) => [
-    Tag,
-    ({ children, ...props }: ComponentProps<typeof Tag>) => (
-      <Tag style={{ margin: 0 }} {...props}>
-        {children}
-      </Tag>
-    ),
-  ])
+  HEADING_TAGS.map((Tag) => [Tag, (props: ComponentProps<typeof Tag>) => <Tag style={{ margin: 0 }} {...props} />])
 )
 
 const CustomMDXComponents: MDXComponents = {

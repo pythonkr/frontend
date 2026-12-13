@@ -157,6 +157,11 @@ export const getTimeTableData: (data: SessionSchema[]) => TimeTableData = (data)
 }
 
 /** 시간표의 세션 조회와 선택 날짜. 라우터 state로 넘어온 선택 날짜가 있으면 그 날짜로 시작한다. */
+const sortRooms = (sessionList: SessionSchema[]) => {
+  const roomOrders = getRoomOrders(sessionList)
+  return getRooms(sessionList).sort((a, b) => roomOrders[a] - roomOrders[b] || a.localeCompare(b))
+}
+
 export const useTimetableSessions = ({ event, types }: { event?: string; types?: string | string[] }) => {
   const stateSelectedDate = (useLocation().state as { selectedDate?: string } | null)?.selectedDate
   const { language, appType } = Common.useCommonContext()
@@ -171,10 +176,9 @@ export const useTimetableSessions = ({ event, types }: { event?: string; types?:
   return {
     language,
     linkable: appType === 'main',
-    sessionList,
     timeTableData,
     dates,
-    roomOrders: getRoomOrders(sessionList),
+    sortedRooms: sortRooms(sessionList),
     selectedDate,
     setSelectedDate,
   }

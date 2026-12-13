@@ -9,7 +9,7 @@ import { ErrorFallback } from '@frontend/common/components/error-handler'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { getSessionDetailUrl } from '@frontend/common/utils'
 
-import { getRooms, type TimeTableData, useHorizontalOverflow, useTimetableSessions } from './session-timetable-data'
+import { type TimeTableData, useHorizontalOverflow, useTimetableSessions } from './session-timetable-data'
 import {
   BreakTime,
   ScrollHintEdges,
@@ -183,16 +183,14 @@ export const SessionTimeTableTransposed: FC<SessionTimeTableTransposedPropType> 
     const rowH = Number(rowHeight) || ROW_HEIGHT // MDX 에서 문자열로 들어와도 안전하게 처리
     const slotW = Number(slotWidth) || SLOT_WIDTH
     const { scrollRef, canScrollLeft, canScrollRight, scrollByViewport } = useHorizontalOverflow()
-    const { language, linkable, sessionList, timeTableData, dates, roomOrders, selectedDate, setSelectedDate } = useTimetableSessions({
+    const { language, linkable, timeTableData, dates, sortedRooms, selectedDate, setSelectedDate } = useTimetableSessions({
       event,
       types,
     })
 
-    const sortedRoomList = getRooms(sessionList).sort((a, b) => roomOrders[a] - roomOrders[b] || a.localeCompare(b))
-
     const selectedTableData = timeTableData[selectedDate]
 
-    const { columns, placements, roomCount } = buildTransposedModel(selectedTableData, sortedRoomList)
+    const { columns, placements, roomCount } = buildTransposedModel(selectedTableData, sortedRooms)
 
     // rowSpan/colSpan 으로 덮이는 셀은 렌더 시 건너뛰기 위한 점유표와, 각 셀의 시작 배치 조회표.
     const occupied = Array.from({ length: roomCount }, () => Array.from({ length: columns.length }, () => false))
@@ -242,7 +240,7 @@ export const SessionTimeTableTransposed: FC<SessionTimeTableTransposedPropType> 
                     </SessionTableRow>
                   </TableHead>
                   <TableBody>
-                    {sortedRoomList.map((room, r) => (
+                    {sortedRooms.map((room, r) => (
                       <SessionTableRow key={room}>
                         <TransposedBodyCell sticky>
                           <Typography

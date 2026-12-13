@@ -9,7 +9,7 @@ import { ErrorFallback } from '@frontend/common/components/error-handler'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { getSessionDetailUrl } from '@frontend/common/utils'
 
-import { getRooms, TIME_COL_WIDTH, useHorizontalOverflow, useTimetableSessions } from './session-timetable-data'
+import { TIME_COL_WIDTH, useHorizontalOverflow, useTimetableSessions } from './session-timetable-data'
 import {
   BreakTime,
   ScrollHintEdges,
@@ -39,23 +39,23 @@ const SessionColumn: FC<{
   // height 100% 로 rowSpan 셀의 실제 높이를 채우되(Chromium 기준), Firefox 는 rowSpan 셀에서 100% 를 지정 높이(--td-h) 기준으로 계산해 한 줄로 쪼그라들므로
   // minHeight 로 rowSpan×--td-h 하한을 준다. (세션 셀은 --td-h 이상 행만 span 하므로 안전한 하한)
   const sessionBoxMinHeight = `calc(var(--td-h, ${TD_HEIGHT}rem) * ${rowSpan})`
+  const content = (
+    <SessionBox className={clickable ? 'clickable' : undefined} sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
+      <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
+      <SessionSpeakerChips speakers={session.speakers} />
+    </SessionBox>
+  )
   return (
     <SessionTableCell rowSpan={rowSpan} colSpan={colSpan}>
       {clickable ? (
         <Link
           to={sessionUrl}
           style={{ textDecoration: 'none', display: 'block', height: '100%', minHeight: sessionBoxMinHeight }}
-          state={{ selectedDate: selectedDate }}>
-          <SessionBox className="clickable" sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
-            <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
-            <SessionSpeakerChips speakers={session.speakers} />
-          </SessionBox>
-        </Link>
+          state={{ selectedDate: selectedDate }}
+          children={content}
+        />
       ) : (
-        <SessionBox sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
-          <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
-          <SessionSpeakerChips speakers={session.speakers} />
-        </SessionBox>
+        content
       )}
     </SessionTableCell>
   )
@@ -80,14 +80,14 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
   Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ event, types, rowHeight = TD_HEIGHT }) => {
     const tdHeight = Number(rowHeight) || TD_HEIGHT // MDX에서 문자열로 들어와도 안전하게 처리
     const { scrollRef, canScrollLeft, canScrollRight, scrollByViewport } = useHorizontalOverflow()
-    const { language, linkable, sessionList, timeTableData, dates, roomOrders, selectedDate, setSelectedDate } = useTimetableSessions({
+    const { language, linkable, timeTableData, dates, sortedRooms, selectedDate, setSelectedDate } = useTimetableSessions({
       event,
       types,
     })
 
-    const rooms: { [room: string]: number } = getRooms(sessionList).reduce((acc, room) => ({ ...acc, [room]: 0 }), {})
-    const roomCount = Object.keys(rooms).length
-    const sortedRoomList = Object.keys(rooms).sort((a, b) => roomOrders[a] - roomOrders[b] || a.localeCompare(b))
+    // 방별로 앞 줄에서 이어지는 세션이 남은 줄 수. 렌더하며 줄여 나간다.
+    const rooms: { [room: string]: number } = Object.fromEntries(sortedRooms.map((room) => [room, 0]))
+    const roomCount = sortedRooms.length
 
     const selectedTableData = timeTableData[selectedDate] ?? {}
 
@@ -108,13 +108,13 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                 {/* table-layout: fixed 의 열 너비 정의 (시간 열 고정, 나머지 균등 분배) */}
                 <colgroup>
                   <col style={{ width: TIME_COL_WIDTH }} />
-                  {sortedRoomList.map((room) => (
+                  {sortedRooms.map((room) => (
                     <col key={room} />
                   ))}
                 </colgroup>
                 <TableHead>
                   <SessionTableCell></SessionTableCell>
-                  {sortedRoomList.map((room) => (
+                  {sortedRooms.map((room) => (
                     <SessionTableCell key={room} sx={{ padding: '1rem' }}>
                       <Typography
                         variant="subtitle1"
@@ -197,7 +197,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                     return (
                       <SessionTableRow key={time}>
                         <SessionTableCell align="center" children={time} />
-                        {sortedRoomList.map((room) => {
+                        {sortedRooms.map((room) => {
                           const roomDatum = roomData[room]
                           if (roomDatum === undefined) {
                             // 진행 중인 세션이 없는 경우, 해당 줄에서는 해당 room의 빈 column을 생성합니다.
