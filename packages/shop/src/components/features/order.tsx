@@ -279,7 +279,12 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
   }
 
   const actionButtons = (
-    <Stack direction="column" flexGrow={1} spacing={2}>
+    <Stack
+      direction="column"
+      spacing={2}
+      sx={{
+        flexGrow: 1,
+      }}>
       {prodRel.scancode_url && (
         <a href={prodRel.scancode_url} target="_blank" rel="noopener noreferrer">
           <Button variant="contained" fullWidth children={scanCodeBtnText} disabled={scanCodeDisabled} />
@@ -288,7 +293,12 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
       {certificateDownloadable && (
         <Button variant="contained" fullWidth onClick={issueCertificate} disabled={isPending} children={certificateBtnText} />
       )}
-      <Stack direction="row" flexGrow={1} spacing={2}>
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{
+          flexGrow: 1,
+        }}>
         {canModify && (
           <Button variant="contained" fullWidth onClick={onSave} disabled={saveBtnDisabled}>
             {saveStr}

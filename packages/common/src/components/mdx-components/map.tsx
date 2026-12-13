@@ -117,7 +117,13 @@ const KakaoMapArea: FC<{
       {status === 'loading' ? (
         <CircularProgress size="1.5rem" />
       ) : (
-        <Typography variant="body2" color="text.secondary" align="center" sx={{ p: 2 }}>
+        <Typography
+          variant="body2"
+          align="center"
+          sx={{
+            color: 'text.secondary',
+            p: 2,
+          }}>
           {language === 'ko' ? '카카오맵을 불러오지 못했어요. 아래 버튼으로 열어주세요.' : "Couldn't load Kakao Map. Please use the button below."}
         </Typography>
       )}

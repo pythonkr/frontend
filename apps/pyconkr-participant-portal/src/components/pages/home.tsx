@@ -82,7 +82,14 @@ const ProfileImageFallback: FC<{ language: 'ko' | 'en' }> = ({ language }) => {
   const registerProfileImageText = language === 'ko' ? '이미지를 등록해주세요.' : 'Please register your profile image.'
 
   return (
-    <Stack sx={ProfileImageStyle} alignItems="center" justifyContent="center">
+    <Stack
+      sx={[
+        {
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        ...(Array.isArray(ProfileImageStyle) ? ProfileImageStyle : [ProfileImageStyle]),
+      ]}>
       <Typography variant="caption" color="textSecondary">
         {noProfileImageText}
         <br />
@@ -138,8 +145,20 @@ const InnerLandingPage: FC = () => {
       <Typography variant="h4" component="h1" gutterBottom children={greetingStr} />
       <Stack direction="column" sx={{ width: '100%', gap: '1rem' }}>
         <Fieldset legend={myInfoStr} style={{ width: '100%' }}>
-          <Stack sx={{ width: '100%' }} alignItems="center" justifyContent="center" spacing={2}>
-            <Stack direction={isMobile ? 'column' : 'row'} sx={{ width: isMobile ? 'max-content' : '100%', gap: '1rem' }} alignItems="center">
+          <Stack
+            spacing={2}
+            sx={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '100%',
+            }}>
+            <Stack
+              direction={isMobile ? 'column' : 'row'}
+              sx={{
+                alignItems: 'center',
+                width: isMobile ? 'max-content' : '100%',
+                gap: '1rem',
+              }}>
               <ProfileImageContainer>
                 <ProfileImage src={profile.profile_image || ''} alt="Profile Image" errorFallback={<ProfileImageFallback language={language} />} />
               </ProfileImageContainer>

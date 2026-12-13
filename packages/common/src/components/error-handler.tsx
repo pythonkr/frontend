@@ -16,8 +16,17 @@ const ChunkLoadErrorFallback: FC = () => {
   if (reloadSkipped) {
     return (
       <CenteredPage>
-        <Stack spacing={2} alignItems="center">
-          <Typography variant="body2" color="text.secondary" align="center">
+        <Stack
+          spacing={2}
+          sx={{
+            alignItems: 'center',
+          }}>
+          <Typography
+            variant="body2"
+            align="center"
+            sx={{
+              color: 'text.secondary',
+            }}>
             업데이트를 위해 페이지 새로고침이 필요합니다.
             <br />
             Please refresh the page to load the latest version.
@@ -32,9 +41,18 @@ const ChunkLoadErrorFallback: FC = () => {
 
   return (
     <CenteredPage>
-      <Stack spacing={2} alignItems="center">
+      <Stack
+        spacing={2}
+        sx={{
+          alignItems: 'center',
+        }}>
         <CircularProgress />
-        <Typography variant="body2" color="text.secondary" align="center">
+        <Typography
+          variant="body2"
+          align="center"
+          sx={{
+            color: 'text.secondary',
+          }}>
           새로운 버전으로 업데이트 중입니다...
           <br />
           Updating to the latest version...

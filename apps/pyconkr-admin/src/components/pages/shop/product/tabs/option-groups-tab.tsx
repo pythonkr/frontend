@@ -508,7 +508,12 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
+      <Stack
+        direction="row"
+        sx={{
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
         <Typography variant="h6">옵션 그룹 ({sortedGroups.length})</Typography>
         <Button size="small" variant="outlined" startIcon={<Add />} onClick={() => setGroupDialog({ open: true })}>
           옵션 그룹 추가
@@ -516,7 +521,11 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
       </Stack>
 
       {sortedGroups.length === 0 && (
-        <Typography color="text.secondary" sx={{ py: 2 }}>
+        <Typography
+          sx={{
+            color: 'text.secondary',
+            py: 2,
+          }}>
           옵션 그룹이 없습니다.
         </Typography>
       )}
@@ -526,21 +535,37 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
         return (
           <Accordion key={group.id} defaultExpanded>
             <AccordionSummary expandIcon={<ExpandMore />}>
-              <Stack direction="row" spacing={2} alignItems="center" sx={{ width: '100%', pr: 2 }}>
+              <Stack
+                direction="row"
+                spacing={2}
+                sx={{
+                  alignItems: 'center',
+                  width: '100%',
+                  pr: 2,
+                }}>
                 <Typography sx={{ fontWeight: 500 }}>{group.name_ko}</Typography>
                 {group.is_custom_response && <Chip label="사용자 입력" size="small" />}
                 {!group.is_custom_response && group.placeholder_mode !== 'hidden' && (
                   <Chip label={`선택해주세요: ${placeholderModeLabel(group.placeholder_mode)}`} size="small" variant="outlined" />
                 )}
                 <Box sx={{ flexGrow: 1 }} />
-                <Typography variant="caption" color="text.secondary">
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: 'text.secondary',
+                  }}>
                   최소 {group.min_quantity_per_product} / 최대 {group.max_quantity_per_product} · 옵션 {options.length}개
                 </Typography>
               </Stack>
             </AccordionSummary>
             <AccordionDetails>
               <Stack spacing={1}>
-                <Stack direction="row" spacing={1} justifyContent="flex-end">
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{
+                    justifyContent: 'flex-end',
+                  }}>
                   {!group.is_custom_response && (
                     <Button size="small" startIcon={<Add />} onClick={() => setOptionDialog({ open: true, optionGroup: group })}>
                       옵션 추가

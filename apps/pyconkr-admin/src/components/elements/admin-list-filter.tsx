@@ -88,11 +88,22 @@ export const AdminListFilter: FC<AdminListFilterProps> = ({ parameters, values, 
   return (
     <Box sx={{ mb: 2 }}>
       <Stack spacing={2} sx={{ p: 2, border: 1, borderColor: 'divider', borderRadius: 1 }}>
-        <Stack direction="row" alignItems="center" spacing={1}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: 'center',
+          }}>
           <FilterList fontSize="small" />
           <span>필터</span>
         </Stack>
-        <Stack direction="row" flexWrap="wrap" sx={{ gap: 2, alignItems: 'flex-start' }}>
+        <Stack
+          direction="row"
+          sx={{
+            flexWrap: 'wrap',
+            gap: 2,
+            alignItems: 'flex-start',
+          }}>
           {groupedParameters.map((group) => (
             <AdminFilterFieldset key={group.label} label={group.label}>
               {group.params.map((param) => (
@@ -210,7 +221,12 @@ const BooleanFilterField: FC<BooleanFilterFieldProps> = ({ name, value, onChange
   const active = value === 'true' || value === 'false'
   const isTrue = value === 'true'
   return (
-    <Stack direction="row" alignItems="center" spacing={1}>
+    <Stack
+      direction="row"
+      spacing={1}
+      sx={{
+        alignItems: 'center',
+      }}>
       <FormControlLabel
         control={<Checkbox size="small" checked={active} onChange={(e) => onChange(name, e.target.checked ? 'true' : '')} />}
         label={name}
@@ -301,14 +317,25 @@ const ArrayFilterField: FC<ArrayFilterFieldProps> = ({ name, items, value, onCha
   return (
     <Box sx={{ minWidth: 200 }}>
       <Stack spacing={1}>
-        <Stack direction="row" alignItems="center" spacing={1}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: 'center',
+          }}>
           <InputLabel sx={{ fontSize: '0.875rem' }}>{name}</InputLabel>
           <IconButton size="small" onClick={handleAdd}>
             <Add fontSize="small" />
           </IconButton>
         </Stack>
         {values.map((v, index) => (
-          <Stack key={index} direction="row" spacing={0.5} alignItems="center">
+          <Stack
+            key={index}
+            direction="row"
+            spacing={0.5}
+            sx={{
+              alignItems: 'center',
+            }}>
             {items?.enum ? (
               <FormControl size="small" sx={{ minWidth: 150 }}>
                 <Select value={v} onChange={(e) => handleItemChange(index, e.target.value)} displayEmpty>

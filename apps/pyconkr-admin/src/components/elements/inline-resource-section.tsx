@@ -294,7 +294,12 @@ const renderCellValue = (column: ColumnDef, row: ResourceRow, subKey?: 'ko' | 'e
   if (column.type === 'color') {
     if (!isHexColor(v)) return ''
     return (
-      <Stack direction="row" spacing={1} alignItems="center">
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{
+          alignItems: 'center',
+        }}>
         <Box sx={{ width: 16, height: 16, borderRadius: '4px', backgroundColor: v, border: 1, borderColor: 'divider' }} />
         <span>{v}</span>
       </Stack>
@@ -355,7 +360,12 @@ export const InlineResourceSection: FC<InlineResourceSectionProps> = ErrorBounda
 
     return (
       <Stack spacing={2}>
-        <Stack direction="row" justifyContent="space-between" alignItems="center">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
           <Typography variant="h6">
             {label} ({items.length})
           </Typography>

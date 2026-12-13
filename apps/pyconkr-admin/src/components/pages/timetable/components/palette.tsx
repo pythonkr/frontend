@@ -50,9 +50,22 @@ export const TimetablePalette: FC = () => {
       <Box sx={{ p: 1.5, borderBottom: 1, borderColor: 'divider' }}>
         <Typography variant="subtitle2">
           발표 목록{' '}
-          <Typography component="span" variant="caption" color="text.secondary" children={`· 미배치 ${unplacedCount} · 배치됨 ${placedCount}`} />
+          <Typography
+            component="span"
+            variant="caption"
+            children={`· 미배치 ${unplacedCount} · 배치됨 ${placedCount}`}
+            sx={{
+              color: 'text.secondary',
+            }}
+          />
         </Typography>
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
+        <Typography
+          variant="caption"
+          sx={{
+            color: 'text.secondary',
+            display: 'block',
+            mb: 1,
+          }}>
           카드를 우측 시간표로 끌어다 놓으세요.
           <br />
           시간표의 카드를 여기로 끌어오면 미배치로 되돌립니다.
@@ -113,7 +126,11 @@ export const TimetablePalette: FC = () => {
           )
         })}
         {visible.length === 0 && (
-          <Stack alignItems="center" sx={{ py: 4 }}>
+          <Stack
+            sx={{
+              alignItems: 'center',
+              py: 4,
+            }}>
             <Chip
               label={nameQuery || typeFilter ? '조건에 맞는 발표가 없습니다' : hidePlaced ? '미배치 발표가 없습니다' : '발표가 없습니다'}
               size="small"

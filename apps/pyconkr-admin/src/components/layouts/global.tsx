@@ -96,11 +96,15 @@ export const Layout: FC<{ routes: RouteDef[] }> = ({ routes }) => {
               </ListItemButton>
             ) : (
               <Stack
-                alignItems="center"
-                sx={(t) => ({
-                  width: t.spacing(7),
-                  [t.breakpoints.up('sm')]: { width: t.spacing(8) },
-                })}>
+                sx={[
+                  {
+                    alignItems: 'center',
+                  },
+                  (t) => ({
+                    width: t.spacing(7),
+                    [t.breakpoints.up('sm')]: { width: t.spacing(8) },
+                  }),
+                ]}>
                 <Chip label={routeInfo.title} variant="outlined" size="small" sx={{ flexGrow: 0 }} />
               </Stack>
             )}
@@ -150,7 +154,14 @@ export const Layout: FC<{ routes: RouteDef[] }> = ({ routes }) => {
       <CssBaseline />
       <MiniVariantAppBar position="fixed" open={state.showDrawer}>
         <Toolbar sx={{ justifyContent: 'flex-start', gap: '1rem', pr: 2 }} disableGutters>
-          <Stack justifyContent="center" alignItems="center" sx={menuButtonStyle}>
+          <Stack
+            sx={[
+              {
+                justifyContent: 'center',
+                alignItems: 'center',
+              },
+              ...(Array.isArray(menuButtonStyle) ? menuButtonStyle : [menuButtonStyle]),
+            ]}>
             <Tooltip title="Menu">
               <IconButton color="inherit" onClick={toggleDrawer}>
                 <Menu />
@@ -176,7 +187,14 @@ export const Layout: FC<{ routes: RouteDef[] }> = ({ routes }) => {
 
       <Box sx={{ width: '100%', minHeight: '100%' }}>
         <MiniVariantDrawer variant="permanent" open={state.showDrawer}>
-          <Stack alignItems="center" justifyContent="center" sx={(t) => t.mixins.toolbar}>
+          <Stack
+            sx={[
+              {
+                alignItems: 'center',
+                justifyContent: 'center',
+              },
+              (t) => t.mixins.toolbar,
+            ]}>
             <IconButton onClick={toggleDrawer}>
               <ChevronLeft />
             </IconButton>

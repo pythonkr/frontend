@@ -32,10 +32,21 @@ type ProductFilterFieldsProps = {
 
 export const ProductFilterFields: FC<ProductFilterFieldsProps> = ({ value, onChange, description }) => (
   <Stack spacing={1}>
-    <Typography variant="caption" color="text.secondary">
+    <Typography
+      variant="caption"
+      sx={{
+        color: 'text.secondary',
+      }}>
       {description ?? '주문 목록에서 적용한 필터에 더해 상품 조건으로 좁힙니다.'}
     </Typography>
-    <Stack direction="row" spacing={2} alignItems="flex-end" flexWrap="wrap" useFlexGap>
+    <Stack
+      direction="row"
+      spacing={2}
+      useFlexGap
+      sx={{
+        alignItems: 'flex-end',
+        flexWrap: 'wrap',
+      }}>
       <Box sx={{ flex: 1, minWidth: 280 }}>
         {/* selectables 를 suspense 로 조회하므로 자체 경계가 필요 — 없으면 다이얼로그 전체가 fallback 으로 교체된다.
             fallback 도 같은 높이를 차지해야 로딩 완료 시 옆 필드들이 밀리지 않는다. */}

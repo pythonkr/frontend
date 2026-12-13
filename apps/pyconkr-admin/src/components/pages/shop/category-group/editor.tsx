@@ -205,7 +205,12 @@ const InnerChildCategoryList: FC<{ groupId: string }> = ErrorBoundary.with(
     return (
       <Stack spacing={2} sx={{ mt: 4 }}>
         <Divider />
-        <Stack direction="row" justifyContent="space-between" alignItems="center">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
           <Typography variant="h6">하위 카테고리 ({categories.length})</Typography>
           <Button size="small" variant="outlined" startIcon={<Add />} onClick={() => setDialogState({ open: true })}>
             카테고리 추가

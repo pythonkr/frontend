@@ -53,7 +53,13 @@ export const MetricView: FC<{ chart: DashboardChartDefinition; data: MetricChart
         {formatWithUnit(data.value, chart.unit, chart.options?.value_format)}
       </Typography>
       {comparison && (
-        <Stack direction="row" alignItems="center" spacing={0.5} sx={{ color: directionColor }}>
+        <Stack
+          direction="row"
+          spacing={0.5}
+          sx={{
+            alignItems: 'center',
+            color: directionColor,
+          }}>
           <DirectionIcon fontSize="small" />
           <Typography variant="body2">
             {comparison.label} {formatWithUnit(comparison.value, comparison.unit ?? chart.unit, chart.options?.value_format)}

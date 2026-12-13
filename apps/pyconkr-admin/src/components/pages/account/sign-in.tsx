@@ -4,7 +4,14 @@ import type { FC } from 'react'
 import { SocialSignInPanel } from '@frontend/common/components'
 
 export const SignInPage: FC = () => (
-  <Stack sx={{ flexGrow: 1, width: '100%' }} alignItems="center" justifyContent="center" spacing={2}>
+  <Stack
+    spacing={2}
+    sx={{
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexGrow: 1,
+      width: '100%',
+    }}>
     <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
       로그인
     </Typography>

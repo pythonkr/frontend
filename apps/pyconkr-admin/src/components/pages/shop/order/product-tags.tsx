@@ -33,9 +33,20 @@ const OrderProductTagsBody: FC<{ relation: SimpleOrderProductRelation }> = ({ re
   }
 
   return (
-    <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+    <Stack
+      direction="row"
+      spacing={1}
+      useFlexGap
+      sx={{
+        alignItems: 'center',
+        flexWrap: 'wrap',
+      }}>
       {relation.tags.length === 0 && (
-        <Typography variant="body2" color="text.secondary">
+        <Typography
+          variant="body2"
+          sx={{
+            color: 'text.secondary',
+          }}>
           태그 없음
         </Typography>
       )}

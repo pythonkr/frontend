@@ -19,7 +19,12 @@ export const MobileHeader: FC = () => {
         <LeftContent>
           <HamburgerButton isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
           <Link to="/" style={{ textDecoration: 'none' }}>
-            <Stack direction="row" alignItems="center" spacing={0.75}>
+            <Stack
+              direction="row"
+              spacing={0.75}
+              sx={{
+                alignItems: 'center',
+              }}>
               <PyConLogo style={{ width: 28, height: 28 }} />
               <Typography
                 variant="h6"

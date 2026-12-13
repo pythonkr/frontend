@@ -110,7 +110,14 @@ export const SponsorDetailPage: FC = ErrorBoundary.with(
           <LogoImage src={sponsor.logo} alt={sponsor.name} loading="lazy" />
         </LogoImageContainer>
         <Divider flexItem />
-        <Typography variant="h4" fontWeight="700" textAlign="start" sx={{ width: '100%', p: 2 }}>
+        <Typography
+          variant="h4"
+          sx={{
+            fontWeight: '700',
+            textAlign: 'start',
+            width: '100%',
+            p: 2,
+          }}>
           {sponsor.name.replace(/\\n/g, '\n')}
           {sponsor.tags.length ? (
             <Stack direction="row" spacing={1} sx={{ width: '100%', mt: 1 }} aria-label="후원사 태그 목록">

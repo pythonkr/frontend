@@ -15,7 +15,12 @@ const columns: AdminListColumn[] = [
     render: (row) => {
       const isRequested = row.status === 'requested'
       return (
-        <Typography variant="body2" fontWeight={isRequested ? 700 : 400} color={isRequested ? 'primary' : 'textSecondary'}>
+        <Typography
+          variant="body2"
+          color={isRequested ? 'primary' : 'textSecondary'}
+          sx={{
+            fontWeight: isRequested ? 700 : 400,
+          }}>
           {String(row.status)}
         </Typography>
       )

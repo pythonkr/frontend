@@ -44,7 +44,12 @@ export const ParamControl: FC<ParamControlProps> = ({ param, value, values, onCh
     case 'date_range': {
       const dr = (value as DashboardDateRangeValue | undefined) ?? { date_from: '', date_to: '' }
       return (
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: 'center',
+          }}>
           <TextField
             size={size}
             type="date"
@@ -54,7 +59,11 @@ export const ParamControl: FC<ParamControlProps> = ({ param, value, values, onCh
             slotProps={{ inputLabel: { shrink: true } }}
             sx={{ minWidth: 150 }}
           />
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'text.secondary',
+            }}>
             ~
           </Typography>
           <TextField

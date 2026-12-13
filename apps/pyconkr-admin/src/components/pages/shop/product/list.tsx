@@ -101,14 +101,25 @@ const InnerProductList: FC = ErrorBoundary.with(
 
     return (
       <Stack sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }} spacing={2}>
-        <Stack direction="row" justifyContent="space-between" alignItems="center">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
           <Typography variant="h5">SHOP &gt; PRODUCTS &gt; 목록</Typography>
           <Button variant="contained" startIcon={<Add />} onClick={() => navigate('/shop/product/create')}>
             새 상품 추가
           </Button>
         </Stack>
 
-        <Stack direction="row" spacing={2} flexWrap="wrap" alignItems="center">
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{
+            flexWrap: 'wrap',
+            alignItems: 'center',
+          }}>
           <TextField size="small" label="이름 검색" value={nameQuery} onChange={(e) => updateParam('name', e.target.value)} sx={{ minWidth: 240 }} />
           <Select
             size="small"
@@ -153,7 +164,12 @@ const InnerProductList: FC = ErrorBoundary.with(
             <MenuItem value="out_of_visible_period">노출 기간 아님</MenuItem>
             <MenuItem value="out_of_orderable_period">판매 기간 아님</MenuItem>
           </Select>
-          <Typography variant="body2" color="text.secondary" sx={{ ml: 'auto' }}>
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'text.secondary',
+              ml: 'auto',
+            }}>
             {totalCount} 건
           </Typography>
         </Stack>

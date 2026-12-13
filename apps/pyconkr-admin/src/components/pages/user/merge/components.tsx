@@ -16,26 +16,52 @@ export const UserSummaryCard: FC<{ title: string; user: UserMergeUserSchema; emp
       flex: 1,
       minWidth: 220,
     }}>
-    <Typography variant="caption" color="text.secondary">
+    <Typography
+      variant="caption"
+      sx={{
+        color: 'text.secondary',
+      }}>
       {title}
     </Typography>
-    <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.5 }}>
+    <Stack
+      direction="row"
+      spacing={1}
+      sx={{
+        alignItems: 'center',
+        mt: 0.5,
+      }}>
       <RouterLink to={`/user/userext/${user.id}`} target="_blank">
-        <Typography variant="subtitle1" fontWeight={700}>
+        <Typography
+          variant="subtitle1"
+          sx={{
+            fontWeight: 700,
+          }}>
           {user.str_repr || user.username}
         </Typography>
       </RouterLink>
     </Stack>
-    <Typography variant="body2" color="text.secondary">
+    <Typography
+      variant="body2"
+      sx={{
+        color: 'text.secondary',
+      }}>
       ID: {user.id}
     </Typography>
     {user.email && (
-      <Typography variant="body2" color="text.secondary">
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'text.secondary',
+        }}>
         {user.email}
       </Typography>
     )}
     {user.nickname && (
-      <Typography variant="body2" color="text.secondary">
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'text.secondary',
+        }}>
         닉네임: {user.nickname}
       </Typography>
     )}
@@ -43,7 +69,12 @@ export const UserSummaryCard: FC<{ title: string; user: UserMergeUserSchema; emp
 )
 
 export const MergeDirection: FC<{ source: UserMergeUserSchema; target: UserMergeUserSchema }> = ({ source, target }) => (
-  <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} alignItems="center">
+  <Stack
+    direction={{ xs: 'column', sm: 'row' }}
+    spacing={1}
+    sx={{
+      alignItems: 'center',
+    }}>
     <UserSummaryCard title="원본 (병합 후 비활성화)" user={source} />
     <ArrowRightAlt sx={{ fontSize: 32, color: 'text.secondary', transform: { xs: 'rotate(90deg)', sm: 'none' } }} />
     <UserSummaryCard title="대상 (유지)" user={target} emphasize />
@@ -53,7 +84,11 @@ export const MergeDirection: FC<{ source: UserMergeUserSchema; target: UserMerge
 export const MergedObjectsTable: FC<{ objects: UserMergeObjectSchema[] }> = ({ objects }) => {
   if (!objects.length)
     return (
-      <Typography variant="body2" color="text.secondary">
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'text.secondary',
+        }}>
         이전되는 데이터가 없습니다.
       </Typography>
     )

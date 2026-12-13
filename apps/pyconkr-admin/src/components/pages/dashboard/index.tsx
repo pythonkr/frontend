@@ -33,12 +33,24 @@ const InnerDashboard: FC = ErrorBoundary.with(
       <Stack spacing={2} sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
         <Typography variant="h5">통계 대시보드</Typography>
 
-        {charts.length === 0 && <Typography color="text.secondary">등록된 차트가 없습니다.</Typography>}
+        {charts.length === 0 && (
+          <Typography
+            sx={{
+              color: 'text.secondary',
+            }}>
+            등록된 차트가 없습니다.
+          </Typography>
+        )}
 
         {sharedParams.length > 0 && <SharedFilterBar params={sharedParams} initial={sharedValues} onApply={applyShared} />}
 
         {metricCharts.length > 0 && (
-          <Stack direction="row" flexWrap="wrap" gap={2}>
+          <Stack
+            direction="row"
+            sx={{
+              flexWrap: 'wrap',
+              gap: 2,
+            }}>
             {metricCharts.map((chart) => (
               <MetricCard key={chart.id} chart={chart} sharedKeys={sharedKeys} sharedValues={sharedValues} applyNonce={applyNonce} />
             ))}

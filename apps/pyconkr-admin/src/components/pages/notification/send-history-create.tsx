@@ -161,7 +161,12 @@ const SentToForm: FC<SentToFormProps> = ({ item, kind, perRecipientVarNames, onC
               </Stack>
             </Fieldset>
           )}
-          <Stack direction="row" justifyContent="flex-end" spacing={1}>
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{
+              justifyContent: 'flex-end',
+            }}>
             {onPreview && (
               <Button variant="outlined" color="info" size="small" startIcon={<Visibility />} onClick={() => onPreview(item)}>
                 이 수신자 데이터로 미리보기
@@ -296,7 +301,11 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <Stack direction="row" justifyContent="space-between">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+          }}>
           <Typography variant="h5">{title}</Typography>
           <IconButton onClick={onClose} children={<Close />} />
         </Stack>
@@ -322,11 +331,19 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
               </FormControl>
               <Stack spacing={1}>
                 {!formData.template ? (
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'text.secondary',
+                    }}>
                     템플릿을 선택해주세요.
                   </Typography>
                 ) : templateVariables.length === 0 ? (
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'text.secondary',
+                    }}>
                     이 템플릿은 변수가 없습니다.
                   </Typography>
                 ) : (
@@ -372,7 +389,11 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
             </Stack>
             <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
               {!formData.template ? (
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                  }}>
                   템플릿을 선택해주세요.
                 </Typography>
               ) : renderTemplateMutation.isPending ? (
@@ -386,7 +407,11 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
                   title="템플릿 미리보기"
                 />
               ) : (
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                  }}>
                   미리보기를 준비하는 중입니다.
                 </Typography>
               )}

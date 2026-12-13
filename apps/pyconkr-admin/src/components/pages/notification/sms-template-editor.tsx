@@ -122,7 +122,11 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <Stack direction="row" justifyContent="space-between">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+          }}>
           <Typography variant="h5">{title}</Typography>
           <IconButton onClick={onClose} children={<Close />} />
         </Stack>
@@ -142,8 +146,10 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
             value={formData.sent_from}
             onChange={(e) => setField('sent_from', e.target.value)}
             helperText="발신 휴대폰번호 (최대 13자)"
-            inputProps={{ maxLength: 13 }}
             fullWidth
+            slotProps={{
+              htmlInput: { maxLength: 13 },
+            }}
           />
           <TextField
             label="data"
@@ -165,7 +171,13 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
               <Typography variant="subtitle2" sx={{ mb: 1 }}>
                 템플릿 변수
               </Typography>
-              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+              <Stack
+                direction="row"
+                spacing={1}
+                useFlexGap
+                sx={{
+                  flexWrap: 'wrap',
+                }}>
                 {retrievedData.template_variables.map((v) => (
                   <Chip key={v} label={v} size="small" />
                 ))}
@@ -203,7 +215,11 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
                     title="SMS 템플릿 미리보기"
                   />
                 ) : (
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'text.secondary',
+                    }}>
                     미리보기 갱신 버튼을 눌러주세요.
                   </Typography>
                 )}

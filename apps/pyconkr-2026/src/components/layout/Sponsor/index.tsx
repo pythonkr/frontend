@@ -1,4 +1,4 @@
-import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, type TypographyProps, alpha, darken, styled } from '@mui/material'
+import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, alpha, darken, styled } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { Link } from 'react-router'
 
@@ -130,10 +130,7 @@ export const Sponsor: React.FC = ErrorBoundary.with(
     const { sponsorTiers, language } = useAppContext()
     if (!sponsorTiers) return <CircularProgress />
 
-    const textProps: TypographyProps = {
-      textAlign: 'center',
-      fontWeight: 'bold',
-    }
+    const textSx = { textAlign: 'center', fontWeight: 'bold' } as const
 
     const titleStr = language === 'ko' ? '후원사 목록' : 'Sponsor List'
 
@@ -143,15 +140,15 @@ export const Sponsor: React.FC = ErrorBoundary.with(
     return (
       <SponsorContainer>
         <SponsorSection aria-label="후원사 섹션">
-          <Typography variant="h4" {...textProps} children={titleStr} area-level={4} />
+          <Typography variant="h4" sx={textSx} children={titleStr} area-level={4} />
           <Stack spacing={4} sx={{ my: 4 }} aria-label="후원사 목록 그리드">
             {visibleSponsorTiers.map((sponsorTier, i, a) => (
               <Stack spacing={6} key={sponsorTier.id} aria-label={`후원사 티어: ${sponsorTier.name}`}>
-                <Typography variant="h5" key={sponsorTier.id} {...textProps} children={sponsorTier.name} area-level={5} />
+                <Typography variant="h5" key={sponsorTier.id} sx={textSx} children={sponsorTier.name} area-level={5} />
                 <SponsorStack>
                   {sponsorTier.sponsors.map((sponsor) => {
                     const sponsorName = sponsor.name.replace(/\\n/g, '\n')
-                    const sponsorNameContent = <Typography variant="body1" {...textProps} children={sponsorName} sx={{ whiteSpace: 'pre-wrap' }} />
+                    const sponsorNameContent = <Typography variant="body1" children={sponsorName} sx={{ ...textSx, whiteSpace: 'pre-wrap' }} />
                     return (
                       <Link to={`/sponsors/${sponsor.id}`} key={sponsor.id} style={{ textDecoration: 'none' }}>
                         <Tooltip title={sponsorNameContent} arrow placement="top">

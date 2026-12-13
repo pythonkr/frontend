@@ -212,8 +212,18 @@ export const SectionCssEditor: FC<SectionCssEditorPropType> = ({ disabled, defau
 
   return (
     <Stack spacing={1} sx={{ flexGrow: 1, width: '100%', maxWidth: '100%' }}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1}>
-        <Typography variant="subtitle2" color="text.secondary">
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+        <Typography
+          variant="subtitle2"
+          sx={{
+            color: 'text.secondary',
+          }}>
           섹션 CSS (React 스타일 객체 · JSON)
         </Typography>
         <IconButton size="small" onClick={onDelete} disabled={disabled} aria-label="Delete">
@@ -248,7 +258,11 @@ export const SectionCssEditor: FC<SectionCssEditorPropType> = ({ disabled, defau
           알 수 없는 CSS 속성: {unknownKeys.join(', ')} — 오타이거나 셀렉터/벤더 프리픽스라면 무시해도 됩니다.
         </Typography>
       ) : (
-        <Typography variant="caption" color="text.secondary">
+        <Typography
+          variant="caption"
+          sx={{
+            color: 'text.secondary',
+          }}>
           camelCase 프로퍼티를 입력하세요. 중첩 셀렉터(&quot;&amp; .markdown-body&quot;)나 &quot;@media …&quot;도 사용 가능합니다.
         </Typography>
       )}

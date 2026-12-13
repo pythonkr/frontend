@@ -10,7 +10,13 @@ export const LoadingPage: FC = () => {
 
   return (
     <Page>
-      <Stack alignItems="center" justifyContent="center" sx={{ width: '100%', flexGrow: 1 }}>
+      <Stack
+        sx={{
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '100%',
+          flexGrow: 1,
+        }}>
         <Typography variant="h4" component="h1" gutterBottom children={loadingStr} />
         <CircularProgress />
       </Stack>

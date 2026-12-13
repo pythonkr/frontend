@@ -9,7 +9,15 @@ import { TIME_COL_WIDTH } from './session-timetable-data'
 
 export const BreakTime: FC<{ language: 'ko' | 'en'; duration: number }> = ({ language, duration }) => {
   const text = language === 'ko' ? `휴식 (${duration}분)` : `Break Time (${duration}min.)`
-  return <Typography variant="subtitle2" fontWeight="500" children={text} />
+  return (
+    <Typography
+      variant="subtitle2"
+      children={text}
+      sx={{
+        fontWeight: '500',
+      }}
+    />
+  )
 }
 
 // 표가 화면 폭을 넘겨 좌우 스크롤이 가능할 때만 상단에 노출하는 작은 안내 문구.
@@ -17,10 +25,10 @@ export const BreakTime: FC<{ language: 'ko' | 'en'; duration: number }> = ({ lan
 export const HorizontalScrollNotice: FC<{ visible: boolean; language: 'ko' | 'en' }> = ({ visible, language }) => (
   <Stack
     direction="row"
-    alignItems="center"
-    gap={0.25}
     aria-hidden={!visible}
     sx={{
+      alignItems: 'center',
+      gap: 0.25,
       flexShrink: 0,
       color: (t) => t.palette.primary.main,
       fontSize: '0.6rem',
@@ -36,7 +44,10 @@ export const HorizontalScrollNotice: FC<{ visible: boolean; language: 'ko' | 'en
 )
 
 export const TimetableNotices: FC<{ language: 'ko' | 'en' }> = ({ language }) => (
-  <Stack alignItems="flex-end">
+  <Stack
+    sx={{
+      alignItems: 'flex-end',
+    }}>
     <Typography
       variant="body2"
       sx={{ textAlign: 'right', fontSize: '0.6rem' }}

@@ -44,17 +44,36 @@ const InnerAdminModificationAuditEditor: FC = () => {
         modificationAuditId={modification_audit.id}
       />
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <Typography variant="h5" fontWeight="bold">
+        <Typography
+          variant="h5"
+          sx={{
+            fontWeight: 'bold',
+          }}>
           {app.toUpperCase()} &gt; {model.toUpperCase()} &gt; 수정 심사
         </Typography>
         <Divider sx={{ my: 1, borderColor: 'black' }} />
         <Stack sx={{ width: '100%', minHeight: '100%' }} spacing={2}>
-          <Typography variant="h6" fontWeight="bold" children="심사 속성" />
+          <Typography
+            variant="h6"
+            children="심사 속성"
+            sx={{
+              fontWeight: 'bold',
+            }}
+          />
           <ModificationAuditProperties audit={modification_audit} />
           <SubModificationAuditPage {...data} />
-          <Stack alignItems="flex-end" spacing={1}>
+          <Stack
+            spacing={1}
+            sx={{
+              alignItems: 'flex-end',
+            }}>
             {btnDisabled && <Typography variant="body2" children={`현재 심사 상태가 ${status}입니다. 승인 또는 반려가 불가능합니다.`} />}
-            <Stack direction="row" spacing={2} justifyContent="flex-end">
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{
+                justifyContent: 'flex-end',
+              }}>
               <Button disabled={btnDisabled} variant="contained" color="error" onClick={openRejectSubmitConfirmDialog} children="반려" />
               <Button disabled={btnDisabled} variant="contained" onClick={openApproveSubmitConfirmDialog} children="승인" />
             </Stack>

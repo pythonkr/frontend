@@ -151,7 +151,12 @@ export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, s
         <NavigationHeader>
           <HamburgerButton isOpen={true} onClick={handleClose} />
           <Link to="/" onClick={handleClose} style={{ textDecoration: 'none' }}>
-            <Stack direction="row" alignItems="center" spacing={0.75}>
+            <Stack
+              direction="row"
+              spacing={0.75}
+              sx={{
+                alignItems: 'center',
+              }}>
               <PyConLogo style={{ width: 28, height: 28 }} />
               <HeaderTitle>PyCon Korea 2026</HeaderTitle>
             </Stack>
@@ -164,9 +169,21 @@ export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, s
           {navState.level === 'depth3' && renderDepth3Menu()}
         </NavigationContent>
 
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 3, flexGrow: 0 }}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            px: 2,
+            py: 3,
+            flexGrow: 0,
+          }}>
           <LanguageSelector />
-          <Stack direction="row" alignItems="center">
+          <Stack
+            direction="row"
+            sx={{
+              alignItems: 'center',
+            }}>
             <CartBadgeButton onClose={handleClose} />
             <UserMenuButton onClose={handleClose} showLabel />
           </Stack>

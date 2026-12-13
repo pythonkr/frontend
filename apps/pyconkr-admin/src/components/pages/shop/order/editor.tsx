@@ -86,7 +86,11 @@ const CustomerInfoTab: FC<{ order: OrderAdmin }> = ({ order }) => {
         />
         <TextField label="이메일" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} fullWidth />
         <TextField label="소속" value={organization} onChange={(e) => setOrganization(e.target.value)} fullWidth />
-        <Stack direction="row" justifyContent="flex-end">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'flex-end',
+          }}>
           <Button type="submit" variant="contained" startIcon={<Save />} disabled={updateMutation.isPending}>
             고객 정보 저장
           </Button>
@@ -114,7 +118,12 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
         <TableCell align="right">{formatPrice(relation.price)}</TableCell>
         <TableCell align="right">{relation.donation_price > 0 ? formatPrice(relation.donation_price) : '—'}</TableCell>
         <TableCell align="right">
-          <Stack direction="row" spacing={1} justifyContent="flex-end">
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{
+              justifyContent: 'flex-end',
+            }}>
             <Button size="small" variant="outlined" startIcon={<NotificationsActive />} onClick={() => setNotifyOpen(true)}>
               알림
             </Button>
@@ -173,7 +182,11 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
               </>
             )}
             {relation.options.length === 0 ? (
-              <Typography variant="body2" color="text.secondary">
+              <Typography
+                variant="body2"
+                sx={{
+                  color: 'text.secondary',
+                }}>
                 옵션 없음
               </Typography>
             ) : (
@@ -194,7 +207,12 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
                           {opt.option_name_ko || opt.option_name_en ? (
                             opt.option_name_ko || opt.option_name_en
                           ) : (
-                            <Typography component="span" variant="body2" color="text.secondary">
+                            <Typography
+                              component="span"
+                              variant="body2"
+                              sx={{
+                                color: 'text.secondary',
+                              }}>
                               사용자 입력: {opt.custom_response || '(없음)'}
                             </Typography>
                           )}
@@ -247,8 +265,17 @@ const PaymentHistoryTab: FC<{ order: OrderAdmin; onRefund: () => void }> = ({ or
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
-        <Typography variant="body2" color="text.secondary">
+      <Stack
+        direction="row"
+        sx={{
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+        <Typography
+          variant="body2"
+          sx={{
+            color: 'text.secondary',
+          }}>
           PortOne imp_id 기준 결제 이력입니다.
         </Typography>
         <Button variant="outlined" color="error" startIcon={<CurrencyExchange />} onClick={onRefund} disabled={!canRefund}>
@@ -324,23 +351,45 @@ const InnerOrderEditor: FC = ErrorBoundary.with(
 
     return (
       <Stack sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }} spacing={3}>
-        <Stack direction="row" justifyContent="space-between" alignItems="flex-start" flexWrap="wrap" gap={2}>
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            gap: 2,
+          }}>
           <Stack spacing={1}>
             <Typography variant="h5">
               SHOP &gt; ORDERS &gt; 상세: <code>{order.id.slice(0, 8)}</code>
             </Typography>
-            <Stack direction="row" spacing={1} alignItems="center">
+            <Stack
+              direction="row"
+              spacing={1}
+              sx={{
+                alignItems: 'center',
+              }}>
               <Chip label={status.label} color={status.color} />
               <Typography variant="body1">
                 <strong>{formatPrice(order.current_paid_price)}</strong>
                 {order.first_paid_price !== order.current_paid_price && (
-                  <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 1 }}>
+                  <Typography
+                    component="span"
+                    variant="caption"
+                    sx={{
+                      color: 'text.secondary',
+                      ml: 1,
+                    }}>
                     (최초 결제: {formatPrice(order.first_paid_price)})
                   </Typography>
                 )}
               </Typography>
               {order.user && (
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                  }}>
                   · {order.user.email}
                 </Typography>
               )}

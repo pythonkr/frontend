@@ -92,7 +92,14 @@ const InnerMcpTokenSection: FC<{ userId: string }> = ErrorBoundary.with(
     return (
       <Stack spacing={2} sx={{ mt: 4 }}>
         <Divider />
-        <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1}>
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 1,
+          }}>
           <Typography variant="h6">MCP 토큰 ({items.length})</Typography>
           <Tooltip title={isActiveSuperuser ? '' : '활성 슈퍼유저에게만 발급할 수 있습니다.'}>
             <span>
@@ -106,7 +113,11 @@ const InnerMcpTokenSection: FC<{ userId: string }> = ErrorBoundary.with(
             </span>
           </Tooltip>
         </Stack>
-        <Typography variant="body2" color="text.secondary">
+        <Typography
+          variant="body2"
+          sx={{
+            color: 'text.secondary',
+          }}>
           MCP 토큰은 활성 슈퍼유저에게만 발급할 수 있습니다. 발급된 토큰 값은 발급 직후 한 번만 확인할 수 있으니 안전한 곳에 보관하세요. 사용자가
           비활성화되거나 슈퍼유저 권한을 잃으면 발급된 토큰은 모두 무효가 됩니다(행은 자동 삭제되지 않습니다).
         </Typography>

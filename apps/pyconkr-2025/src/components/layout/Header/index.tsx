@@ -62,14 +62,24 @@ export default function Header() {
       <HeaderContainer sx={headerContainerStyle}>
         <NavSideElementContainer>
           <Link to="/" onClick={resetDepths} style={{ marginRight: 'auto' }}>
-            <Stack justifyContent="center" alignItems="center">
+            <Stack
+              sx={{
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
               <PythonKorea style={{ width: 40, height: 40 }} />
             </Stack>
           </Link>
         </NavSideElementContainer>
         {siteMapNode ? (
           <>
-            <Stack direction="row" alignItems="center" justifyContent="center" spacing={2}>
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
               {Object.values(siteMapNode.children)
                 .filter((s) => !s.hide)
                 .map((r) => (
@@ -144,7 +154,13 @@ export default function Header() {
           <CircularProgress />
         )}
         <NavSideElementContainer>
-          <Stack direction="row" alignItems="center" gap={1} sx={{ marginLeft: 'auto' }}>
+          <Stack
+            direction="row"
+            sx={{
+              alignItems: 'center',
+              gap: 1,
+              marginLeft: 'auto',
+            }}>
             <LanguageSelector />
             <CartBadgeButton />
             <SignInButton />
@@ -154,7 +170,12 @@ export default function Header() {
       {shouldShowTitleBanner && (
         <>
           <BreadCrumbContainer>
-            <Stack direction="row" alignItems="center" spacing={0.5}>
+            <Stack
+              direction="row"
+              spacing={0.5}
+              sx={{
+                alignItems: 'center',
+              }}>
               {breadCrumbArray
                 .filter((routeInfo) => isNonNullish(routeInfo))
                 .map(({ route_code, name }, index) => {

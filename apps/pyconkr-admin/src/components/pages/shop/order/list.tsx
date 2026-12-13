@@ -163,7 +163,13 @@ const InnerOrderList: FC = ErrorBoundary.with(
       <Stack sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }} spacing={2}>
         <Typography variant="h5">SHOP &gt; ORDERS &gt; 목록</Typography>
 
-        <Stack direction="row" flexWrap="wrap" sx={{ gap: 2, alignItems: 'flex-start' }}>
+        <Stack
+          direction="row"
+          sx={{
+            flexWrap: 'wrap',
+            gap: 2,
+            alignItems: 'flex-start',
+          }}>
           <AdminFilterFieldset label="결제일 범위">
             <TextField
               size="small"
@@ -275,7 +281,14 @@ const InnerOrderList: FC = ErrorBoundary.with(
           </AdminFilterFieldset>
         </Stack>
 
-        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" sx={{ rowGap: 1 }}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            rowGap: 1,
+          }}>
           <Button variant="contained" onClick={handleApply} size="small">
             검색
           </Button>

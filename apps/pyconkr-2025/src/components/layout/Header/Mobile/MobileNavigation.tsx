@@ -181,7 +181,12 @@ export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, s
 
           <LogoAndTextContainer>
             <Link to="/" onClick={handleClose} style={{ textDecoration: 'none' }}>
-              <Stack direction="row" alignItems="center" spacing={0.375}>
+              <Stack
+                direction="row"
+                spacing={0.375}
+                sx={{
+                  alignItems: 'center',
+                }}>
                 <PythonKorea style={{ width: 29, height: 29 }} />
                 <HeaderTitle isMainPath={isMainPath}>파이콘 한국 2025</HeaderTitle>
               </Stack>
@@ -195,11 +200,30 @@ export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, s
           {navState.level === 'depth3' && renderDepth3Menu()}
         </NavigationContent>
 
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ px: 2, py: 4, flexGrow: 0, width: '100%' }}>
-          <Stack alignItems="center" justifyContent="center" sx={{ flex: 1 }}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            px: 2,
+            py: 4,
+            flexGrow: 0,
+            width: '100%',
+          }}>
+          <Stack
+            sx={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              flex: 1,
+            }}>
             <MobileLanguageToggle isMainPath={isMainPath} />
           </Stack>
-          <Stack alignItems="center" justifyContent="center" sx={{ flex: 1 }}>
+          <Stack
+            sx={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              flex: 1,
+            }}>
             <SignInButton isMobile isMainPath={isMainPath} onClose={handleClose} />
           </Stack>
         </Stack>

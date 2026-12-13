@@ -195,7 +195,11 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <Stack direction="row" justifyContent="space-between">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+          }}>
           <Typography variant="h5">{title}</Typography>
           <IconButton onClick={onClose} children={<Close />} />
         </Stack>
@@ -233,7 +237,13 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
                 JSON으로 불러오기
               </Button>
             </Stack>
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
+            <Typography
+              variant="caption"
+              sx={{
+                color: 'text.secondary',
+                display: 'block',
+                mb: 1,
+              }}>
               변수는 {'{{ name }}'} 형식으로 사용합니다. 저장 시 EmailDocument JSON은 editor_source에, 에디터의 메일 제목과 렌더된 HTML은 data 필드에{' '}
               {'{"title": ..., "body": ...}'} 형태로 기록됩니다.
             </Typography>
@@ -247,7 +257,13 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
               <Typography variant="subtitle2" sx={{ mb: 1 }}>
                 템플릿 변수
               </Typography>
-              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+              <Stack
+                direction="row"
+                spacing={1}
+                useFlexGap
+                sx={{
+                  flexWrap: 'wrap',
+                }}>
                 {retrievedData.template_variables.map((v) => (
                   <Chip key={v} label={v} size="small" />
                 ))}
@@ -285,7 +301,11 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
                     title="이메일 템플릿 미리보기"
                   />
                 ) : (
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'text.secondary',
+                    }}>
                     미리보기 갱신 버튼을 눌러주세요. 최신 본문을 미리보려면 먼저 저장해주세요.
                   </Typography>
                 )}
@@ -325,7 +345,11 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
           <DialogTitle>JSON으로 불러오기</DialogTitle>
           <DialogContent>
             <Stack spacing={2} sx={{ pt: 1 }}>
-              <Typography variant="caption" color="text.secondary">
+              <Typography
+                variant="caption"
+                sx={{
+                  color: 'text.secondary',
+                }}>
                 EmailDocument JSON(에디터 하단 JSON 탭의 내용과 같은 형식)을 붙여넣어 본문을 통째로 교체합니다. 편집 중이던 내용은 사라지며, 저장해야
                 서버에 반영됩니다.
               </Typography>

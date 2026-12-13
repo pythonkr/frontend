@@ -95,7 +95,12 @@ const ProfileImageStyle: CSSProperties = {
 const ProfileImage = styled(FallbackImage)(ProfileImageStyle)
 
 const ProfileImageErrorFallback: FC<{ children?: ReactNode }> = ({ children }) => (
-  <Stack alignItems="center" justifyContent="center" sx={{ ...ProfileImageStyle }}>
+  <Stack
+    sx={{
+      alignItems: 'center',
+      justifyContent: 'center',
+      ...ProfileImageStyle,
+    }}>
     {children}
   </Stack>
 )
@@ -112,8 +117,20 @@ const PresentationSpeakerItem: FC<{ speaker: SimplifiedSpeakerSchema; fallbackIm
             errorFallback={<ProfileImageErrorFallback>{fallbackImage}</ProfileImageErrorFallback>}
           />
         </ProfileImageContainer>
-        <Stack alignItems="flex-start" justifyContent="center" sx={{ flexGrow: 1 }}>
-          <Typography variant="h4" fontWeight="700" fontSize="2rem" children={speaker.nickname} />
+        <Stack
+          sx={{
+            alignItems: 'flex-start',
+            justifyContent: 'center',
+            flexGrow: 1,
+          }}>
+          <Typography
+            variant="h4"
+            children={speaker.nickname}
+            sx={{
+              fontWeight: '700',
+              fontSize: '2rem',
+            }}
+          />
           {speaker.biography ? (
             <BiographyBox children={<MDXRenderer text={speaker.biography || ''} format="md" baseUrl={baseUrl} mdxComponents={mdxComponents} />} />
           ) : (
@@ -225,11 +242,25 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
                   <TableRow key={datetime}>
                     {index === 0 && (
                       <HeaderTableCell rowSpan={Object.keys(scheduleMap).length}>
-                        <Typography variant="subtitle1" fontWeight="bold" children={datetimeLabel} />
+                        <Typography
+                          variant="subtitle1"
+                          children={datetimeLabel}
+                          sx={{
+                            fontWeight: 'bold',
+                          }}
+                        />
                       </HeaderTableCell>
                     )}
                     <TableCell>
-                      <Stack direction="row" justifyContent="flex-start" alignItems="center" sx={{ width: '100%', flexWrap: 'wrap', gap: 1 }}>
+                      <Stack
+                        direction="row"
+                        sx={{
+                          justifyContent: 'flex-start',
+                          alignItems: 'center',
+                          width: '100%',
+                          flexWrap: 'wrap',
+                          gap: 1,
+                        }}>
                         <Typography variant="subtitle1" children={datetime} />
                         <Stack direction="row" sx={{ flexGrow: 0, gap: 1, flexWrap: 'wrap' }}>
                           {rooms.map((room, index) => (
@@ -243,7 +274,17 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
               : null}
             {presentation.categories.length ? (
               <TableRow>
-                <HeaderTableCell children={<Typography variant="subtitle1" fontWeight="bold" children={categoriesStr} />} />
+                <HeaderTableCell
+                  children={
+                    <Typography
+                      variant="subtitle1"
+                      children={categoriesStr}
+                      sx={{
+                        fontWeight: 'bold',
+                      }}
+                    />
+                  }
+                />
                 <TableCell>
                   <Stack direction="row" spacing={1} sx={{ width: '100%' }}>
                     {presentation.categories.map((c) => (
@@ -255,7 +296,17 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
             ) : null}
             {isString(presentation.public_slideshow_file) ? (
               <TableRow>
-                <HeaderTableCell children={<Typography variant="subtitle1" fontWeight="bold" children={slideShowStr} />} />
+                <HeaderTableCell
+                  children={
+                    <Typography
+                      variant="subtitle1"
+                      children={slideShowStr}
+                      sx={{
+                        fontWeight: 'bold',
+                      }}
+                    />
+                  }
+                />
                 <TableCell sx={(theme) => ({ color: theme.palette.primary.main, textDecoration: 'underline' })}>
                   <LinkHandler href={presentation.public_slideshow_file} children={slideShowLinkStr} />
                 </TableCell>
@@ -276,7 +327,16 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
         <Divider flexItem />
         {presentation.speakers && (
           <>
-            <Typography variant="h5" fontWeight="bold" sx={{ width: '100%', px: 2, py: 4 }} children={speakersStr} />
+            <Typography
+              variant="h5"
+              children={speakersStr}
+              sx={{
+                fontWeight: 'bold',
+                width: '100%',
+                px: 2,
+                py: 4,
+              }}
+            />
             <Stack spacing={2} sx={{ width: '100%', px: 3 }}>
               {presentation.speakers.map((speaker) => (
                 <PresentationSpeakerItem key={speaker.id} speaker={speaker} fallbackImage={speakerFallbackImage} />

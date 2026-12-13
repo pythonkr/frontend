@@ -68,14 +68,27 @@ export const MobileAccordion: FC<MobileAccordionProps> = ({ marqueeText, marquee
             </Stack>
             {language === 'ko' ? (
               <Stack direction="column" sx={{ transform: 'translateY(-280%)' }}>
-                <Typography color="#938A85" textAlign="center" fontSize="11px" fontWeight={400}>
+                <Typography
+                  sx={{
+                    color: '#938A85',
+                    textAlign: 'center',
+                    fontSize: '11px',
+                    fontWeight: 400,
+                  }}>
                   {venueKo}
                 </Typography>
               </Stack>
             ) : (
               <Stack direction="column" sx={{ transform: 'translateY(-180%)' }}>
                 {venueEnLines.map((line, i) => (
-                  <Typography key={i} color="#938A85" textAlign="center" fontWeight={400} fontSize="10px">
+                  <Typography
+                    key={i}
+                    sx={{
+                      color: '#938A85',
+                      textAlign: 'center',
+                      fontWeight: 400,
+                      fontSize: '10px',
+                    }}>
                     {line}
                   </Typography>
                 ))}

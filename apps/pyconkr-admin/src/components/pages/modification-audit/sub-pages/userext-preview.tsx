@@ -8,7 +8,13 @@ import type { SubModificationAuditPageType, UserPreviewSchema } from './types'
 export const UserExtPreviewSubPage: SubModificationAuditPageType<UserPreviewSchema> = ({ original, modified }) => {
   return (
     <>
-      <Typography variant="h6" fontWeight="bold" children="프로필 내용" />
+      <Typography
+        variant="h6"
+        children="프로필 내용"
+        sx={{
+          fontWeight: 'bold',
+        }}
+      />
       <Fieldset legend="계정 정보">
         <PreviewTextField originalDataset={original} previewDataset={modified} name="id" label="계정 일련번호" />
         <PreviewTextField originalDataset={original} previewDataset={modified} name="username" label="계정 ID" />

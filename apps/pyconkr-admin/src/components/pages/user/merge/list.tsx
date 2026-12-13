@@ -9,7 +9,12 @@ const USER_SOURCE = { app: 'user', resource: 'userext' }
 const UserCell: FC<{ user?: UserMergeUserSchema }> = ({ user }) => {
   if (!user) return <>-</>
   return (
-    <Stack direction="row" spacing={0.5} alignItems="center">
+    <Stack
+      direction="row"
+      spacing={0.5}
+      sx={{
+        alignItems: 'center',
+      }}>
       <RouterLink to={`/user/userext/${user.id}`} target="_blank">
         {user.str_repr || user.username}
       </RouterLink>

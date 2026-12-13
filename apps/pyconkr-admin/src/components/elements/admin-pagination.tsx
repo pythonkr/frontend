@@ -38,11 +38,28 @@ export const AdminPagination: FC<Props> = ({
   }
 
   return (
-    <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between" sx={{ flexWrap: 'wrap', py: 1 }}>
-      <Typography variant="body2" color="text.secondary">
+    <Stack
+      direction="row"
+      spacing={2}
+      sx={{
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        flexWrap: 'wrap',
+        py: 1,
+      }}>
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'text.secondary',
+        }}>
         {count.toLocaleString()}건 중 {startIdx.toLocaleString()}–{endIdx.toLocaleString()}
       </Typography>
-      <Stack direction="row" spacing={2} alignItems="center">
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{
+          alignItems: 'center',
+        }}>
         <Pagination
           count={pageCount}
           page={Math.min(page, pageCount)}

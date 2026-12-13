@@ -132,7 +132,13 @@ const ImportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallb
             <Typography variant="subtitle2" gutterBottom>
               1. 상품을 골라 템플릿 받기
             </Typography>
-            <Typography variant="caption" color="text.secondary" component="p" sx={{ mb: 1 }}>
+            <Typography
+              variant="caption"
+              component="p"
+              sx={{
+                color: 'text.secondary',
+                mb: 1,
+              }}>
               상품마다 옵션 그룹이 달라 템플릿 헤더가 달라집니다. 여러 상품을 한 번에 올리려면 헤더가 같은 상품끼리만 한 파일에 담아주세요.
             </Typography>
             <Stack spacing={1}>
@@ -175,9 +181,9 @@ const ImportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallb
               }}
               onDragLeave={() => setDragOver(false)}
               onDrop={onDrop}
-              alignItems="center"
-              justifyContent="center"
               sx={{
+                alignItems: 'center',
+                justifyContent: 'center',
                 textAlign: 'center',
                 py: 3,
                 px: 2,
@@ -190,7 +196,11 @@ const ImportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallb
                 '&:hover': { bgcolor: 'action.selected' },
               }}>
               <Description sx={{ fontSize: 36, color: 'text.secondary', mb: 1 }} />
-              <Typography variant="body2" color="text.secondary">
+              <Typography
+                variant="body2"
+                sx={{
+                  color: 'text.secondary',
+                }}>
                 클릭해서 CSV 를 선택하거나 이 영역에 끌어다 놓으세요.
               </Typography>
               {file && (
@@ -231,7 +241,13 @@ const ImportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallb
                       ))}
                     </Alert>
                   )}
-                  <Typography variant="caption" color="text.secondary" component="p" sx={{ mb: 1 }}>
+                  <Typography
+                    variant="caption"
+                    component="p"
+                    sx={{
+                      color: 'text.secondary',
+                      mb: 1,
+                    }}>
                     {onlyErrorRows ? `오류 ${previewRows.length}개 행` : `총 ${preview.rows.length}개 행`}
                     {previewRows.length > MAX_PREVIEW_ROWS && ` 중 상위 ${MAX_PREVIEW_ROWS}행`} · 파일을 읽은 그대로 표시하며, 실제 검증은 가져오기 시
                     서버가 수행합니다.

@@ -338,7 +338,11 @@ const ChoicePickerImpl: FC<ImplProps> = ({
             />
           ))
         ) : (
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'text.secondary',
+            }}>
             선택 안 함
           </Typography>
         )
@@ -365,7 +369,12 @@ const ChoicePickerImpl: FC<ImplProps> = ({
         </Typography>
       )}
       {publicFile && !multiple ? (
-        <Stack direction="row" spacing={2} alignItems="center">
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{
+            alignItems: 'center',
+          }}>
           {selectedFileId ? <ImagePreview id={selectedFileId} /> : <Box sx={previewBoxSx} />}
           <Box sx={{ flexGrow: 1, minWidth: 0 }}>{trigger}</Box>
         </Stack>
@@ -397,14 +406,26 @@ const ChoicePickerImpl: FC<ImplProps> = ({
                 />
               )}
               {metaEntries.length > 0 && (
-                <Stack direction="row" spacing={1.5} useFlexGap flexWrap="wrap">
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  useFlexGap
+                  sx={{
+                    flexWrap: 'wrap',
+                  }}>
                   {metaEntries.map(([key, def]) => {
                     const kind = filterKindFor(def)
                     if (kind === 'none') return null
                     if (kind === 'range') {
                       const range = ranges[key] ?? { min: '', max: '' }
                       return (
-                        <Stack key={key} direction="row" spacing={0.5} alignItems="center">
+                        <Stack
+                          key={key}
+                          direction="row"
+                          spacing={0.5}
+                          sx={{
+                            alignItems: 'center',
+                          }}>
                           <TextField
                             size="small"
                             type="number"
@@ -466,7 +487,11 @@ const ChoicePickerImpl: FC<ImplProps> = ({
                 </Stack>
               )}
 
-              <Typography variant="caption" color="text.secondary">
+              <Typography
+                variant="caption"
+                sx={{
+                  color: 'text.secondary',
+                }}>
                 {filtered.length}건{filtered.length > MAX_VISIBLE_ROWS && ` 중 상위 ${MAX_VISIBLE_ROWS}건 표시 — 검색으로 좁혀주세요`}
               </Typography>
 
@@ -503,7 +528,13 @@ const ChoicePickerImpl: FC<ImplProps> = ({
                     {visible.length === 0 && (
                       <TableRow>
                         <TableCell colSpan={columns.length + (multiple ? 2 : 1)}>
-                          <Typography variant="body2" color="text.secondary" align="center" sx={{ py: 2 }}>
+                          <Typography
+                            variant="body2"
+                            align="center"
+                            sx={{
+                              color: 'text.secondary',
+                              py: 2,
+                            }}>
                             결과가 없습니다.
                           </Typography>
                         </TableCell>
@@ -740,10 +771,19 @@ const PublicFileUploadPanel: FC<{ profile: UploadProfileName; onUploaded: (id: s
         ) : (
           <PermMedia sx={{ fontSize: 40, color: 'text.secondary', mb: 1 }} />
         )}
-        <Typography variant="body2" color="text.secondary">
+        <Typography
+          variant="body2"
+          sx={{
+            color: 'text.secondary',
+          }}>
           클릭해서 파일을 선택하거나 이 영역에 끌어다 놓으세요.
         </Typography>
-        <Typography variant="caption" color="text.secondary" component="p">
+        <Typography
+          variant="caption"
+          component="p"
+          sx={{
+            color: 'text.secondary',
+          }}>
           {description}
         </Typography>
         {file && (

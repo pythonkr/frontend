@@ -124,10 +124,19 @@ const TargetSummary: FC<{ params: Record<string, string>; dropped: string[]; des
   const entries = Object.entries(params)
   return (
     <Stack spacing={1}>
-      <Typography variant="body2" color="text.secondary">
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'text.secondary',
+        }}>
         {description} 결제까지 간 주문만 대상이며 <strong>환불된 주문도 포함</strong>됩니다 (환불 안내 발송용). 미결제/장바구니 주문은 제외됩니다.
       </Typography>
-      <Stack direction="row" flexWrap="wrap" sx={{ gap: 0.5 }}>
+      <Stack
+        direction="row"
+        sx={{
+          flexWrap: 'wrap',
+          gap: 0.5,
+        }}>
         {entries.length === 0 ? (
           <Chip size="small" color="warning" label="필터 없음 — 발송 가능한 전체 대상" />
         ) : (
@@ -286,20 +295,37 @@ const NotificationDialogBody: FC<NotificationDialogBodyProps> = ({ scope, onClos
           </Stack>
 
           {/* 좌: 템플릿 변수 입력 / 우: 렌더 미리보기 */}
-          <Stack direction="row" spacing={2} alignItems="stretch">
+          <Stack
+            direction="row"
+            spacing={2}
+            sx={{
+              alignItems: 'stretch',
+            }}>
             <Stack spacing={1} sx={{ flex: 1, minWidth: 0 }}>
               <Typography variant="subtitle2">템플릿 변수</Typography>
               {!selectedTemplate ? (
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                  }}>
                   템플릿을 선택해주세요.
                 </Typography>
               ) : selectedTemplate.template_variables.length === 0 ? (
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                  }}>
                   이 템플릿은 변수가 없습니다.
                 </Typography>
               ) : (
                 <>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'text.secondary',
+                    }}>
                     비워두면 주문·상품 데이터에서 수신자별로 자동으로 채워집니다. 값을 입력하면 모든 수신자가 그 값을 받습니다.
                   </Typography>
                   {selectedTemplate.template_variables.map((name) => {
@@ -341,7 +367,11 @@ const NotificationDialogBody: FC<NotificationDialogBodyProps> = ({ scope, onClos
                   title="알림 렌더 미리보기"
                 />
               ) : (
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                  }}>
                   {renderMutation.isError ? '렌더 미리보기를 불러오지 못했습니다.' : '미리보기를 누르면 첫 대상 기준으로 렌더한 결과가 표시됩니다.'}
                 </Typography>
               )}
@@ -358,7 +388,12 @@ const NotificationDialogBody: FC<NotificationDialogBodyProps> = ({ scope, onClos
                   <Alert severity={hasMissing ? 'error' : 'success'}>
                     수신자 {recipientCount}건{hasMissing ? ' — 아래 변수가 비어 있어 발송할 수 없습니다.' : ' — 발송할 수 있습니다.'}
                   </Alert>
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'text.secondary',
+                      mt: 1,
+                    }}>
                     상위 {Math.min(recipientCount, PREVIEW_ROW_LIMIT)}건 미리보기
                   </Typography>
                   <TableContainer sx={{ maxHeight: 320 }}>

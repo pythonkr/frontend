@@ -61,11 +61,25 @@ export const MyTimetablePage: FC = () => {
   if (!isAuthenticated) {
     return (
       <PageLayout>
-        <Stack alignItems="center" spacing={2} sx={{ py: 6, textAlign: 'center' }}>
-          <Typography variant="h5" fontWeight={800} children={isKo ? '로그인이 필요해요' : 'Sign in required'} />
+        <Stack
+          spacing={2}
+          sx={{
+            alignItems: 'center',
+            py: 6,
+            textAlign: 'center',
+          }}>
           <Typography
-            color="text.secondary"
+            variant="h5"
+            children={isKo ? '로그인이 필요해요' : 'Sign in required'}
+            sx={{
+              fontWeight: 800,
+            }}
+          />
+          <Typography
             children={isKo ? '나의 세션 시간표를 보려면 로그인해 주세요.' : 'Sign in to view your session schedule.'}
+            sx={{
+              color: 'text.secondary',
+            }}
           />
           <Button component={RouterLink} to="/account/sign-in" variant="contained" children={isKo ? '로그인하기' : 'Sign in'} />
         </Stack>
@@ -76,7 +90,11 @@ export const MyTimetablePage: FC = () => {
   if (isLoading) {
     return (
       <PageLayout>
-        <Stack alignItems="center" sx={{ py: 6 }}>
+        <Stack
+          sx={{
+            alignItems: 'center',
+            py: 6,
+          }}>
           <CircularProgress />
         </Stack>
       </PageLayout>

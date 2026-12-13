@@ -83,7 +83,11 @@ const InnerAdminUserMergeDetail: FC<{ id: string }> = ({ id }) => {
         <Stack spacing={2} sx={{ my: 2 }}>
           <MergeDirection source={data.source} target={data.target} />
           <Divider />
-          <Typography variant="h6" fontWeight="bold">
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 'bold',
+            }}>
             이전된 데이터 ({data.merged_objects.length}건)
           </Typography>
           <MergedObjectsTable objects={data.merged_objects} />

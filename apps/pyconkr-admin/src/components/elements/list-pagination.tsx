@@ -25,7 +25,13 @@ export const ListPagination: FC<{ totalCount: number }> = ({ totalCount }) => {
   }
 
   return (
-    <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mt: 2 }}>
+    <Stack
+      direction="row"
+      sx={{
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        mt: 2,
+      }}>
       <Box sx={{ width: 140 }} />
       <Pagination count={totalPages} page={page} onChange={handlePageChange} showFirstButton showLastButton />
       <FormControl size="small" sx={{ width: 140 }}>

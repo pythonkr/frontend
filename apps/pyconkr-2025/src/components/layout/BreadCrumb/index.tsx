@@ -13,7 +13,7 @@ export const BreadCrumb: FC<BreadCrumbPropType> = ({ title, parentSiteMaps }) =>
   let route = '/'
   return (
     <BreadCrumbContainer>
-      <BreadcrumbPathContainer direction="row" alignItems="center">
+      <BreadcrumbPathContainer direction="row" sx={{ alignItems: 'center' }}>
         {parentSiteMaps
           .slice(1, -1)
           .filter((routeInfo) => isNonNullish(routeInfo))

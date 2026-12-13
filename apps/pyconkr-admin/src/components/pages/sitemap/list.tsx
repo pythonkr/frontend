@@ -206,8 +206,22 @@ const InnerSiteMapList: FC<InnerSiteMapListProps> = ErrorBoundary.with(
       return (
         <ReactSortable id={node.id} list={childrenFlatSiteMap} setList={() => {}} onAdd={onAdd} {...CommonSortableOptions} group={group}>
           <StyledNode key={node.id} hidden={node.hide} selected={isSelected} depth={depth}>
-            <Stack direction="row" spacing={1} justifyContent="flex-end" alignItems="center" sx={{ width: '100%' }}>
-              <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center" sx={{ flexGrow: 1 }}>
+            <Stack
+              direction="row"
+              spacing={1}
+              sx={{
+                justifyContent: 'flex-end',
+                alignItems: 'center',
+                width: '100%',
+              }}>
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexGrow: 1,
+                }}>
                 <RouteCode>{route || '/'}</RouteCode>
                 <Box>{node.name_ko + (node.hide ? ' (숨겨짐)' : '')}</Box>
               </Stack>
@@ -235,9 +249,20 @@ const InnerSiteMapList: FC<InnerSiteMapListProps> = ErrorBoundary.with(
         </Dialog>
         <Stack direction="row" spacing={2} sx={{ width: '100%', height: '100%' }}>
           <Stack sx={{ flexGrow: 1, width: '40%', height: '100%' }} spacing={2}>
-            <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+            <Stack
+              direction="row"
+              spacing={1}
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
               {headerSlot}
-              <Stack direction="row" spacing={1} alignItems="center">
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{
+                  alignItems: 'center',
+                }}>
                 <Button variant="outlined" color="error" startIcon={<Delete />} onClick={resetFlatSiteMap} children="초기화" />
                 <Button variant="outlined" color="primary" startIcon={<Save />} onClick={applyChanges} children="반영" />
               </Stack>
@@ -264,7 +289,11 @@ const DomainGroupSelector: FC = ErrorBoundary.with(
 
     if (domainGroupChoices.length === 0) {
       return (
-        <Typography variant="body2" color="text.secondary">
+        <Typography
+          variant="body2"
+          sx={{
+            color: 'text.secondary',
+          }}>
           등록된 도메인 그룹이 없습니다. 먼저 도메인 그룹을 추가해주세요.
         </Typography>
       )

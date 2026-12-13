@@ -65,7 +65,13 @@ export const PreviewTextField: FC<PreviewFieldProps> = ({ originalDataset, previ
     <Box sx={{ my: 1 }}>
       <Accordion>
         <AccordionSummary>
-          <Stack sx={{ width: '100%' }} direction="column" alignItems="flex-start" justifyContent="space-between">
+          <Stack
+            direction="column"
+            sx={{
+              alignItems: 'flex-start',
+              justifyContent: 'space-between',
+              width: '100%',
+            }}>
             <TextField {...(isModified ? modifiedTextFieldProps : textFieldProps)} />
             <Typography variant="caption">기존 값을 보려면 여기를 클릭해주세요.</Typography>
           </Stack>
@@ -90,7 +96,13 @@ export const PreviewMarkdownField: FC<SharedPreviewFieldProps> = ({ originalData
     <Box sx={{ my: 1 }}>
       <Accordion>
         <AccordionSummary>
-          <Stack sx={{ width: '100%' }} direction="column" alignItems="flex-start" justifyContent="space-between">
+          <Stack
+            direction="column"
+            sx={{
+              alignItems: 'flex-start',
+              justifyContent: 'space-between',
+              width: '100%',
+            }}>
             <Fieldset legend={label} style={{ width: '100%', backgroundColor: 'rgba(255, 255, 0, 0.1)' }}>
               <MarkdownContainerBox>
                 <MDXRenderer format="md" text={(previewDataset[name] as string) || '(값 없음)'} baseUrl={baseUrl} mdxComponents={mdxComponents} />
@@ -132,7 +144,11 @@ export const PreviewImageField: FC<SharedPreviewFieldProps> = ({ originalDataset
 
   return originalImage?.id === previewImage?.id ? (
     <Fieldset legend={label} style={{ width: '100%' }}>
-      <Stack alignItems="center" justifyContent="center">
+      <Stack
+        sx={{
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}>
         {previewImage?.file ? (
           <WidthSpecifiedFallbackImage src={previewImage?.file || ''} alt={label} errorFallback={<ImageFallback />} />
         ) : (
@@ -144,9 +160,19 @@ export const PreviewImageField: FC<SharedPreviewFieldProps> = ({ originalDataset
     <Box sx={{ my: 1 }}>
       <Accordion>
         <AccordionSummary>
-          <Stack sx={{ width: '100%' }} direction="column" alignItems="flex-start" justifyContent="space-between">
+          <Stack
+            direction="column"
+            sx={{
+              alignItems: 'flex-start',
+              justifyContent: 'space-between',
+              width: '100%',
+            }}>
             <Fieldset legend={label} style={{ width: '100%', backgroundColor: 'rgba(255, 255, 0, 0.1)' }}>
-              <Stack alignItems="center" justifyContent="center">
+              <Stack
+                sx={{
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
                 {previewImage?.file ? (
                   <WidthSpecifiedFallbackImage src={previewImage?.file || ''} alt={label} errorFallback={<ImageFallback />} />
                 ) : (
@@ -159,7 +185,11 @@ export const PreviewImageField: FC<SharedPreviewFieldProps> = ({ originalDataset
         </AccordionSummary>
         <AccordionDetails>
           <Fieldset legend={label} style={{ backgroundColor: 'rgba(0, 64, 64, 0.1)' }}>
-            <Stack alignItems="center" justifyContent="center">
+            <Stack
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
               {originalImage?.file ? (
                 <WidthSpecifiedFallbackImage src={originalImage?.file || ''} alt={label} errorFallback={<ImageFallback />} />
               ) : (

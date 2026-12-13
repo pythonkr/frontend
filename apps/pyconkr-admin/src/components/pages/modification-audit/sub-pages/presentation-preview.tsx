@@ -45,7 +45,13 @@ const PresentationSpeakerPreviewItem: React.FC<PresentationSpeakerPreviewItemPro
 export const PresentationPreviewSubPage: SubModificationAuditPageType<PresentationPreviewSchema> = ({ original, modified }) => {
   return (
     <>
-      <Typography variant="h6" fontWeight="bold" children="발표 내용" />
+      <Typography
+        variant="h6"
+        children="발표 내용"
+        sx={{
+          fontWeight: 'bold',
+        }}
+      />
       <Fieldset legend="제목">
         <PreviewTextField originalDataset={original} previewDataset={modified} name="title_ko" label="제목 (한국어)" />
         <PreviewTextField originalDataset={original} previewDataset={modified} name="title_en" label="제목 (영어)" />
@@ -64,7 +70,13 @@ export const PresentationPreviewSubPage: SubModificationAuditPageType<Presentati
       <PreviewImageField originalDataset={original} previewDataset={modified} name="image_id" label="발표 이미지" />
 
       <Divider sx={{ my: 1, borderColor: 'black' }} />
-      <Typography variant="h6" fontWeight="bold" children="발표자 정보" />
+      <Typography
+        variant="h6"
+        children="발표자 정보"
+        sx={{
+          fontWeight: 'bold',
+        }}
+      />
       {modified.speakers.map((speaker) => (
         <PresentationSpeakerPreviewItem
           key={speaker.id}

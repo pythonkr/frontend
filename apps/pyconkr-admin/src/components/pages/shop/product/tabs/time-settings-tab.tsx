@@ -21,7 +21,11 @@ const dateTimeFieldProps = (values: ProductFormValues, setField: SetField, key: 
 
 export const TimeSettingsTab: FC<Props> = ({ values, setField }) => (
   <Stack spacing={2}>
-    <Typography variant="subtitle2" color="text.secondary">
+    <Typography
+      variant="subtitle2"
+      sx={{
+        color: 'text.secondary',
+      }}>
       비워두면 항상 활성으로 처리됩니다.
     </Typography>
     <Stack direction="row" spacing={2}>

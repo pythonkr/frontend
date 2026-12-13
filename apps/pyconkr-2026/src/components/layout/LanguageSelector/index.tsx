@@ -12,7 +12,12 @@ export default function LanguageSelector() {
   }
 
   return (
-    <Stack direction="row" alignItems="center" spacing={0.5}>
+    <Stack
+      direction="row"
+      spacing={0.5}
+      sx={{
+        alignItems: 'center',
+      }}>
       <Language sx={{ color: (theme) => theme.palette.primary.nonFocus, w: '1.5rem', h: '1.5rem' }} />
       <LanguageItem onClick={() => toggleLanguage('ko')} selected={language === 'ko'}>
         KO

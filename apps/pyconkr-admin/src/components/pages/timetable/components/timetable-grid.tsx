@@ -83,9 +83,24 @@ export const TimetableGrid: FC = () => {
         <Stack
           direction="row"
           spacing={0.5}
-          alignItems="center"
-          sx={{ flexShrink: 0, flexWrap: 'wrap', gap: 0.5, px: 1, py: 0.5, borderBottom: 1, borderColor: 'divider' }}>
-          <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }} children="접은 발표장" />
+          sx={{
+            alignItems: 'center',
+            flexShrink: 0,
+            flexWrap: 'wrap',
+            gap: 0.5,
+            px: 1,
+            py: 0.5,
+            borderBottom: 1,
+            borderColor: 'divider',
+          }}>
+          <Typography
+            variant="caption"
+            children="접은 발표장"
+            sx={{
+              color: 'text.secondary',
+              flexShrink: 0,
+            }}
+          />
           {collapsedRooms.map((room) => (
             <Chip
               key={room.id}

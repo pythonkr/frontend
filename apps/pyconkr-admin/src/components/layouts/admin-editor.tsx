@@ -223,7 +223,11 @@ const ReadOnlyValueField: FC<{
 
   if (uiSchema?.[name]?.['ui:field'] === 'file' && fieldState.blob) {
     return (
-      <Stack spacing={2} alignItems="flex-start">
+      <Stack
+        spacing={2}
+        sx={{
+          alignItems: 'flex-start',
+        }}>
         {fieldState.blob.type.startsWith('image/') && fieldState.objectUrl && (
           <img src={fieldState.objectUrl} alt={name} style={{ maxWidth: '600px', objectFit: 'contain' }} />
         )}
@@ -241,7 +245,11 @@ const ReadOnlyValueField: FC<{
   // ui:field 힌트가 없는 URL 값(예: logo_url). 이미지면 그대로 <img> 로 — blob fetch 와 달리 CORS 를 타지 않는다.
   if (isString(value) && value.startsWith('http')) {
     return (
-      <Stack spacing={1} alignItems="flex-start">
+      <Stack
+        spacing={1}
+        sx={{
+          alignItems: 'flex-start',
+        }}>
         {isImageUrl(value) && <Box component="img" src={value} alt={name} sx={{ maxWidth: 300, maxHeight: 200, objectFit: 'contain' }} />}
         <a href={value} target="_blank" rel="noopener noreferrer">
           {value}
@@ -434,7 +442,11 @@ const InnerAdminEditor: FC<AppResourceIdType & AdminEditorPropsType> = ErrorBoun
 
       return (
         <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-          <Stack direction="row" justifyContent="space-between">
+          <Stack
+            direction="row"
+            sx={{
+              justifyContent: 'space-between',
+            }}>
             <Typography variant="h5">{title}</Typography>
             {onClose && <Box children={<IconButton children={<Close />} />} onClick={onClose} />}
           </Stack>

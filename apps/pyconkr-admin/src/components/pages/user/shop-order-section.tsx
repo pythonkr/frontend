@@ -30,7 +30,12 @@ const InnerShopOrderSection: FC<{ userId: string }> = ErrorBoundary.with(
     return (
       <Stack spacing={2} sx={{ mt: 4 }}>
         <Divider />
-        <Stack direction="row" justifyContent="space-between" alignItems="center">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
           <Typography variant="h6">스토어 주문 내역 ({orders.length})</Typography>
         </Stack>
         <Alert severity="info" variant="outlined">

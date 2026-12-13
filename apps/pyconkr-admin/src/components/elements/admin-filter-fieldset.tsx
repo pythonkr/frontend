@@ -24,7 +24,14 @@ type Props = {
 export const AdminFilterFieldset: FC<Props> = ({ label, children }) => (
   <StyledFieldset>
     <StyledLegend>{label}</StyledLegend>
-    <Stack direction="row" spacing={2} flexWrap="wrap" alignItems="center" sx={{ rowGap: 2 }}>
+    <Stack
+      direction="row"
+      spacing={2}
+      sx={{
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        rowGap: 2,
+      }}>
       {children}
     </Stack>
   </StyledFieldset>

@@ -52,7 +52,13 @@ const LocalParamControls: FC<{
   onChange: (key: string, value: ParamValue) => void
 }> = ({ params, values, onChange }) =>
   params.length === 0 ? null : (
-    <Stack direction="row" flexWrap="wrap" gap={1.5} alignItems="center">
+    <Stack
+      direction="row"
+      sx={{
+        flexWrap: 'wrap',
+        gap: 1.5,
+        alignItems: 'center',
+      }}>
       {params.map((p) => (
         <ParamControl key={p.key} param={p} value={values[p.key]} values={values} onChange={onChange} />
       ))}
@@ -64,10 +70,26 @@ const CardBody: FC<{
   query: ReturnType<typeof useChartCard>['query']
   children: (data: NonNullable<ReturnType<typeof useChartCard>['query']['data']>) => React.ReactNode
 }> = ({ enabled, query, children }) => {
-  if (!enabled) return <Typography color="text.secondary">조회 조건(기간 등)을 선택해주세요.</Typography>
+  if (!enabled)
+    return (
+      <Typography
+        sx={{
+          color: 'text.secondary',
+        }}>
+        조회 조건(기간 등)을 선택해주세요.
+      </Typography>
+    )
   if (query.isPending) return <CircularProgress size={28} />
   if (query.isError) return <Alert severity="error">{formatBackendErrorMessage(query.error, '데이터를 불러오지 못했습니다.')}</Alert>
-  if (!query.data) return <Typography color="text.secondary">데이터가 없습니다.</Typography>
+  if (!query.data)
+    return (
+      <Typography
+        sx={{
+          color: 'text.secondary',
+        }}>
+        데이터가 없습니다.
+      </Typography>
+    )
   return <>{children(query.data)}</>
 }
 
@@ -76,7 +98,11 @@ export const MetricCard: FC<CardProps> = (props) => {
   const { chart } = props
   return (
     <Paper variant="outlined" sx={{ p: 2, minWidth: 200, flex: '1 1 200px', display: 'flex', flexDirection: 'column', gap: 1 }}>
-      <Typography variant="subtitle2" color="text.secondary">
+      <Typography
+        variant="subtitle2"
+        sx={{
+          color: 'text.secondary',
+        }}>
         {chart.title}
       </Typography>
       <LocalParamControls params={cardParams} values={values} onChange={setLocal} />
@@ -95,12 +121,30 @@ export const SeriesCard: FC<CardProps> = (props) => {
   const [trimEmpty, setTrimEmpty] = useState(true) // 라인 차트: 양 끝 값-없는 구간 잘라 보기
   return (
     <Paper variant="outlined" sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1.5, minWidth: 0 }}>
-      <Stack direction="row" justifyContent="space-between" alignItems="flex-start" flexWrap="wrap" gap={1}>
-        <Stack direction="row" alignItems="center" spacing={1}>
+      <Stack
+        direction="row"
+        sx={{
+          justifyContent: 'space-between',
+          alignItems: 'flex-start',
+          flexWrap: 'wrap',
+          gap: 1,
+        }}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: 'center',
+          }}>
           <Typography variant="h6">{chart.title}</Typography>
           {chart.unit && <Chip label={chart.unit} size="small" variant="outlined" />}
         </Stack>
-        <Stack direction="row" flexWrap="wrap" gap={1.5} alignItems="center">
+        <Stack
+          direction="row"
+          sx={{
+            flexWrap: 'wrap',
+            gap: 1.5,
+            alignItems: 'center',
+          }}>
           <LocalParamControls params={cardParams} values={values} onChange={setLocal} />
           {chart.type === 'line' && (
             <FormControlLabel
@@ -116,7 +160,12 @@ export const SeriesCard: FC<CardProps> = (props) => {
           {(data) =>
             !isMetricChartData(data) ? (
               data.data.length === 0 ? (
-                <Typography color="text.secondary">표시할 데이터가 없습니다.</Typography>
+                <Typography
+                  sx={{
+                    color: 'text.secondary',
+                  }}>
+                  표시할 데이터가 없습니다.
+                </Typography>
               ) : (
                 <Box sx={{ width: '100%' }}>
                   <SeriesChartView chart={chart} data={data} trimEmpty={trimEmpty} />

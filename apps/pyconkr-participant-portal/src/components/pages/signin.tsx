@@ -33,7 +33,13 @@ export const SignInPage: FC = () => {
 
   return (
     <Page>
-      <Stack spacing={4} style={{ width: '100%', flexGrow: 1 }} alignItems="center" justifyContent="center">
+      <Stack
+        spacing={4}
+        style={{ width: '100%', flexGrow: 1 }}
+        sx={{
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}>
         <Typography variant="h4" component="h1" gutterBottom children={signInStr} />
         <SocialSignInPanel dev={import.meta.env.DEV} maxWidth="480px" />
         <Typography variant="body2" color="textSecondary" style={{ marginTop: '1rem' }} children={contactToTeamStr} />

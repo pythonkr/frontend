@@ -22,7 +22,16 @@ export const StyledFullWidthButton: FC<StyledFullWidthButtonPropType> = ({ link,
   let children = props.children
   if (isValidElement(children) && isString((children.props as { children: unknown }).children))
     children = (children.props as { children: unknown }).children as string
-  if (children) children = <Typography variant="h5" fontSize="1.5rem" children={children} />
+  if (children)
+    children = (
+      <Typography
+        variant="h5"
+        children={children}
+        sx={{
+          fontSize: '1.5rem',
+        }}
+      />
+    )
 
   const button = (
     <Button

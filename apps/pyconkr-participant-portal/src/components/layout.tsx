@@ -128,7 +128,14 @@ export const Layout: FC = () => {
           <Link to="/" style={{ textDecoration: 'none' }}>
             <Typography variant="h6" children={titleStr} sx={{ color: 'black', fontWeight: 'bolder' }} />
           </Link>
-          <Stack direction="row" alignItems="center" justifyContent="center" spacing={2} sx={{ marginLeft: 'auto' }}>
+          <Stack
+            direction="row"
+            spacing={2}
+            sx={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginLeft: 'auto',
+            }}>
             <ToggleContainer onClick={toggleLanguage}>
               <LanguageButton isActive={language === 'ko'} children="KO" />
               <LanguageButton isActive={language === 'en'} children="EN" />
@@ -139,7 +146,13 @@ export const Layout: FC = () => {
       </AppBar>
 
       <Toolbar />
-      <Stack alignItems="center" justifyContent="center" children={<Outlet />} />
+      <Stack
+        children={<Outlet />}
+        sx={{
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      />
     </FullPage>
   )
 }

@@ -52,7 +52,12 @@ const InnerSignInButtonImpl: React.FC<InnerSignInButtonImplPropType> = ({
           },
         }}
         loading={loading}>
-        <Stack direction="row" alignItems="center" sx={{ gap: '3px' }}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: 'center',
+            gap: '3px',
+          }}>
           {signedIn ? <Logout fontSize="small" /> : <Login fontSize="small" />}
           {signedIn ? signOutBtnStr : signInBtnStr}
         </Stack>

@@ -54,7 +54,15 @@ const SessionColumn: FC<{
           state={{ selectedDate: selectedDate }}>
           <SessionBox className="clickable" sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
             <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
-            <Stack direction="row" alignItems="center" justifyContent="center" sx={{ width: '100%', flexWrap: 'wrap', gap: 0.5 }}>
+            <Stack
+              direction="row"
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: '100%',
+                flexWrap: 'wrap',
+                gap: 0.5,
+              }}>
               {session.speakers.map((speaker) => (
                 <Chip key={speaker.id} size="small" label={speaker.nickname} />
               ))}
@@ -64,7 +72,15 @@ const SessionColumn: FC<{
       ) : (
         <SessionBox sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
           <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
-          <Stack direction="row" alignItems="center" justifyContent="center" sx={{ width: '100%', flexWrap: 'wrap', gap: 0.5 }}>
+          <Stack
+            direction="row"
+            sx={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '100%',
+              flexWrap: 'wrap',
+              gap: 0.5,
+            }}>
             {session.speakers.map((speaker) => (
               <Chip key={speaker.id} size="small" label={speaker.nickname} />
             ))}
@@ -118,14 +134,28 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
 
     return (
       <Stack direction="column" sx={{ width: '100%' }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ width: '100%', my: 0.5, gap: 1 }}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            width: '100%',
+            my: 0.5,
+            gap: 1,
+          }}>
           <HorizontalScrollNotice visible={canScrollLeft || canScrollRight} language={language} />
           <TimetableNotices language={language} />
         </Stack>
         <StyledDivider />
         {dates.length > 1 && (
           <>
-            <Stack spacing={2} direction="row" justifyContent="center" alignItems="center">
+            <Stack
+              spacing={2}
+              direction="row"
+              sx={{
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
               {dates.map((date, i) => {
                 const dateStr = DateTime.fromISO(date, { zone: KOREA_TIME_ZONE })
                   .setLocale(language)
@@ -211,7 +241,12 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                                 borderTop: (t) => `1px solid ${t.palette.divider} !important`,
                                 borderBottom: isLast ? 'transparent' : (t) => `1px solid ${t.palette.divider} !important`,
                               }}>
-                              <Stack direction="column" justifyContent="center" alignItems="center">
+                              <Stack
+                                direction="column"
+                                sx={{
+                                  justifyContent: 'center',
+                                  alignItems: 'center',
+                                }}>
                                 {!isLast && <BreakTime language={language} duration={duration} />}
                               </Stack>
                             </SessionTableCell>

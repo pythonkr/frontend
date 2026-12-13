@@ -138,7 +138,11 @@ const ImageSelector: GroupOptions['children'] = Suspense.with({ fallback: <Circu
       </Tabs>
       {widgetState.tab === 0 && (
         <>
-          <Typography variant="subtitle1" color="text.secondary">
+          <Typography
+            variant="subtitle1"
+            sx={{
+              color: 'text.secondary',
+            }}>
             업로드 된 사진 중 선택
           </Typography>
           <Grid>
@@ -165,7 +169,11 @@ const ImageSelector: GroupOptions['children'] = Suspense.with({ fallback: <Circu
       )}
       {widgetState.tab === 1 && (
         <>
-          <Typography variant="subtitle1" color="text.secondary">
+          <Typography
+            variant="subtitle1"
+            sx={{
+              color: 'text.secondary',
+            }}>
             사진 URL 직접 입력
           </Typography>
           <TextField label="사진 URL" size="small" type="url" fullWidth required inputRef={urlInputRef} />
@@ -201,7 +209,11 @@ const getCustomComponentSelector: (registeredComponentList: CustomComponentInfoT
 
     return (
       <Stack spacing={1} sx={{ p: 1, flexGrow: 1, minWidth: 200 }}>
-        <Typography variant="subtitle1" color="text.secondary">
+        <Typography
+          variant="subtitle1"
+          sx={{
+            color: 'text.secondary',
+          }}>
           컴포넌트 삽입
         </Typography>
         <Select inputRef={componentSelectorRef} defaultValue="" size="small" fullWidth>

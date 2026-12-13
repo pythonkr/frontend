@@ -231,9 +231,16 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
           {TRACKS.map((track) => (
             <Stack
               key={track.key}
-              alignItems="center"
-              justifyContent="center"
-              sx={{ minWidth: 0, px: { xs: 0.25, sm: 1 }, py: 1, borderRight: '1px solid', borderColor: 'divider', textAlign: 'center' }}>
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'center',
+                minWidth: 0,
+                px: { xs: 0.25, sm: 1 },
+                py: 1,
+                borderRight: '1px solid',
+                borderColor: 'divider',
+                textAlign: 'center',
+              }}>
               <Typography sx={{ fontSize: { xs: '0.65rem', sm: '0.85rem' }, fontWeight: 800, lineHeight: 1.2 }} children={track.label} />
               <Typography sx={{ mt: 0.35, color: 'text.secondary', fontSize: { xs: '0.55rem', sm: '0.68rem' }, lineHeight: 1.25 }}>
                 {track.location}
@@ -250,8 +257,8 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
           {morningPrograms.map((program, index) => (
             <Fragment key={`${program.start}-${program.end}`}>
               <Stack
-                justifyContent="center"
                 sx={{
+                  justifyContent: 'center',
                   gridColumn: 1,
                   gridRow: index + 2,
                   minWidth: 0,
@@ -268,9 +275,9 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
                 />
               </Stack>
               <Stack
-                alignItems="center"
-                justifyContent="center"
                 sx={{
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   gridColumn: '2 / -1',
                   gridRow: index + 2,
                   minWidth: 0,
@@ -278,12 +285,14 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
                   borderTop: '1px solid',
                   borderRight: '1px solid',
                   borderColor: program.tone === 'keynote' ? 'rgba(245, 199, 61, 0.35)' : 'divider',
+
                   backgroundColor:
                     program.tone === 'keynote'
                       ? 'rgba(245, 199, 61, 0.1)'
                       : program.tone === 'lunch'
                         ? 'rgba(255, 255, 255, 0.025)'
                         : 'rgba(255, 255, 255, 0.012)',
+
                   color: program.tone === 'lunch' || program.tone === 'break' ? 'text.secondary' : 'text.primary',
                   textAlign: 'center',
                 }}>
@@ -319,8 +328,8 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
           {timeSlots.map((time, index) => (
             <Stack
               key={time}
-              justifyContent="center"
               sx={{
+                justifyContent: 'center',
                 gridColumn: 1,
                 gridRow: index + morningPrograms.length + 2,
                 minWidth: 0,
@@ -361,9 +370,9 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
             return (
               <Stack
                 key={`${program.start}-${program.end}`}
-                alignItems="center"
-                justifyContent="center"
                 sx={{
+                  alignItems: 'center',
+                  justifyContent: 'center',
                   gridColumn: '2 / -1',
                   gridRow: `${startSlot + morningPrograms.length + 2} / ${endSlot + morningPrograms.length + 2}`,
                   minWidth: 0,
@@ -405,7 +414,12 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
       </Box>
 
       {dayPlacements.length === 0 && (
-        <Typography color="text.secondary" sx={{ textAlign: 'center', fontSize: '0.82rem' }}>
+        <Typography
+          sx={{
+            color: 'text.secondary',
+            textAlign: 'center',
+            fontSize: '0.82rem',
+          }}>
           {isKo ? '이 날 담은 발표가 없어요.' : 'No sessions saved for this day.'}
         </Typography>
       )}

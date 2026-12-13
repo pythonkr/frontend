@@ -61,7 +61,11 @@ export const DndFileInput: FC<DndFileInputProps> = ({ onFileChange, language }) 
 
   const selectedFile = (fileInputRef.current?.files?.length && fileInputRef.current.files[0]) || null
   const selectedFilePreview = selectedFile && (
-    <Stack justifyContent="center" alignItems="center">
+    <Stack
+      sx={{
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}>
       <img src={URL.createObjectURL(selectedFile)} alt="Preview" style={{ maxWidth: '100%' }} />
     </Stack>
   )

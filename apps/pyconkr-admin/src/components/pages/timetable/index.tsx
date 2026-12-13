@@ -54,7 +54,13 @@ const TimetableBoardShell: FC = () => {
 
   return (
     <Stack spacing={1.5} sx={{ flex: 1, minHeight: 0 }}>
-      <Stack direction="row" alignItems="center" spacing={1} sx={{ flexShrink: 0 }}>
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{
+          alignItems: 'center',
+          flexShrink: 0,
+        }}>
         <Tabs
           value={selectedDate}
           onChange={(_, value) => setSelectedDate(value)}
@@ -110,8 +116,18 @@ const TimetableBoardShell: FC = () => {
         <Box sx={{ width: 300, flexShrink: 0, minHeight: 0 }} children={<TimetablePalette />} />
         <Box sx={{ flex: 1, minWidth: 0, minHeight: 0 }}>
           {orderedRooms.length === 0 ? (
-            <Stack spacing={1} sx={{ p: 3 }} alignItems="flex-start">
-              <Typography color="text.secondary" children="이 이벤트에 등록된 장소(Room)가 없습니다." />
+            <Stack
+              spacing={1}
+              sx={{
+                alignItems: 'flex-start',
+                p: 3,
+              }}>
+              <Typography
+                children="이 이벤트에 등록된 장소(Room)가 없습니다."
+                sx={{
+                  color: 'text.secondary',
+                }}
+              />
               <Link component={RouterLink} to={`/event/event/${eventId}`} children="이벤트 설정 → 발표 설정 → 장소에서 장소를 추가하세요." />
             </Stack>
           ) : (
@@ -134,7 +150,13 @@ const SessionTimetableInner: FC = () => {
 
   return (
     <Stack spacing={2} sx={{ height: 'calc(100vh - 132px)' }}>
-      <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{
+          alignItems: 'center',
+          flexWrap: 'wrap',
+        }}>
         <Typography variant="h5" sx={{ flexShrink: 0 }} children="시간표 편집" />
         <Box sx={{ minWidth: 320 }}>
           <ErrorBoundary fallback={ErrorFallback}>
@@ -154,7 +176,12 @@ const SessionTimetableInner: FC = () => {
           </Suspense>
         </ErrorBoundary>
       ) : (
-        <Typography color="text.secondary">상단에서 이벤트를 선택하세요.</Typography>
+        <Typography
+          sx={{
+            color: 'text.secondary',
+          }}>
+          상단에서 이벤트를 선택하세요.
+        </Typography>
       )}
     </Stack>
   )

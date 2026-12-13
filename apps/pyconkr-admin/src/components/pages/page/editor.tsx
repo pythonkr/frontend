@@ -192,7 +192,12 @@ export const AdminCMSPageEditor: FC = ErrorBoundary.with(
             <br />
           </>
         ) : (
-          <Stack justifyContent="center" alignItems="center" sx={{ color: 'red' }}>
+          <Stack
+            sx={{
+              justifyContent: 'center',
+              alignItems: 'center',
+              color: 'red',
+            }}>
             먼저 페이지를 만든 후 섹션 추가 / 수정이 가능합니다.
           </Stack>
         )}

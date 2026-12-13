@@ -25,7 +25,12 @@ import type { CategoryGroupAdminWithCategories, ProductAdmin, TagAdmin } from '.
 
 const formatLeftover = (v: number | null | undefined): ReactNode =>
   v === undefined ? (
-    <Typography component="span" variant="body2" color="text.disabled">
+    <Typography
+      component="span"
+      variant="body2"
+      sx={{
+        color: 'text.disabled',
+      }}>
       —
     </Typography>
   ) : v === null ? (
@@ -36,7 +41,12 @@ const formatLeftover = (v: number | null | undefined): ReactNode =>
 
 const formatSoldCount = (v: number | undefined): ReactNode =>
   v === undefined ? (
-    <Typography component="span" variant="body2" color="text.disabled">
+    <Typography
+      component="span"
+      variant="body2"
+      sx={{
+        color: 'text.disabled',
+      }}>
       —
     </Typography>
   ) : (
@@ -195,7 +205,12 @@ const InnerProductEditor: FC = ErrorBoundary.with(
                     <TableCell>현재 판매 가능 재고</TableCell>
                     <TableCell align="right" colSpan={3}>
                       {existing.leftover_stock === undefined ? (
-                        <Typography component="span" variant="body2" color="text.secondary">
+                        <Typography
+                          component="span"
+                          variant="body2"
+                          sx={{
+                            color: 'text.secondary',
+                          }}>
                           백엔드 leftover_stock 노출 후 표시
                         </Typography>
                       ) : existing.leftover_stock === null ? (
@@ -225,7 +240,12 @@ const InnerProductEditor: FC = ErrorBoundary.with(
         {tab === 2 && <PriceOptionsTab values={values} setField={setField} />}
         {tab === 3 && existing && <OptionGroupsTab productId={existing.id} optionGroups={existing.option_groups ?? []} />}
 
-        <Stack direction="row" spacing={2} justifyContent="flex-end">
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{
+            justifyContent: 'flex-end',
+          }}>
           {existing ? (
             <>
               <Button variant="outlined" color="info" startIcon={<Add />} onClick={() => navigate('/shop/product/create')} disabled={disabled}>

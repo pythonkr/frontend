@@ -61,7 +61,13 @@ const buildView = (target: { order: OrderAdmin } & RefundVariant): RefundView =>
       <>
         환불 금액: <strong>{formatPrice(refundPrice)}</strong>
         {relation.donation_price > 0 && (
-          <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 1 }}>
+          <Typography
+            component="span"
+            variant="caption"
+            sx={{
+              color: 'text.secondary',
+              ml: 1,
+            }}>
             (상품 {formatPrice(relation.price)} + 기부 {formatPrice(relation.donation_price)})
           </Typography>
         )}

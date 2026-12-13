@@ -76,10 +76,19 @@ const OrderProductTagDialogBody: FC<{ orderParams: Record<string, string>; onClo
     <>
       <DialogContent dividers>
         <Stack spacing={2}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: 'text.secondary',
+            }}>
             태그는 등록 데스크에서 어떤 배지·인쇄물을 낼지 고르는 기준입니다. 아래 조건에 걸린 주문 상품 전부가 한 번에 바뀝니다.
           </Typography>
-          <Stack direction="row" flexWrap="wrap" sx={{ gap: 0.5 }}>
+          <Stack
+            direction="row"
+            sx={{
+              flexWrap: 'wrap',
+              gap: 0.5,
+            }}>
             {entries.length === 0 ? (
               <Chip size="small" color="warning" label="조건 없음 — 조건을 하나 이상 지정해주세요" />
             ) : (
@@ -96,7 +105,14 @@ const OrderProductTagDialogBody: FC<{ orderParams: Record<string, string>; onClo
 
           <Divider />
 
-          <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap" useFlexGap>
+          <Stack
+            direction="row"
+            spacing={2}
+            useFlexGap
+            sx={{
+              alignItems: 'center',
+              flexWrap: 'wrap',
+            }}>
             <FormControl size="small" sx={{ minWidth: 260 }}>
               <InputLabel id="order-product-tag">태그</InputLabel>
               <Select labelId="order-product-tag" label="태그" value={tagId} onChange={(e) => setTagId(e.target.value)}>

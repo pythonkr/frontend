@@ -195,7 +195,11 @@ const InnerAdminNotificationHistoryEditor: FC<AdminNotificationHistoryEditorProp
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <Stack direction="row" justifyContent="space-between">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+          }}>
           <Typography variant="h5">{`${app.toUpperCase()} > ${historyResource.toUpperCase()} > 발송 이력`}</Typography>
           <IconButton onClick={onClose} children={<Close />} />
         </Stack>

@@ -56,10 +56,15 @@ export const RoomHeaderCell: FC<RoomHeaderCellProps> = ({
       bgcolor: isTarget ? 'action.hover' : undefined,
       boxShadow: isTarget ? (t) => `inset 3px 0 0 ${t.palette.primary.main}` : undefined,
     }}>
-    <Stack direction="row" spacing={0.25} alignItems="center" sx={{ minWidth: 0 }}>
+    <Stack
+      direction="row"
+      spacing={0.25}
+      sx={{
+        alignItems: 'center',
+        minWidth: 0,
+      }}>
       <Stack
         direction="row"
-        alignItems="center"
         draggable
         onDragStart={(e) => {
           e.dataTransfer.effectAllowed = 'move'
@@ -68,8 +73,14 @@ export const RoomHeaderCell: FC<RoomHeaderCellProps> = ({
         }}
         onDragEnd={onReorderEnd}
         title="드래그로 순서 변경"
-        sx={{ cursor: 'grab', flexShrink: 0, touchAction: 'none', color: 'text.disabled' }}
         children={<DragIndicator fontSize="small" />}
+        sx={{
+          alignItems: 'center',
+          cursor: 'grab',
+          flexShrink: 0,
+          touchAction: 'none',
+          color: 'text.disabled',
+        }}
       />
       <Typography variant="subtitle2" noWrap children={room.name_ko} sx={{ flexGrow: 1, textAlign: 'center', minWidth: 0 }} />
       {onEdit && (

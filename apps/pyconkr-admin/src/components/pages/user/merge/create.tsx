@@ -88,7 +88,12 @@ const InnerAdminUserMergePage: FC = () => {
 
         {sameAccount && <Alert severity="error">원본과 대상이 동일한 계정입니다. 서로 다른 계정을 선택해 주세요.</Alert>}
 
-        <Stack direction="row" spacing={2} alignItems="center">
+        <Stack
+          direction="row"
+          spacing={2}
+          sx={{
+            alignItems: 'center',
+          }}>
           <Button variant="outlined" onClick={handlePreview} disabled={!canSubmit || pending} loading={previewMutation.isPending}>
             미리보기
           </Button>
@@ -96,7 +101,11 @@ const InnerAdminUserMergePage: FC = () => {
             병합 실행
           </Button>
           {canSubmit && !preview && (
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              sx={{
+                color: 'text.secondary',
+              }}>
               먼저 미리보기로 이전 내역을 확인해야 병합을 실행할 수 있습니다.
             </Typography>
           )}
@@ -105,7 +114,11 @@ const InnerAdminUserMergePage: FC = () => {
         {preview && (
           <Stack spacing={1.5}>
             <Divider />
-            <Typography variant="h6" fontWeight="bold">
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: 'bold',
+              }}>
               미리보기 결과
             </Typography>
             <MergeDirection source={preview.source} target={preview.target} />

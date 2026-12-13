@@ -71,7 +71,13 @@ export const PublicFileSelector: FC<PublicFileSelectorProps> = ErrorBoundary.wit
       <>
         <PublicFileUploadDialog open={!!selectorState.openUploadDialog} onClose={closeUploadDialog} setFileIdAsValue={setSelectInputValue} />
         <Fieldset legend={props.label?.toString() || ''}>
-          <Stack direction="column" spacing={2} alignItems="center" justifyContent="center">
+          <Stack
+            direction="column"
+            spacing={2}
+            sx={{
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
             <ScaledFallbackImage
               key={selectedFile?.file || ''}
               src={selectedFile?.file}
@@ -79,7 +85,13 @@ export const PublicFileSelector: FC<PublicFileSelectorProps> = ErrorBoundary.wit
               loading="lazy"
               errorFallback={<ImageFallback language={language} />}
             />
-            <Stack direction={isMobile ? 'column' : 'row'} spacing={2} sx={{ width: '100%' }} alignItems="center">
+            <Stack
+              direction={isMobile ? 'column' : 'row'}
+              spacing={2}
+              sx={{
+                alignItems: 'center',
+                width: '100%',
+              }}>
               <FormControl fullWidth>
                 <InputLabel id="public-file-label">{props.label}</InputLabel>
                 <Select

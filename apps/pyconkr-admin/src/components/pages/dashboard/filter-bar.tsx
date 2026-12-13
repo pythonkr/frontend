@@ -50,7 +50,13 @@ export const SharedFilterBar: FC<FilterBarProps> = ({ params, initial, onApply }
 
   return (
     <Paper variant="outlined" sx={{ p: 2 }}>
-      <Stack direction="row" flexWrap="wrap" gap={2} alignItems="center">
+      <Stack
+        direction="row"
+        sx={{
+          flexWrap: 'wrap',
+          gap: 2,
+          alignItems: 'center',
+        }}>
         {params.map((p) => (
           <ParamControl key={p.key} param={p} value={draft[p.key]} values={draft} onChange={handleChange} />
         ))}

@@ -153,7 +153,15 @@ const SessionCellTransposed: FC<{
   const content = (
     <SessionBox className={clickable ? 'clickable' : undefined} sx={{ height: boxHeight, gap: 0.5, padding: '0.4rem' }}>
       <SessionTitle children={session.title.replace('\\n', '\n')} align="center" sx={{ fontSize: '0.95em' }} />
-      <Stack direction="row" alignItems="center" justifyContent="center" sx={{ width: '100%', flexWrap: 'wrap', gap: 0.5 }}>
+      <Stack
+        direction="row"
+        sx={{
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '100%',
+          flexWrap: 'wrap',
+          gap: 0.5,
+        }}>
         {session.speakers.map((speaker) => (
           <Chip key={speaker.id} size="small" label={speaker.nickname} />
         ))}
@@ -231,14 +239,28 @@ export const SessionTimeTableTransposed: FC<SessionTimeTableTransposedPropType> 
 
       return (
         <Stack direction="column" sx={{ width: '100%' }}>
-          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ width: '100%', my: 0.5, gap: 1 }}>
+          <Stack
+            direction="row"
+            sx={{
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              width: '100%',
+              my: 0.5,
+              gap: 1,
+            }}>
             <HorizontalScrollNotice visible={canScrollLeft || canScrollRight} language={language} />
             <TimetableNotices language={language} />
           </Stack>
           <StyledDivider />
           {dates.length > 1 && (
             <>
-              <Stack spacing={2} direction="row" justifyContent="center" alignItems="center">
+              <Stack
+                spacing={2}
+                direction="row"
+                sx={{
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}>
                 {dates.map((date, i) => {
                   const dateStr = DateTime.fromISO(date, { zone: KOREA_TIME_ZONE })
                     .setLocale(language)

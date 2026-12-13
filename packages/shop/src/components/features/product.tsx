@@ -122,7 +122,11 @@ const TicketInfoFormSection: FC<{
       <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
         {sectionTitle}
       </Typography>
-      <Typography variant="body2" color="text.secondary">
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'text.secondary',
+        }}>
         {helpStr}
       </Typography>
       <TextField
@@ -400,7 +404,14 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
     addItemToCartMutation.mutate(formData, {
       onSuccess: () => {
         addSnackbar(
-          <Stack spacing={2} justifyContent="center" alignItems="center" sx={{ width: '100%', flexGrow: 1 }}>
+          <Stack
+            spacing={2}
+            sx={{
+              justifyContent: 'center',
+              alignItems: 'center',
+              width: '100%',
+              flexGrow: 1,
+            }}>
             <div>{succeededToAddOneItemToCartStr}</div>
             <Button
               variant="outlined"
@@ -497,7 +508,13 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
                 return (
                   <Stack key={group.id} spacing={1}>
                     {groupInstances.map((instance) => (
-                      <Stack key={instance.id} direction="row" spacing={1} alignItems="center">
+                      <Stack
+                        key={instance.id}
+                        direction="row"
+                        spacing={1}
+                        sx={{
+                          alignItems: 'center',
+                        }}>
                         <Box sx={{ flexGrow: 1 }}>
                           <OptionGroupInput
                             optionGroup={{ ...group, id: instance.id }}
@@ -527,7 +544,12 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
                       </span>
                     </Tooltip>
                     {cannotAddReason && !reason && (
-                      <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          color: 'text.secondary',
+                          textAlign: 'center',
+                        }}>
                         {cannotAddReason}
                       </Typography>
                     )}
@@ -661,7 +683,11 @@ const ProductImageCard: FC<ProductImageCardPropType> = ({ language, product, dis
       </CardMedia>
       <CardContent sx={{ py: 1 }}>
         <Stack spacing={1}>
-          <Stack spacing={0.5} alignItems="center">
+          <Stack
+            spacing={0.5}
+            sx={{
+              alignItems: 'center',
+            }}>
             <Typography
               variant="h6"
               sx={{ textAlign: 'center', ...(notPurchasableReason && { textDecoration: 'line-through', color: 'text.disabled' }) }}

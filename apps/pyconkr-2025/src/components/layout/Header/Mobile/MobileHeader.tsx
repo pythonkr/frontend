@@ -31,7 +31,12 @@ export const MobileHeader: FC<MobileHeaderProps> = ({ isNavigationOpen = false, 
           <HamburgerButton isOpen={navigationOpen} onClick={toggleNavigation} isMainPath={isMainPath} />
           <LogoAndTextContainer>
             <Link to="/" style={{ textDecoration: 'none' }}>
-              <Stack direction="row" alignItems="center" spacing={0.375}>
+              <Stack
+                direction="row"
+                spacing={0.375}
+                sx={{
+                  alignItems: 'center',
+                }}>
                 <PythonKorea style={{ width: 29, height: 29 }} />
                 <Typography
                   variant="h6"

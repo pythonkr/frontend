@@ -59,7 +59,12 @@ export default function Header() {
         <HeaderInner>
           <NavSideElementContainer>
             <Link to="/" onClick={resetDepths}>
-              <Stack direction="row" alignItems="center" spacing={0.75}>
+              <Stack
+                direction="row"
+                spacing={0.75}
+                sx={{
+                  alignItems: 'center',
+                }}>
                 <PyConLogo style={{ width: 32, height: 32 }} />
                 <Typography
                   className="header-title-text"
@@ -70,7 +75,14 @@ export default function Header() {
             </Link>
           </NavSideElementContainer>
           {siteMapNode ? (
-            <Stack direction="row" alignItems="center" justifyContent="center" spacing={0.5} sx={{ minWidth: 0 }}>
+            <Stack
+              direction="row"
+              spacing={0.5}
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'center',
+                minWidth: 0,
+              }}>
               {Object.values(siteMapNode.children)
                 .filter((s) => !s.hide)
                 .map((r) => (
@@ -160,7 +172,12 @@ export default function Header() {
         <>
           <BreadCrumbContainer>
             <BreadCrumbInner>
-              <Stack direction="row" alignItems="center" spacing={0.5}>
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{
+                  alignItems: 'center',
+                }}>
                 {breadCrumbArray
                   .filter((routeInfo) => isNonNullish(routeInfo))
                   .map(({ route_code, name }, index) => {

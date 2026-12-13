@@ -183,7 +183,7 @@ const SessionItemContainer = styled(Stack)(({ theme }) => ({
     padding: '0.5rem',
     gap: '1rem',
 
-    '& .MuiChip-labelSmall': {
+    '& .MuiChip-sizeSmall > .MuiChip-label': {
       fontSize: '0.75em',
     },
   },

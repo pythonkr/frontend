@@ -67,7 +67,13 @@ export const ColorInput: FC<ColorInputProps> = ({
   const handleChange = (newValue: string) => onChange(newValue === '' ? null : newValue)
 
   return (
-    <Stack direction="row" spacing={1} alignItems="flex-start" sx={{ width: '100%' }}>
+    <Stack
+      direction="row"
+      spacing={1}
+      sx={{
+        alignItems: 'flex-start',
+        width: '100%',
+      }}>
       <Tooltip title={selectedColor ?? '색상 미지정'}>
         <Swatch color={selectedColor} disabled={disabled}>
           <input
