@@ -6,7 +6,6 @@ import {
   CircularProgress,
   IconButton,
   Stack,
-  styled,
   Tab,
   Table,
   TableBody,
@@ -44,6 +43,7 @@ import { ChoicePicker } from '@apps/pyconkr-admin/components/elements/choice-pic
 import { ChoicePickerWidget } from '@apps/pyconkr-admin/components/elements/choice-picker-widget'
 import { ColorPickerWidget } from '@apps/pyconkr-admin/components/elements/color-picker-widget'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { MarkdownFieldset, MarkdownPreviewBox } from '@apps/pyconkr-admin/components/elements/markdown-fieldset'
 import { IMAGE_FILE_EXTENSIONS, type UploadProfileName } from '@apps/pyconkr-admin/consts/file-extensions'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { retrieve } from '@frontend/common/apis/admin-api'
@@ -132,26 +132,6 @@ const M2MSelect: Field = ErrorBoundary.with(
   })
 )
 
-const MUIStyledFieldset = styled('fieldset')(({ theme }) => ({
-  color: theme.palette.text.secondary,
-  margin: 0,
-
-  border: `1px solid ${theme.palette.info.main}`,
-  borderRadius: theme.shape.borderRadius,
-}))
-
-const MDRendererContainer = styled(Box)(({ theme }) => ({
-  width: '50%',
-  maxWidth: '50%',
-  backgroundColor: '#fff',
-
-  '& .markdown-body': {
-    width: '100%',
-    p: { margin: theme.spacing(2, 0) },
-    a: { color: theme.palette.primary.main },
-  },
-}))
-
 const MDEditorField: Field = ErrorBoundary.with({ fallback: ErrorFallback }, ({ disabled, formData, name, fieldPathId, onChange: rawOnChange }) => {
   const { baseUrl, mdxComponents } = useCommonContext()
   const [valueState, setValueState] = useState<string | undefined>(String(formData ?? ''))
@@ -160,17 +140,17 @@ const MDEditorField: Field = ErrorBoundary.with({ fallback: ErrorFallback }, ({ 
     rawOnChange(value, fieldPathId.path)
   }
   return (
-    <MUIStyledFieldset>
+    <MarkdownFieldset>
       <Typography variant="subtitle2" component="legend" children={name} />
       <Stack direction="row" spacing={2} sx={{ width: '100%', height: '100%', minHeight: '100%', maxHeight: '100%', flexGrow: 1, py: 2 }}>
         <Box sx={{ width: '50%', maxWidth: '50%' }}>
           <MarkdownEditor disabled={disabled} name={name} value={valueState} onChange={onChange} extraCommands={[]} />
         </Box>
-        <MDRendererContainer>
+        <MarkdownPreviewBox sx={{ backgroundColor: '#fff' }}>
           <MDXRenderer text={valueState || ''} format="md" baseUrl={baseUrl} mdxComponents={mdxComponents} />
-        </MDRendererContainer>
+        </MarkdownPreviewBox>
       </Stack>
-    </MUIStyledFieldset>
+    </MarkdownFieldset>
   )
 })
 

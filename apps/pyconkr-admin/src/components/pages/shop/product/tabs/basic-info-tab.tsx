@@ -1,29 +1,13 @@
-import { Autocomplete, Box, Chip, Divider, MenuItem, Stack, styled, Tab, Tabs, TextField, Typography } from '@mui/material'
+import { Autocomplete, Box, Chip, Divider, MenuItem, Stack, Tab, Tabs, TextField, Typography } from '@mui/material'
 import { type FC, useMemo, useState } from 'react'
 
 import { ChoicePicker, type ChoicePickerOption } from '@apps/pyconkr-admin/components/elements/choice-picker'
+import { MarkdownFieldset, MarkdownPreviewBox } from '@apps/pyconkr-admin/components/elements/markdown-fieldset'
 import type { ProductFormValues, SetField } from '@apps/pyconkr-admin/components/pages/shop/product/form'
 import type { CategoryGroupAdminWithCategories, TagAdmin } from '@apps/pyconkr-admin/components/pages/shop/product/types'
 import { IMAGE_FILE_EXTENSIONS } from '@apps/pyconkr-admin/consts/file-extensions'
 import { MarkdownEditor, MDXRenderer } from '@frontend/common/components'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
-
-const MUIStyledFieldset = styled('fieldset')(({ theme }) => ({
-  color: theme.palette.text.secondary,
-  margin: 0,
-  border: `1px solid ${theme.palette.divider}`,
-  borderRadius: theme.shape.borderRadius,
-}))
-
-const MDXRendererContainer = styled(Box)(({ theme }) => ({
-  width: '50%',
-  maxWidth: '50%',
-  '& .markdown-body': {
-    width: '100%',
-    p: { margin: theme.spacing(2, 0) },
-    a: { color: theme.palette.primary.main },
-  },
-}))
 
 type Props = {
   values: ProductFormValues
@@ -103,7 +87,7 @@ export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, ta
             onChange={(e) => setField(nameKey, e.target.value)}
             fullWidth
           />
-          <MUIStyledFieldset>
+          <MarkdownFieldset sx={{ borderColor: 'divider' }}>
             <Typography variant="subtitle2" component="legend">
               상품 설명 {isKo ? '(한국어)' : '(영어)'}
             </Typography>
@@ -111,11 +95,11 @@ export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, ta
               <Box sx={{ width: '50%', maxWidth: '50%' }}>
                 <MarkdownEditor disabled={disabled} name={descKey} value={values[descKey]} onChange={(value) => setField(descKey, value ?? '')} />
               </Box>
-              <MDXRendererContainer>
+              <MarkdownPreviewBox>
                 <MDXRenderer text={values[descKey]} format="mdx" baseUrl={baseUrl} mdxComponents={mdxComponents} />
-              </MDXRendererContainer>
+              </MarkdownPreviewBox>
             </Stack>
-          </MUIStyledFieldset>
+          </MarkdownFieldset>
         </Stack>
       </Stack>
     </Stack>
