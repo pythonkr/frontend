@@ -1,6 +1,7 @@
 import { type Dispatch, type SetStateAction, createContext, useContext, useEffect } from 'react'
 
 import type { NestedSiteMapSchema, SponsorTierSchema } from '@frontend/common/schemas/backendAPI'
+import { storeLanguage } from '@frontend/common/utils'
 type LanguageType = 'ko' | 'en'
 
 export type AppContextType = {
@@ -32,4 +33,13 @@ export const usePageMeta = (title: string, { titleBanner, sponsorBanner }: { tit
   useEffect(() => {
     setAppContext((prev) => ({ ...prev, title, shouldShowTitleBanner: titleBanner, shouldShowSponsorBanner: sponsorBanner }))
   }, [setAppContext, title, titleBanner, sponsorBanner])
+}
+
+/** 표시 언어를 바꾸고 다음 방문을 위해 저장한다. */
+export const useSetLanguage = () => {
+  const { setAppContext } = useAppContext()
+  return (language: LanguageType) => {
+    storeLanguage(language)
+    setAppContext((ps) => ({ ...ps, language }))
+  }
 }

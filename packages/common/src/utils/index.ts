@@ -1,5 +1,5 @@
 export { buildFlatSiteMap, buildNestedSiteMap, parseCss } from './api'
-export { buildCommonContextOptions, getStoredLanguage, IS_DEBUG_ENV, LOCAL_STORAGE_LANGUAGE_KEY } from './app-env'
+export { buildCommonContextOptions, getStoredLanguage, IS_DEBUG_ENV, storeLanguage } from './app-env'
 export { isChunkLoadError, registerChunkLoadErrorReloadHandler, reloadForChunkLoadError } from './chunk-load-error'
 export { captureSessionTokenFromURL, getCookie } from './cookie'
 export { parseCsvFile } from './csv'

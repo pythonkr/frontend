@@ -1,21 +1,16 @@
 import { ButtonBase, styled } from '@mui/material'
 import type { FC } from 'react'
 
-import { LOCAL_STORAGE_LANGUAGE_KEY } from '@frontend/common/utils'
-import { useAppContext } from '@frontend/site/contexts/app-context'
+import { useAppContext, useSetLanguage } from '@frontend/site/contexts/app-context'
 
 interface MobileLanguageToggleProps {
   isMainPath?: boolean
 }
 
 export const MobileLanguageToggle: FC<MobileLanguageToggleProps> = ({ isMainPath = true }) => {
-  const { language, setAppContext } = useAppContext()
-
-  const toggleLanguage = () => {
-    const newLanguage = language === 'ko' ? 'en' : 'ko'
-    localStorage.setItem(LOCAL_STORAGE_LANGUAGE_KEY, newLanguage)
-    setAppContext((ps) => ({ ...ps, language: newLanguage }))
-  }
+  const { language } = useAppContext()
+  const setLanguage = useSetLanguage()
+  const toggleLanguage = () => setLanguage(language === 'ko' ? 'en' : 'ko')
 
   return (
     <ToggleContainer isMainPath={isMainPath} onClick={toggleLanguage}>

@@ -1,16 +1,12 @@
 import { Language } from '@mui/icons-material'
 import { Button, Stack, styled } from '@mui/material'
 
-import { LOCAL_STORAGE_LANGUAGE_KEY } from '@frontend/common/utils'
-import { useAppContext } from '@frontend/site/contexts/app-context'
+import { useAppContext, useSetLanguage } from '@frontend/site/contexts/app-context'
 
 export default function LanguageSelector() {
-  const { language, setAppContext } = useAppContext()
-  const toggleLanguage = () => {
-    const newLanguage = language === 'ko' ? 'en' : 'ko'
-    localStorage.setItem(LOCAL_STORAGE_LANGUAGE_KEY, newLanguage)
-    setAppContext((ps) => ({ ...ps, language: newLanguage }))
-  }
+  const { language } = useAppContext()
+  const setLanguage = useSetLanguage()
+  const toggleLanguage = () => setLanguage(language === 'ko' ? 'en' : 'ko')
 
   return (
     <Stack

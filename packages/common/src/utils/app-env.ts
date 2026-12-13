@@ -2,9 +2,11 @@ import type { ContextOptions } from '@frontend/common/contexts'
 
 export const IS_DEBUG_ENV = import.meta.env.MODE === 'development'
 
-export const LOCAL_STORAGE_LANGUAGE_KEY = 'language'
+const LOCAL_STORAGE_LANGUAGE_KEY = 'language'
 
 export const getStoredLanguage = (): 'ko' | 'en' => (localStorage.getItem(LOCAL_STORAGE_LANGUAGE_KEY) as 'ko' | 'en' | null) ?? 'ko'
+
+export const storeLanguage = (language: 'ko' | 'en') => localStorage.setItem(LOCAL_STORAGE_LANGUAGE_KEY, language)
 
 /** 환경변수에서 백엔드 연결 정보를 채운 CommonContext 옵션. */
 export const buildCommonContextOptions = (
