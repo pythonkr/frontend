@@ -246,7 +246,7 @@ const MUIMDXComponents: MDXComponents = {
   Mui__material__StepLabel: StepLabel,
   Mui__material__Stepper: Stepper,
   Mui__material__SvgIcon: SvgIcon,
-  // React 19.3 타입에서 클래스형 컴포넌트 시그니처가 MDXComponents와 맞지 않음 (MUI 9에서 해소)
+  // React 19.3 타입에서 클래스형 컴포넌트 시그니처가 MDXComponents와 맞지 않음
   Mui__material__SwipeableDrawer: SwipeableDrawer as FC<SwipeableDrawerProps>,
   Mui__material__Switch: Switch,
   Mui__material__Tab: Tab,
