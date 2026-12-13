@@ -6,6 +6,7 @@ import { isArray, isEmpty } from 'remeda'
 
 import { CenteredLoadingPage } from '@frontend/common/components/centered-page'
 import { ErrorFallback } from '@frontend/common/components/error-handler'
+import { useCommonTranslation } from '@frontend/common/locales'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { getSessionDetailUrl } from '@frontend/common/utils'
 
@@ -183,6 +184,7 @@ export const SessionTimeTableTransposed: FC<SessionTimeTableTransposedPropType> 
     const rowH = Number(rowHeight) || ROW_HEIGHT // MDX 에서 문자열로 들어와도 안전하게 처리
     const slotW = Number(slotWidth) || SLOT_WIDTH
     const { scrollRef, canScrollLeft, canScrollRight, scrollByViewport } = useHorizontalOverflow()
+    const { t } = useCommonTranslation()
     const { language, linkable, timeTableData, dates, sortedRooms, selectedDate, setSelectedDate } = useTimetableSessions({
       event,
       types,
@@ -208,11 +210,11 @@ export const SessionTimeTableTransposed: FC<SessionTimeTableTransposedPropType> 
 
     return (
       <Stack direction="column" sx={{ width: '100%' }}>
-        <TimetableHeader language={language} scrollable={canScrollLeft || canScrollRight} />
+        <TimetableHeader scrollable={canScrollLeft || canScrollRight} />
         <SessionDateSelector language={language} dates={dates} selectedDate={selectedDate} onSelect={setSelectedDate} />
         <SessionTableContainer>
           {columns.length === 0 ? (
-            <Typography variant="subtitle2" sx={{ py: 4 }} children={language === 'ko' ? '표시할 세션이 없습니다.' : 'No sessions to display.'} />
+            <Typography variant="subtitle2" sx={{ py: 4 }} children={t('timetable.noSessions')} />
           ) : (
             <SessionTableScrollWrapper>
               <SessionTableScroll ref={scrollRef}>
@@ -267,7 +269,7 @@ export const SessionTimeTableTransposed: FC<SessionTimeTableTransposedPropType> 
                           if (placement?.breakDuration) {
                             return (
                               <TransposedBodyCell key={c} rowSpan={placement.rowSpan}>
-                                <BreakTime language={language} duration={placement.breakDuration} />
+                                <BreakTime duration={placement.breakDuration} />
                               </TransposedBodyCell>
                             )
                           }
@@ -279,7 +281,6 @@ export const SessionTimeTableTransposed: FC<SessionTimeTableTransposedPropType> 
                 </TransposedTable>
               </SessionTableScroll>
               <ScrollHintEdges
-                language={language}
                 canScrollLeft={canScrollLeft}
                 canScrollRight={canScrollRight}
                 onScroll={scrollByViewport}

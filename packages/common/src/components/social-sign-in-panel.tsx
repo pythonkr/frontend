@@ -2,10 +2,12 @@ import { AccountCircleOutlined, Google } from '@mui/icons-material'
 import { Alert, alpha, Backdrop, Button, type ButtonProps, Link, Stack } from '@mui/material'
 import { enqueueSnackbar } from 'notistack'
 import { type FC, useEffect, useState } from 'react'
+import { Trans } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
 import { useBackendClient, useSignInWithSNSMutation, useSocialSessionQuery } from '@frontend/common/hooks/useAPI'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
+import { useCommonTranslation } from '@frontend/common/locales'
 import type { SocialSignInProvider } from '@frontend/common/schemas/backendAPI'
 
 import { DevSetCookieButton } from './dev-set-cookie-button'
@@ -20,7 +22,8 @@ type SocialSignInPanelProps = {
 export const SocialSignInPanel: FC<SocialSignInPanelProps> = ({ dev, maxWidth = 400 }) => {
   const navigate = useNavigate()
   const client = useBackendClient()
-  const { language, accountsDomain, backendApiAbsoluteDomain, backendApiSessionCookieName } = useCommonContext()
+  const { t } = useCommonTranslation()
+  const { accountsDomain, backendApiAbsoluteDomain, backendApiSessionCookieName } = useCommonContext()
   const signInMutation = useSignInWithSNSMutation(client)
   const { data: session } = useSocialSessionQuery(client)
   const [openBackdrop, setOpenBackdrop] = useState(false)
@@ -29,12 +32,12 @@ export const SocialSignInPanel: FC<SocialSignInPanelProps> = ({ dev, maxWidth = 
   useEffect(() => {
     if (!session) return
     const username = session.data.user?.username ?? ''
-    enqueueSnackbar(language === 'ko' ? `이미 ${username}님으로 로그인되어 있습니다!` : `You are already signed in as ${username}!`, {
+    enqueueSnackbar(t('signIn.alreadySignedIn', { username }), {
       variant: 'success',
       anchorOrigin: { vertical: 'bottom', horizontal: 'center' },
     })
     void navigate('/')
-  }, [session, language, navigate])
+  }, [session, t, navigate])
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -58,26 +61,26 @@ export const SocialSignInPanel: FC<SocialSignInPanelProps> = ({ dev, maxWidth = 
       accounts.pycon.kr
     </Link>
   ) : (
-    'accounts.pycon.kr'
+    <>accounts.pycon.kr</>
   )
 
   const commonBtnProps: ButtonProps = { variant: 'contained', fullWidth: true, size: 'large', disabled: signInMutation.isPending }
   const commonSx: ButtonProps['sx'] = { textTransform: 'none' }
   const btnProps: ButtonProps[] = [
     {
-      children: language === 'ko' ? '구글로 로그인' : 'Sign In with Google',
+      children: t('signIn.google'),
       onClick: () => triggerSignIn('google'),
       startIcon: <Google />,
       sx: { ...commonSx, backgroundColor: '#4285F4', color: '#fff' },
     },
     {
-      children: language === 'ko' ? '네이버로 로그인' : 'Sign In with Naver',
+      children: t('signIn.naver'),
       onClick: () => triggerSignIn('naver'),
       startIcon: <AccountCircleOutlined />,
       sx: { ...commonSx, backgroundColor: '#03C75A', color: '#fff' },
     },
     {
-      children: language === 'ko' ? '카카오로 로그인' : 'Sign In with Kakao',
+      children: t('signIn.kakao'),
       onClick: () => triggerSignIn('kakao'),
       startIcon: <AccountCircleOutlined />,
       sx: { ...commonSx, backgroundColor: '#FEE500', color: '#000' },
@@ -93,9 +96,9 @@ export const SocialSignInPanel: FC<SocialSignInPanelProps> = ({ dev, maxWidth = 
             variant="outlined"
             onClose={() => setOauthError(null)}
             sx={{ backgroundColor: (theme) => alpha(theme.palette.error.main, 0.08) }}>
-            {language === 'ko'
-              ? `소셜 로그인이 실패했습니다: ${oauthError.error}${oauthError.errorProcess ? ` (${oauthError.errorProcess})` : ''}`
-              : `Social login failed: ${oauthError.error}${oauthError.errorProcess ? ` (${oauthError.errorProcess})` : ''}`}
+            {t('signIn.failed', {
+              error: oauthError.errorProcess ? `${oauthError.error} (${oauthError.errorProcess})` : oauthError.error,
+            })}
           </Alert>
         )}
         {dev && (
@@ -103,14 +106,14 @@ export const SocialSignInPanel: FC<SocialSignInPanelProps> = ({ dev, maxWidth = 
             backendDomain={backendApiAbsoluteDomain ?? ''}
             cookieName={backendApiSessionCookieName ?? ''}
             cookieValue={client.getSessionId() ?? ''}>
-            {language === 'ko' ? '[localhost] 세션 쿠키 동기화 (로그인 전 클릭)' : '[localhost] Sync session cookie (click before sign in)'}
+            {t('signIn.syncSessionCookie')}
           </DevSetCookieButton>
         )}
         {btnProps.map((props, index) => (
           <Button key={index} {...commonBtnProps} {...props} />
         ))}
         <Alert severity="info">
-          {language === 'ko' ? <>이메일 로그인은 {accountsLink} 에서 진행해주세요.</> : <>For email login, please visit {accountsLink}.</>}
+          <Trans t={t} i18nKey="signIn.emailNotice" components={{ link: accountsLink }} />
         </Alert>
       </Stack>
       <Backdrop sx={({ zIndex }) => ({ zIndex: zIndex.drawer + 1 })} open={signInMutation.isPending || openBackdrop} />

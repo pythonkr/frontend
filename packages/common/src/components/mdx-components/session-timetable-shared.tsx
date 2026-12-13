@@ -3,6 +3,7 @@ import { Button, Chip, keyframes, Stack, styled, type SxProps, TableRow, type Th
 import { DateTime } from 'luxon'
 import type { FC } from 'react'
 
+import { useCommonTranslation } from '@frontend/common/locales'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { KOREA_TIME_ZONE } from '@frontend/common/utils'
 
@@ -12,8 +13,9 @@ import { StyledDivider } from './styled-divider'
 // 세로형 SessionTimeTable / 가로형 SessionTimeTableTransposed 가 공유하는 표시용(styled·컴포넌트) 조각.
 // 순수 데이터 헬퍼는 ./session_timetable_data 로 분리되어 있다.
 
-export const BreakTime: FC<{ language: 'ko' | 'en'; duration: number }> = ({ language, duration }) => {
-  const text = language === 'ko' ? `휴식 (${duration}분)` : `Break Time (${duration}min.)`
+export const BreakTime: FC<{ duration: number }> = ({ duration }) => {
+  const { t } = useCommonTranslation()
+  const text = t('timetable.breakTime', { duration })
   return (
     <Typography
       variant="subtitle2"
@@ -27,48 +29,42 @@ export const BreakTime: FC<{ language: 'ko' | 'en'; duration: number }> = ({ lan
 
 // 표가 화면 폭을 넘겨 좌우 스크롤이 가능할 때만 상단에 노출하는 작은 안내 문구.
 // visible 이 false 여도 자리를 유지해 나타날 때 레이아웃이 흔들리지 않도록 opacity 로만 감춘다.
-const HorizontalScrollNotice: FC<{ visible: boolean; language: 'ko' | 'en' }> = ({ visible, language }) => (
-  <Stack
-    direction="row"
-    aria-hidden={!visible}
-    sx={{
-      alignItems: 'center',
-      gap: 0.25,
-      flexShrink: 0,
-      color: (t) => t.palette.primary.main,
-      fontSize: '0.6rem',
-      whiteSpace: 'nowrap',
-      userSelect: 'none',
-      pointerEvents: 'none',
-      opacity: visible ? 1 : 0,
-      transition: 'opacity 0.25s ease',
-    }}>
-    <SwapHoriz sx={{ fontSize: '0.9rem' }} />
-    <span>{language === 'ko' ? '좌우로 스크롤할 수 있습니다' : 'Scroll horizontally to see more'}</span>
-  </Stack>
-)
+const HorizontalScrollNotice: FC<{ visible: boolean }> = ({ visible }) => {
+  const { t } = useCommonTranslation()
+  return (
+    <Stack
+      direction="row"
+      aria-hidden={!visible}
+      sx={{
+        alignItems: 'center',
+        gap: 0.25,
+        flexShrink: 0,
+        color: (t) => t.palette.primary.main,
+        fontSize: '0.6rem',
+        whiteSpace: 'nowrap',
+        userSelect: 'none',
+        pointerEvents: 'none',
+        opacity: visible ? 1 : 0,
+        transition: 'opacity 0.25s ease',
+      }}>
+      <SwapHoriz sx={{ fontSize: '0.9rem' }} />
+      <span>{t('timetable.scrollable')}</span>
+    </Stack>
+  )
+}
 
-const TimetableNotices: FC<{ language: 'ko' | 'en' }> = ({ language }) => (
-  <Stack
-    sx={{
-      alignItems: 'flex-end',
-    }}>
-    <Typography
-      variant="body2"
-      sx={{ textAlign: 'right', fontSize: '0.6rem' }}
-      children={language === 'ko' ? '모든 시간은 한국 표준시(KST) 기준입니다.' : 'All times are shown in Korea Standard Time (KST).'}
-    />
-    <Typography
-      variant="body2"
-      sx={{ textAlign: 'right', fontSize: '0.6rem' }}
-      children={
-        language === 'ko'
-          ? '* 발표 목록은 발표자 사정에 따라 변동될 수 있습니다.'
-          : "* The list of sessions may change due to the speaker's circumstances."
-      }
-    />
-  </Stack>
-)
+const TimetableNotices: FC = () => {
+  const { t } = useCommonTranslation()
+  return (
+    <Stack
+      sx={{
+        alignItems: 'flex-end',
+      }}>
+      <Typography variant="body2" sx={{ textAlign: 'right', fontSize: '0.6rem' }} children={t('timetable.kstNotice')} />
+      <Typography variant="body2" sx={{ textAlign: 'right', fontSize: '0.6rem' }} children={t('session.listMayChange')} />
+    </Stack>
+  )
+}
 
 const SessionDateItemContainer = styled(Stack)({
   alignItems: 'center',
@@ -248,7 +244,7 @@ export const SessionTableContainer = styled(Stack)({
   flex: 1,
 })
 
-export const TimetableHeader: FC<{ language: 'ko' | 'en'; scrollable: boolean }> = ({ language, scrollable }) => (
+export const TimetableHeader: FC<{ scrollable: boolean }> = ({ scrollable }) => (
   <>
     <Stack
       direction="row"
@@ -259,8 +255,8 @@ export const TimetableHeader: FC<{ language: 'ko' | 'en'; scrollable: boolean }>
         my: 0.5,
         gap: 1,
       }}>
-      <HorizontalScrollNotice visible={scrollable} language={language} />
-      <TimetableNotices language={language} />
+      <HorizontalScrollNotice visible={scrollable} />
+      <TimetableNotices />
     </Stack>
     <StyledDivider />
   </>
@@ -318,7 +314,6 @@ export const SessionSpeakerChips: FC<{ speakers: SessionSchema['speakers'] }> = 
 )
 
 type ScrollHintEdgesProps = {
-  language: 'ko' | 'en'
   canScrollLeft: boolean
   canScrollRight: boolean
   onScroll: (direction: 'left' | 'right') => void
@@ -327,27 +322,30 @@ type ScrollHintEdgesProps = {
 }
 
 /** 표가 화면보다 넓을 때만 좌우 스크롤 가능 방향을 페이드+화살표로 안내하고, 누르면 한 화면씩 스크롤한다. */
-export const ScrollHintEdges: FC<ScrollHintEdgesProps> = ({ language, canScrollLeft, canScrollRight, onScroll, leftSx, rightSx }) => (
-  <>
-    <ScrollHintEdge
-      type="button"
-      className="left"
-      data-visible={canScrollLeft || undefined}
-      disabled={!canScrollLeft}
-      onClick={() => onScroll('left')}
-      aria-label={language === 'ko' ? '이전 화면으로 스크롤' : 'Scroll left'}
-      sx={leftSx}>
-      <KeyboardArrowLeft fontSize="small" />
-    </ScrollHintEdge>
-    <ScrollHintEdge
-      type="button"
-      className="right"
-      data-visible={canScrollRight || undefined}
-      disabled={!canScrollRight}
-      onClick={() => onScroll('right')}
-      aria-label={language === 'ko' ? '다음 화면으로 스크롤' : 'Scroll right'}
-      sx={rightSx}>
-      <KeyboardArrowRight fontSize="small" />
-    </ScrollHintEdge>
-  </>
-)
+export const ScrollHintEdges: FC<ScrollHintEdgesProps> = ({ canScrollLeft, canScrollRight, onScroll, leftSx, rightSx }) => {
+  const { t } = useCommonTranslation()
+  return (
+    <>
+      <ScrollHintEdge
+        type="button"
+        className="left"
+        data-visible={canScrollLeft || undefined}
+        disabled={!canScrollLeft}
+        onClick={() => onScroll('left')}
+        aria-label={t('timetable.scrollLeft')}
+        sx={leftSx}>
+        <KeyboardArrowLeft fontSize="small" />
+      </ScrollHintEdge>
+      <ScrollHintEdge
+        type="button"
+        className="right"
+        data-visible={canScrollRight || undefined}
+        disabled={!canScrollRight}
+        onClick={() => onScroll('right')}
+        aria-label={t('timetable.scrollRight')}
+        sx={rightSx}>
+        <KeyboardArrowRight fontSize="small" />
+      </ScrollHintEdge>
+    </>
+  )
+}

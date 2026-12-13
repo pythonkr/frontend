@@ -95,7 +95,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
 
     return (
       <Stack direction="column" sx={{ width: '100%' }}>
-        <TimetableHeader language={language} scrollable={canScrollLeft || canScrollRight} />
+        <TimetableHeader scrollable={canScrollLeft || canScrollRight} />
         <SessionDateSelector language={language} dates={dates} selectedDate={selectedDate} onSelect={setSelectedDate} />
         <SessionTableContainer>
           <SessionTableScrollWrapper>
@@ -164,7 +164,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                                   justifyContent: 'center',
                                   alignItems: 'center',
                                 }}>
-                                {!isLast && <BreakTime language={language} duration={duration} />}
+                                {!isLast && <BreakTime duration={duration} />}
                               </Stack>
                             </SessionTableCell>
                           </SessionTableRow>
@@ -224,7 +224,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                 </SessionTableBody>
               </SessionTable>
             </SessionTableScroll>
-            <ScrollHintEdges language={language} canScrollLeft={canScrollLeft} canScrollRight={canScrollRight} onScroll={scrollByViewport} />
+            <ScrollHintEdges canScrollLeft={canScrollLeft} canScrollRight={canScrollRight} onScroll={scrollByViewport} />
           </SessionTableScrollWrapper>
         </SessionTableContainer>
       </Stack>

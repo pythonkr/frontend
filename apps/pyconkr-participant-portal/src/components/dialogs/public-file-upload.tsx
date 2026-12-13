@@ -103,7 +103,7 @@ export const PublicFileUploadDialog: FC<PublicFileUploadDialogProps> = ({ open, 
       <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
         <DialogTitle children={titleStr} />
         <DialogContent>
-          <DndFileInput onFileChange={setFile} language={language} />
+          <DndFileInput onFileChange={setFile} />
         </DialogContent>
         <DialogActions>
           <Button variant="contained" loading={loading} children={cancelStr} color="error" onClick={onClose} />

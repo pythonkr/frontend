@@ -3,6 +3,7 @@ import { type CSSProperties, type FC, type SyntheticEvent, useEffect, useRef, us
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
+import { useCommonTranslation } from '@frontend/common/locales'
 
 type SupportedMapType = 'kakao' | 'google' | 'naver'
 const MAP_TYPES: SupportedMapType[] = ['kakao', 'google', 'naver']
@@ -73,10 +74,6 @@ const useKakaoMapsStatus = (): KakaoMapsStatus => {
 }
 
 export type MapDataType = {
-  title: {
-    ko: string
-    en: string
-  }
   color: {
     backgroundColor: CSSProperties['backgroundColor']
     color: CSSProperties['color']
@@ -87,18 +84,15 @@ export type MapDataType = {
 
 const MapData: { [key in SupportedMapType]: MapDataType } = {
   kakao: {
-    title: { ko: '카카오맵', en: 'Kakaomap' },
     color: { backgroundColor: '#fee500', color: '#191919' },
     basePlaceInfoUrl: 'https://map.kakao.com/link/map/',
   },
   naver: {
-    title: { ko: '네이버 지도', en: 'NAVER Map' },
     color: { backgroundColor: '#04c75b', color: '#fff' },
     basePlaceInfoUrl: 'https://naver.me/',
     hideInTabs: true,
   },
   google: {
-    title: { ko: '구글 지도', en: 'Google Maps' },
     color: { backgroundColor: '#4285f4', color: '#fff' },
     basePlaceInfoUrl: 'https://maps.app.goo.gl/',
   },
@@ -108,8 +102,8 @@ const KakaoMapArea: FC<{
   status: KakaoMapsStatus
   mapRef: React.RefObject<HTMLDivElement | null>
   style: CSSProperties
-  language: LangType
-}> = ({ status, mapRef, style, language }) => {
+}> = ({ status, mapRef, style }) => {
+  const { t } = useCommonTranslation()
   if (status === 'ready') return <div ref={mapRef} style={style} />
 
   return (
@@ -124,7 +118,7 @@ const KakaoMapArea: FC<{
             color: 'text.secondary',
             p: 2,
           }}>
-          {language === 'ko' ? '카카오맵을 불러오지 못했어요. 아래 버튼으로 열어주세요.' : "Couldn't load Kakao Map. Please use the button below."}
+          {t('map.loadFailed')}
         </Typography>
       )}
     </Stack>
@@ -138,6 +132,7 @@ const KakaoMapArea: FC<{
  */
 export const Map: FC<MapPropType> = ({ geo, placeName, placeCode, googleMapIframeSrc }) => {
   const { language } = useCommonContext()
+  const { t } = useCommonTranslation()
   const kakaoMapRef = useRef<HTMLDivElement>(null)
   const kakaoMapsStatus = useKakaoMapsStatus()
   const [mapState, setMapState] = useState<MapStateType>({ tab: 0 })
@@ -190,11 +185,11 @@ export const Map: FC<MapPropType> = ({ geo, placeName, placeCode, googleMapIfram
       <Tabs value={mapState.tab} onChange={setTab} variant="fullWidth">
         {Object.entries(MapData)
           .filter(([, v]) => !v.hideInTabs)
-          .map(([k, d]) => (
-            <Tab key={k} label={d.title[language]} sx={{ textTransform: 'none' }} />
+          .map(([k]) => (
+            <Tab key={k} label={t(`map.services.${k as SupportedMapType}`)} sx={{ textTransform: 'none' }} />
           ))}
       </Tabs>
-      {selectedMapType === 'kakao' && <KakaoMapArea status={kakaoMapsStatus} mapRef={kakaoMapRef} style={mapStyle} language={language} />}
+      {selectedMapType === 'kakao' && <KakaoMapArea status={kakaoMapsStatus} mapRef={kakaoMapRef} style={mapStyle} />}
       {selectedMapType === 'google' && (
         <iframe title="map" src={googleMapIframeSrc} style={mapStyle} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
       )}
@@ -210,7 +205,7 @@ export const Map: FC<MapPropType> = ({ geo, placeName, placeCode, googleMapIfram
               }}
               href={`${data.basePlaceInfoUrl}${placeCode[key as SupportedMapType]}`}
               target="_blank">
-              {language === 'ko' ? `${data.title.ko}에서 열기` : `Open in ${data.title.en}`}
+              {t('map.openIn', { name: t(`map.services.${key as SupportedMapType}`) })}
             </Button>
           )
         })}

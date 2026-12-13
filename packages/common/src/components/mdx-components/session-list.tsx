@@ -7,6 +7,7 @@ import { isString } from 'remeda'
 import { ErrorFallback } from '@frontend/common/components/error-handler'
 import { FallbackImage } from '@frontend/common/components/fallback-image'
 import { BackendAPI, Common } from '@frontend/common/hooks'
+import { useCommonTranslation } from '@frontend/common/locales'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { getSessionDetailUrl } from '@frontend/common/utils'
 
@@ -98,16 +99,14 @@ type SessionListPropType = {
 export const SessionList: FC<SessionListPropType> = ErrorBoundary.with(
   { fallback: ErrorFallback },
   Suspense.with({ fallback: <CircularProgress /> }, ({ event, types, enableLink, renderAction }) => {
-    const { language, appType } = Common.useCommonContext()
+    const { t } = useCommonTranslation()
+    const { appType } = Common.useCommonContext()
     const linkable = appType === 'main'
     const backendAPIClient = BackendAPI.useBackendClient()
     const params = { ...(event && { event }), ...(types && { types: isString(types) ? types : types.join(',') }) }
     const { data: sessions } = BackendAPI.useSessionsQuery(backendAPIClient, params)
 
-    const warningMessage =
-      language === 'ko'
-        ? '* 발표 목록은 발표자 사정에 따라 변동될 수 있습니다.'
-        : "* The list of sessions may change due to the speaker's circumstances."
+    const warningMessage = t('session.listMayChange')
 
     const [selectedCategoryIds, setSelectedCategories] = useState<string[]>([])
     const toggleCategory = (catId: string) => setSelectedCategories((ps) => (ps.includes(catId) ? ps.filter((id) => id !== catId) : [...ps, catId]))
