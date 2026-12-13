@@ -30,31 +30,12 @@ import {
   useOrderRefundMutation,
   useOrders,
   useShopClient,
-  useShopContext,
 } from '@frontend/shop/hooks'
-import type { Order, OrderProductItem, PaymentHistoryStatus, TicketInfoRequest } from '@frontend/shop/schemas'
+import { useShopTranslation } from '@frontend/shop/locales'
+import type { Order, OrderProductItem, TicketInfoRequest } from '@frontend/shop/schemas'
 import { getTicketFieldLabels, isOrderProductOptionModifiable, isTicketFormFieldKey, PHONE_REGEX, TICKET_FORM_FIELD } from '@frontend/shop/utils'
 
-const PaymentHistoryStatusKo: {
-  [k in PaymentHistoryStatus]: string
-} = {
-  pending: '결제 대기중',
-  completed: '결제 완료',
-  partial_refunded: '부분 환불됨',
-  refunded: '환불됨',
-}
-
-const PaymentHistoryStatusEn: {
-  [k in PaymentHistoryStatus]: string
-} = {
-  pending: 'Pending',
-  completed: 'Completed',
-  partial_refunded: 'Partially refunded',
-  refunded: 'Refunded',
-}
-
 type OrderProductRelationItemProps = Omit<AccordionProps, 'children'> & {
-  language: 'ko' | 'en'
   order: Order
   prodRel: OrderProductItem
   isPending: boolean
@@ -65,19 +46,19 @@ type OrderProductRelationItemProps = Omit<AccordionProps, 'children'> & {
 
 // 티켓 참가자 정보 수정 입력. 읽기 전용은 TicketInfoDisplay가 담당. 저장 버튼은 상위에서 옵션과 통합.
 const TicketInfoEditFields: FC<{
-  language: 'ko' | 'en'
   donationAllowed: boolean
   isPending: boolean
   register: UseFormRegister<Record<string, string>>
-}> = ({ language, donationAllowed, isPending, register }) => {
+}> = ({ donationAllowed, isPending, register }) => {
+  const { t } = useShopTranslation()
   const { ref: nameRef, ...nameRest } = register(TICKET_FORM_FIELD.name, { required: true })
   const { ref: orgRef, ...orgRest } = register(TICKET_FORM_FIELD.organization)
   const { ref: emailRef, ...emailRest } = register(TICKET_FORM_FIELD.email, { required: true })
   const { ref: phoneRef, ...phoneRest } = register(TICKET_FORM_FIELD.phone, { required: true, pattern: PHONE_REGEX })
   const { ref: contributionRef, ...contributionRest } = register(TICKET_FORM_FIELD.contribution_message)
 
-  const labels = getTicketFieldLabels(language)
-  const phoneTitle = language === 'ko' ? '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678' : 'Invalid phone number format. e.g., 010-1234-5678'
+  const labels = getTicketFieldLabels(t)
+  const phoneTitle = t('order.phoneInvalid')
 
   return (
     <>
@@ -122,7 +103,6 @@ const TicketInfoEditFields: FC<{
 }
 
 const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
-  language,
   order,
   prodRel,
   isPending,
@@ -131,6 +111,7 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
   issueCertificateMutation,
   ...props
 }) => {
+  const { t } = useShopTranslation()
   const ticketInfo = prodRel.ticket_info
   // 백엔드 PATCH는 status=paid에서만 허용되므로 그 외에는 읽기 전용.
   const ticketEditable = prodRel.is_ticket && prodRel.status === 'paid'
@@ -180,19 +161,13 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
     optionHasError ||
     (hasModifiedTicket && ticketHasError)
 
-  const refundOneProductStr = language === 'ko' ? '단일 상품 환불' : 'Refund one item'
-  const refundedStr = language === 'ko' ? '환불됨' : 'Refunded'
-  const saveStr = language === 'ko' ? '저장' : 'Save'
-  const succeededToRefundOrderStr = language === 'ko' ? '주문을 환불했습니다!' : 'Successfully refunded the order!'
-  const failedToRefundOrderStr =
-    language === 'ko'
-      ? '주문에 포함된 상품을 환불하는 중 문제가 발생했습니다,\n잠시 후 다시 시도해주세요.'
-      : 'An error occurred while refunding the order,\nplease try again later.'
-  const succeededToSaveStr = language === 'ko' ? '변경 사항을 저장했습니다.' : 'Changes have been saved.'
-  const failedToSaveStr =
-    language === 'ko'
-      ? '변경 사항 저장 중 문제가 발생했습니다,\n잠시 후 다시 시도해주세요.'
-      : 'An error occurred while saving the changes,\nplease try again later.'
+  const refundOneProductStr = t('order.refundOneItem')
+  const refundedStr = t('order.itemRefunded')
+  const saveStr = t('order.save')
+  const succeededToRefundOrderStr = t('order.refundSucceeded')
+  const failedToRefundOrderStr = t('order.refundOneItemFailed')
+  const succeededToSaveStr = t('order.saveSucceeded')
+  const failedToSaveStr = t('order.saveFailed')
 
   const refundBtnDisabled = isPending || !isNullish(prodRel.not_refundable_reason)
   const refundBtnText = isNullish(prodRel.not_refundable_reason)
@@ -202,14 +177,11 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
       : prodRel.not_refundable_reason
 
   const scanCodeDisabled = isPending || prodRel.status === 'refunded'
-  const scanCodeBtnText = language === 'ko' ? '등록 QR 코드' : 'Registration QR Code'
+  const scanCodeBtnText = t('order.scanCode')
 
   const certificateDownloadable = prodRel.certificate_status === 'issuable' || prodRel.certificate_status === 'issued'
-  const certificateBtnText = language === 'ko' ? '참가확인서 다운로드' : 'Download Certificate'
-  const failedToIssueCertificateStr =
-    language === 'ko'
-      ? '참가확인서를 발급하는 중 문제가 발생했습니다,\n잠시 후 다시 시도해주세요.'
-      : 'An error occurred while issuing the certificate,\nplease try again later.'
+  const certificateBtnText = t('order.downloadCertificate')
+  const failedToIssueCertificateStr = t('order.issueCertificateFailed')
 
   const issueCertificate = () =>
     issueCertificateMutation.mutate(
@@ -303,9 +275,9 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
     <PrimaryStyledDetails {...props} key={prodRel.id} summary={<Typography variant="h6">{prodRel.product.name}</Typography>} actions={actionButtons}>
       {prodRel.ticket_info &&
         (ticketEditable ? (
-          <TicketInfoEditFields language={language} donationAllowed={donationAllowed} isPending={isPending} register={register} />
+          <TicketInfoEditFields donationAllowed={donationAllowed} isPending={isPending} register={register} />
         ) : (
-          <TicketInfoDisplay language={language} ticketInfo={prodRel.ticket_info} />
+          <TicketInfoDisplay ticketInfo={prodRel.ticket_info} />
         ))}
       <form onSubmit={(e) => void handleSubmit(() => {})(e)}>
         <Stack spacing={2} sx={{ width: '100%' }}>
@@ -326,7 +298,7 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
 type OrderItemProps = Omit<AccordionProps, 'children'> & { order: Order; disabled?: boolean }
 
 const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
-  const { language } = useShopContext()
+  const { t } = useShopTranslation()
   const { backendApiDomain } = useBackendContext()
   const shopAPIClient = useShopClient()
   const orderRefundMutation = useOrderRefundMutation(shopAPIClient)
@@ -337,18 +309,14 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
   const addSnackbar = (c: string | ReactNode, variant: OptionsObject['variant']) =>
     enqueueSnackbar(c, { variant, anchorOrigin: { vertical: 'bottom', horizontal: 'center' } })
 
-  const PaymentHistoryStatus = language === 'ko' ? PaymentHistoryStatusKo : PaymentHistoryStatusEn
-  const refundFullOrderStr = language === 'ko' ? '주문 전체 환불' : 'Refund full order'
-  const orderFullyRefundedStr = language === 'ko' ? '주문 전체 환불됨' : 'Order fully refunded'
-  const receiptStr = language === 'ko' ? '영수증' : 'Receipt'
-  const orderedPriceStr = language === 'ko' ? '주문 결제 금액' : 'Ordered Price'
-  const statusStr = language === 'ko' ? '상태' : 'Status'
-  const productsInOrderStr = language === 'ko' ? '주문 상품 목록' : 'Products in Order'
-  const succeededToRefundFullOrderStr = language === 'ko' ? '주문을 환불했습니다!' : 'Successfully refunded the order!'
-  const failedToRefundFullOrderStr =
-    language === 'ko'
-      ? '주문 환불 중 문제가 발생했습니다,\n잠시 후 다시 시도해주세요.'
-      : 'An error occurred while refunding the order,\nplease try again later.'
+  const refundFullOrderStr = t('order.refundFullOrder')
+  const orderFullyRefundedStr = t('order.fullyRefunded')
+  const receiptStr = t('order.receipt')
+  const orderedPriceStr = t('order.orderedPrice')
+  const statusStr = t('order.status')
+  const productsInOrderStr = t('order.productsInOrder')
+  const succeededToRefundFullOrderStr = t('order.refundSucceeded')
+  const failedToRefundFullOrderStr = t('order.refundFullOrderFailed')
 
   const refundOrder = () =>
     orderRefundMutation.mutate(
@@ -373,12 +341,12 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
     : order.current_status === 'refunded'
       ? orderFullyRefundedStr
       : order.not_fully_refundable_reason
-  const orderInfoStr = language === 'ko' ? '주문 정보' : 'Order Information'
-  const orderCustomerInfoStr = language === 'ko' ? '주문 고객 정보' : 'Order Customer Information'
-  const customerNameStr = language === 'ko' ? '고객명' : 'Customer Name'
-  const customerOrganizationStr = language === 'ko' ? '고객 소속' : 'Customer Organization'
-  const customerEmailStr = language === 'ko' ? '고객 이메일' : 'Customer Email'
-  const customerPhoneStr = language === 'ko' ? '고객 연락처' : 'Customer Phone'
+  const orderInfoStr = t('order.orderInfo')
+  const orderCustomerInfoStr = t('order.customerInfo')
+  const customerNameStr = t('order.customerName')
+  const customerOrganizationStr = t('order.customerOrganization')
+  const customerEmailStr = t('order.customerEmail')
+  const customerPhoneStr = t('order.customerPhone')
 
   const actionButtons = (
     <>
@@ -406,7 +374,7 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
         <TableBody>
           <InfoTitleRow title={orderInfoStr} />
           <InfoRow label={orderedPriceStr} value={<PriceDisplay price={order.first_paid_price} />} />
-          <InfoRow label={statusStr} value={PaymentHistoryStatus[order.current_status]} />
+          <InfoRow label={statusStr} value={t(`order.paymentStatus.${order.current_status}`)} />
           {order.customer_info && (
             <>
               <InfoTitleRow title={orderCustomerInfoStr} />
@@ -426,7 +394,6 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
           {order.products.map((prodRel) => (
             <OrderProductRelationItem
               key={prodRel.id}
-              language={language}
               order={order}
               prodRel={prodRel}
               isPending={isPending}
@@ -449,11 +416,11 @@ type OrderListProps = {
 }
 
 const OrderListContent: FC<{ groupByYear: boolean }> = ({ groupByYear }) => {
-  const { language } = useShopContext()
+  const { t } = useShopTranslation()
   const shopAPIClient = useShopClient()
   const { data } = useOrders(shopAPIClient)
 
-  const noOrdersStr = language === 'ko' ? '주문 내역이 없어요!' : 'No orders yet.'
+  const noOrdersStr = t('order.empty')
 
   if (isEmpty(data)) {
     return (

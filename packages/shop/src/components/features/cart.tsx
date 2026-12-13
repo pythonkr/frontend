@@ -14,31 +14,22 @@ import {
   SignInGuard,
   TicketInfoDisplay,
 } from '@frontend/shop/components/common'
-import {
-  useCart,
-  usePortOneCheckout,
-  usePrepareCartOrderMutation,
-  useRemoveItemFromCartMutation,
-  useShopClient,
-  useShopContext,
-} from '@frontend/shop/hooks'
+import { useCart, usePortOneCheckout, usePrepareCartOrderMutation, useRemoveItemFromCartMutation, useShopClient } from '@frontend/shop/hooks'
+import { useShopTranslation } from '@frontend/shop/locales'
 import type { CustomerInfo, OrderProductItem } from '@frontend/shop/schemas'
 
 const CartItem: FC<
   Omit<AccordionProps, 'children'> & {
-    language: 'ko' | 'en'
     cartProdRel: OrderProductItem
     removeItemFromCartFunc: (cartProductId: string) => void
     disabled?: boolean
   }
-> = ({ language, cartProdRel, disabled, removeItemFromCartFunc, ...props }) => {
+> = ({ cartProdRel, disabled, removeItemFromCartFunc, ...props }) => {
+  const { t } = useShopTranslation()
   const { control } = useForm<Record<string, unknown>>()
-  const cannotModifyOptionsStr =
-    language === 'ko'
-      ? '상품 옵션을 수정하려면 장바구니에서 상품을 삭제한 후 다시 담아주세요.'
-      : 'To modify product options, please remove the item from the cart and add it again.'
-  const productPriceStr = language === 'ko' ? '상품 가격' : 'Product Price'
-  const removeFromCartStr = language === 'ko' ? '장바구니에서 상품 삭제' : 'Remove from Cart'
+  const cannotModifyOptionsStr = t('cart.cannotModifyOptions')
+  const productPriceStr = t('cart.productPrice')
+  const removeFromCartStr = t('cart.removeFromCart')
 
   return (
     <PrimaryStyledDetails
@@ -54,7 +45,7 @@ const CartItem: FC<
           children={removeFromCartStr}
         />,
       ]}>
-      {cartProdRel.ticket_info && <TicketInfoDisplay language={language} ticketInfo={cartProdRel.ticket_info} />}
+      {cartProdRel.ticket_info && <TicketInfoDisplay ticketInfo={cartProdRel.ticket_info} />}
       <Stack spacing={2} sx={{ width: '100%' }}>
         {cartProdRel.options.map((optionRel) => (
           <OrderProductRelationOptionInput
@@ -82,7 +73,7 @@ const CartItem: FC<
  * @example <Shop__Feature__CartStatus />
  */
 export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, () => {
-  const { language } = useShopContext()
+  const { t } = useShopTranslation()
   const shopAPIClient = useShopClient()
   const cartOrderStartMutation = usePrepareCartOrderMutation(shopAPIClient)
   const removeItemFromCartMutation = useRemoveItemFromCartMutation(shopAPIClient)
@@ -91,24 +82,14 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
   const addSnackbar = (c: string | ReactNode, variant: OptionsObject['variant']) =>
     enqueueSnackbar(c, { variant, anchorOrigin: { vertical: 'bottom', horizontal: 'center' } })
 
-  const cartIsEmptyStr = language === 'ko' ? '장바구니가 비어있어요!' : 'Your cart is empty!'
-  const totalPriceStr = language === 'ko' ? '총 결제 금액' : 'Total Payment Amount'
-  const orderCartStr = language === 'ko' ? '장바구니에 담긴 상품 결제' : 'Pay for Items in Cart'
-  const succeededToRemoveItemFromCartStr = language === 'ko' ? '장바구니에서 상품을 삭제했습니다.' : 'Item has been removed from the cart.'
-  const errorWhileLoadingCartStr =
-    language === 'ko' ? '장바구니 정보를 불러오는 중 문제가 발생했습니다.' : 'An error occurred while loading the cart information.'
-  const cartDisabledStr =
-    language === 'ko'
-      ? '지금은 장바구니를 이용할 수 없습니다. 파이콘 한국 준비위원회(pyconkr@pycon.kr)로 문의해주세요.'
-      : 'The cart is currently unavailable. Please contact the PyCon Korea organizing committee (pyconkr@pycon.kr).'
-  const errorWhilePreparingOrderStr =
-    language === 'ko'
-      ? '장바구니 결제 준비 중 문제가 발생했습니다.\n잠시 후 다시 시도해주세요.'
-      : 'An error occurred while preparing the cart order.\nPlease try again later.'
-  const failedToOrderStr =
-    language === 'ko'
-      ? '장바구니 결제에 실패했습니다.\n잠시 후 다시 시도해주세요.\n'
-      : 'Failed to complete the cart order.\nPlease try again later.\n'
+  const cartIsEmptyStr = t('cart.empty')
+  const totalPriceStr = t('cart.totalPrice')
+  const orderCartStr = t('cart.checkout')
+  const succeededToRemoveItemFromCartStr = t('cart.removed')
+  const errorWhileLoadingCartStr = t('cart.loadFailed')
+  const cartDisabledStr = t('cart.unavailable')
+  const errorWhilePreparingOrderStr = t('cart.prepareFailed')
+  const failedToOrderStr = t('cart.paymentFailed')
 
   const removeItemFromCart = (cartProductId: string) =>
     removeItemFromCartMutation.mutate(
@@ -146,7 +127,7 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
         <Stack spacing={2}>
           <OneDetailsOpener>
             {data.products.map((prodRel) => (
-              <CartItem language={language} key={prodRel.id} cartProdRel={prodRel} disabled={disabled} removeItemFromCartFunc={removeItemFromCart} />
+              <CartItem key={prodRel.id} cartProdRel={prodRel} disabled={disabled} removeItemFromCartFunc={removeItemFromCart} />
             ))}
           </OneDetailsOpener>
         </Stack>

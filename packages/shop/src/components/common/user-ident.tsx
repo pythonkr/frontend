@@ -3,17 +3,17 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC } from 'react'
 import { isArray, isEmpty } from 'remeda'
 
-import { useShopClient, useShopContext, useUserStatus } from '@frontend/shop/hooks'
+import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
+import { useShopTranslation } from '@frontend/shop/locales'
 
-const ProviderTranslation: Record<string, { ko: string; en: string }> = {
-  google: { ko: '구글', en: 'Google' },
-  kakao: { ko: '카카오', en: 'Kakao' },
-  naver: { ko: '네이버', en: 'Naver' },
-}
+// 번역이 있는 소셜 로그인 제공자. 그 외 제공자는 이름을 그대로 보여준다.
+const TRANSLATED_PROVIDERS = ['google', 'kakao', 'naver'] as const
+type TranslatedProvider = (typeof TRANSLATED_PROVIDERS)[number]
+const isTranslatedProvider = (provider: string): provider is TranslatedProvider => (TRANSLATED_PROVIDERS as readonly string[]).includes(provider)
 
-const ErrorBoundariedText: FC<{ ko: string; en: string }> = (props) => {
-  const { language } = useShopContext()
-  return props[language]
+const ErrorBoundariedText: FC<{ i18nKey: 'userIdent.guest' | 'userIdent.signedOut' }> = ({ i18nKey }) => {
+  const { t } = useShopTranslation()
+  return t(i18nKey)
 }
 
 /**
@@ -22,22 +22,21 @@ const ErrorBoundariedText: FC<{ ko: string; en: string }> = (props) => {
  * @example <Shop__Common__UserSignInMethod />
  */
 export const UserSignInMethod: FC = ErrorBoundary.with(
-  { fallback: <ErrorBoundariedText ko="손님" en="Guest" /> },
+  { fallback: <ErrorBoundariedText i18nKey="userIdent.guest" /> },
   Suspense.with({ fallback: <CircularProgress /> }, () => {
-    const { language } = useShopContext()
+    const { t } = useShopTranslation()
     const shopAPIClient = useShopClient()
     const { data } = useUserStatus(shopAPIClient)
 
-    const notSignedInStr = language === 'ko' ? '손님' : 'Guest'
-    const directSignInStr = language === 'ko' ? '계정 로그인' : 'Direct Sign-in'
+    const notSignedInStr = t('userIdent.guest')
+    const directSignInStr = t('userIdent.directSignIn')
 
     if (!data?.meta?.is_authenticated) return notSignedInStr
     if (!isArray(data.data.methods) || isEmpty(data.data.methods)) return directSignInStr
 
     const signInMethod = data.data.methods[0]
-    return signInMethod.method === 'socialaccount'
-      ? ProviderTranslation[signInMethod.provider]?.[language] || signInMethod.provider
-      : signInMethod.method
+    if (signInMethod.method !== 'socialaccount') return signInMethod.method
+    return isTranslatedProvider(signInMethod.provider) ? t(`userIdent.providers.${signInMethod.provider}`) : signInMethod.provider
   })
 )
 
@@ -47,13 +46,13 @@ export const UserSignInMethod: FC = ErrorBoundary.with(
  * @example <Shop__Common__UserSignInAccount />
  */
 export const UserSignInAccount: FC = ErrorBoundary.with(
-  { fallback: <ErrorBoundariedText ko="로그아웃됨" en="Signed-out" /> },
+  { fallback: <ErrorBoundariedText i18nKey="userIdent.signedOut" /> },
   Suspense.with({ fallback: <CircularProgress /> }, () => {
-    const { language } = useShopContext()
+    const { t } = useShopTranslation()
     const shopAPIClient = useShopClient()
     const { data } = useUserStatus(shopAPIClient)
 
-    const notSignedInStr = language === 'ko' ? '로그아웃됨' : 'Signed-out'
+    const notSignedInStr = t('userIdent.signedOut')
     return data?.meta?.is_authenticated ? data.data.user.email : notSignedInStr
   })
 )

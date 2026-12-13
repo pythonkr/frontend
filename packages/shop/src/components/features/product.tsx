@@ -23,9 +23,11 @@ import {
   Typography,
 } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
+import type { TFunction } from 'i18next'
 import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type FocusEventHandler, type PropsWithChildren, type ReactNode, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { type FieldErrors, useForm, type UseFormRegister } from 'react-hook-form'
+import { Trans } from 'react-i18next'
 import { useNavigate } from 'react-router'
 import { isEmpty, isNullish, isNumber, isString } from 'remeda'
 
@@ -34,14 +36,8 @@ import { OneDetailsOpener, PrimaryStyledDetails } from '@frontend/common/compone
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { formatBackendErrorMessage } from '@frontend/shop/apis'
 import { CustomerInfoFormDialog, OptionGroupInput, PriceDisplay, SignInGuard } from '@frontend/shop/components/common'
-import {
-  useAddItemToCartMutation,
-  usePortOneCheckout,
-  usePrepareOneItemOrderMutation,
-  useProducts,
-  useShopClient,
-  useShopContext,
-} from '@frontend/shop/hooks'
+import { useAddItemToCartMutation, usePortOneCheckout, usePrepareOneItemOrderMutation, useProducts, useShopClient } from '@frontend/shop/hooks'
+import { useShopTranslation } from '@frontend/shop/locales'
 import type { CartItemAppendRequest, CustomerInfo, OptionGroup, Product, TicketInfoRequest } from '@frontend/shop/schemas'
 import {
   getCannotAddMoreOptionGroupReason,
@@ -72,45 +68,35 @@ const ticketInfoToCustomerInfo = (ticketInfo?: TicketInfoRequest): CustomerInfo 
   ticketInfo ? { name: ticketInfo.name, phone: ticketInfo.phone, email: ticketInfo.email, organization: ticketInfo.organization || null } : null
 
 // 참가자 정보 필드(name/email/phone)의 검증 오류를 사용자에게 보여줄 메시지로 변환한다.
-const getTicketFieldErrorMessage = (language: 'ko' | 'en', errors: FieldErrors<Record<string, string>>, fieldName: string): string | undefined => {
+const getTicketFieldErrorMessage = (t: TFunction<'shop'>, errors: FieldErrors<Record<string, string>>, fieldName: string): string | undefined => {
   const error = errors[fieldName]
   if (!error) return undefined
-  const isKo = language === 'ko'
   switch (fieldName) {
     case TICKET_FORM_FIELD.name:
-      return isKo ? '참가자 성명을 입력해주세요.' : "Please enter the participant's name."
+      return t('product.ticketForm.nameRequired')
     case TICKET_FORM_FIELD.email:
-      return isKo ? '이메일 주소를 입력해주세요.' : 'Please enter the email address.'
+      return t('product.ticketForm.emailRequired')
     case TICKET_FORM_FIELD.phone:
-      return error.type === 'pattern'
-        ? isKo
-          ? '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678 또는 +821012345678'
-          : 'Invalid phone number format. e.g., 010-1234-5678 or +821012345678'
-        : isKo
-          ? '전화번호를 입력해주세요.'
-          : 'Please enter the phone number.'
+      return error.type === 'pattern' ? t('product.ticketForm.phoneInvalid') : t('product.ticketForm.phoneRequired')
     default:
       return undefined
   }
 }
 
 const TicketInfoFormSection: FC<{
-  language: 'ko' | 'en'
   product: Product
   register: UseFormRegister<Record<string, string>>
   errors: FieldErrors<Record<string, string>>
   disabled?: boolean
-}> = ({ language, product, register, errors, disabled }) => {
-  const labels = getTicketFieldLabels(language)
-  const helpStr = language === 'ko' ? '티켓에 기재될 참가자 정보를 입력해주세요.' : "Please enter the participant's information for this ticket."
-  const nameLabel = language === 'ko' ? '참가자 성명' : 'Participant Name'
-  const emailLabel = language === 'ko' ? '이메일 주소' : 'Email Address'
-  const phoneLabel = language === 'ko' ? '전화번호 (예: 010-1234-5678 또는 +821012345678)' : 'Phone Number (e.g., 010-1234-5678 or +821012345678)'
-  const contributionLabel = language === 'ko' ? '후원자 한마디 (선택)' : 'Supporter Message (optional)'
-  const phoneTitle =
-    language === 'ko'
-      ? '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678 또는 +821012345678'
-      : 'Invalid phone number format. e.g., 010-1234-5678 or +821012345678'
+}> = ({ product, register, errors, disabled }) => {
+  const { t } = useShopTranslation()
+  const labels = getTicketFieldLabels(t)
+  const helpStr = t('product.ticketForm.help')
+  const nameLabel = t('product.ticketForm.name')
+  const emailLabel = t('product.ticketForm.email')
+  const phoneLabel = t('product.ticketForm.phone')
+  const contributionLabel = t('product.ticketForm.contribution')
+  const phoneTitle = t('product.ticketForm.phoneInvalid')
 
   const { ref: nameRef, ...nameRest } = register(TICKET_FORM_FIELD.name, { required: true })
   const { ref: phoneRef, ...phoneRest } = register(TICKET_FORM_FIELD.phone, { required: true, pattern: PHONE_REGEX })
@@ -118,9 +104,9 @@ const TicketInfoFormSection: FC<{
   const { ref: orgRef, ...orgRest } = register(TICKET_FORM_FIELD.organization)
   const { ref: contributionRef, ...contributionRest } = register(TICKET_FORM_FIELD.contribution_message)
 
-  const nameError = getTicketFieldErrorMessage(language, errors, TICKET_FORM_FIELD.name)
-  const emailError = getTicketFieldErrorMessage(language, errors, TICKET_FORM_FIELD.email)
-  const phoneError = getTicketFieldErrorMessage(language, errors, TICKET_FORM_FIELD.phone)
+  const nameError = getTicketFieldErrorMessage(t, errors, TICKET_FORM_FIELD.name)
+  const emailError = getTicketFieldErrorMessage(t, errors, TICKET_FORM_FIELD.email)
+  const phoneError = getTicketFieldErrorMessage(t, errors, TICKET_FORM_FIELD.phone)
 
   return (
     <Stack spacing={2}>
@@ -211,27 +197,18 @@ const getCartAppendRequestPayload = (
 const getOptionGroupDefaultValue = (group: OptionGroup, reason: string | null): string =>
   reason || group.placeholder_mode !== 'hidden' ? '' : (group.options.find((o) => !isOptionSoldOut(o))?.id ?? '')
 
-const getProductNotPurchasableReason = (language: 'ko' | 'en', product: Product): string | null => {
+const getProductNotPurchasableReason = (t: TFunction<'shop'>, product: Product): string | null => {
   // 상품이 구매 가능 기간 내에 있고, 상품이 매진되지 않았으며, 매진된 상품 옵션 재고가 없으면 true
   const now = new Date()
   const orderableStartsAt = new Date(product.orderable_starts_at)
   const orderableEndsAt = new Date(product.orderable_ends_at)
-  if (orderableStartsAt > now) {
-    if (language === 'ko') {
-      return `아직 구매할 수 없어요!\n(${orderableStartsAt.toLocaleString()}부터 구매하실 수 있어요.)`
-    } else {
-      return `You cannot purchase this product yet!\n(Starts at ${orderableStartsAt.toLocaleString()})`
-    }
-  }
-  if (orderableEndsAt < now) return language === 'ko' ? '판매가 종료됐어요!' : 'This product is no longer available for purchase!'
+  if (orderableStartsAt > now) return t('product.notPurchasable.notYet', { startsAt: orderableStartsAt.toLocaleString() })
+  if (orderableEndsAt < now) return t('product.notPurchasable.ended')
 
-  if (isNumber(product.leftover_stock) && product.leftover_stock <= 0)
-    return language === 'ko' ? '상품이 매진되었어요!' : 'This product is out of stock!'
+  if (isNumber(product.leftover_stock) && product.leftover_stock <= 0) return t('product.notPurchasable.soldOut')
   // 필수 그룹이 전부 품절일 때만 상품 자체를 막는다. 선택 그룹 품절은 그 그룹만 못 고르면 되므로 구매를 막지 않는다.
   if (product.option_groups.some((og) => og.min_quantity_per_product >= 1 && isOptionGroupSoldOut(og)))
-    return language === 'ko'
-      ? '필수 선택 옵션이 모두 품절되어 구매할 수 없어요!'
-      : 'A required option group for this product is entirely out of stock!'
+    return t('product.notPurchasable.requiredOptionSoldOut')
 
   return null
 }
@@ -246,7 +223,6 @@ const NotPurchasable: FC<PropsWithChildren> = ({ children }) => {
 
 type ProductItemPropType = {
   disabled?: boolean
-  language: 'ko' | 'en'
   product: Product
   onAddToCartSuccess?: () => void
   startPurchaseProcess: (oneItemOrderData: CartItemAppendRequest) => void
@@ -261,7 +237,8 @@ const isZeroPriceProduct = (p: Product): boolean => {
   return p.price + p.option_groups.reduce((sum, group) => sum + group.options.reduce((s, o) => s + (o.additional_price || 0), 0), 0) === 0
 }
 
-const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language, product, startPurchaseProcess, onAddToCartSuccess }) => {
+const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product, startPurchaseProcess, onAddToCartSuccess }) => {
+  const { t } = useShopTranslation()
   const navigate = useNavigate()
   const [, forceRender] = useReducer((x) => x + 1, 0)
   const [helperText, setHelperText] = useState<string | undefined>(undefined)
@@ -285,58 +262,44 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
     return () => callback()
   }, [subscribe])
 
-  const requiresSignInStr =
-    language === 'ko' ? '로그인 후 장바구니에 담거나 구매할 수 있어요.' : 'You need to sign in to add items to the cart or make a purchase.'
-  const addOptionGroupLabel = (name: string) => (language === 'ko' ? `${name} 추가` : `Add ${name}`)
-  const removeOptionGroupAriaLabel = language === 'ko' ? '옵션 제거' : 'Remove option'
-  const addToCartStr = language === 'ko' ? '장바구니에 담기' : 'Add to Cart'
-  const orderOneItemStr = language === 'ko' ? '즉시 구매' : 'Buy Now'
-  const orderPriceStr = language === 'ko' ? '결제 금액' : 'Price'
-  const succeededToAddOneItemToCartStr = language === 'ko' ? '장바구니에 상품을 담았어요!' : 'The product has been added to the cart!'
-  const failedToAddOneItemToCartStr =
-    language === 'ko'
-      ? '장바구니에 상품을 담는 중 문제가 발생했어요,\n잠시 후 다시 시도해주세요.'
-      : 'An error occurred while adding the product to the cart,\nplease try again later.'
-  const gotoCartPageStr = language === 'ko' ? '장바구니로 이동' : 'Go to Cart'
-  const cannotAddToCartZeroPriceProductStr =
-    language === 'ko'
-      ? '상품 가격이 0원 이하입니다. 상품을 장바구니에 담을 수 없습니다.'
-      : 'The product price is 0 or less. You cannot add this product to the cart.'
-  const cannotPurchaseZeroPriceProductStr =
-    language === 'ko' ? '상품 가격이 0원 이하입니다. 상품을 구매할 수 없습니다.' : 'The product price is 0 or less. You cannot purchase this product.'
-  const pleaseFillRequiredStr = language === 'ko' ? '필수 정보를 모두 올바르게 입력해주세요.' : 'Please fill in all required fields correctly.'
-  const donationLabelStr = language === 'ko' ? '추가 기부 금액' : 'Additional Donation Amount'
-  const thankYouForDonationStr =
-    language === 'ko' ? '후원을 통해 PyCon 한국 준비 위원회와 함께해주셔서 정말 감사합니다!' : 'Thank you for supporting PyCon Korea Organizing Team!'
-  const pleaseEnterDonationAmountStr =
-    language === 'ko'
-      ? '만약 추가로 후원하고 싶은 금액이 있으시면, 아래에 입력해주시면 추가로 후원해주실 수 있습니다!'
-      : 'If you would like to donate more, you can donate more by entering the amount below!'
-  const errDonationPriceShouldBetweenMinAndMaxStr =
-    language === 'ko'
-      ? `기부 금액은 ${product.donation_min_price}원 이상, ${product.donation_max_price}원 이하로 입력해주세요.`
-      : `Please enter a donation amount between ${product.donation_min_price} and ${product.donation_max_price}.`
-  const errDonationPriceIsNotNumberStr =
-    language === 'ko' ? '기부 금액은 숫자로 입력해주세요.' : 'Please enter a valid number for the donation amount.'
-  const possibleDonationAmountStr =
-    language === 'ko' ? (
-      <>
-        최소 <PriceDisplay price={product.donation_min_price || 0} />, 최대 <PriceDisplay price={product.donation_max_price || 0} />
-        까지 입력할 수 있습니다.
-      </>
-    ) : (
-      <>
-        You can enter a minimum of <PriceDisplay price={product.donation_min_price || 0} />
-        &nbsp;and a maximum of <PriceDisplay price={product.donation_max_price || 0} />.
-      </>
-    )
+  const requiresSignInStr = t('product.requiresSignIn')
+  const addOptionGroupLabel = (name: string) => t('product.addOptionGroup', { name })
+  const removeOptionGroupAriaLabel = t('product.removeOption')
+  const addToCartStr = t('product.addToCart')
+  const orderOneItemStr = t('product.buyNow')
+  const orderPriceStr = t('product.price')
+  const succeededToAddOneItemToCartStr = t('product.addedToCart')
+  const failedToAddOneItemToCartStr = t('product.addToCartFailed')
+  const gotoCartPageStr = t('product.goToCart')
+  const cannotAddToCartZeroPriceProductStr = t('product.zeroPriceCannotAddToCart')
+  const cannotPurchaseZeroPriceProductStr = t('product.zeroPriceCannotPurchase')
+  const pleaseFillRequiredStr = t('product.fillRequired')
+  const donationLabelStr = t('product.donation.label')
+  const thankYouForDonationStr = t('product.donation.thanks')
+  const pleaseEnterDonationAmountStr = t('product.donation.guide')
+  // i18next는 null을 ''로 넣으므로 기존처럼 'null'이 보이게 String()으로 넘긴다.
+  const errDonationPriceShouldBetweenMinAndMaxStr = t('product.donation.outOfRange', {
+    min: String(product.donation_min_price),
+    max: String(product.donation_max_price),
+  })
+  const errDonationPriceIsNotNumberStr = t('product.donation.notNumber')
+  const possibleDonationAmountStr = (
+    <Trans
+      t={t}
+      i18nKey="product.donation.possibleRange"
+      components={{
+        min: <PriceDisplay price={product.donation_min_price || 0} />,
+        max: <PriceDisplay price={product.donation_max_price || 0} />,
+      }}
+    />
+  )
 
   const disabled = rootDisabled || addItemToCartMutation.isPending
 
-  const notPurchasableReason = getProductNotPurchasableReason(language, product)
+  const notPurchasableReason = getProductNotPurchasableReason(t, product)
   const groupNotOrderableReasons = product.option_groups.map((group) => ({
     group,
-    reason: getOptionGroupNotOrderableReason(language, product, group),
+    reason: getOptionGroupNotOrderableReason(t, product, group),
   }))
   const requiredGroupsData = groupNotOrderableReasons.filter(({ group }) => group.min_quantity_per_product >= 1)
   const optionalGroupsData = groupNotOrderableReasons.filter(({ group }) => group.min_quantity_per_product === 0)
@@ -447,7 +410,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
   // 입력란 아래에 표시되는 개별 오류와 별개로, 버튼 위에 모아 보여줄 검증 오류 메시지.
   const ticketValidationMessages = product.is_ticket
     ? [TICKET_FORM_FIELD.name, TICKET_FORM_FIELD.email, TICKET_FORM_FIELD.phone]
-        .map((field) => getTicketFieldErrorMessage(language, formState.errors, field))
+        .map((field) => getTicketFieldErrorMessage(t, formState.errors, field))
         .filter((message): message is string => !!message)
     : []
   const validationMessages = [...(helperText ? [helperText] : []), ...ticketValidationMessages]
@@ -490,9 +453,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
                   )}
                 </>
               )}
-              {product.is_ticket && (
-                <TicketInfoFormSection language={language} product={product} register={register} errors={formState.errors} disabled={disabled} />
-              )}
+              {product.is_ticket && <TicketInfoFormSection product={product} register={register} errors={formState.errors} disabled={disabled} />}
               {requiredGroupsData.map(({ group, reason }) => (
                 <OptionGroupInput
                   key={group.id}
@@ -507,7 +468,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
               {requiredGroupsData.length > 0 && optionalGroupsData.length > 0 && <Divider />}
               {optionalGroupsData.map(({ group, reason }) => {
                 const groupInstances = optionalInstances.filter((i) => i.groupId === group.id)
-                const cannotAddReason = getCannotAddMoreOptionGroupReason(language, group, groupInstances.length)
+                const cannotAddReason = getCannotAddMoreOptionGroupReason(t, group, groupInstances.length)
                 const addDisabled = disabled || !!reason || !!cannotAddReason
                 // orderable 사유는 Tooltip으로, 한도 사유는 캡션으로 노출 (한도는 항상 보여야 함).
                 return (
@@ -597,8 +558,9 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
 
 type FoldableProductItemPropType = Omit<AccordionProps, 'children'> & ProductItemPropType
 
-const FoldableProductItem: FC<FoldableProductItemPropType> = ({ disabled, language, product, startPurchaseProcess, ...props }) => {
-  const notPurchasableReason = getProductNotPurchasableReason(language, product)
+const FoldableProductItem: FC<FoldableProductItemPropType> = ({ disabled, product, startPurchaseProcess, ...props }) => {
+  const { t } = useShopTranslation()
+  const notPurchasableReason = getProductNotPurchasableReason(t, product)
   const summary = notPurchasableReason ? (
     <Stack>
       <Typography variant="h5" sx={{ textDecoration: 'line-through', color: 'text.disabled' }}>
@@ -613,7 +575,7 @@ const FoldableProductItem: FC<FoldableProductItemPropType> = ({ disabled, langua
   )
   return (
     <PrimaryStyledDetails {...props} summary={summary}>
-      <ProductItem disabled={disabled} language={language} product={product} startPurchaseProcess={startPurchaseProcess} />
+      <ProductItem disabled={disabled} product={product} startPurchaseProcess={startPurchaseProcess} />
     </PrimaryStyledDetails>
   )
 }
@@ -630,8 +592,9 @@ type DialogedProductItemPropType = Omit<DialogProps, 'children'> &
     product?: Product
   }
 
-const DialogedProductItem: FC<DialogedProductItemPropType> = ({ disabled, language, product, startPurchaseProcess, ...props }) => {
-  const dialogTitle = language === 'ko' ? '상품 상세 정보' : 'Product Details'
+const DialogedProductItem: FC<DialogedProductItemPropType> = ({ disabled, product, startPurchaseProcess, ...props }) => {
+  const { t } = useShopTranslation()
+  const dialogTitle = t('product.detailsTitle')
   const onCloseClick = (props.onClose as () => void) || (() => {})
   return (
     <Dialog maxWidth="md" fullWidth {...props}>
@@ -639,13 +602,7 @@ const DialogedProductItem: FC<DialogedProductItemPropType> = ({ disabled, langua
       <CloseButton onClick={onCloseClick} children={<Close />} />
       <DialogContent>
         {product && (
-          <ProductItem
-            disabled={disabled}
-            language={language}
-            product={product}
-            startPurchaseProcess={startPurchaseProcess}
-            onAddToCartSuccess={onCloseClick}
-          />
+          <ProductItem disabled={disabled} product={product} startPurchaseProcess={startPurchaseProcess} onAddToCartSuccess={onCloseClick} />
         )}
       </DialogContent>
     </Dialog>
@@ -653,7 +610,6 @@ const DialogedProductItem: FC<DialogedProductItemPropType> = ({ disabled, langua
 }
 
 type ProductImageCardPropType = {
-  language: 'ko' | 'en'
   product: Product
   disabled?: boolean
   showDetail: (product: Product) => void
@@ -672,9 +628,10 @@ const StyledProductImageCard = styled(Card)(({ theme }) => ({
   },
 }))
 
-const ProductImageCard: FC<ProductImageCardPropType> = ({ language, product, disabled, showDetail }) => {
-  const showDetailStr = language === 'ko' ? '상품 상세 정보 보기' : 'View Product Details'
-  const notPurchasableReason = getProductNotPurchasableReason(language, product)
+const ProductImageCard: FC<ProductImageCardPropType> = ({ product, disabled, showDetail }) => {
+  const { t } = useShopTranslation()
+  const showDetailStr = t('product.viewDetails')
+  const notPurchasableReason = getProductNotPurchasableReason(t, product)
   return (
     <StyledProductImageCard onClick={() => showDetail(product)} elevation={0}>
       <CardMedia sx={{ height: '200px', objectFit: 'contain', borderRadius: '0 0 0.5rem 0.5rem' }}>
@@ -714,14 +671,10 @@ const ProductImageCard: FC<ProductImageCardPropType> = ({ language, product, dis
   )
 }
 
-const getOneItemCheckoutMessages = (language: 'ko' | 'en') => {
-  const pleaseRetryStr = language === 'ko' ? '\n잠시 후 다시 시도해주세요.' : '\nPlease try again later.'
-  return {
-    paymentFailed: language === 'ko' ? `결제에 실패했습니다.${pleaseRetryStr}\n` : `Failed to complete the payment.${pleaseRetryStr}\n`,
-    preparingFailed:
-      language === 'ko' ? `결제 준비 중 문제가 발생했습니다,${pleaseRetryStr}` : `An error occurred while preparing the payment,${pleaseRetryStr}`,
-  }
-}
+const getOneItemCheckoutMessages = (t: TFunction<'shop'>) => ({
+  paymentFailed: t('product.checkout.paymentFailed'),
+  preparingFailed: t('product.checkout.preparingFailed'),
+})
 
 type ProductListStateType = {
   openDialog: boolean
@@ -741,10 +694,10 @@ type ProductListProps = {
 }
 
 const ProductListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
-  const { language } = useShopContext()
+  const { t } = useShopTranslation()
   const shopAPIClient = useShopClient()
   const oneItemOrderStartMutation = usePrepareOneItemOrderMutation(shopAPIClient)
-  const { checkout } = usePortOneCheckout(oneItemOrderStartMutation, getOneItemCheckoutMessages(language))
+  const { checkout } = usePortOneCheckout(oneItemOrderStartMutation, getOneItemCheckoutMessages(t))
   const { data } = useProducts(shopAPIClient, qs)
 
   const [state, setState] = useState<ProductListStateType>(() => ({
@@ -770,7 +723,7 @@ const ProductListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
     checkout({ ...state.oneItemOrderData, customer_info })
   }
 
-  const noProductsStr = language === 'ko' ? '상품이 없어요!' : 'No products available.'
+  const noProductsStr = t('product.empty')
 
   if (isEmpty(data)) {
     return (
@@ -792,7 +745,6 @@ const ProductListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
         {data.map((p) => (
           <FoldableProductItem
             disabled={oneItemOrderStartMutation.isPending}
-            language={language}
             key={p.id}
             product={p}
             startPurchaseProcess={setProductDataAndOpenDialog}
@@ -828,10 +780,10 @@ type ProductImageCardListStateType = {
 }
 
 const ProductImageCardListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
-  const { language } = useShopContext()
+  const { t } = useShopTranslation()
   const shopAPIClient = useShopClient()
   const oneItemOrderStartMutation = usePrepareOneItemOrderMutation(shopAPIClient)
-  const { checkout } = usePortOneCheckout(oneItemOrderStartMutation, getOneItemCheckoutMessages(language))
+  const { checkout } = usePortOneCheckout(oneItemOrderStartMutation, getOneItemCheckoutMessages(t))
   const { data } = useProducts(shopAPIClient, qs)
 
   const [state, setState] = useState<ProductImageCardListStateType>({
@@ -856,7 +808,7 @@ const ProductImageCardListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
     checkout({ ...state.oneItemOrderData, customer_info })
   }
 
-  const noProductsStr = language === 'ko' ? '상품이 없어요!' : 'No products available.'
+  const noProductsStr = t('product.empty')
 
   if (isEmpty(data)) {
     return (
@@ -877,19 +829,12 @@ const ProductImageCardListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
       <DialogedProductItem
         open={state.openProductDialog}
         onClose={closeProductDialog}
-        language={language}
         product={state.product}
         startPurchaseProcess={setProductDataAndOpenDialog}
       />
       <Grid>
         {data.map((p) => (
-          <ProductImageCard
-            disabled={oneItemOrderStartMutation.isPending}
-            language={language}
-            key={p.id}
-            product={p}
-            showDetail={openProductDialog}
-          />
+          <ProductImageCard disabled={oneItemOrderStartMutation.isPending} key={p.id} product={p} showDetail={openProductDialog} />
         ))}
       </Grid>
     </>

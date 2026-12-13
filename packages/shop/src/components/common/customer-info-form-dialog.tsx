@@ -3,7 +3,8 @@ import { Suspense } from '@suspensive/react'
 import { type FC, type MouseEventHandler, useRef } from 'react'
 
 import { getFormValue, isFormValid } from '@frontend/common/utils'
-import { useShopClient, useShopContext, useUserStatus } from '@frontend/shop/hooks'
+import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
+import { useShopTranslation } from '@frontend/shop/locales'
 import type { CustomerInfo } from '@frontend/shop/schemas'
 import { PHONE_REGEX } from '@frontend/shop/utils'
 
@@ -19,7 +20,7 @@ export const CustomerInfoFormDialog: FC<CustomerInfoFormDialogPropsType> = Suspe
   ({ open, closeFunc, onSubmit, defaultValue }) => {
     const formRef = useRef<HTMLFormElement | null>(null)
 
-    const { language } = useShopContext()
+    const { t } = useShopTranslation()
     const shopAPIClient = useShopClient()
     const { data: userInfo } = useUserStatus(shopAPIClient)
 
@@ -29,18 +30,14 @@ export const CustomerInfoFormDialog: FC<CustomerInfoFormDialogPropsType> = Suspe
       if (isFormValid(formRef?.current)) onSubmit?.(getFormValue<CustomerInfo>({ form: formRef.current }))
     }
 
-    const titleStr = language === 'ko' ? '고객 정보 입력' : 'Customer Information'
-    const cancelButtonText = language === 'ko' ? '취소' : 'Cancel'
-    const submitButtonText = language === 'ko' ? '결제' : 'Proceed to Payment'
-    const nameLabelStr = language === 'ko' ? '성명' : 'Name'
-    const organizationLabelStr = language === 'ko' ? '소속' : 'Organization'
-    const emailLabelStr = language === 'ko' ? '이메일 주소' : 'Email Address'
-    const phoneLabelStr =
-      language === 'ko' ? '전화번호 (예: 010-1234-5678 또는 +821012345678)' : 'Phone Number (e.g., 010-1234-5678 or +821012345678)'
-    const phoneValidationFailedStr =
-      language === 'ko'
-        ? '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678 또는 +821012345678'
-        : 'Invalid phone number format. e.g., 010-1234-5678 or +821012345678'
+    const titleStr = t('customerInfo.title')
+    const cancelButtonText = t('customerInfo.cancel')
+    const submitButtonText = t('customerInfo.submit')
+    const nameLabelStr = t('customerInfo.name')
+    const organizationLabelStr = t('customerInfo.organization')
+    const emailLabelStr = t('customerInfo.email')
+    const phoneLabelStr = t('customerInfo.phone')
+    const phoneValidationFailedStr = t('customerInfo.phoneInvalid')
 
     return (
       <Dialog open={open} onClose={closeFunc} fullWidth maxWidth="sm">

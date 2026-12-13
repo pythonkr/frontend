@@ -4,7 +4,7 @@ import type { FC } from 'react'
 import { type Control, Controller, type FieldValues } from 'react-hook-form'
 import { isEmpty, isNonNull, isString } from 'remeda'
 
-import { useShopContext } from '@frontend/shop/hooks'
+import { useShopTranslation } from '@frontend/shop/locales'
 import type { Option, OptionGroupPlaceholderMode, OrderProductItem } from '@frontend/shop/schemas'
 import {
   getCustomResponsePattern,
@@ -43,6 +43,8 @@ const SelectableOptionGroupInput: FC<{
   disabledReason?: string
   control: Control<FieldValues, unknown, FieldValues>
 }> = ({ language, optionGroup, options, defaultValue, disabled, disabledReason, control }) => {
+  // 기존 동작 유지: 표시 언어가 아니라 language prop(미지정 시 'ko')으로 표시한다.
+  const { t } = useShopTranslation()
   const required = optionGroup.placeholder_mode !== 'optional'
   const optionElements = options.map((option) => {
     const isOptionOutOfStock = isOptionSoldOut(option)
@@ -56,14 +58,14 @@ const SelectableOptionGroupInput: FC<{
             [ +<PriceDisplay price={option.additional_price} /> ]
           </>
         )}
-        {isOptionOutOfStock && <> ({language === 'ko' ? '품절' : 'Out of stock'})</>}
+        {isOptionOutOfStock && <> ({t('optionGroup.outOfStock', { lng: language })})</>}
       </MenuItem>
     )
   })
   if (optionGroup.placeholder_mode !== 'hidden') {
     optionElements.unshift(
       <MenuItem key="__placeholder" value="">
-        <em>{language === 'ko' ? '선택해주세요' : 'Please select'}</em>
+        <em>{t('optionGroup.pleaseSelect', { lng: language })}</em>
       </MenuItem>
     )
   }
@@ -144,8 +146,8 @@ export const OrderProductRelationOptionInput: FC<{
   disabledReason?: string
   control: Control<FieldValues, unknown, FieldValues>
 }> = Suspense.with({ fallback: <CircularProgress /> }, ({ optionRel, disabled, disabledReason, control }) => {
-  const { language } = useShopContext()
-  const guessedDisabledReason = getOrderProductOptionNotModifiableReason(language, optionRel) ?? undefined
+  const { t } = useShopTranslation()
+  const guessedDisabledReason = getOrderProductOptionNotModifiableReason(t, optionRel) ?? undefined
   let defaultValue: string | null = null
   let dummyOptions: {
     id: string
