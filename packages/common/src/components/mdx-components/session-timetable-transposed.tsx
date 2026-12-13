@@ -1,34 +1,29 @@
 import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material'
-import { Button, Chip, CircularProgress, Stack, styled, Table, TableBody, TableCell, TableHead, Typography } from '@mui/material'
+import { Chip, Stack, styled, Table, TableBody, TableCell, TableHead, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
-import { DateTime } from 'luxon'
 import { type FC, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { isArray, isEmpty, isString } from 'remeda'
 
-import { CenteredPage } from '@frontend/common/components/centered-page'
+import { CenteredLoadingPage } from '@frontend/common/components/centered-page'
 import { ErrorFallback } from '@frontend/common/components/error-handler'
 import { BackendAPI, Common } from '@frontend/common/hooks'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
-import { getSessionDetailUrl, KOREA_TIME_ZONE } from '@frontend/common/utils'
+import { getSessionDetailUrl } from '@frontend/common/utils'
 
 import { getRoomOrders, getRooms, getTimeTableData, type TimeTableData, useHorizontalOverflow } from './session-timetable-data'
 import {
   BreakTime,
-  HorizontalScrollNotice,
   ScrollHintEdge,
   SessionBox,
-  SessionDateItemContainer,
-  SessionDateSubTitle,
-  SessionDateTitle,
+  SessionDateSelector,
   SessionTableContainer,
   SessionTableRow,
   SessionTableScroll,
   SessionTableScrollWrapper,
   SessionTitle,
-  TimetableNotices,
+  TimetableHeader,
 } from './session-timetable-shared'
-import { StyledDivider } from './styled-divider'
 
 /* ------------------------------------------------------------------ *
  * 축 반전(가로형) 타임테이블
@@ -197,193 +192,152 @@ type SessionTimeTableTransposedPropType = {
  */
 export const SessionTimeTableTransposed: FC<SessionTimeTableTransposedPropType> = ErrorBoundary.with(
   { fallback: ErrorFallback },
-  Suspense.with(
-    { fallback: <CenteredPage children={<CircularProgress />} /> },
-    ({ event, types, rowHeight = ROW_HEIGHT, slotWidth = SLOT_WIDTH }) => {
-      // 라우터 state로 넘어온 선택 날짜가 있으면 우선한다
-      const stateSelectedDate = (useLocation().state as { selectedDate?: string } | null)?.selectedDate
-      const rowH = Number(rowHeight) || ROW_HEIGHT // MDX 에서 문자열로 들어와도 안전하게 처리
-      const slotW = Number(slotWidth) || SLOT_WIDTH
-      const { scrollRef, canScrollLeft, canScrollRight, scrollByViewport } = useHorizontalOverflow()
+  Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ event, types, rowHeight = ROW_HEIGHT, slotWidth = SLOT_WIDTH }) => {
+    // 라우터 state로 넘어온 선택 날짜가 있으면 우선한다
+    const stateSelectedDate = (useLocation().state as { selectedDate?: string } | null)?.selectedDate
+    const rowH = Number(rowHeight) || ROW_HEIGHT // MDX 에서 문자열로 들어와도 안전하게 처리
+    const slotW = Number(slotWidth) || SLOT_WIDTH
+    const { scrollRef, canScrollLeft, canScrollRight, scrollByViewport } = useHorizontalOverflow()
 
-      const [confDate, setConfDate] = useState<string>(stateSelectedDate ?? '')
+    const [confDate, setConfDate] = useState<string>(stateSelectedDate ?? '')
 
-      const { language, appType } = Common.useCommonContext()
-      const linkable = appType === 'main'
-      const backendAPIClient = BackendAPI.useBackendClient()
-      const params = { ...(event && { event }), ...(types && { types: isString(types) ? types : types.join(',') }) }
-      const { data: sessionList } = BackendAPI.useSessionsQuery(backendAPIClient, params)
+    const { language, appType } = Common.useCommonContext()
+    const linkable = appType === 'main'
+    const backendAPIClient = BackendAPI.useBackendClient()
+    const params = { ...(event && { event }), ...(types && { types: isString(types) ? types : types.join(',') }) }
+    const { data: sessionList } = BackendAPI.useSessionsQuery(backendAPIClient, params)
 
-      const timeTableData = getTimeTableData(sessionList)
-      const dates = Object.keys(timeTableData).sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
-      const roomOrders = getRoomOrders(sessionList)
-      const sortedRoomList = getRooms(sessionList).sort((a, b) => roomOrders[a] - roomOrders[b] || a.localeCompare(b))
+    const timeTableData = getTimeTableData(sessionList)
+    const dates = Object.keys(timeTableData).sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
+    const roomOrders = getRoomOrders(sessionList)
+    const sortedRoomList = getRooms(sessionList).sort((a, b) => roomOrders[a] - roomOrders[b] || a.localeCompare(b))
 
-      const [selectedDate, setSelectedDate] = useState<string>(stateSelectedDate ?? (confDate || dates[0]))
-      const selectedTableData = timeTableData[selectedDate]
+    const [selectedDate, setSelectedDate] = useState<string>(stateSelectedDate ?? (confDate || dates[0]))
+    const selectedTableData = timeTableData[selectedDate]
 
-      const { columns, placements, roomCount } = buildTransposedModel(selectedTableData, sortedRoomList)
+    const { columns, placements, roomCount } = buildTransposedModel(selectedTableData, sortedRoomList)
 
-      // rowSpan/colSpan 으로 덮이는 셀은 렌더 시 건너뛰기 위한 점유표와, 각 셀의 시작 배치 조회표.
-      const occupied = Array.from({ length: roomCount }, () => Array.from({ length: columns.length }, () => false))
-      const originAt = Array.from({ length: roomCount }, () =>
-        Array.from({ length: columns.length }, (): TransposedPlacement | undefined => undefined)
-      )
-      placements.forEach((p) => {
-        originAt[p.rowStart][p.colStart] = p
-        for (let r = p.rowStart; r < p.rowStart + p.rowSpan; r++) {
-          for (let c = p.colStart; c < p.colStart + p.colSpan; c++) {
-            if (!(r === p.rowStart && c === p.colStart)) occupied[r][c] = true
-          }
+    // rowSpan/colSpan 으로 덮이는 셀은 렌더 시 건너뛰기 위한 점유표와, 각 셀의 시작 배치 조회표.
+    const occupied = Array.from({ length: roomCount }, () => Array.from({ length: columns.length }, () => false))
+    const originAt = Array.from({ length: roomCount }, () => Array.from({ length: columns.length }, (): TransposedPlacement | undefined => undefined))
+    placements.forEach((p) => {
+      originAt[p.rowStart][p.colStart] = p
+      for (let r = p.rowStart; r < p.rowStart + p.rowSpan; r++) {
+        for (let c = p.colStart; c < p.colStart + p.colSpan; c++) {
+          if (!(r === p.rowStart && c === p.colStart)) occupied[r][c] = true
         }
-      })
+      }
+    })
 
-      const totalWidth = columns.reduce((acc, col) => acc + (col.kind === 'break' ? breakColWidth(col.slotCount, slotW) : slotW), 0)
+    const totalWidth = columns.reduce((acc, col) => acc + (col.kind === 'break' ? breakColWidth(col.slotCount, slotW) : slotW), 0)
 
-      return (
-        <Stack direction="column" sx={{ width: '100%' }}>
-          <Stack
-            direction="row"
-            sx={{
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              width: '100%',
-              my: 0.5,
-              gap: 1,
-            }}>
-            <HorizontalScrollNotice visible={canScrollLeft || canScrollRight} language={language} />
-            <TimetableNotices language={language} />
-          </Stack>
-          <StyledDivider />
-          {dates.length > 1 && (
-            <>
-              <Stack
-                spacing={2}
-                direction="row"
-                sx={{
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}>
-                {dates.map((date, i) => {
-                  const dateStr = DateTime.fromISO(date, { zone: KOREA_TIME_ZONE })
-                    .setLocale(language)
-                    .toLocaleString({ weekday: 'long', month: 'long', day: 'numeric' })
-                  return (
-                    <Button
-                      variant="text"
-                      key={date}
-                      onClick={() => {
-                        setConfDate(date)
-                        setSelectedDate(date)
-                      }}
-                      className={selectedDate === date ? 'selected' : ''}>
-                      <SessionDateItemContainer direction="column">
-                        <SessionDateTitle children={'Day ' + (i + 1)} isSelected={selectedDate === date} />
-                        <SessionDateSubTitle children={dateStr} isSelected={selectedDate === date} />
-                      </SessionDateItemContainer>
-                    </Button>
-                  )
-                })}
-              </Stack>
-              <StyledDivider />
-            </>
-          )}
-          <SessionTableContainer>
-            {columns.length === 0 ? (
-              <Typography variant="subtitle2" sx={{ py: 4 }} children={language === 'ko' ? '표시할 세션이 없습니다.' : 'No sessions to display.'} />
-            ) : (
-              <SessionTableScrollWrapper>
-                <SessionTableScroll ref={scrollRef}>
-                  <TransposedTable sx={{ '--row-h': `${rowH}rem`, minWidth: `calc(${ROOM_COL_WIDTH} + ${totalWidth}rem)` }}>
-                    <colgroup>
-                      <col style={{ width: ROOM_COL_WIDTH }} />
-                      {columns.map((col, ci) => (
-                        <col key={ci} style={{ width: `${col.kind === 'break' ? breakColWidth(col.slotCount, slotW) : slotW}rem` }} />
-                      ))}
-                    </colgroup>
-                    <TableHead>
-                      <SessionTableRow>
-                        <TransposedHeadCell sticky />
-                        {columns.map((col, ci) => {
-                          if (col.kind === 'break') return <TransposedHeadCell key={ci} />
-                          const [h, m] = col.time.split(':')
-                          return (
-                            <TransposedHeadCell key={ci}>
-                              <Typography sx={{ fontSize: '0.6rem', fontWeight: m === '00' ? 700 : 400, whiteSpace: 'nowrap' }}>
-                                {h.padStart(2, '0')}:{m}
-                              </Typography>
-                            </TransposedHeadCell>
-                          )
+    return (
+      <Stack direction="column" sx={{ width: '100%' }}>
+        <TimetableHeader language={language} scrollable={canScrollLeft || canScrollRight} />
+        <SessionDateSelector
+          language={language}
+          dates={dates}
+          selectedDate={selectedDate}
+          onSelect={(date) => {
+            setConfDate(date)
+            setSelectedDate(date)
+          }}
+        />
+        <SessionTableContainer>
+          {columns.length === 0 ? (
+            <Typography variant="subtitle2" sx={{ py: 4 }} children={language === 'ko' ? '표시할 세션이 없습니다.' : 'No sessions to display.'} />
+          ) : (
+            <SessionTableScrollWrapper>
+              <SessionTableScroll ref={scrollRef}>
+                <TransposedTable sx={{ '--row-h': `${rowH}rem`, minWidth: `calc(${ROOM_COL_WIDTH} + ${totalWidth}rem)` }}>
+                  <colgroup>
+                    <col style={{ width: ROOM_COL_WIDTH }} />
+                    {columns.map((col, ci) => (
+                      <col key={ci} style={{ width: `${col.kind === 'break' ? breakColWidth(col.slotCount, slotW) : slotW}rem` }} />
+                    ))}
+                  </colgroup>
+                  <TableHead>
+                    <SessionTableRow>
+                      <TransposedHeadCell sticky />
+                      {columns.map((col, ci) => {
+                        if (col.kind === 'break') return <TransposedHeadCell key={ci} />
+                        const [h, m] = col.time.split(':')
+                        return (
+                          <TransposedHeadCell key={ci}>
+                            <Typography sx={{ fontSize: '0.6rem', fontWeight: m === '00' ? 700 : 400, whiteSpace: 'nowrap' }}>
+                              {h.padStart(2, '0')}:{m}
+                            </Typography>
+                          </TransposedHeadCell>
+                        )
+                      })}
+                    </SessionTableRow>
+                  </TableHead>
+                  <TableBody>
+                    {sortedRoomList.map((room, r) => (
+                      <SessionTableRow key={room}>
+                        <TransposedBodyCell sticky>
+                          <Typography
+                            variant="subtitle2"
+                            sx={{ fontWeight: 600, whiteSpace: 'pre-wrap', overflowWrap: 'break-word', textAlign: 'center' }}
+                            children={room.replace('\\n', '\n')}
+                          />
+                        </TransposedBodyCell>
+                        {columns.map((_, c) => {
+                          if (occupied[r][c]) return null
+                          const placement = originAt[r][c]
+                          if (placement?.session) {
+                            return (
+                              <SessionCellTransposed
+                                key={c}
+                                rowSpan={placement.rowSpan}
+                                colSpan={placement.colSpan}
+                                session={placement.session}
+                                linkable={linkable}
+                                selectedDate={selectedDate}
+                              />
+                            )
+                          }
+                          if (placement?.breakDuration) {
+                            return (
+                              <TransposedBodyCell key={c} rowSpan={placement.rowSpan}>
+                                <BreakTime language={language} duration={placement.breakDuration} />
+                              </TransposedBodyCell>
+                            )
+                          }
+                          return <TransposedBodyCell key={c} />
                         })}
                       </SessionTableRow>
-                    </TableHead>
-                    <TableBody>
-                      {sortedRoomList.map((room, r) => (
-                        <SessionTableRow key={room}>
-                          <TransposedBodyCell sticky>
-                            <Typography
-                              variant="subtitle2"
-                              sx={{ fontWeight: 600, whiteSpace: 'pre-wrap', overflowWrap: 'break-word', textAlign: 'center' }}
-                              children={room.replace('\\n', '\n')}
-                            />
-                          </TransposedBodyCell>
-                          {columns.map((_, c) => {
-                            if (occupied[r][c]) return null
-                            const placement = originAt[r][c]
-                            if (placement?.session) {
-                              return (
-                                <SessionCellTransposed
-                                  key={c}
-                                  rowSpan={placement.rowSpan}
-                                  colSpan={placement.colSpan}
-                                  session={placement.session}
-                                  linkable={linkable}
-                                  selectedDate={selectedDate}
-                                />
-                              )
-                            }
-                            if (placement?.breakDuration) {
-                              return (
-                                <TransposedBodyCell key={c} rowSpan={placement.rowSpan}>
-                                  <BreakTime language={language} duration={placement.breakDuration} />
-                                </TransposedBodyCell>
-                              )
-                            }
-                            return <TransposedBodyCell key={c} />
-                          })}
-                        </SessionTableRow>
-                      ))}
-                    </TableBody>
-                  </TransposedTable>
-                </SessionTableScroll>
-                {/* 표가 화면보다 넓을 때만 좌우 스크롤 가능 방향을 페이드+화살표로 안내하고, 누르면 한 화면씩 스크롤한다. */}
-                <ScrollHintEdge
-                  type="button"
-                  className="left"
-                  data-visible={canScrollLeft || undefined}
-                  disabled={!canScrollLeft}
-                  onClick={() => scrollByViewport('left')}
-                  aria-label={language === 'ko' ? '이전 화면으로 스크롤' : 'Scroll left'}
-                  sx={{ '--hint-left': ROOM_COL_WIDTH, paddingTop: SCROLL_HINT_TOP }}>
-                  <KeyboardArrowLeft fontSize="small" />
-                </ScrollHintEdge>
-                <ScrollHintEdge
-                  type="button"
-                  className="right"
-                  data-visible={canScrollRight || undefined}
-                  disabled={!canScrollRight}
-                  onClick={() => scrollByViewport('right')}
-                  aria-label={language === 'ko' ? '다음 화면으로 스크롤' : 'Scroll right'}
-                  sx={{ paddingTop: SCROLL_HINT_TOP }}>
-                  <KeyboardArrowRight fontSize="small" />
-                </ScrollHintEdge>
-              </SessionTableScrollWrapper>
-            )}
-          </SessionTableContainer>
-        </Stack>
-      )
-    }
-  )
+                    ))}
+                  </TableBody>
+                </TransposedTable>
+              </SessionTableScroll>
+              {/* 표가 화면보다 넓을 때만 좌우 스크롤 가능 방향을 페이드+화살표로 안내하고, 누르면 한 화면씩 스크롤한다. */}
+              <ScrollHintEdge
+                type="button"
+                className="left"
+                data-visible={canScrollLeft || undefined}
+                disabled={!canScrollLeft}
+                onClick={() => scrollByViewport('left')}
+                aria-label={language === 'ko' ? '이전 화면으로 스크롤' : 'Scroll left'}
+                sx={{ '--hint-left': ROOM_COL_WIDTH, paddingTop: SCROLL_HINT_TOP }}>
+                <KeyboardArrowLeft fontSize="small" />
+              </ScrollHintEdge>
+              <ScrollHintEdge
+                type="button"
+                className="right"
+                data-visible={canScrollRight || undefined}
+                disabled={!canScrollRight}
+                onClick={() => scrollByViewport('right')}
+                aria-label={language === 'ko' ? '다음 화면으로 스크롤' : 'Scroll right'}
+                sx={{ paddingTop: SCROLL_HINT_TOP }}>
+                <KeyboardArrowRight fontSize="small" />
+              </ScrollHintEdge>
+            </SessionTableScrollWrapper>
+          )}
+        </SessionTableContainer>
+      </Stack>
+    )
+  })
 )
 
 const TransposedTable = styled(Table)({

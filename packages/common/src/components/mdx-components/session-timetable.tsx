@@ -1,34 +1,29 @@
 import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material'
-import { Button, Chip, CircularProgress, Stack, styled, Table, TableBody, TableCell, TableHead, Typography } from '@mui/material'
+import { Chip, Stack, styled, Table, TableBody, TableCell, TableHead, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
-import { DateTime } from 'luxon'
 import { type FC, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { isArray, isEmpty, isString } from 'remeda'
 
-import { CenteredPage } from '@frontend/common/components/centered-page'
+import { CenteredLoadingPage } from '@frontend/common/components/centered-page'
 import { ErrorFallback } from '@frontend/common/components/error-handler'
 import { BackendAPI, Common } from '@frontend/common/hooks'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
-import { getSessionDetailUrl, KOREA_TIME_ZONE } from '@frontend/common/utils'
+import { getSessionDetailUrl } from '@frontend/common/utils'
 
 import { getRoomOrders, getRooms, getTimeTableData, TIME_COL_WIDTH, useHorizontalOverflow } from './session-timetable-data'
 import {
   BreakTime,
-  HorizontalScrollNotice,
   ScrollHintEdge,
   SessionBox,
-  SessionDateItemContainer,
-  SessionDateSubTitle,
-  SessionDateTitle,
+  SessionDateSelector,
   SessionTableContainer,
   SessionTableRow,
   SessionTableScroll,
   SessionTableScrollWrapper,
   SessionTitle,
-  TimetableNotices,
+  TimetableHeader,
 } from './session-timetable-shared'
-import { StyledDivider } from './styled-divider'
 
 const TD_HEIGHT = 4 // 10분 한 줄의 기본 높이(rem). rowHeight prop으로 재정의 가능하다.
 const TD_MIN_WIDTH = 11 // 각 발표 열의 최소 너비(rem). 이보다 좁아지면 좌우 스크롤로 전환된다.
@@ -107,7 +102,7 @@ type SessionTimeTablePropType = {
  */
 export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with(
   { fallback: ErrorFallback },
-  Suspense.with({ fallback: <CenteredPage children={<CircularProgress />} /> }, ({ event, types, rowHeight = TD_HEIGHT }) => {
+  Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ event, types, rowHeight = TD_HEIGHT }) => {
     // 라우터 state로 넘어온 선택 날짜가 있으면 우선한다
     const stateSelectedDate = (useLocation().state as { selectedDate?: string } | null)?.selectedDate
     const tdHeight = Number(rowHeight) || TD_HEIGHT // MDX에서 문자열로 들어와도 안전하게 처리
@@ -135,52 +130,16 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
 
     return (
       <Stack direction="column" sx={{ width: '100%' }}>
-        <Stack
-          direction="row"
-          sx={{
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            width: '100%',
-            my: 0.5,
-            gap: 1,
-          }}>
-          <HorizontalScrollNotice visible={canScrollLeft || canScrollRight} language={language} />
-          <TimetableNotices language={language} />
-        </Stack>
-        <StyledDivider />
-        {dates.length > 1 && (
-          <>
-            <Stack
-              spacing={2}
-              direction="row"
-              sx={{
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
-              {dates.map((date, i) => {
-                const dateStr = DateTime.fromISO(date, { zone: KOREA_TIME_ZONE })
-                  .setLocale(language)
-                  .toLocaleString({ weekday: 'long', month: 'long', day: 'numeric' })
-                return (
-                  <Button
-                    variant="text"
-                    key={date}
-                    onClick={() => {
-                      setConfDate(date)
-                      setSelectedDate(date)
-                    }}
-                    className={selectedDate === date ? 'selected' : ''}>
-                    <SessionDateItemContainer direction="column">
-                      <SessionDateTitle children={'Day ' + (i + 1)} isSelected={selectedDate === date} />
-                      <SessionDateSubTitle children={dateStr} isSelected={selectedDate === date} />
-                    </SessionDateItemContainer>
-                  </Button>
-                )
-              })}
-            </Stack>
-            <StyledDivider />
-          </>
-        )}
+        <TimetableHeader language={language} scrollable={canScrollLeft || canScrollRight} />
+        <SessionDateSelector
+          language={language}
+          dates={dates}
+          selectedDate={selectedDate}
+          onSelect={(date) => {
+            setConfDate(date)
+            setSelectedDate(date)
+          }}
+        />
         <SessionTableContainer>
           <SessionTableScrollWrapper>
             <SessionTableScroll ref={scrollRef}>
