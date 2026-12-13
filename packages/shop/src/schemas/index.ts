@@ -1,6 +1,6 @@
 import type { SocialSignInProvider } from '@frontend/common/schemas/backendAPI'
 
-export type { EmptyObject, SocialSignInProvider } from '@frontend/common/schemas/backendAPI'
+export type { EmptyObject } from '@frontend/common/schemas/backendAPI'
 
 export type SocialSessionStatusType = {
   meta: { is_authenticated: boolean }

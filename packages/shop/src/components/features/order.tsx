@@ -94,9 +94,9 @@ const TicketInfoEditFields: FC<{
             label={labels.email}
             value={<TextField inputRef={emailRef} {...emailRest} size="small" fullWidth type="email" required disabled={isPending} />}
           />
-          <TableRow>
-            <TableCell children={labels.phone} />
-            <TableCell>
+          <InfoRow
+            label={labels.phone}
+            value={
               <TextField
                 inputRef={phoneRef}
                 {...phoneRest}
@@ -106,8 +106,8 @@ const TicketInfoEditFields: FC<{
                 disabled={isPending}
                 slotProps={{ htmlInput: { pattern: PHONE_REGEX.source, title: phoneTitle } }}
               />
-            </TableCell>
-          </TableRow>
+            }
+          />
           {donationAllowed && (
             <InfoRow
               label={labels.contribution}
