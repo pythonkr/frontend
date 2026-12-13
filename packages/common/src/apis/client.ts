@@ -98,20 +98,25 @@ const buildNonSchemaErrorDetail = (data: unknown): ErrorResponseSchema => {
 // BackendAPIClientError 는 Faro 노이즈 필터에서 일괄 제외된다(4xx·네트워크 오류는 알림 가치가 없음).
 // 실제로 확인이 필요한 서버 오류만 상태·엔드포인트 컨텍스트를 붙여 여기서 직접 보고한다.
 const reportServerError = (error: BackendAPIClientError): void => {
-  if (error.detail.type === "cloudflare_challenge") return;
-  if (error.isRouteDisabled()) return;
-  if (error.status < 500 && error.detail.type !== "html_response") return;
+  try {
+    if (error.detail.type === "cloudflare_challenge") return;
+    if (error.isRouteDisabled()) return;
+    if (error.status < 500 && error.detail.type !== "html_response") return;
 
-  const config = axios.isAxiosError(error.originalError) ? error.originalError.config : undefined;
-  getFaro()?.api.pushError(error, {
-    type: "BackendServerError",
-    context: {
-      status: String(error.status),
-      response_type: error.detail.type,
-      method: config?.method?.toUpperCase() ?? "UNKNOWN",
-      url: config?.url ?? "unknown",
-    },
-  });
+    const config = axios.isAxiosError(error.originalError) ? error.originalError.config : undefined;
+    getFaro()?.api.pushError(error, {
+      type: "BackendServerError",
+      context: {
+        status: String(error.status),
+        response_type: error.detail.type,
+        method: config?.method?.toUpperCase() ?? "UNKNOWN",
+        url: config?.url ?? "unknown",
+      },
+    });
+  } catch (reportError) {
+    // 원래 에러를 덮지 않게 삼킨다. console.error 는 알림이 되므로 warn.
+    console.warn("reportServerError failed:", reportError);
+  }
 };
 
 export const formatBackendErrorMessage = (error: unknown, fallback: string): string => {
