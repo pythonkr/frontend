@@ -1,10 +1,8 @@
 import { type AccordionProps, Backdrop, Button, CircularProgress, Divider, Stack, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
-import { useQueryClient } from '@tanstack/react-query'
 import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type ReactNode, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router'
 import { isArray } from 'remeda'
 
 import { OneDetailsOpener, PrimaryStyledDetails } from '@frontend/common/components/mdx-components'
@@ -16,9 +14,15 @@ import {
   SignInGuard,
   TicketInfoDisplay,
 } from '@frontend/shop/components/common'
-import { useCart, usePrepareCartOrderMutation, useRemoveItemFromCartMutation, useShopClient, useShopContext } from '@frontend/shop/hooks'
-import type { Cart, CustomerInfo, OrderProductItem } from '@frontend/shop/schemas'
-import { startPortOnePurchase } from '@frontend/shop/utils'
+import {
+  useCart,
+  usePortOneCheckout,
+  usePrepareCartOrderMutation,
+  useRemoveItemFromCartMutation,
+  useShopClient,
+  useShopContext,
+} from '@frontend/shop/hooks'
+import type { CustomerInfo, OrderProductItem } from '@frontend/shop/schemas'
 
 const CartItem: FC<
   Omit<AccordionProps, 'children'> & {
@@ -72,27 +76,17 @@ const CartItem: FC<
   )
 }
 
-type CartStatusStateType = {
-  openDialog: boolean
-  openBackdrop: boolean
-}
-
 /**
  * 로그인 사용자의 장바구니 상태를 보여주는 컴포넌트. 담긴 상품 목록·총 결제 금액·결제 버튼을 렌더하고,
  * 상품 삭제와 (고객 정보 입력 후) 결제 진행까지 처리한다. 비로그인 시에는 로그인 안내를 보여준다.
  * @example <Shop__Feature__CartStatus />
  */
 export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, () => {
-  const queryClient = useQueryClient()
-  const navigate = useNavigate()
-  const { language, shopImpAccountId } = useShopContext()
+  const { language } = useShopContext()
   const shopAPIClient = useShopClient()
   const cartOrderStartMutation = usePrepareCartOrderMutation(shopAPIClient)
   const removeItemFromCartMutation = useRemoveItemFromCartMutation(shopAPIClient)
-  const [state, setState] = useState<CartStatusStateType>({
-    openDialog: false,
-    openBackdrop: false,
-  })
+  const [openDialog, setOpenDialog] = useState(false)
 
   const addSnackbar = (c: string | ReactNode, variant: OptionsObject['variant']) =>
     enqueueSnackbar(c, { variant, anchorOrigin: { vertical: 'bottom', horizontal: 'center' } })
@@ -125,33 +119,15 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
       }
     )
 
-  const openDialog = () => setState((ps) => ({ ...ps, openDialog: true }))
-  const closeDialog = () => setState((ps) => ({ ...ps, openDialog: false }))
-  const openBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: true }))
-  const closeBackdrop = () => setState((ps) => ({ ...ps, openBackdrop: false }))
+  const { checkout, isPaying } = usePortOneCheckout(cartOrderStartMutation, {
+    preparingFailed: errorWhilePreparingOrderStr,
+    paymentFailed: failedToOrderStr,
+  })
+  const closeDialog = () => setOpenDialog(false)
 
   const onFormSubmit = (formData: CustomerInfo) => {
     closeDialog()
-    openBackdrop()
-    cartOrderStartMutation.mutate(formData, {
-      onSuccess: (order: Cart) => {
-        startPortOnePurchase(
-          shopImpAccountId,
-          order,
-          () => {
-            void queryClient.invalidateQueries()
-            void queryClient.resetQueries()
-            void navigate('/store/thank-you-for-your-purchase')
-          },
-          (response) => alert(failedToOrderStr + response.error_msg),
-          closeBackdrop
-        )
-      },
-      onError: (error) => {
-        alert(formatBackendErrorMessage(error, errorWhilePreparingOrderStr))
-        closeBackdrop()
-      },
-    })
+    checkout(formData)
   }
 
   const disabled = removeItemFromCartMutation.isPending || cartOrderStartMutation.isPending
@@ -165,8 +141,8 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
       </Typography>
     ) : (
       <>
-        <Backdrop sx={(theme) => ({ zIndex: theme.zIndex.drawer + 1 })} open={state.openBackdrop} onClick={() => {}} />
-        <CustomerInfoFormDialog open={state.openDialog} closeFunc={closeDialog} onSubmit={onFormSubmit} defaultValue={data.customer_info} />
+        <Backdrop sx={(theme) => ({ zIndex: theme.zIndex.drawer + 1 })} open={isPaying} onClick={() => {}} />
+        <CustomerInfoFormDialog open={openDialog} closeFunc={closeDialog} onSubmit={onFormSubmit} defaultValue={data.customer_info} />
         <Stack spacing={2}>
           <OneDetailsOpener>
             {data.products.map((prodRel) => (
@@ -179,7 +155,7 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
         <Typography variant="h6" sx={{ textAlign: 'end' }}>
           {totalPriceStr}: <PriceDisplay price={data.first_paid_price} />
         </Typography>
-        <Button variant="contained" color="secondary" onClick={openDialog} disabled={disabled}>
+        <Button variant="contained" color="secondary" onClick={() => setOpenDialog(true)} disabled={disabled}>
           {orderCartStr}
         </Button>
       </>

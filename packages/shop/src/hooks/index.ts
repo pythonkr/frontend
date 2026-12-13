@@ -1,10 +1,12 @@
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
-import { useContext } from 'react'
+import { type UseMutationResult, useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query'
+import { useContext, useState } from 'react'
+import { useNavigate } from 'react-router'
 
 import { useBackendContext } from '@frontend/common/hooks/useAPI'
 import {
   appendItemToCart,
   BackendAPIClient,
+  formatBackendErrorMessage,
   issueCertificate,
   listOrders,
   listPatrons,
@@ -22,7 +24,8 @@ import {
   signOut,
 } from '@frontend/shop/apis'
 import { context as shopContext } from '@frontend/shop/contexts'
-import type { ProductListQueryParams } from '@frontend/shop/schemas'
+import type { Cart, ProductListQueryParams } from '@frontend/shop/schemas'
+import { startPortOnePurchase } from '@frontend/shop/utils/portone'
 
 const QUERY_KEYS = {
   BASE: ['query', 'shop'],
@@ -128,6 +131,43 @@ export const usePrepareCartOrderMutation = (client: BackendAPIClient) =>
     mutationFn: prepareCartOrder(client),
     meta: { invalidates: [QUERY_KEYS.CART_INFO, QUERY_KEYS.ORDER_LIST] },
   })
+
+type CheckoutMessages = {
+  preparingFailed: string
+  paymentFailed: string
+}
+
+/** 주문을 준비한 뒤 PortOne 결제창을 띄우고, 결제가 끝나면 캐시를 비우고 구매 완료 페이지로 이동한다. */
+export const usePortOneCheckout = <TVariables>(prepareMutation: UseMutationResult<Cart, Error, TVariables>, messages: CheckoutMessages) => {
+  const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const { shopImpAccountId } = useShopContext()
+  const [isPaying, setIsPaying] = useState(false)
+
+  const checkout = (variables: TVariables) => {
+    setIsPaying(true)
+    prepareMutation.mutate(variables, {
+      onSuccess: (order) =>
+        startPortOnePurchase(
+          shopImpAccountId,
+          order,
+          () => {
+            void queryClient.invalidateQueries()
+            void queryClient.resetQueries()
+            void navigate('/store/thank-you-for-your-purchase')
+          },
+          (response) => alert(messages.paymentFailed + response.error_msg),
+          () => setIsPaying(false)
+        ),
+      onError: (error) => {
+        alert(formatBackendErrorMessage(error, messages.preparingFailed))
+        setIsPaying(false)
+      },
+    })
+  }
+
+  return { checkout, isPaying }
+}
 
 export const useOrders = (client: BackendAPIClient) =>
   useSuspenseQuery({
