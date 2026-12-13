@@ -1,13 +1,13 @@
-import type { FC, ReactNode } from "react";
+import type { FC, ReactNode } from 'react'
 
-import { context, type ContextOptions } from "@frontend/shop/contexts";
+import { context, type ContextOptions } from '@frontend/shop/contexts'
 
 type ShopContextProps = {
   /** Shop 전역 설정 값(언어, API 클라이언트, 결제 계정 등). */
-  options: ContextOptions;
+  options: ContextOptions
   /** 설정을 적용할 하위 트리. */
-  children: ReactNode;
-};
+  children: ReactNode
+}
 
 /**
  * Shop 컴포넌트들이 사용하는 설정(언어·API·결제 계정 등)을 하위에 제공하는 컨텍스트 프로바이더.
@@ -17,4 +17,4 @@ type ShopContextProps = {
  *   <Shop__Feature__ProductList />
  * </Shop__Common__ContextProvider>
  */
-export const ShopContextProvider: FC<ShopContextProps> = (props) => <context.Provider value={props.options}>{props.children}</context.Provider>;
+export const ShopContextProvider: FC<ShopContextProps> = (props) => <context.Provider value={props.options}>{props.children}</context.Provider>

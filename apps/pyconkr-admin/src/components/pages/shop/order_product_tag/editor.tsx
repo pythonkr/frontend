@@ -1,11 +1,11 @@
-import { Alert } from "@mui/material";
-import type { FC } from "react";
-import { useParams } from "react-router-dom";
+import { Alert } from '@mui/material'
+import type { FC } from 'react'
+import { useParams } from 'react-router-dom'
 
-import { AdminEditor } from "@apps/pyconkr-admin/components/layouts/admin_editor";
+import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'
 
 export const ShopOrderProductTagEditorPage: FC = () => {
-  const { id } = useParams<{ id?: string }>();
+  const { id } = useParams<{ id?: string }>()
   return (
     <AdminEditor app="shop" resource="orderproductrelationtag" id={id}>
       <Alert severity="warning" sx={{ my: 2 }}>
@@ -13,5 +13,5 @@ export const ShopOrderProductTagEditorPage: FC = () => {
         쓰세요. priority 는 등록 데스크에서의 표시 순서입니다 (작을수록 먼저).
       </Alert>
     </AdminEditor>
-  );
-};
+  )
+}

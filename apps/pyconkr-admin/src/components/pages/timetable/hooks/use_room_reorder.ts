@@ -1,31 +1,31 @@
-import { useState } from "react";
+import { useState } from 'react'
 
-import type { TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { TimetableRoomSchema } from '@frontend/common/schemas/backendAdminAPI'
 
-import { moveItem } from "../utils/grid";
+import { moveItem } from '../utils/grid'
 
-type RoomDragState = { fromIndex: number; overIndex: number };
+type RoomDragState = { fromIndex: number; overIndex: number }
 
 type UseRoomReorderParams = {
-  rooms: TimetableRoomSchema[];
-  onReorderRooms: (orderedRoomIds: string[]) => void | Promise<void>;
-};
+  rooms: TimetableRoomSchema[]
+  onReorderRooms: (orderedRoomIds: string[]) => void | Promise<void>
+}
 
 export const useRoomReorder = ({ rooms, onReorderRooms }: UseRoomReorderParams) => {
-  const [roomDrag, setRoomDrag] = useState<RoomDragState | null>(null);
+  const [roomDrag, setRoomDrag] = useState<RoomDragState | null>(null)
 
   const onReorderDrop = (toIndex: number) => {
-    if (!roomDrag) return;
-    setRoomDrag(null);
-    if (roomDrag.fromIndex === toIndex) return;
+    if (!roomDrag) return
+    setRoomDrag(null)
+    if (roomDrag.fromIndex === toIndex) return
     onReorderRooms(
       moveItem(
         rooms.map((r) => r.id),
         roomDrag.fromIndex,
         toIndex
       )
-    );
-  };
+    )
+  }
 
   return {
     roomDrag,
@@ -33,5 +33,5 @@ export const useRoomReorder = ({ rooms, onReorderRooms }: UseRoomReorderParams) 
     onReorderOver: (index: number) => setRoomDrag((d) => (d && d.overIndex !== index ? { ...d, overIndex: index } : d)),
     onReorderDrop,
     onReorderEnd: () => setRoomDrag(null),
-  };
-};
+  }
+}

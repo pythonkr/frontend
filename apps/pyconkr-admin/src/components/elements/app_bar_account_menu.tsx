@@ -1,43 +1,43 @@
-import { AccountCircle, Login, Logout, OpenInNew } from "@mui/icons-material";
-import { CircularProgress, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Tooltip } from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { type FC, type MouseEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { AccountCircle, Login, Logout, OpenInNew } from '@mui/icons-material'
+import { CircularProgress, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Tooltip } from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { type FC, type MouseEvent, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
-import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
-import { useBackendAdminClient, useSignOutMutation, useSignedInUserQuery } from "@frontend/common/hooks/useAdminAPI";
-import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
+import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
+import { useBackendAdminClient, useSignOutMutation, useSignedInUserQuery } from '@frontend/common/hooks/useAdminAPI'
+import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 
 const SignedInMenu: FC<{ id: number; username: string; email: string }> = ({ id, username, email }) => {
-  const navigate = useNavigate();
-  const { accountsDomain } = useCommonContext();
-  const backendAdminAPIClient = useBackendAdminClient();
-  const signOutMutation = useSignOutMutation(backendAdminAPIClient);
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const navigate = useNavigate()
+  const { accountsDomain } = useCommonContext()
+  const backendAdminAPIClient = useBackendAdminClient()
+  const signOutMutation = useSignOutMutation(backendAdminAPIClient)
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
 
-  const handleOpen = (e: MouseEvent<HTMLElement>) => setAnchorEl(e.currentTarget);
-  const handleClose = () => setAnchorEl(null);
+  const handleOpen = (e: MouseEvent<HTMLElement>) => setAnchorEl(e.currentTarget)
+  const handleClose = () => setAnchorEl(null)
 
   const handleViewProfile = () => {
-    handleClose();
-    navigate(`/user/userext/${id}`);
-  };
+    handleClose()
+    navigate(`/user/userext/${id}`)
+  }
 
   const handleOpenAccountsPortal = () => {
-    handleClose();
-    window.open(accountsDomain, "_blank", "noopener,noreferrer");
-  };
+    handleClose()
+    window.open(accountsDomain, '_blank', 'noopener,noreferrer')
+  }
 
   const handleSignOut = () => {
-    handleClose();
+    handleClose()
     signOutMutation.mutate(undefined, {
       onSuccess: () => {
-        addSnackbar("로그아웃 되었습니다.", "success");
-        navigate("/account/sign-in");
+        addSnackbar('로그아웃 되었습니다.', 'success')
+        navigate('/account/sign-in')
       },
       onError: addErrorSnackbar,
-    });
-  };
+    })
+  }
 
   return (
     <>
@@ -48,7 +48,7 @@ const SignedInMenu: FC<{ id: number; username: string; email: string }> = ({ id,
       </Tooltip>
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleClose} keepMounted>
         <MenuItem onClick={handleViewProfile}>
-          <ListItemText primary={username} secondary={email || "이메일 없음"} />
+          <ListItemText primary={username} secondary={email || '이메일 없음'} />
         </MenuItem>
         <Divider />
         <MenuItem onClick={handleOpenAccountsPortal}>
@@ -65,28 +65,28 @@ const SignedInMenu: FC<{ id: number; username: string; email: string }> = ({ id,
         </MenuItem>
       </Menu>
     </>
-  );
-};
+  )
+}
 
 const AppBarAccountMenuInner: FC = () => {
-  const navigate = useNavigate();
-  const backendAdminAPIClient = useBackendAdminClient();
-  const { data: userInfo } = useSignedInUserQuery(backendAdminAPIClient);
+  const navigate = useNavigate()
+  const backendAdminAPIClient = useBackendAdminClient()
+  const { data: userInfo } = useSignedInUserQuery(backendAdminAPIClient)
 
   if (!userInfo) {
     return (
       <Tooltip title="로그인">
-        <IconButton color="inherit" onClick={() => navigate("/account/sign-in")}>
+        <IconButton color="inherit" onClick={() => navigate('/account/sign-in')}>
           <Login />
         </IconButton>
       </Tooltip>
-    );
+    )
   }
 
-  return <SignedInMenu id={userInfo.id} username={userInfo.username} email={userInfo.email} />;
-};
+  return <SignedInMenu id={userInfo.id} username={userInfo.username} email={userInfo.email} />
+}
 
 export const AppBarAccountMenu: FC = ErrorBoundary.with(
   { fallback: <></> },
-  Suspense.with({ fallback: <CircularProgress size={24} sx={{ color: "white" }} /> }, AppBarAccountMenuInner)
-);
+  Suspense.with({ fallback: <CircularProgress size={24} sx={{ color: 'white' }} /> }, AppBarAccountMenuInner)
+)

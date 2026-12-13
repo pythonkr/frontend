@@ -1,38 +1,38 @@
-import { AddPhotoAlternate, Apps } from "@mui/icons-material";
-import { Button, CircularProgress, MenuItem, Select, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
-import { Grid } from "@mui/system";
-import { Suspense } from "@suspensive/react";
-import MDEditor, { type GroupOptions, type ICommand, commands } from "@uiw/react-md-editor";
-import type { MDXComponents } from "mdx/types";
-import { type CSSProperties, type FC, type SyntheticEvent, useRef, useState } from "react";
-import { isString } from "remeda";
+import { AddPhotoAlternate, Apps } from '@mui/icons-material'
+import { Button, CircularProgress, MenuItem, Select, Stack, Tab, Tabs, TextField, Typography } from '@mui/material'
+import { Grid } from '@mui/system'
+import { Suspense } from '@suspensive/react'
+import MDEditor, { type GroupOptions, type ICommand, commands } from '@uiw/react-md-editor'
+import type { MDXComponents } from 'mdx/types'
+import { type CSSProperties, type FC, type SyntheticEvent, useRef, useState } from 'react'
+import { isString } from 'remeda'
 // import * as CryptoJS from "crypto-js";
 
-import { BackendAdminAPI, Common } from "@frontend/common/hooks";
+import { BackendAdminAPI, Common } from '@frontend/common/hooks'
 type CustomComponentInfoType = {
-  k: string; // key
-  n: string; // name
-  v?: MDXComponents[string]; // value
-};
+  k: string // key
+  n: string // name
+  v?: MDXComponents[string] // value
+}
 
 type MDXEditorProps = {
-  disabled?: boolean;
-  defaultValue?: string;
-  onChange?: (value?: string) => void;
-  extraCommands?: ICommand[];
-};
+  disabled?: boolean
+  defaultValue?: string
+  onChange?: (value?: string) => void
+  extraCommands?: ICommand[]
+}
 
 const TextEditorStyle: CSSProperties = {
   flexGrow: 1,
-  width: "100%",
-  maxWidth: "100%",
+  width: '100%',
+  maxWidth: '100%',
 
-  wordBreak: "break-word",
-  whiteSpace: "pre-wrap",
-  overflowWrap: "break-word",
+  wordBreak: 'break-word',
+  whiteSpace: 'pre-wrap',
+  overflowWrap: 'break-word',
 
-  fieldSizing: "content",
-} as CSSProperties;
+  fieldSizing: 'content',
+} as CSSProperties
 
 // const calculateMD5FromFileBase64 = (fileBase64: string): string => CryptoJS.MD5(CryptoJS.enc.Base64.parse(fileBase64)).toString();
 
@@ -68,70 +68,70 @@ const TextEditorStyle: CSSProperties = {
 // }
 
 const insertText = (newText: string, getState: () => false | commands.TextState, textApi: commands.TextAreaTextApi) => {
-  const state = getState();
-  if (!state) return undefined;
+  const state = getState()
+  if (!state) return undefined
 
   if (state.selectedText) {
-    newText += `\n${state.selectedText}`;
-    if (state.selection.start - 1 !== -1 && state.text[state.selection.start - 1] !== "\n") newText = `\n${newText}`;
+    newText += `\n${state.selectedText}`
+    if (state.selection.start - 1 !== -1 && state.text[state.selection.start - 1] !== '\n') newText = `\n${newText}`
   } else {
-    if (state.selection.start - 1 !== -1 && state.text[state.selection.start - 1] !== "\n") newText = `\n${newText}`;
-    if (state.selection.end !== state.text.length && state.text[state.selection.end] !== "\n") newText += "\n";
+    if (state.selection.start - 1 !== -1 && state.text[state.selection.start - 1] !== '\n') newText = `\n${newText}`
+    if (state.selection.end !== state.text.length && state.text[state.selection.end] !== '\n') newText += '\n'
   }
 
-  textApi.replaceSelection(newText);
-};
+  textApi.replaceSelection(newText)
+}
 
 type ImageSelectorWidgetStateType = {
-  tab: number;
-  selectedImageUrl?: string;
-};
+  tab: number
+  selectedImageUrl?: string
+}
 
 type PublicFileType = {
-  id: string;
-  file: string;
-  mimetype: string;
-};
+  id: string
+  file: string
+  mimetype: string
+}
 
-const ImageSelector: GroupOptions["children"] = Suspense.with({ fallback: <CircularProgress /> }, ({ close, getState, textApi }) => {
-  const urlInputRef = useRef<HTMLInputElement>(null);
-  const backendAdminAPIClient = BackendAdminAPI.useBackendAdminClient();
+const ImageSelector: GroupOptions['children'] = Suspense.with({ fallback: <CircularProgress /> }, ({ close, getState, textApi }) => {
+  const urlInputRef = useRef<HTMLInputElement>(null)
+  const backendAdminAPIClient = BackendAdminAPI.useBackendAdminClient()
   // publicfile 뷰셋은 DRF 페이지네이션을 사용하므로 응답이 {results, ...} 객체임. 파일 선택용이라 전체를 한 번에 받도록 page_size를 키운다.
-  const { data } = BackendAdminAPI.useListPaginatedQuery<PublicFileType>(backendAdminAPIClient, "file", "publicfile", { page_size: "200" });
-  const [widgetState, setWidgetState] = useState<ImageSelectorWidgetStateType>({ tab: 0 });
-  const setTab = (_: SyntheticEvent, tab: number) => setWidgetState((ps) => ({ ...ps, tab }));
-  const setImageUrl = (selectedImageUrl?: string) => setWidgetState((ps) => ({ ...ps, selectedImageUrl }));
+  const { data } = BackendAdminAPI.useListPaginatedQuery<PublicFileType>(backendAdminAPIClient, 'file', 'publicfile', { page_size: '200' })
+  const [widgetState, setWidgetState] = useState<ImageSelectorWidgetStateType>({ tab: 0 })
+  const setTab = (_: SyntheticEvent, tab: number) => setWidgetState((ps) => ({ ...ps, tab }))
+  const setImageUrl = (selectedImageUrl?: string) => setWidgetState((ps) => ({ ...ps, selectedImageUrl }))
 
   const insertImage = (inputStr: string) => {
-    console.log(textApi, getState);
-    if (!textApi || !getState) return undefined;
-    insertText(inputStr, getState, textApi);
-    setImageUrl();
-    close();
-  };
+    console.log(textApi, getState)
+    if (!textApi || !getState) return undefined
+    insertText(inputStr, getState, textApi)
+    setImageUrl()
+    close()
+  }
   const getSelectedUrl = (): string | undefined => {
-    if (widgetState.tab === 0 && isString(widgetState.selectedImageUrl) && widgetState.selectedImageUrl.trim() !== "") {
-      return widgetState.selectedImageUrl.trim();
-    } else if (widgetState.tab === 1 && urlInputRef.current && urlInputRef.current.checkValidity() && urlInputRef.current.value.trim() !== "") {
-      return urlInputRef.current.value.trim();
+    if (widgetState.tab === 0 && isString(widgetState.selectedImageUrl) && widgetState.selectedImageUrl.trim() !== '') {
+      return widgetState.selectedImageUrl.trim()
+    } else if (widgetState.tab === 1 && urlInputRef.current && urlInputRef.current.checkValidity() && urlInputRef.current.value.trim() !== '') {
+      return urlInputRef.current.value.trim()
     }
 
-    if (widgetState.tab === 0) alert("사진을 선택해주세요.");
-    if (widgetState.tab === 1) urlInputRef.current?.reportValidity();
+    if (widgetState.tab === 0) alert('사진을 선택해주세요.')
+    if (widgetState.tab === 1) urlInputRef.current?.reportValidity()
 
-    return undefined;
-  };
+    return undefined
+  }
   const onHTMLInsertBtnClick = () => {
-    const url = getSelectedUrl();
-    if (isString(url)) insertImage(`<img src="${url}" alt="이미지 설명" />`);
-  };
+    const url = getSelectedUrl()
+    if (isString(url)) insertImage(`<img src="${url}" alt="이미지 설명" />`)
+  }
   const onMarkdownInsertBtnClick = () => {
-    const url = getSelectedUrl();
-    if (isString(url)) insertImage(`![이미지 설명](${url})`);
-  };
+    const url = getSelectedUrl()
+    if (isString(url)) insertImage(`![이미지 설명](${url})`)
+  }
 
   return (
-    <Stack spacing={1} sx={{ p: 1, flexGrow: 1, minWidth: 200, maxHeight: "50rem" }}>
+    <Stack spacing={1} sx={{ p: 1, flexGrow: 1, minWidth: 200, maxHeight: '50rem' }}>
       <Tabs value={widgetState.tab} onChange={setTab} scrollButtons={false}>
         <Tab wrapped label="업로드 된 사진 중 선택" />
         <Tab wrapped label="사진 URL 직접 입력" />
@@ -143,23 +143,22 @@ const ImageSelector: GroupOptions["children"] = Suspense.with({ fallback: <Circu
           </Typography>
           <Grid>
             {data.results
-              .filter((item) => item.mimetype?.startsWith("image/"))
-              .map((item) => ({ ...item, file: item.file.split("?")[0] })) // Remove query parameters if any
+              .filter((item) => item.mimetype?.startsWith('image/'))
+              .map((item) => ({ ...item, file: item.file.split('?')[0] })) // Remove query parameters if any
               .map((item) => {
-                const selected = widgetState.selectedImageUrl === item.file;
+                const selected = widgetState.selectedImageUrl === item.file
                 return (
                   <Button
                     variant="outlined"
                     size="small"
                     onClick={() => setImageUrl(item.file)}
                     sx={{
-                      border: `1px solid ${selected ? "primary.main" : "grey.400"}`,
-                      backgroundColor: selected ? "primary.main" : "transparent",
-                    }}
-                  >
+                      border: `1px solid ${selected ? 'primary.main' : 'grey.400'}`,
+                      backgroundColor: selected ? 'primary.main' : 'transparent',
+                    }}>
                     <img src={item.file} alt="이미지 미리보기" style={{ maxWidth: 100, maxHeight: 100 }} />
                   </Button>
-                );
+                )
               })}
           </Grid>
         </>
@@ -182,23 +181,23 @@ const ImageSelector: GroupOptions["children"] = Suspense.with({ fallback: <Circu
         닫기
       </Button>
     </Stack>
-  );
-});
+  )
+})
 
-const getCustomComponentSelector: (registeredComponentList: CustomComponentInfoType[]) => GroupOptions["children"] =
+const getCustomComponentSelector: (registeredComponentList: CustomComponentInfoType[]) => GroupOptions['children'] =
   (registeredComponentList) =>
   ({ close, getState, textApi }) => {
-    const componentSelectorRef = useRef<HTMLSelectElement>(null);
+    const componentSelectorRef = useRef<HTMLSelectElement>(null)
 
     const onInsertBtnClick = () => {
-      if (!textApi || !getState || !registeredComponentList?.length || !componentSelectorRef.current) return undefined;
+      if (!textApi || !getState || !registeredComponentList?.length || !componentSelectorRef.current) return undefined
 
-      const selectedComponentData = registeredComponentList.find(({ k }) => k === componentSelectorRef?.current?.value);
-      if (!selectedComponentData) return undefined;
+      const selectedComponentData = registeredComponentList.find(({ k }) => k === componentSelectorRef?.current?.value)
+      if (!selectedComponentData) return undefined
 
-      insertText(`<${selectedComponentData.k} />`, getState, textApi);
-      close();
-    };
+      insertText(`<${selectedComponentData.k} />`, getState, textApi)
+      close()
+    }
 
     return (
       <Stack spacing={1} sx={{ p: 1, flexGrow: 1, minWidth: 200 }}>
@@ -219,23 +218,23 @@ const getCustomComponentSelector: (registeredComponentList: CustomComponentInfoT
           닫기
         </Button>
       </Stack>
-    );
-  };
+    )
+  }
 
 export const MDXEditor: FC<MDXEditorProps> = ({ disabled, defaultValue, onChange, extraCommands }) => {
-  const { mdxComponents } = Common.useCommonContext();
+  const { mdxComponents } = Common.useCommonContext()
 
   const registeredComponentList: CustomComponentInfoType[] = [
-    { k: "", n: "", v: undefined },
+    { k: '', n: '', v: undefined },
     ...Object.entries(mdxComponents ?? {}).map(([k, v]) => {
-      const splicedKey = k.replace(/__/g, ".").split(".");
-      const n = [...splicedKey.slice(0, -1).map((word) => word.toLowerCase()), splicedKey[splicedKey.length - 1]].join(".");
-      return { k, n, v };
+      const splicedKey = k.replace(/__/g, '.').split('.')
+      const n = [...splicedKey.slice(0, -1).map((word) => word.toLowerCase()), splicedKey[splicedKey.length - 1]].join('.')
+      return { k, n, v }
     }),
-  ];
+  ]
 
   return (
-    <Stack direction="column" spacing={2} sx={{ width: "100%", height: "100%", maxWidth: "100%" }}>
+    <Stack direction="column" spacing={2} sx={{ width: '100%', height: '100%', maxWidth: '100%' }}>
       <MDEditor
         data-color-mode="light"
         textareaProps={{ disabled }}
@@ -247,9 +246,9 @@ export const MDXEditor: FC<MDXEditorProps> = ({ disabled, defaultValue, onChange
         onChange={onChange}
         commands={[
           commands.group([commands.title1, commands.title2, commands.title3, commands.title4, commands.title5, commands.title6], {
-            name: "title",
-            groupName: "title",
-            buttonProps: { "aria-label": "Insert title" },
+            name: 'title',
+            groupName: 'title',
+            buttonProps: { 'aria-label': 'Insert title' },
           }),
           commands.bold,
           commands.italic,
@@ -267,18 +266,18 @@ export const MDXEditor: FC<MDXEditorProps> = ({ disabled, defaultValue, onChange
           commands.checkedListCommand,
           commands.divider,
           commands.group([], {
-            name: "custom components",
-            groupName: "custom components",
+            name: 'custom components',
+            groupName: 'custom components',
             icon: <Apps style={{ fontSize: 12 }} />,
             children: getCustomComponentSelector(registeredComponentList),
-            buttonProps: { "aria-label": "Insert custom component" },
+            buttonProps: { 'aria-label': 'Insert custom component' },
           }),
           commands.group([], {
-            name: "image selector",
-            groupName: "image selector",
+            name: 'image selector',
+            groupName: 'image selector',
             icon: <AddPhotoAlternate style={{ fontSize: 12 }} />,
             children: (props) => <ImageSelector {...props} />,
-            buttonProps: { "aria-label": "Insert image" },
+            buttonProps: { 'aria-label': 'Insert image' },
           }),
           commands.divider,
           commands.help,
@@ -287,5 +286,5 @@ export const MDXEditor: FC<MDXEditorProps> = ({ disabled, defaultValue, onChange
         style={TextEditorStyle}
       />
     </Stack>
-  );
-};
+  )
+}

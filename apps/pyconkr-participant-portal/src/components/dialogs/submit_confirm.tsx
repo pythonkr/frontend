@@ -1,21 +1,21 @@
-import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from "@mui/material";
-import type { FC } from "react";
+import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material'
+import type { FC } from 'react'
 
-import { useAppContext } from "@apps/pyconkr-participant-portal/contexts/app_context";
+import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app_context'
 
 type SubmitConfirmDialogProps = {
-  open: boolean;
-  onClose: () => void;
-  onSubmit: () => void;
-  disabled?: boolean;
-};
+  open: boolean
+  onClose: () => void
+  onSubmit: () => void
+  disabled?: boolean
+}
 
 export const SubmitConfirmDialog: FC<SubmitConfirmDialogProps> = ({ open, onClose, onSubmit, disabled }) => {
-  const { language } = useAppContext();
+  const { language } = useAppContext()
 
-  const titleStr = language === "ko" ? "제출 확인" : "Confirm Submission";
+  const titleStr = language === 'ko' ? '제출 확인' : 'Confirm Submission'
   const content =
-    language === "ko" ? (
+    language === 'ko' ? (
       <Typography variant="body1" gutterBottom>
         제출하시면 파이콘 준비 위원회에서 검토 후 결과를 알려드립니다.
         <br />
@@ -31,9 +31,9 @@ export const SubmitConfirmDialog: FC<SubmitConfirmDialogProps> = ({ open, onClos
         <br />
         To continue, please click the <Chip label="Submit" color="primary" size="small" /> button below.
       </Typography>
-    );
-  const submitStr = language === "ko" ? "제출" : "Submit";
-  const cancelStr = language === "ko" ? "취소" : "Cancel";
+    )
+  const submitStr = language === 'ko' ? '제출' : 'Submit'
+  const cancelStr = language === 'ko' ? '취소' : 'Cancel'
 
   return (
     <Dialog open={open} maxWidth="sm" fullWidth>
@@ -44,5 +44,5 @@ export const SubmitConfirmDialog: FC<SubmitConfirmDialogProps> = ({ open, onClos
         <Button disabled={disabled} onClick={onSubmit} color="primary" variant="contained" children={submitStr} />
       </DialogActions>
     </Dialog>
-  );
-};
+  )
+}

@@ -1,24 +1,24 @@
-import { Card, Divider, TextField, Typography } from "@mui/material";
+import { Card, Divider, TextField, Typography } from '@mui/material'
 
-import { PreviewImageField, PreviewMarkdownField, PreviewTextField } from "@apps/pyconkr-admin/components/pages/modification_audit/components";
-import { Fieldset } from "@frontend/common/components";
+import { PreviewImageField, PreviewMarkdownField, PreviewTextField } from '@apps/pyconkr-admin/components/pages/modification_audit/components'
+import { Fieldset } from '@frontend/common/components'
 
-import type { PresentationPreviewSchema, SubModificationAuditPageType } from "./types";
+import type { PresentationPreviewSchema, SubModificationAuditPageType } from './types'
 
 type PresentationSpeakerPreviewItemProps = {
-  originalSpeaker: PresentationPreviewSchema["speakers"][number];
-  modifiedSpeaker: PresentationPreviewSchema["speakers"][number];
-};
+  originalSpeaker: PresentationPreviewSchema['speakers'][number]
+  modifiedSpeaker: PresentationPreviewSchema['speakers'][number]
+}
 
-const isSpeakerModified = (original: PresentationPreviewSchema["speakers"][number], modified: PresentationPreviewSchema["speakers"][number]) => {
+const isSpeakerModified = (original: PresentationPreviewSchema['speakers'][number], modified: PresentationPreviewSchema['speakers'][number]) => {
   return (
     original.id !== modified.id ||
     original.user.id !== modified.user.id ||
     original.biography_ko !== modified.biography_ko ||
     original.biography_en !== modified.biography_en ||
     original.image !== modified.image
-  );
-};
+  )
+}
 
 const PresentationSpeakerPreviewItem: React.FC<PresentationSpeakerPreviewItemProps> = ({ originalSpeaker, modifiedSpeaker }) => {
   const innerSpeakerPreviewItem = (
@@ -33,14 +33,14 @@ const PresentationSpeakerPreviewItem: React.FC<PresentationSpeakerPreviewItemPro
         <PreviewMarkdownField originalDataset={originalSpeaker} previewDataset={modifiedSpeaker} name="biography_en" label="발표자 약력 (영문)" />
       </Fieldset>
     </Fieldset>
-  );
+  )
 
   return isSpeakerModified(originalSpeaker, modifiedSpeaker) ? (
-    <Card sx={{ width: "100%", backgroundColor: "rgba(255, 255, 0, 0.1)" }} children={innerSpeakerPreviewItem} />
+    <Card sx={{ width: '100%', backgroundColor: 'rgba(255, 255, 0, 0.1)' }} children={innerSpeakerPreviewItem} />
   ) : (
     innerSpeakerPreviewItem
-  );
-};
+  )
+}
 
 export const PresentationPreviewSubPage: SubModificationAuditPageType<PresentationPreviewSchema> = ({ original, modified }) => {
   return (
@@ -63,7 +63,7 @@ export const PresentationPreviewSubPage: SubModificationAuditPageType<Presentati
       </Fieldset>
       <PreviewImageField originalDataset={original} previewDataset={modified} name="image_id" label="발표 이미지" />
 
-      <Divider sx={{ my: 1, borderColor: "black" }} />
+      <Divider sx={{ my: 1, borderColor: 'black' }} />
       <Typography variant="h6" fontWeight="bold" children="발표자 정보" />
       {modified.speakers.map((speaker) => (
         <PresentationSpeakerPreviewItem
@@ -73,5 +73,5 @@ export const PresentationPreviewSubPage: SubModificationAuditPageType<Presentati
         />
       ))}
     </>
-  );
-};
+  )
+}

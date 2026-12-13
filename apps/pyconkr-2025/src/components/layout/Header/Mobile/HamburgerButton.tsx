@@ -1,9 +1,9 @@
-import { IconButton, styled } from "@mui/material";
-import type { FC } from "react";
+import { IconButton, styled } from '@mui/material'
+import type { FC } from 'react'
 interface HamburgerButtonProps {
-  isOpen: boolean;
-  onClick: () => void;
-  isMainPath?: boolean;
+  isOpen: boolean
+  onClick: () => void
+  isMainPath?: boolean
 }
 
 export const HamburgerButton: FC<HamburgerButtonProps> = ({ isOpen, onClick, isMainPath = true }) => {
@@ -15,31 +15,31 @@ export const HamburgerButton: FC<HamburgerButtonProps> = ({ isOpen, onClick, isM
         <span />
       </HamburgerIcon>
     </StyledIconButton>
-  );
-};
+  )
+}
 
 const StyledIconButton = styled(IconButton)<{ isMainPath: boolean }>(({ theme, isMainPath }) => ({
   padding: 0,
   width: 26,
   height: 18,
   color: isMainPath ? theme.palette.mobileHeader.main.text : theme.palette.mobileHeader.sub.text,
-}));
+}))
 
-const HamburgerIcon = styled("div")<{ isOpen: boolean; isMainPath: boolean }>(({ isOpen, theme, isMainPath }) => ({
+const HamburgerIcon = styled('div')<{ isOpen: boolean; isMainPath: boolean }>(({ isOpen, theme, isMainPath }) => ({
   width: 26,
   height: 18,
-  position: "relative",
-  cursor: "pointer",
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "space-between",
+  position: 'relative',
+  cursor: 'pointer',
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'space-between',
 
-  "& span": {
-    display: "block",
+  '& span': {
+    display: 'block',
     height: isOpen ? 3 : 2,
-    width: "100%",
+    width: '100%',
     backgroundColor: isMainPath ? theme.palette.mobileHeader.main.text : theme.palette.mobileHeader.sub.text,
     borderRadius: 1,
-    transition: "height 0.3s ease",
+    transition: 'height 0.3s ease',
   },
-}));
+}))

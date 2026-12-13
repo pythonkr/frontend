@@ -1,73 +1,73 @@
-import styled from "@emotion/styled";
-import { Article, Email, Facebook, GitHub, Instagram, LinkedIn, X, YouTube } from "@mui/icons-material";
-import type { FC } from "react";
+import styled from '@emotion/styled'
+import { Article, Email, Facebook, GitHub, Instagram, LinkedIn, X, YouTube } from '@mui/icons-material'
+import type { FC } from 'react'
 
-import FlickrIcon from "@apps/pyconkr-2025/assets/thirdparty/flickr.svg?react";
-import { useAppContext } from "@apps/pyconkr-2025/contexts/app_context";
-import { useEmail } from "@frontend/common/hooks/useEmail";
+import FlickrIcon from '@apps/pyconkr-2025/assets/thirdparty/flickr.svg?react'
+import { useAppContext } from '@apps/pyconkr-2025/contexts/app_context'
+import { useEmail } from '@frontend/common/hooks/useEmail'
 
 interface IconItem {
-  icon: FC<{ width?: number; height?: number }>;
-  alt: string;
-  href: string;
+  icon: FC<{ width?: number; height?: number }>
+  alt: string
+  href: string
 }
 
 const defaultIcons: IconItem[] = [
   {
     icon: Facebook,
-    alt: "facebook",
-    href: "https://www.facebook.com/pyconkorea/",
+    alt: 'facebook',
+    href: 'https://www.facebook.com/pyconkorea/',
   },
   {
     icon: YouTube,
-    alt: "YouTube",
-    href: "https://www.youtube.com/c/PyConKRtube",
+    alt: 'YouTube',
+    href: 'https://www.youtube.com/c/PyConKRtube',
   },
-  { icon: X, alt: "X", href: "https://x.com/PyConKR" },
-  { icon: GitHub, alt: "github", href: "https://github.com/pythonkr" },
+  { icon: X, alt: 'X', href: 'https://x.com/PyConKR' },
+  { icon: GitHub, alt: 'github', href: 'https://github.com/pythonkr' },
   {
     icon: Instagram,
-    alt: "Instagram",
-    href: "https://www.instagram.com/pycon_korea/",
+    alt: 'Instagram',
+    href: 'https://www.instagram.com/pycon_korea/',
   },
   {
     icon: LinkedIn,
-    alt: "LinkedIn",
-    href: "https://www.linkedin.com/company/pyconkorea/",
+    alt: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/pyconkorea/',
   },
-  { icon: Article, alt: "blog", href: "https://blog.pycon.kr/" },
+  { icon: Article, alt: 'blog', href: 'https://blog.pycon.kr/' },
   {
     icon: FlickrIcon,
-    alt: "Flickr",
-    href: "https://www.flickr.com/photos/126829363@N08/",
+    alt: 'Flickr',
+    href: 'https://www.flickr.com/photos/126829363@N08/',
   },
-];
+]
 
 export default function MobileFooter() {
-  const { sendEmail } = useEmail();
-  const { language } = useAppContext();
+  const { sendEmail } = useEmail()
+  const { language } = useAppContext()
 
-  const title = language === "ko" ? "Weave with Python, 파이콘 한국 2025" : "Weave with Python, Pycon KR 2025";
+  const title = language === 'ko' ? 'Weave with Python, 파이콘 한국 2025' : 'Weave with Python, Pycon KR 2025'
   const committeeTitle =
-    language === "ko"
-      ? "파이콘 한국 2025는 파이콘 한국 준비위원회가 만들고 있습니다"
-      : "PyCon Korea 2025 is organized by the PyCon Korea Organizing Committee";
-  const djangoTitle = language === "ko" ? "파이썬 웹 프레임워크 Django로 만들었습니다" : "Built with the Django web framework for Python";
+    language === 'ko'
+      ? '파이콘 한국 2025는 파이콘 한국 준비위원회가 만들고 있습니다'
+      : 'PyCon Korea 2025 is organized by the PyCon Korea Organizing Committee'
+  const djangoTitle = language === 'ko' ? '파이썬 웹 프레임워크 Django로 만들었습니다' : 'Built with the Django web framework for Python'
 
   const links = [
     {
-      text: language === "ko" ? "파이콘 한국 행동 강령(CoC)" : "PyCon Korea Code of Conduct",
-      href: "https://pythonkr.github.io/pycon-code-of-conduct/ko/coc/a_intent_and_purpose.html",
+      text: language === 'ko' ? '파이콘 한국 행동 강령(CoC)' : 'PyCon Korea Code of Conduct',
+      href: 'https://pythonkr.github.io/pycon-code-of-conduct/ko/coc/a_intent_and_purpose.html',
     },
     {
-      text: language === "ko" ? "서비스 이용 약관" : "Terms of Service",
-      href: "/about/terms-of-service",
+      text: language === 'ko' ? '서비스 이용 약관' : 'Terms of Service',
+      href: '/about/terms-of-service',
     },
     {
-      text: language === "ko" ? "개인 정보 처리 방침" : "Privacy Policy",
-      href: "/about/privacy-policy",
+      text: language === 'ko' ? '개인 정보 처리 방침' : 'Privacy Policy',
+      href: '/about/privacy-policy',
     },
-  ];
+  ]
 
   return (
     <FooterContainer>
@@ -103,7 +103,7 @@ export default function MobileFooter() {
         </FooterIcons>
       </FooterContent>
     </FooterContainer>
-  );
+  )
 }
 
 const FooterContainer = styled.footer`
@@ -117,7 +117,7 @@ const FooterContainer = styled.footer`
   width: 100%;
   max-height: 16rem;
   padding: 5rem 0 1rem 0;
-`;
+`
 
 const FooterContent = styled.div`
   display: flex;
@@ -125,36 +125,36 @@ const FooterContent = styled.div`
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-`;
+`
 
 const FooterBoldText = styled.text`
   font-weight: 600;
-`;
+`
 
 const FooterNormalText = styled.text`
   font-weight: 400;
-`;
+`
 
 const FooterSlogan = styled.div`
   text-align: center;
-`;
+`
 
 const FooterLinkSlogan = styled.div`
   display: flex;
   gap: 0.3rem;
-`;
+`
 
 const FooterLinks = styled.div`
   display: flex;
   align-items: center;
   gap: 0.3rem;
-`;
+`
 
 const FooterIcons = styled.div`
   display: flex;
   align-items: center;
   gap: 9px;
-`;
+`
 
 const Link = styled.a`
   color: ${({ theme }) => theme.palette.common.white};
@@ -162,13 +162,13 @@ const Link = styled.a`
   &:hover {
     text-decoration: underline;
   }
-`;
+`
 
 const Separator = styled.span`
   color: ${({ theme }) => theme.palette.common.white};
   opacity: 0.5;
   margin: 0.05rem 0;
-`;
+`
 
 const IconLink = styled.a`
   display: flex;
@@ -185,4 +185,4 @@ const IconLink = styled.a`
     width: 20px;
     height: 20px;
   }
-`;
+`

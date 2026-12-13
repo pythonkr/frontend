@@ -122,16 +122,16 @@ import {
   Tooltip,
   Typography,
   Zoom,
-} from "@mui/material";
-import type { MDXComponents } from "mdx/types.js";
-import { type FC, createElement } from "react";
+} from '@mui/material'
+import type { MDXComponents } from 'mdx/types.js'
+import { type FC, createElement } from 'react'
 
 // 후대의 개발자님께 : 컴포넌트 맨 첫글자가 대문자로 시작하지 않으면 JSX 컴포넌트가 아니라 일반 HTML 태그로 인식합니다. 제발 대문자로 시작해주세요.
-import PyCon2025HostLogoBig from "@frontend/common/assets/pyconkr2025_hostlogo_big.png";
-import PyCon2025HostLogoSmall from "@frontend/common/assets/pyconkr2025_hostlogo_small.png";
-import PyCon2025MobileLogoImage from "@frontend/common/assets/pyconkr2025_main_cover_image.png";
-import PyCon2025MobileLogoTitle from "@frontend/common/assets/pyconkr2025_main_cover_title.png";
-import { LottiePlayer, NetworkLottiePlayer } from "@frontend/common/components";
+import PyCon2025HostLogoBig from '@frontend/common/assets/pyconkr2025_hostlogo_big.png'
+import PyCon2025HostLogoSmall from '@frontend/common/assets/pyconkr2025_hostlogo_small.png'
+import PyCon2025MobileLogoImage from '@frontend/common/assets/pyconkr2025_main_cover_image.png'
+import PyCon2025MobileLogoTitle from '@frontend/common/assets/pyconkr2025_main_cover_title.png'
+import { LottiePlayer, NetworkLottiePlayer } from '@frontend/common/components'
 import {
   Confetti,
   FAQAccordion,
@@ -143,9 +143,9 @@ import {
   SessionList,
   SessionTimeTable,
   StyledFullWidthButton,
-} from "@frontend/common/components/mdx_components";
-import { PriceDisplay, ShopContextProvider, SignInGuard, UserSignInAccount, UserSignInMethod } from "@frontend/shop/components/common";
-import { CartStatus, OrderList, PatronList, ProductImageCardList, ProductList, UserInfo } from "@frontend/shop/components/features";
+} from '@frontend/common/components/mdx_components'
+import { PriceDisplay, ShopContextProvider, SignInGuard, UserSignInAccount, UserSignInMethod } from '@frontend/shop/components/common'
+import { CartStatus, OrderList, PatronList, ProductImageCardList, ProductList, UserInfo } from '@frontend/shop/components/features'
 
 const MUIMDXComponents: MDXComponents = {
   Mui__material__Accordion: Accordion,
@@ -271,22 +271,22 @@ const MUIMDXComponents: MDXComponents = {
   Mui__material__Tooltip: Tooltip,
   Mui__material__Typography: Typography,
   Mui__material__Zoom: Zoom,
-};
+}
 
 const PyConKR2025MobileAccordion: FC<object> = () =>
   createElement(MobileAccordion, {
-    marqueeText: "AUG 15 - 17",
+    marqueeText: 'AUG 15 - 17',
     marqueeLogoSrc: PyCon2025HostLogoSmall,
     hostLogoBigSrc: PyCon2025HostLogoBig,
-    venueKo: "서울특별시 중구 필동로 1길 30 동국대학교 신공학관",
-    venueEnLines: ["New Engineering Building, Dongguk University", "Pildong-ro 1-gil, Jung-gu, Seoul, Republic of Korea"],
-  });
+    venueKo: '서울특별시 중구 필동로 1길 30 동국대학교 신공학관',
+    venueEnLines: ['New Engineering Building, Dongguk University', 'Pildong-ro 1-gil, Jung-gu, Seoul, Republic of Korea'],
+  })
 
 const PyConKR2025MobileCover: FC<object> = () =>
   createElement(MobileCover, {
     coverImageSrc: PyCon2025MobileLogoImage,
     coverTitleSrc: PyCon2025MobileLogoTitle,
-  });
+  })
 
 const PyConKRCommonMDXComponents: MDXComponents = {
   Common__Components__Lottie: LottiePlayer,
@@ -301,7 +301,7 @@ const PyConKRCommonMDXComponents: MDXComponents = {
   Common__Components__Session__TimeTable: SessionTimeTable,
   Common__Components__MDX__MobileAccordion: PyConKR2025MobileAccordion,
   Common__Components__MDX__MobileCover: PyConKR2025MobileCover,
-};
+}
 
 const PythonKRShopMDXComponents: MDXComponents = {
   Shop__Common__PriceDisplay: PriceDisplay,
@@ -315,10 +315,10 @@ const PythonKRShopMDXComponents: MDXComponents = {
   Shop__Feature__OrderList: OrderList,
   Shop__Feature__UserInfo: UserInfo,
   Shop__Feature__PatronList: PatronList,
-};
+}
 
 export const PyConKRMDXComponents = {
   ...MUIMDXComponents,
   ...PyConKRCommonMDXComponents,
   ...PythonKRShopMDXComponents,
-};
+}

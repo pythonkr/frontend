@@ -122,11 +122,11 @@ import {
   Tooltip,
   Typography,
   Zoom,
-} from "@mui/material";
-import type { MDXComponents } from "mdx/types.js";
+} from '@mui/material'
+import type { MDXComponents } from 'mdx/types.js'
 
 // 후대의 개발자님께 : 컴포넌트 맨 첫글자가 대문자로 시작하지 않으면 JSX 컴포넌트가 아니라 일반 HTML 태그로 인식합니다. 제발 대문자로 시작해주세요.
-import { LottiePlayer, NetworkLottiePlayer } from "@frontend/common/components";
+import { LottiePlayer, NetworkLottiePlayer } from '@frontend/common/components'
 import {
   Confetti,
   FAQAccordion,
@@ -138,9 +138,9 @@ import {
   SessionTimeTable,
   SessionTimeTableTransposed,
   StyledFullWidthButton,
-} from "@frontend/common/components/mdx_components";
-import { PriceDisplay, ShopContextProvider, SignInGuard, UserSignInAccount, UserSignInMethod } from "@frontend/shop/components/common";
-import { CartStatus, OrderList, PatronList, ProductImageCardList, ProductList, UserInfo } from "@frontend/shop/components/features";
+} from '@frontend/common/components/mdx_components'
+import { PriceDisplay, ShopContextProvider, SignInGuard, UserSignInAccount, UserSignInMethod } from '@frontend/shop/components/common'
+import { CartStatus, OrderList, PatronList, ProductImageCardList, ProductList, UserInfo } from '@frontend/shop/components/features'
 
 const MUIMDXComponents: MDXComponents = {
   Mui__material__Accordion: Accordion,
@@ -266,7 +266,7 @@ const MUIMDXComponents: MDXComponents = {
   Mui__material__Tooltip: Tooltip,
   Mui__material__Typography: Typography,
   Mui__material__Zoom: Zoom,
-};
+}
 
 const PyConKRCommonMDXComponents: MDXComponents = {
   Common__Components__Lottie: LottiePlayer,
@@ -281,7 +281,7 @@ const PyConKRCommonMDXComponents: MDXComponents = {
   Common__Components__Session__TimeTable: SessionTimeTable,
   Common__Components__Session__TimeTableTransposed: SessionTimeTableTransposed,
   Common__Components__MDX__PyConKR2026MainCover: PyConKR2026MainCover,
-};
+}
 
 const PythonKRShopMDXComponents: MDXComponents = {
   Shop__Common__PriceDisplay: PriceDisplay,
@@ -295,10 +295,10 @@ const PythonKRShopMDXComponents: MDXComponents = {
   Shop__Feature__OrderList: OrderList,
   Shop__Feature__UserInfo: UserInfo,
   Shop__Feature__PatronList: PatronList,
-};
+}
 
 export const PyConKRMDXComponents = {
   ...MUIMDXComponents,
   ...PyConKRCommonMDXComponents,
   ...PythonKRShopMDXComponents,
-};
+}

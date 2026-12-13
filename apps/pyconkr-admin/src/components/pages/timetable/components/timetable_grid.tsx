@@ -1,8 +1,8 @@
-import { UnfoldMore } from "@mui/icons-material";
-import { Box, Chip, Paper, Stack, Typography } from "@mui/material";
-import { type FC, useMemo, useRef } from "react";
+import { UnfoldMore } from '@mui/icons-material'
+import { Box, Chip, Paper, Stack, Typography } from '@mui/material'
+import { type FC, useMemo, useRef } from 'react'
 
-import { dayBoundsMs, formatMs, stepsBetween } from "@frontend/common/utils";
+import { dayBoundsMs, formatMs, stepsBetween } from '@frontend/common/utils'
 
 import {
   TIMETABLE_DEFAULT_DAY_END_HOUR,
@@ -14,21 +14,21 @@ import {
   TIMETABLE_MIN_COL,
   TIMETABLE_ROW_H,
   TIMETABLE_SLOT_MS,
-} from "../const";
-import { useTimetable } from "../contexts/use_timetable";
-import { useBlockDrag } from "../hooks/use_block_drag";
-import { useEdgeAutoScroll } from "../hooks/use_edge_auto_scroll";
-import { usePaletteDrop } from "../hooks/use_palette_drop";
-import { useRoomReorder } from "../hooks/use_room_reorder";
-import type { GridBounds } from "../types";
-import { geomOf } from "../utils/grid";
-import { groupSchedulesToBlocks, opsForBlockDelete } from "../utils/schedule";
-import { RoomHeaderCell } from "./room_header_cell";
-import { TimetableBlock } from "./timetable_block";
+} from '../const'
+import { useTimetable } from '../contexts/use_timetable'
+import { useBlockDrag } from '../hooks/use_block_drag'
+import { useEdgeAutoScroll } from '../hooks/use_edge_auto_scroll'
+import { usePaletteDrop } from '../hooks/use_palette_drop'
+import { useRoomReorder } from '../hooks/use_room_reorder'
+import type { GridBounds } from '../types'
+import { geomOf } from '../utils/grid'
+import { groupSchedulesToBlocks, opsForBlockDelete } from '../utils/schedule'
+import { RoomHeaderCell } from './room_header_cell'
+import { TimetableBlock } from './timetable_block'
 
 const GRID_LINES =
   `repeating-linear-gradient(to bottom, rgba(0,0,0,0.11) 0, rgba(0,0,0,0.11) 1px, transparent 1px, transparent ${TIMETABLE_HOUR_ROWS * TIMETABLE_ROW_H}px),` +
-  `repeating-linear-gradient(to bottom, rgba(0,0,0,0.04) 0, rgba(0,0,0,0.04) 1px, transparent 1px, transparent ${TIMETABLE_ROW_H}px)`;
+  `repeating-linear-gradient(to bottom, rgba(0,0,0,0.04) 0, rgba(0,0,0,0.04) 1px, transparent 1px, transparent ${TIMETABLE_ROW_H}px)`
 
 export const TimetableGrid: FC = () => {
   const {
@@ -44,48 +44,47 @@ export const TimetableGrid: FC = () => {
     applyLocal: onCommit,
     commitRoomOrder,
     setRoomDialogRoom: onEditRoom,
-  } = useTimetable();
+  } = useTimetable()
 
-  const collapsedRooms = useMemo(() => orderedRooms.filter((r) => collapsedRoomIds.has(r.id)), [orderedRooms, collapsedRoomIds]);
+  const collapsedRooms = useMemo(() => orderedRooms.filter((r) => collapsedRoomIds.has(r.id)), [orderedRooms, collapsedRoomIds])
   // 리오더는 보이는 방만 다루므로, 접힌 방을 원래 슬롯에 고정한 채 전체 순서를 재구성해 커밋한다 (접힌 방 유실 방지).
   const onReorderRooms = (nextVisibleIds: string[]) => {
-    let vi = 0;
-    commitRoomOrder(orderedRooms.map((r) => (collapsedRoomIds.has(r.id) ? r.id : nextVisibleIds[vi++])));
-  };
+    let vi = 0
+    commitRoomOrder(orderedRooms.map((r) => (collapsedRoomIds.has(r.id) ? r.id : nextVisibleIds[vi++])))
+  }
 
   const { dayStartMs, dayEndMs } = useMemo(
     () => dayBoundsMs(selectedDate, TIMETABLE_DEFAULT_DAY_START_HOUR, TIMETABLE_DEFAULT_DAY_END_HOUR, daySchedules),
     [selectedDate, daySchedules]
-  );
-  const n = rooms.length;
-  const rowCount = stepsBetween(dayStartMs, dayEndMs, TIMETABLE_SLOT_MS);
-  const bounds = useMemo<GridBounds>(() => ({ columnCount: n, rowCount, dayStartMs, dayEndMs }), [n, rowCount, dayStartMs, dayEndMs]);
+  )
+  const n = rooms.length
+  const rowCount = stepsBetween(dayStartMs, dayEndMs, TIMETABLE_SLOT_MS)
+  const bounds = useMemo<GridBounds>(() => ({ columnCount: n, rowCount, dayStartMs, dayEndMs }), [n, rowCount, dayStartMs, dayEndMs])
 
-  const elRef = useRef<HTMLDivElement | null>(null);
-  const colIndexByRoom = useMemo(() => new Map(rooms.map((r, i) => [r.id, i])), [rooms]);
-  const blocks = useMemo(() => groupSchedulesToBlocks(daySchedules, colIndexByRoom), [daySchedules, colIndexByRoom]);
+  const elRef = useRef<HTMLDivElement | null>(null)
+  const colIndexByRoom = useMemo(() => new Map(rooms.map((r, i) => [r.id, i])), [rooms])
+  const blocks = useMemo(() => groupSchedulesToBlocks(daySchedules, colIndexByRoom), [daySchedules, colIndexByRoom])
   const timeMarks = useMemo(() => {
-    const marks: { row: number; label: string }[] = [];
+    const marks: { row: number; label: string }[] = []
     for (let row = 0; row <= rowCount; row += TIMETABLE_HALF_HOUR_ROWS)
-      marks.push({ row, label: formatMs(dayStartMs + row * TIMETABLE_SLOT_MS, "HH:mm") });
-    return marks;
-  }, [rowCount, dayStartMs]);
+      marks.push({ row, label: formatMs(dayStartMs + row * TIMETABLE_SLOT_MS, 'HH:mm') })
+    return marks
+  }, [rowCount, dayStartMs])
 
-  const { drag, dragging, startDrag } = useBlockDrag({ elRef, bounds, rooms, daySchedules, onCommit });
-  const reorder = useRoomReorder({ rooms, onReorderRooms });
-  const palette = usePaletteDrop({ elRef, bounds, rooms, daySchedules, onCommit, draggingPresentationId });
-  const autoScroll = useEdgeAutoScroll(draggingPresentationId !== null);
+  const { drag, dragging, startDrag } = useBlockDrag({ elRef, bounds, rooms, daySchedules, onCommit })
+  const reorder = useRoomReorder({ rooms, onReorderRooms })
+  const palette = usePaletteDrop({ elRef, bounds, rooms, daySchedules, onCommit, draggingPresentationId })
+  const autoScroll = useEdgeAutoScroll(draggingPresentationId !== null)
 
   return (
-    <Paper variant="outlined" sx={{ height: "100%", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+    <Paper variant="outlined" sx={{ height: '100%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
       {/* 접은 발표장 복원 바 */}
       {collapsedRooms.length > 0 && (
         <Stack
           direction="row"
           spacing={0.5}
           alignItems="center"
-          sx={{ flexShrink: 0, flexWrap: "wrap", gap: 0.5, px: 1, py: 0.5, borderBottom: 1, borderColor: "divider" }}
-        >
+          sx={{ flexShrink: 0, flexWrap: 'wrap', gap: 0.5, px: 1, py: 0.5, borderBottom: 1, borderColor: 'divider' }}>
           <Typography variant="caption" color="text.secondary" sx={{ flexShrink: 0 }} children="접은 발표장" />
           {collapsedRooms.map((room) => (
             <Chip
@@ -93,7 +92,7 @@ export const TimetableGrid: FC = () => {
               size="small"
               variant="outlined"
               label={room.name_ko}
-              icon={<UnfoldMore sx={{ transform: "rotate(90deg)" }} />}
+              icon={<UnfoldMore sx={{ transform: 'rotate(90deg)' }} />}
               onClick={() => toggleRoomCollapsed(room.id)}
               title="펼치기"
             />
@@ -105,11 +104,10 @@ export const TimetableGrid: FC = () => {
         onDragOver={draggingPresentationId ? autoScroll.onDragOver : undefined}
         onDragLeave={draggingPresentationId ? (e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && autoScroll.stop() : undefined}
         onDrop={autoScroll.stop}
-        sx={{ overflow: "auto", flex: 1, minHeight: 0, overscrollBehavior: "none" }}
-      >
+        sx={{ overflow: 'auto', flex: 1, minHeight: 0, overscrollBehavior: 'none' }}>
         <Box sx={{ minWidth: TIMETABLE_GUTTER + n * TIMETABLE_MIN_COL }}>
           {/* 방 헤더 (sticky) — 드래그로 열 순서 변경 */}
-          <Stack direction="row" sx={{ position: "sticky", top: 0, zIndex: 3, bgcolor: "background.paper", borderBottom: 1, borderColor: "divider" }}>
+          <Stack direction="row" sx={{ position: 'sticky', top: 0, zIndex: 3, bgcolor: 'background.paper', borderBottom: 1, borderColor: 'divider' }}>
             <Box sx={{ width: TIMETABLE_GUTTER, flexShrink: 0 }} />
             {rooms.map((room, i) => (
               <RoomHeaderCell
@@ -131,19 +129,18 @@ export const TimetableGrid: FC = () => {
 
           {/* 본문: 시간 눈금 + 그리드 */}
           <Stack direction="row">
-            <Box sx={{ width: TIMETABLE_GUTTER, flexShrink: 0, position: "relative", height: rowCount * TIMETABLE_ROW_H }}>
+            <Box sx={{ width: TIMETABLE_GUTTER, flexShrink: 0, position: 'relative', height: rowCount * TIMETABLE_ROW_H }}>
               {timeMarks.map((mark) => (
                 <Typography
                   key={mark.row}
                   variant="caption"
                   sx={{
-                    position: "absolute",
+                    position: 'absolute',
                     top: mark.row * TIMETABLE_ROW_H - 8,
                     right: 6,
-                    color: "text.secondary",
-                    fontVariantNumeric: "tabular-nums",
-                  }}
-                >
+                    color: 'text.secondary',
+                    fontVariantNumeric: 'tabular-nums',
+                  }}>
                   {mark.label}
                 </Typography>
               ))}
@@ -155,18 +152,17 @@ export const TimetableGrid: FC = () => {
               onDrop={palette.onDrop}
               onDragLeave={palette.onDragLeave}
               sx={{
-                position: "relative",
-                flex: "1 1 0",
+                position: 'relative',
+                flex: '1 1 0',
                 minWidth: n * TIMETABLE_MIN_COL,
                 height: rowCount * TIMETABLE_ROW_H,
                 backgroundImage: GRID_LINES,
-                userSelect: dragging ? "none" : undefined,
-              }}
-            >
+                userSelect: dragging ? 'none' : undefined,
+              }}>
               {/* 방 열 구분선 */}
-              <Stack direction="row" sx={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+              <Stack direction="row" sx={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
                 {rooms.map((room) => (
-                  <Box key={room.id} sx={{ flex: "1 1 0", minWidth: TIMETABLE_MIN_COL, borderLeft: 1, borderColor: "divider" }} />
+                  <Box key={room.id} sx={{ flex: '1 1 0', minWidth: TIMETABLE_MIN_COL, borderLeft: 1, borderColor: 'divider' }} />
                 ))}
               </Stack>
 
@@ -174,17 +170,17 @@ export const TimetableGrid: FC = () => {
               {palette.dropPreview && (
                 <Box
                   sx={{
-                    position: "absolute",
+                    position: 'absolute',
                     top: stepsBetween(dayStartMs, palette.dropPreview.startMs, TIMETABLE_SLOT_MS) * TIMETABLE_ROW_H,
                     height: (TIMETABLE_DEFAULT_DURATION_MS / TIMETABLE_SLOT_MS) * TIMETABLE_ROW_H,
                     left: `${(palette.dropPreview.startCol / n) * 100}%`,
                     width: `${(1 / n) * 100}%`,
                     p: 0.5,
-                    pointerEvents: "none",
-                    border: "2px dashed",
-                    borderColor: "primary.main",
+                    pointerEvents: 'none',
+                    border: '2px dashed',
+                    borderColor: 'primary.main',
                     borderRadius: 1,
-                    bgcolor: "primary.main",
+                    bgcolor: 'primary.main',
                     opacity: 0.18,
                   }}
                 />
@@ -192,8 +188,8 @@ export const TimetableGrid: FC = () => {
 
               {/* 블록 */}
               {blocks.map((block) => {
-                const active = drag?.block.key === block.key;
-                const presentation = presentationsById.get(block.presentation);
+                const active = drag?.block.key === block.key
+                const presentation = presentationsById.get(block.presentation)
                 return (
                   <TimetableBlock
                     key={block.key}
@@ -202,19 +198,19 @@ export const TimetableGrid: FC = () => {
                     isDragging={active}
                     toPalette={active && !!drag?.overPalette}
                     presentation={presentation}
-                    dimmed={highlightTypeId !== "" && presentation?.type !== highlightTypeId}
+                    dimmed={highlightTypeId !== '' && presentation?.type !== highlightTypeId}
                     columnCount={n}
                     dayStartMs={dayStartMs}
                     interactionDisabled={draggingPresentationId !== null}
                     onStartDrag={startDrag}
                     onDelete={() => onCommit(opsForBlockDelete(block))}
                   />
-                );
+                )
               })}
             </Box>
           </Stack>
         </Box>
       </Box>
     </Paper>
-  );
-};
+  )
+}

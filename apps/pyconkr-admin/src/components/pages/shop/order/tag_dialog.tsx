@@ -1,4 +1,4 @@
-import { LocalOffer } from "@mui/icons-material";
+import { LocalOffer } from '@mui/icons-material'
 import {
   Alert,
   Button,
@@ -19,58 +19,58 @@ import {
   Stack,
   Tooltip,
   Typography,
-} from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { type FC, useState } from "react";
+} from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { type FC, useState } from 'react'
 
-import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
 import {
   EMPTY_PRODUCT_FILTER,
   type ProductFilterState,
   productFilterParams,
   toOrderProductParams,
-} from "@apps/pyconkr-admin/components/pages/shop/order/order_product_filters";
-import { ProductFilterFields } from "@apps/pyconkr-admin/components/pages/shop/order/product_filter_fields";
-import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
-import { useAssignOrderProductTagMutation, useBackendAdminClient, useListAllQuery } from "@frontend/common/hooks/useAdminAPI";
-import type { OrderProductTagAssignAction, OrderProductTagSchema } from "@frontend/common/schemas/backendAdminAPI";
+} from '@apps/pyconkr-admin/components/pages/shop/order/order_product_filters'
+import { ProductFilterFields } from '@apps/pyconkr-admin/components/pages/shop/order/product_filter_fields'
+import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
+import { useAssignOrderProductTagMutation, useBackendAdminClient, useListAllQuery } from '@frontend/common/hooks/useAdminAPI'
+import type { OrderProductTagAssignAction, OrderProductTagSchema } from '@frontend/common/schemas/backendAdminAPI'
 
-const ACTION_LABEL: Record<OrderProductTagAssignAction, string> = { assign: "부착", unassign: "해제" };
+const ACTION_LABEL: Record<OrderProductTagAssignAction, string> = { assign: '부착', unassign: '해제' }
 
 // ErrorBoundary.with() 대신 명명 컴포넌트 + 인라인 경계 — HMR 시 입력 필드가 detach 되는 것을 막는다.
 const OrderProductTagDialogBody: FC<{ orderParams: Record<string, string>; onClose: () => void }> = ({ orderParams, onClose }) => {
-  const client = useBackendAdminClient();
-  const [tagId, setTagId] = useState("");
-  const [action, setAction] = useState<OrderProductTagAssignAction>("assign");
-  const [productFilter, setProductFilter] = useState<ProductFilterState>(EMPTY_PRODUCT_FILTER);
+  const client = useBackendAdminClient()
+  const [tagId, setTagId] = useState('')
+  const [action, setAction] = useState<OrderProductTagAssignAction>('assign')
+  const [productFilter, setProductFilter] = useState<ProductFilterState>(EMPTY_PRODUCT_FILTER)
 
-  const tags = useListAllQuery<OrderProductTagSchema>(client, "shop", "orderproductrelationtag").data;
-  const assignMutation = useAssignOrderProductTagMutation(client);
+  const tags = useListAllQuery<OrderProductTagSchema>(client, 'shop', 'orderproductrelationtag').data
+  const assignMutation = useAssignOrderProductTagMutation(client)
 
-  const { params: mappedParams, dropped } = toOrderProductParams(orderParams);
-  const requestParams = { ...mappedParams, ...productFilterParams(productFilter) };
-  const entries = Object.entries(requestParams);
-  const selectedTag = tags.find((t) => t.id === tagId) ?? null;
+  const { params: mappedParams, dropped } = toOrderProductParams(orderParams)
+  const requestParams = { ...mappedParams, ...productFilterParams(productFilter) }
+  const entries = Object.entries(requestParams)
+  const selectedTag = tags.find((t) => t.id === tagId) ?? null
 
   // 백엔드도 조건 없는 요청을 400 으로 막지만, 여기서 먼저 막아야 왜 안 되는지가 보인다.
-  const blockMessage = !tagId ? "태그를 선택해주세요" : entries.length === 0 ? "대상을 좁힐 조회 조건이 하나 이상 필요합니다" : null;
+  const blockMessage = !tagId ? '태그를 선택해주세요' : entries.length === 0 ? '대상을 좁힐 조회 조건이 하나 이상 필요합니다' : null
 
   const handleSubmit = () => {
-    if (!selectedTag) return;
-    const summary = entries.map(([k, v]) => `  · ${k}: ${v}`).join("\n");
-    if (!window.confirm(`아래 조건의 주문 상품에 «${selectedTag.name}» 태그를 ${ACTION_LABEL[action]}합니다.\n\n${summary}`)) return;
+    if (!selectedTag) return
+    const summary = entries.map(([k, v]) => `  · ${k}: ${v}`).join('\n')
+    if (!window.confirm(`아래 조건의 주문 상품에 «${selectedTag.name}» 태그를 ${ACTION_LABEL[action]}합니다.\n\n${summary}`)) return
 
     assignMutation.mutate(
       { tagId: selectedTag.id, action, params: requestParams },
       {
         onSuccess: ({ affected }) => {
-          addSnackbar(`${affected}건의 주문 상품에 태그를 ${ACTION_LABEL[action]}했습니다.`, "success");
-          onClose();
+          addSnackbar(`${affected}건의 주문 상품에 태그를 ${ACTION_LABEL[action]}했습니다.`, 'success')
+          onClose()
         },
         onError: addErrorSnackbar,
       }
-    );
-  };
+    )
+  }
 
   return (
     <>
@@ -88,7 +88,7 @@ const OrderProductTagDialogBody: FC<{ orderParams: Record<string, string>; onClo
           </Stack>
           {dropped.length > 0 && (
             <Alert severity="warning">
-              상품 단위 filterset 이 지원하지 않아 무시되는 주문 필터가 있습니다: {dropped.join(", ")}. 그만큼 대상이 넓어집니다.
+              상품 단위 filterset 이 지원하지 않아 무시되는 주문 필터가 있습니다: {dropped.join(', ')}. 그만큼 대상이 넓어집니다.
             </Alert>
           )}
 
@@ -120,26 +120,26 @@ const OrderProductTagDialogBody: FC<{ orderParams: Record<string, string>; onClo
           취소
         </Button>
         {/* disabled 버튼은 포인터 이벤트를 받지 않아 span 으로 감싸야 툴팁이 뜬다. */}
-        <Tooltip title={blockMessage ?? ""}>
+        <Tooltip title={blockMessage ?? ''}>
           <span>
             <Button variant="contained" startIcon={<LocalOffer />} onClick={handleSubmit} disabled={!!blockMessage || assignMutation.isPending}>
-              {assignMutation.isPending ? "처리 중…" : `${ACTION_LABEL[action]} 실행`}
+              {assignMutation.isPending ? '처리 중…' : `${ACTION_LABEL[action]} 실행`}
             </Button>
           </span>
         </Tooltip>
       </DialogActions>
     </>
-  );
-};
+  )
+}
 
 // 호출부가 열릴 때만 마운트한다 (매번 폼 상태를 새로 시작) — 그래서 open 은 항상 true.
 export const OrderProductTagDialog: FC<{ orderParams: Record<string, string>; onClose: () => void }> = ({ orderParams, onClose }) => (
   <Dialog open onClose={onClose} maxWidth="md" fullWidth>
     <DialogTitle>필터된 주문 상품에 태그 부착 / 해제</DialogTitle>
     <ErrorBoundary fallback={ErrorFallback}>
-      <Suspense fallback={<CircularProgress sx={{ m: 4, alignSelf: "center" }} />}>
+      <Suspense fallback={<CircularProgress sx={{ m: 4, alignSelf: 'center' }} />}>
         <OrderProductTagDialogBody orderParams={orderParams} onClose={onClose} />
       </Suspense>
     </ErrorBoundary>
   </Dialog>
-);
+)

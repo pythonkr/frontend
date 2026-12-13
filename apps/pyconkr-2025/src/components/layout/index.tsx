@@ -1,17 +1,17 @@
-import styled from "@emotion/styled";
-import { Stack } from "@mui/material";
-import { Outlet } from "react-router-dom";
+import styled from '@emotion/styled'
+import { Stack } from '@mui/material'
+import { Outlet } from 'react-router-dom'
 
-import { useAppContext } from "@apps/pyconkr-2025/contexts/app_context";
+import { useAppContext } from '@apps/pyconkr-2025/contexts/app_context'
 
-import Footer from "./Footer";
-import Header from "./Header";
-import { Sponsor } from "./Sponsor";
+import Footer from './Footer'
+import Header from './Header'
+import { Sponsor } from './Sponsor'
 
 export default function MainLayout() {
-  const { shouldShowSponsorBanner } = useAppContext();
+  const { shouldShowSponsorBanner } = useAppContext()
   return (
-    <Stack sx={{ minHeight: "100dvh" }}>
+    <Stack sx={{ minHeight: '100dvh' }}>
       <Header />
       <MainContent>
         <Outlet />
@@ -19,7 +19,7 @@ export default function MainLayout() {
       {shouldShowSponsorBanner && <Sponsor />}
       <Footer />
     </Stack>
-  );
+  )
 }
 
 const MainContent = styled.main`
@@ -36,4 +36,4 @@ const MainContent = styled.main`
   > * {
     flex-grow: 1;
   }
-`;
+`

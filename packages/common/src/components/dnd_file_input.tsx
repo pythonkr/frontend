@@ -1,6 +1,6 @@
-import { Cancel, PermMedia } from "@mui/icons-material";
-import { Box, Button, Input, Stack, styled } from "@mui/material";
-import { enqueueSnackbar, type OptionsObject } from "notistack";
+import { Cancel, PermMedia } from '@mui/icons-material'
+import { Box, Button, Input, Stack, styled } from '@mui/material'
+import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import {
   type BaseSyntheticEvent,
   type ChangeEvent,
@@ -14,59 +14,59 @@ import {
   useReducer,
   useRef,
   useState,
-} from "react";
+} from 'react'
 const ignoreEvent = (e: BaseSyntheticEvent | Event) => {
-  e.preventDefault();
-  e.stopPropagation();
-};
+  e.preventDefault()
+  e.stopPropagation()
+}
 
 const FileDragBox = styled(Box)<{ isMouseHover?: boolean }>(({ theme, isMouseHover }) => ({
-  width: "100%",
-  minWidth: "20rem",
+  width: '100%',
+  minWidth: '20rem',
   flexGrow: 1,
 
   padding: theme.spacing(2),
 
-  border: "2px dashed #ccc",
-  borderRadius: "0.5rem",
-  backgroundColor: isMouseHover ? "#ddd" : "#fff",
+  border: '2px dashed #ccc',
+  borderRadius: '0.5rem',
+  backgroundColor: isMouseHover ? '#ddd' : '#fff',
 
-  transition: "background-color 0.3s ease-in-out",
-}));
+  transition: 'background-color 0.3s ease-in-out',
+}))
 
 type DndFileInputProps = {
-  onFileChange?: (file: File | null) => void;
-  language: "ko" | "en";
-};
+  onFileChange?: (file: File | null) => void
+  language: 'ko' | 'en'
+}
 
 type DndFileInputState = {
-  isMouseHoverOnDragBox?: boolean;
-  openSetValueDialog?: boolean;
-};
+  isMouseHoverOnDragBox?: boolean
+  openSetValueDialog?: boolean
+}
 
 export const DndFileInput: FC<DndFileInputProps> = ({ onFileChange, language }) => {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const fileDragBoxRef = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<DndFileInputState>({});
-  const [, forceRender] = useReducer((x) => x + 1, 0);
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const fileDragBoxRef = useRef<HTMLDivElement>(null)
+  const [state, setState] = useState<DndFileInputState>({})
+  const [, forceRender] = useReducer((x) => x + 1, 0)
 
-  const selectFileStr = language === "ko" ? "파일 선택" : "Select File";
-  const resetSelectStr = language === "ko" ? "파일 선택 초기화" : "Reset File Selection";
-  const fileNotSelectedStr = language === "ko" ? "파일을 선택하지 않았습니다." : "No file selected.";
-  const fileNotInClipboardStr = language === "ko" ? "클립보드에 파일이 없습니다." : "No file in clipboard.";
-  const imageFileNotInClipboardStr = language === "ko" ? "클립보드에 이미지 파일이 없습니다." : "No image file in clipboard.";
-  const fileIsEmptyStr = language === "ko" ? "파일을 찾을 수 없거나, 파일 크기가 0입니다." : "File not found or file is empty.";
-  const fileIsNotImageStr = language === "ko" ? "이미지 파일만 업로드가 가능합니다." : "Only image file can be uploaded.";
-  const fileReadErrorStr = language === "ko" ? "파일을 읽는 중 오류가 발생했습니다." : "An error occurred while reading the file.";
+  const selectFileStr = language === 'ko' ? '파일 선택' : 'Select File'
+  const resetSelectStr = language === 'ko' ? '파일 선택 초기화' : 'Reset File Selection'
+  const fileNotSelectedStr = language === 'ko' ? '파일을 선택하지 않았습니다.' : 'No file selected.'
+  const fileNotInClipboardStr = language === 'ko' ? '클립보드에 파일이 없습니다.' : 'No file in clipboard.'
+  const imageFileNotInClipboardStr = language === 'ko' ? '클립보드에 이미지 파일이 없습니다.' : 'No image file in clipboard.'
+  const fileIsEmptyStr = language === 'ko' ? '파일을 찾을 수 없거나, 파일 크기가 0입니다.' : 'File not found or file is empty.'
+  const fileIsNotImageStr = language === 'ko' ? '이미지 파일만 업로드가 가능합니다.' : 'Only image file can be uploaded.'
+  const fileReadErrorStr = language === 'ko' ? '파일을 읽는 중 오류가 발생했습니다.' : 'An error occurred while reading the file.'
 
-  const selectedFile = (fileInputRef.current?.files?.length && fileInputRef.current.files[0]) || null;
+  const selectedFile = (fileInputRef.current?.files?.length && fileInputRef.current.files[0]) || null
   const selectedFilePreview = selectedFile && (
     <Stack justifyContent="center" alignItems="center">
-      <img src={URL.createObjectURL(selectedFile)} alt="Preview" style={{ maxWidth: "100%" }} />
+      <img src={URL.createObjectURL(selectedFile)} alt="Preview" style={{ maxWidth: '100%' }} />
     </Stack>
-  );
+  )
   const content =
-    language === "ko" ? (
+    language === 'ko' ? (
       <>
         아래 <kbd children={selectFileStr} /> 버튼을 눌러 사진을 선택하거나,
         <br />
@@ -81,7 +81,7 @@ export const DndFileInput: FC<DndFileInputProps> = ({ onFileChange, language }) 
         </ul>
         {selectedFilePreview}
         <br />
-        현재 선택된 파일 : {(selectedFile && selectedFile.name) || "없음"}
+        현재 선택된 파일 : {(selectedFile && selectedFile.name) || '없음'}
       </>
     ) : (
       <>
@@ -95,154 +95,154 @@ export const DndFileInput: FC<DndFileInputProps> = ({ onFileChange, language }) 
         </ul>
         {selectedFilePreview}
         <br />
-        Currently selected file: {(selectedFile && selectedFile.name) || "None"}
+        Currently selected file: {(selectedFile && selectedFile.name) || 'None'}
       </>
-    );
+    )
 
-  const addSnackbar = (c: string | ReactNode, variant: OptionsObject["variant"]) =>
-    enqueueSnackbar(c, { variant, anchorOrigin: { vertical: "bottom", horizontal: "center" } });
+  const addSnackbar = (c: string | ReactNode, variant: OptionsObject['variant']) =>
+    enqueueSnackbar(c, { variant, anchorOrigin: { vertical: 'bottom', horizontal: 'center' } })
 
   const onDragEnter = (e: DragEvent<HTMLDivElement>) => {
-    ignoreEvent(e);
-    setState((ps) => ({ ...ps, isMouseHoverOnDragBox: true }));
-  };
+    ignoreEvent(e)
+    setState((ps) => ({ ...ps, isMouseHoverOnDragBox: true }))
+  }
   const onDragLeave = (e: DragEvent<HTMLDivElement>) => {
     // onDragLeave 이벤트는 자식 요소에 마우스가 들어갈 때도 발생합니다.
     // 따라서, 드래그 박스에 마우스가 있는지 확인하기 위해 마우스 위치를 확인하여 실제 onDragLeave 이벤트가 트리거되어야 하는지 확인합니다.
     // (e.relatedTarget는 Safari에서 지원되지 않아 사용할 수 없습니다.)
-    ignoreEvent(e);
-    if (!fileDragBoxRef.current) return;
+    ignoreEvent(e)
+    if (!fileDragBoxRef.current) return
 
-    const x = e.clientX;
-    const y = e.clientY;
-    const currentHoveredElement = document.elementFromPoint(x, y);
+    const x = e.clientX
+    const y = e.clientY
+    const currentHoveredElement = document.elementFromPoint(x, y)
 
-    if (!fileDragBoxRef.current.contains(currentHoveredElement) || (x === 0 && y === 0)) setState((ps) => ({ ...ps, isMouseHoverOnDragBox: false }));
-  };
+    if (!fileDragBoxRef.current.contains(currentHoveredElement) || (x === 0 && y === 0)) setState((ps) => ({ ...ps, isMouseHoverOnDragBox: false }))
+  }
 
   const resetFileSelect = useCallback(() => {
     if (fileInputRef.current) {
-      fileInputRef.current.value = ""; // 파일 선택 초기화
-      fileInputRef.current.files = null; // 파일 목록 초기화
-      forceRender();
+      fileInputRef.current.value = '' // 파일 선택 초기화
+      fileInputRef.current.files = null // 파일 목록 초기화
+      forceRender()
     }
-  }, [forceRender]);
+  }, [forceRender])
 
   const handleFile = useCallback(
     (file: File) => {
       if (!file || file.size === 0) {
-        addSnackbar(fileIsEmptyStr, "error");
-        return;
-      } else if (!file.type.startsWith("image/")) {
-        addSnackbar(fileIsNotImageStr, "error");
-        return;
+        addSnackbar(fileIsEmptyStr, 'error')
+        return
+      } else if (!file.type.startsWith('image/')) {
+        addSnackbar(fileIsNotImageStr, 'error')
+        return
       }
 
-      const fileReader = new FileReader();
+      const fileReader = new FileReader()
       fileReader.onload = (event) => {
         if (fileInputRef.current && event.target?.result) {
-          addSnackbar(language === "ko" ? `파일 ${file.name} 선택 완료` : `File ${file.name} selected successfully`, "info");
+          addSnackbar(language === 'ko' ? `파일 ${file.name} 선택 완료` : `File ${file.name} selected successfully`, 'info')
 
-          const list = new DataTransfer();
-          list.items.add(file);
-          fileInputRef.current.files = list.files;
-          onFileChange?.(file);
-          forceRender();
+          const list = new DataTransfer()
+          list.items.add(file)
+          fileInputRef.current.files = list.files
+          onFileChange?.(file)
+          forceRender()
         } else {
-          addSnackbar(fileReadErrorStr, "error");
-          console.error("파일 읽기 오류:", event);
+          addSnackbar(fileReadErrorStr, 'error')
+          console.error('파일 읽기 오류:', event)
         }
-      };
+      }
       fileReader.onerror = (error) => {
-        addSnackbar(`${fileReadErrorStr}: ${error}`, "error");
-        console.error("파일 읽기 중 오류 발생:", error);
-      };
-      fileReader.readAsDataURL(file);
+        addSnackbar(`${fileReadErrorStr}: ${error}`, 'error')
+        console.error('파일 읽기 중 오류 발생:', error)
+      }
+      fileReader.readAsDataURL(file)
     },
     [forceRender, onFileChange, fileIsEmptyStr, fileIsNotImageStr, fileReadErrorStr, language]
-  );
+  )
 
   const onFileSelect = (e: ChangeEvent<HTMLInputElement>) => {
-    ignoreEvent(e);
-    setState((prev) => ({ ...prev, isMouseHoverOnDragBox: false }));
+    ignoreEvent(e)
+    setState((prev) => ({ ...prev, isMouseHoverOnDragBox: false }))
 
-    const files = e.target.files;
+    const files = e.target.files
     if (!files || files.length === 0) {
-      addSnackbar(fileNotSelectedStr, "error");
-      resetFileSelect();
-      return;
+      addSnackbar(fileNotSelectedStr, 'error')
+      resetFileSelect()
+      return
     }
 
-    const file = files[0];
+    const file = files[0]
     if (file.size === 0) {
-      addSnackbar(fileIsEmptyStr, "error");
-      resetFileSelect();
-      return;
-    } else if (!file.type.startsWith("image/")) {
-      addSnackbar(fileIsNotImageStr, "error");
-      resetFileSelect();
-      return;
+      addSnackbar(fileIsEmptyStr, 'error')
+      resetFileSelect()
+      return
+    } else if (!file.type.startsWith('image/')) {
+      addSnackbar(fileIsNotImageStr, 'error')
+      resetFileSelect()
+      return
     }
 
-    handleFile(file);
-  };
+    handleFile(file)
+  }
 
   const onFileSelectButtonClick: MouseEventHandler = () => {
     if (fileInputRef.current) {
-      fileInputRef.current.click();
+      fileInputRef.current.click()
     } else {
-      addSnackbar("파일 선택 버튼을 찾을 수 없습니다.", "error");
+      addSnackbar('파일 선택 버튼을 찾을 수 없습니다.', 'error')
     }
-  };
+  }
 
   const onDrop: DragEventHandler<HTMLDivElement> = (event) => {
-    ignoreEvent(event);
-    setState((prev) => ({ ...prev, isMouseOnDragBox: false }));
+    ignoreEvent(event)
+    setState((prev) => ({ ...prev, isMouseOnDragBox: false }))
 
-    const items = event.dataTransfer.files;
+    const items = event.dataTransfer.files
     if (!items || items.length === 0) {
-      addSnackbar(fileNotSelectedStr, "error");
-      return;
+      addSnackbar(fileNotSelectedStr, 'error')
+      return
     }
 
-    handleFile(items[0]);
-  };
+    handleFile(items[0])
+  }
 
   const onClipboardPaste = useCallback(
-    (event: DocumentEventMap["paste"]) => {
-      ignoreEvent(event);
-      setState((prev) => ({ ...prev, isMouseOnDragBox: false }));
+    (event: DocumentEventMap['paste']) => {
+      ignoreEvent(event)
+      setState((prev) => ({ ...prev, isMouseOnDragBox: false }))
 
-      const items = event.clipboardData?.items;
+      const items = event.clipboardData?.items
       if (!items || items.length === 0) {
-        addSnackbar(fileNotInClipboardStr, "error");
-        return;
+        addSnackbar(fileNotInClipboardStr, 'error')
+        return
       }
 
       if (items instanceof DataTransferItemList) {
         for (let i = 0; i < items.length; i++) {
-          if (items[i].kind === "file") {
-            const file = items[i].getAsFile();
-            if (!file || !file.size || !file.type.startsWith("image/")) continue;
+          if (items[i].kind === 'file') {
+            const file = items[i].getAsFile()
+            if (!file || !file.size || !file.type.startsWith('image/')) continue
 
-            handleFile(file);
-            return;
+            handleFile(file)
+            return
           }
         }
-        addSnackbar(imageFileNotInClipboardStr, "error");
+        addSnackbar(imageFileNotInClipboardStr, 'error')
       }
     },
     [handleFile, fileNotInClipboardStr, imageFileNotInClipboardStr]
-  );
+  )
 
   useEffect(() => {
-    document.addEventListener("paste", onClipboardPaste);
-    return () => document.removeEventListener("paste", onClipboardPaste);
-  }, [onClipboardPaste, state.isMouseHoverOnDragBox]);
+    document.addEventListener('paste', onClipboardPaste)
+    return () => document.removeEventListener('paste', onClipboardPaste)
+  }, [onClipboardPaste, state.isMouseHoverOnDragBox])
 
   return (
     <Stack spacing={2}>
-      <Input inputRef={fileInputRef} onChange={onFileSelect} type="file" name="file" sx={{ display: "none" }} />
+      <Input inputRef={fileInputRef} onChange={onFileSelect} type="file" name="file" sx={{ display: 'none' }} />
       <FileDragBox
         ref={fileDragBoxRef}
         onDragOver={ignoreEvent}
@@ -252,7 +252,7 @@ export const DndFileInput: FC<DndFileInputProps> = ({ onFileChange, language }) 
         isMouseHover={state.isMouseHoverOnDragBox}
         children={content}
       />
-      <Stack direction="row" spacing={2} sx={{ width: "100%", mb: 2 }}>
+      <Stack direction="row" spacing={2} sx={{ width: '100%', mb: 2 }}>
         <Button
           fullWidth
           disabled={!selectedFile}
@@ -273,5 +273,5 @@ export const DndFileInput: FC<DndFileInputProps> = ({ onFileChange, language }) 
         />
       </Stack>
     </Stack>
-  );
-};
+  )
+}

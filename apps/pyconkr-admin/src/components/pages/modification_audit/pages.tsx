@@ -1,54 +1,54 @@
-import { Box, Button, CircularProgress, Divider, Stack, Typography } from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { type FC, useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { Box, Button, CircularProgress, Divider, Stack, Typography } from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { type FC, useState } from 'react'
+import { Navigate, useParams } from 'react-router-dom'
 
-import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
-import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { useBackendAdminClient, useModificationAuditPreviewQuery } from "@frontend/common/hooks/useAdminAPI";
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
+import { useBackendAdminClient, useModificationAuditPreviewQuery } from '@frontend/common/hooks/useAdminAPI'
 
-import { ModificationAuditProperties } from "./components";
-import { ApproveSubmitConfirmDialog, RejectSubmitConfirmDialog } from "./dialogs";
-import { SubModificationAuditPage } from "./sub_pages";
+import { ModificationAuditProperties } from './components'
+import { ApproveSubmitConfirmDialog, RejectSubmitConfirmDialog } from './dialogs'
+import { SubModificationAuditPage } from './sub_pages'
 
-type EditorStateType = { actionStatus?: "approve" | "reject" };
+type EditorStateType = { actionStatus?: 'approve' | 'reject' }
 
 const InnerAdminModificationAuditEditor: FC = () => {
-  const [editorState, setEditorState] = useState<EditorStateType>({});
-  const { id } = useParams<{ id?: string }>();
+  const [editorState, setEditorState] = useState<EditorStateType>({})
+  const { id } = useParams<{ id?: string }>()
 
-  const backendAdminClient = useBackendAdminClient();
-  const { data } = useModificationAuditPreviewQuery<Record<string, string>>(backendAdminClient, id || "");
+  const backendAdminClient = useBackendAdminClient()
+  const { data } = useModificationAuditPreviewQuery<Record<string, string>>(backendAdminClient, id || '')
 
-  if (!data) return <Navigate to="/participant_portal_api/modificationaudit" replace />;
+  if (!data) return <Navigate to="/participant_portal_api/modificationaudit" replace />
 
-  const { modification_audit } = data;
-  const { status, instance } = modification_audit;
-  const { app, model } = instance;
-  const btnDisabled = status !== "requested";
+  const { modification_audit } = data
+  const { status, instance } = modification_audit
+  const { app, model } = instance
+  const btnDisabled = status !== 'requested'
 
-  const closeSubmitConfirmDialog = () => setEditorState((ps) => ({ ...ps, actionStatus: undefined }));
-  const openApproveSubmitConfirmDialog = () => setEditorState((ps) => ({ ...ps, actionStatus: "approve" }));
-  const openRejectSubmitConfirmDialog = () => setEditorState((ps) => ({ ...ps, actionStatus: "reject" }));
+  const closeSubmitConfirmDialog = () => setEditorState((ps) => ({ ...ps, actionStatus: undefined }))
+  const openApproveSubmitConfirmDialog = () => setEditorState((ps) => ({ ...ps, actionStatus: 'approve' }))
+  const openRejectSubmitConfirmDialog = () => setEditorState((ps) => ({ ...ps, actionStatus: 'reject' }))
 
   return (
     <>
       <ApproveSubmitConfirmDialog
-        open={editorState.actionStatus === "approve"}
+        open={editorState.actionStatus === 'approve'}
         onClose={closeSubmitConfirmDialog}
         modificationAuditId={modification_audit.id}
       />
       <RejectSubmitConfirmDialog
-        open={editorState.actionStatus === "reject"}
+        open={editorState.actionStatus === 'reject'}
         onClose={closeSubmitConfirmDialog}
         modificationAuditId={modification_audit.id}
       />
-      <Box sx={{ flexGrow: 1, width: "100%", minHeight: "100%" }}>
+      <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
         <Typography variant="h5" fontWeight="bold">
           {app.toUpperCase()} &gt; {model.toUpperCase()} &gt; 수정 심사
         </Typography>
-        <Divider sx={{ my: 1, borderColor: "black" }} />
-        <Stack sx={{ width: "100%", minHeight: "100%" }} spacing={2}>
+        <Divider sx={{ my: 1, borderColor: 'black' }} />
+        <Stack sx={{ width: '100%', minHeight: '100%' }} spacing={2}>
           <Typography variant="h6" fontWeight="bold" children="심사 속성" />
           <ModificationAuditProperties audit={modification_audit} />
           <SubModificationAuditPage {...data} />
@@ -62,8 +62,8 @@ const InnerAdminModificationAuditEditor: FC = () => {
         </Stack>
       </Box>
     </>
-  );
-};
+  )
+}
 
 export const AdminModificationAuditEditor: FC = () => {
   return (
@@ -74,5 +74,5 @@ export const AdminModificationAuditEditor: FC = () => {
         </Suspense>
       </ErrorBoundary>
     </BackendAdminSignInGuard>
-  );
-};
+  )
+}

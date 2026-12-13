@@ -1,20 +1,20 @@
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import { ButtonBase, Stack, Typography } from "@mui/material";
-import type { CSSProperties, FC } from "react";
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import { ButtonBase, Stack, Typography } from '@mui/material'
+import type { CSSProperties, FC } from 'react'
 
-import { Common } from "@frontend/common/hooks";
+import { Common } from '@frontend/common/hooks'
 type MobileCoverProps = {
   /** 전체 화면을 채우는 배경 이미지 경로. */
-  coverImageSrc: string;
+  coverImageSrc: string
   /** 배경 위에 겹쳐 올릴 타이틀(로고) 이미지 경로. */
-  coverTitleSrc: string;
+  coverTitleSrc: string
   /** 배경 이미지의 `object-fit` 값. */
-  coverImageObjectFit?: CSSProperties["objectFit"];
+  coverImageObjectFit?: CSSProperties['objectFit']
   /** 한국어 버튼 문구. */
-  buttonTextKo?: string;
+  buttonTextKo?: string
   /** 영어 버튼 문구. */
-  buttonTextEn?: string;
-};
+  buttonTextEn?: string
+}
 
 /**
  * 모바일 전용 풀스크린 표지. 배경 이미지·타이틀 이미지·티켓 구매 버튼을 겹쳐 보여준다.
@@ -25,40 +25,39 @@ type MobileCoverProps = {
 export const MobileCover: FC<MobileCoverProps> = ({
   coverImageSrc,
   coverTitleSrc,
-  coverImageObjectFit = "cover",
-  buttonTextKo = "티켓 구매하기",
-  buttonTextEn = "Buy Ticket",
+  coverImageObjectFit = 'cover',
+  buttonTextKo = '티켓 구매하기',
+  buttonTextEn = 'Buy Ticket',
 }) => {
-  const { language } = Common.useCommonContext();
-  const buttonTitle = language === "ko" ? buttonTextKo : buttonTextEn;
+  const { language } = Common.useCommonContext()
+  const buttonTitle = language === 'ko' ? buttonTextKo : buttonTextEn
 
   return (
-    <Stack sx={{ display: "flex", flexDirection: "column", position: "relative", width: "100vw", height: "100vh", overflow: "hidden" }}>
-      <Stack sx={{ zIndex: 1, position: "absolute", top: 0, left: 0, flex: 1, display: "flex", width: "100%", height: "100%" }}>
+    <Stack sx={{ display: 'flex', flexDirection: 'column', position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden' }}>
+      <Stack sx={{ zIndex: 1, position: 'absolute', top: 0, left: 0, flex: 1, display: 'flex', width: '100%', height: '100%' }}>
         <img
           src={coverImageSrc}
           alt="Mobile Cover Image"
-          style={{ flex: 1, width: "100%", height: "100%", objectFit: coverImageObjectFit, objectPosition: "center center" }}
+          style={{ flex: 1, width: '100%', height: '100%', objectFit: coverImageObjectFit, objectPosition: 'center center' }}
         />
       </Stack>
-      <Stack sx={{ zIndex: 2, position: "absolute", top: 96, left: 46 }}>
-        <img src={coverTitleSrc} alt="Mobile Cover Title" style={{ objectFit: "contain" }} />
+      <Stack sx={{ zIndex: 2, position: 'absolute', top: 96, left: 46 }}>
+        <img src={coverTitleSrc} alt="Mobile Cover Title" style={{ objectFit: 'contain' }} />
       </Stack>
-      <Stack sx={{ zIndex: 3, position: "absolute", top: 351, left: 48 }}>
+      <Stack sx={{ zIndex: 3, position: 'absolute', top: 351, left: 48 }}>
         <ButtonBase
           sx={{
-            flexDirection: "row",
-            backgroundColor: "white",
-            padding: "10px 20px",
-            gap: "10px",
-            borderRadius: "10px",
-            boxShadow: "0 4px 4px 0px rgba(0, 0, 0, 0.15)",
-          }}
-        >
-          <Typography sx={{ fontWeight: 600, fontSize: "15px" }}>{buttonTitle}</Typography>
-          <ArrowForwardIcon sx={{ height: "15px" }} />
+            flexDirection: 'row',
+            backgroundColor: 'white',
+            padding: '10px 20px',
+            gap: '10px',
+            borderRadius: '10px',
+            boxShadow: '0 4px 4px 0px rgba(0, 0, 0, 0.15)',
+          }}>
+          <Typography sx={{ fontWeight: 600, fontSize: '15px' }}>{buttonTitle}</Typography>
+          <ArrowForwardIcon sx={{ height: '15px' }} />
         </ButtonBase>
       </Stack>
     </Stack>
-  );
-};
+  )
+}

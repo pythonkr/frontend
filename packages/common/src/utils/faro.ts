@@ -1,17 +1,17 @@
-import { getWebInstrumentations, initializeFaro, type Faro, type Instrumentation } from "@grafana/faro-web-sdk";
-import { TracingInstrumentation } from "@grafana/faro-web-tracing";
+import { getWebInstrumentations, initializeFaro, type Faro, type Instrumentation } from '@grafana/faro-web-sdk'
+import { TracingInstrumentation } from '@grafana/faro-web-tracing'
 
-import { filterNoisyFaroExceptions } from "@frontend/common/utils/faro_noise";
+import { filterNoisyFaroExceptions } from '@frontend/common/utils/faro_noise'
 
 export interface InitFaroOptions {
-  enabled: boolean;
-  tracing?: boolean;
-  url: string;
+  enabled: boolean
+  tracing?: boolean
+  url: string
   app: {
-    name: string;
-    version?: string;
-    environment: "development" | "production";
-  };
+    name: string
+    version?: string
+    environment: 'development' | 'production'
+  }
   instrumentationOptions?: {
     /**
      * 분산 트레이싱 헤더(traceparent/tracestate)를 전파할 백엔드 URL 목록.
@@ -19,25 +19,25 @@ export interface InitFaroOptions {
      * 프리플라이트(OPTIONS)가 추가된다. 기본은 빈 배열 — 전파하지 않아 백엔드 CORS에 영향 없음.
      * 프론트엔드 단독 스팬은 이 값과 무관하게 수집된다.
      */
-    propagateTraceHeaderCorsUrls?: (string | RegExp)[];
-  };
+    propagateTraceHeaderCorsUrls?: (string | RegExp)[]
+  }
 }
 
-let faro: Faro | undefined;
+let faro: Faro | undefined
 
 export function initFaro(options: InitFaroOptions): Faro | undefined {
-  if (faro) return faro;
+  if (faro) return faro
 
-  const { url, app, enabled, tracing = true, instrumentationOptions = { propagateTraceHeaderCorsUrls: [] } } = options;
-  if (!enabled) return undefined;
+  const { url, app, enabled, tracing = true, instrumentationOptions = { propagateTraceHeaderCorsUrls: [] } } = options
+  if (!enabled) return undefined
 
-  const instrumentations: Instrumentation[] = [...getWebInstrumentations()];
-  if (tracing) instrumentations.push(new TracingInstrumentation({ instrumentationOptions }));
+  const instrumentations: Instrumentation[] = [...getWebInstrumentations()]
+  if (tracing) instrumentations.push(new TracingInstrumentation({ instrumentationOptions }))
 
-  faro = initializeFaro({ url, app, instrumentations, beforeSend: filterNoisyFaroExceptions });
-  return faro;
+  faro = initializeFaro({ url, app, instrumentations, beforeSend: filterNoisyFaroExceptions })
+  return faro
 }
 
 export function getFaro(): Faro | undefined {
-  return faro;
+  return faro
 }

@@ -1,18 +1,18 @@
-import { Chip, Stack, Table, TableBody, TableCell, TableRow } from "@mui/material";
-import type { FC } from "react";
+import { Chip, Stack, Table, TableBody, TableCell, TableRow } from '@mui/material'
+import type { FC } from 'react'
 
-import { PrimaryStyledDetails, SecondaryStyledDetails } from "@frontend/common/components/mdx_components";
+import { PrimaryStyledDetails, SecondaryStyledDetails } from '@frontend/common/components/mdx_components'
 const HighlightedChip: FC<{ label: string }> = ({ label }) => (
   <Chip
     label={label}
     sx={(theme) => ({
       borderColor: theme.palette.highlight.light,
       backgroundColor: theme.palette.highlight.main,
-      color: "#fff",
+      color: '#fff',
       fontWeight: 600,
     })}
   />
-);
+)
 
 export const ComponentTestPage: FC = () => {
   return (
@@ -81,5 +81,5 @@ export const ComponentTestPage: FC = () => {
         </Table>
       </SecondaryStyledDetails>
     </Stack>
-  );
-};
+  )
+}

@@ -1,120 +1,120 @@
-import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, type TypographyProps, alpha, darken, styled } from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { Link } from "react-router-dom";
+import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, type TypographyProps, alpha, darken, styled } from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { Link } from 'react-router-dom'
 
-import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
-import { isHexColor } from "@frontend/common/utils";
+import { useAppContext } from '@apps/pyconkr-2026/contexts/app_context'
+import { isHexColor } from '@frontend/common/utils'
 
-const LogoHeight: React.CSSProperties["height"] = "8rem";
-const LogoWidth: React.CSSProperties["width"] = "15rem";
-const LogoContainerHeight: React.CSSProperties["height"] = `calc(${LogoHeight} + 2rem)`;
-const LogoContainerWidth: React.CSSProperties["width"] = `calc(${LogoWidth} + 4rem)`;
+const LogoHeight: React.CSSProperties['height'] = '8rem'
+const LogoWidth: React.CSSProperties['width'] = '15rem'
+const LogoContainerHeight: React.CSSProperties['height'] = `calc(${LogoHeight} + 2rem)`
+const LogoContainerWidth: React.CSSProperties['width'] = `calc(${LogoWidth} + 4rem)`
 
 const SponsorContainer = styled(Stack)({
-  width: "100%",
-  alignItems: "center",
-  justifyContent: "center",
-});
+  width: '100%',
+  alignItems: 'center',
+  justifyContent: 'center',
+})
 
 const SponsorSection = styled(Stack)({
-  margin: "8rem 8rem 4rem 8rem",
-  width: "100%",
-  maxWidth: "1300px",
-});
+  margin: '8rem 8rem 4rem 8rem',
+  width: '100%',
+  maxWidth: '1300px',
+})
 
 const SponsorStack = styled(Stack)({
-  flexDirection: "row",
-  flexWrap: "wrap",
-  justifyContent: "center",
-  alignItems: "center",
-  padding: "0 1rem",
-  gap: "4rem",
-});
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  alignItems: 'center',
+  padding: '0 1rem',
+  gap: '4rem',
+})
 
 const LogoImageEqualWidthContainer = styled(Stack)(({ theme }) => ({
-  position: "relative",
-  alignItems: "center",
-  justifyContent: "center",
-  alignContent: "stretch",
+  position: 'relative',
+  alignItems: 'center',
+  justifyContent: 'center',
+  alignContent: 'stretch',
   height: LogoContainerHeight,
   maxHeight: LogoContainerHeight,
   minWidth: LogoContainerWidth,
   maxWidth: LogoContainerWidth,
   border: `1px solid ${theme.palette.primary.light}`,
-  borderRadius: "0.5rem",
+  borderRadius: '0.5rem',
   backgroundColor: alpha(theme.palette.primary.light, 0.66),
 
-  transition: "all 0.3s ease-in-out",
+  transition: 'all 0.3s ease-in-out',
 
-  "&:hover": {
+  '&:hover': {
     backgroundColor: `color-mix(in srgb, ${alpha(theme.palette.primary.light, 1)}, #fff)`,
     borderColor: theme.palette.primary.dark,
     boxShadow: theme.shadows[3],
   },
-}));
+}))
 
 const LogoImageContainer = styled(Stack)({
-  width: "auto",
-  height: "auto",
+  width: 'auto',
+  height: 'auto',
   minHeight: LogoHeight,
   maxWidth: LogoWidth,
   maxHeight: LogoHeight,
-  objectFit: "contain",
-  alignItems: "center",
-  justifyContent: "center",
-  margin: "4rem 8rem",
-});
+  objectFit: 'contain',
+  alignItems: 'center',
+  justifyContent: 'center',
+  margin: '4rem 8rem',
+})
 
-const LogoImage = styled("img")({
-  width: "auto",
-  height: "auto",
+const LogoImage = styled('img')({
+  width: 'auto',
+  height: 'auto',
   minHeight: LogoHeight,
   maxWidth: LogoWidth,
   maxHeight: LogoHeight,
-  objectFit: "contain",
-});
+  objectFit: 'contain',
+})
 
 const LogoBadgeContainer = styled(Stack)({
-  position: "absolute",
-  width: "auto",
-  height: "auto",
-  top: "0.5rem",
-  right: "-0.5rem",
-  flexDirection: "column",
-  alignItems: "flex-end",
-  justifyContent: "center",
-  gap: "0.25rem",
-});
+  position: 'absolute',
+  width: 'auto',
+  height: 'auto',
+  top: '0.5rem',
+  right: '-0.5rem',
+  flexDirection: 'column',
+  alignItems: 'flex-end',
+  justifyContent: 'center',
+  gap: '0.25rem',
+})
 
-const LogoBadge = styled(Badge, { shouldForwardProp: (prop) => prop !== "tagColor" })<{ tagColor?: string | null }>(({ theme, tagColor }) => {
-  const backgroundColor = isHexColor(tagColor) ? tagColor : theme.palette.primary.main;
-  const foldColor = isHexColor(tagColor) ? darken(tagColor, 0.3) : theme.palette.primary.dark;
+const LogoBadge = styled(Badge, { shouldForwardProp: (prop) => prop !== 'tagColor' })<{ tagColor?: string | null }>(({ theme, tagColor }) => {
+  const backgroundColor = isHexColor(tagColor) ? tagColor : theme.palette.primary.main
+  const foldColor = isHexColor(tagColor) ? darken(tagColor, 0.3) : theme.palette.primary.dark
 
   return {
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
 
-    "& .MuiBadge-badge": {
-      position: "relative",
-      borderRadius: "0.25rem",
-      padding: "0 0.5rem",
+    '& .MuiBadge-badge': {
+      position: 'relative',
+      borderRadius: '0.25rem',
+      padding: '0 0.5rem',
       backgroundColor,
       color: theme.palette.getContrastText(backgroundColor),
-      borderEndEndRadius: "0",
-      transform: "none",
+      borderEndEndRadius: '0',
+      transform: 'none',
 
-      "&:after": {
+      '&:after': {
         content: '""',
-        position: "absolute",
-        bottom: "-8px",
-        right: "-0.1px",
+        position: 'absolute',
+        bottom: '-8px',
+        right: '-0.1px',
         width: 0,
         height: 0,
-        border: "solid 4px",
+        border: 'solid 4px',
         borderColor: `${foldColor} transparent transparent ${foldColor}`,
       },
     },
-  };
-});
+  }
+})
 
 export const Sponsor: React.FC = ErrorBoundary.with(
   {
@@ -127,18 +127,18 @@ export const Sponsor: React.FC = ErrorBoundary.with(
     ),
   },
   Suspense.with({ fallback: <CircularProgress /> }, () => {
-    const { sponsorTiers, language } = useAppContext();
-    if (!sponsorTiers) return <CircularProgress />;
+    const { sponsorTiers, language } = useAppContext()
+    if (!sponsorTiers) return <CircularProgress />
 
     const textProps: TypographyProps = {
-      textAlign: "center",
-      fontWeight: "bold",
-    };
+      textAlign: 'center',
+      fontWeight: 'bold',
+    }
 
-    const titleStr = language === "ko" ? "후원사 목록" : "Sponsor List";
+    const titleStr = language === 'ko' ? '후원사 목록' : 'Sponsor List'
 
-    const visibleSponsorTiers = sponsorTiers.filter((t) => t.sponsors.length);
-    if (!visibleSponsorTiers.length) return null;
+    const visibleSponsorTiers = sponsorTiers.filter((t) => t.sponsors.length)
+    if (!visibleSponsorTiers.length) return null
 
     return (
       <SponsorContainer>
@@ -150,10 +150,10 @@ export const Sponsor: React.FC = ErrorBoundary.with(
                 <Typography variant="h5" key={sponsorTier.id} {...textProps} children={sponsorTier.name} area-level={5} />
                 <SponsorStack>
                   {sponsorTier.sponsors.map((sponsor) => {
-                    const sponsorName = sponsor.name.replace(/\\n/g, "\n");
-                    const sponsorNameContent = <Typography variant="body1" {...textProps} children={sponsorName} sx={{ whiteSpace: "pre-wrap" }} />;
+                    const sponsorName = sponsor.name.replace(/\\n/g, '\n')
+                    const sponsorNameContent = <Typography variant="body1" {...textProps} children={sponsorName} sx={{ whiteSpace: 'pre-wrap' }} />
                     return (
-                      <Link to={`/sponsors/${sponsor.id}`} key={sponsor.id} style={{ textDecoration: "none" }}>
+                      <Link to={`/sponsors/${sponsor.id}`} key={sponsor.id} style={{ textDecoration: 'none' }}>
                         <Tooltip title={sponsorNameContent} arrow placement="top">
                           <LogoImageEqualWidthContainer>
                             <LogoBadgeContainer>
@@ -167,15 +167,15 @@ export const Sponsor: React.FC = ErrorBoundary.with(
                           </LogoImageEqualWidthContainer>
                         </Tooltip>
                       </Link>
-                    );
+                    )
                   })}
                 </SponsorStack>
-                {i !== a.length - 1 && <Divider sx={{ m: "2rem" }} />}
+                {i !== a.length - 1 && <Divider sx={{ m: '2rem' }} />}
               </Stack>
             ))}
           </Stack>
         </SponsorSection>
       </SponsorContainer>
-    );
+    )
   })
-);
+)

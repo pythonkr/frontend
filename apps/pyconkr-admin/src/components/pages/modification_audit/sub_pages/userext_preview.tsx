@@ -1,9 +1,9 @@
-import { Typography } from "@mui/material";
+import { Typography } from '@mui/material'
 
-import { PreviewImageField, PreviewTextField } from "@apps/pyconkr-admin/components/pages/modification_audit/components";
-import { Fieldset } from "@frontend/common/components";
+import { PreviewImageField, PreviewTextField } from '@apps/pyconkr-admin/components/pages/modification_audit/components'
+import { Fieldset } from '@frontend/common/components'
 
-import type { SubModificationAuditPageType, UserPreviewSchema } from "./types";
+import type { SubModificationAuditPageType, UserPreviewSchema } from './types'
 
 export const UserExtPreviewSubPage: SubModificationAuditPageType<UserPreviewSchema> = ({ original, modified }) => {
   return (
@@ -20,5 +20,5 @@ export const UserExtPreviewSubPage: SubModificationAuditPageType<UserPreviewSche
         <PreviewTextField originalDataset={original} previewDataset={modified} multiline name="nickname_en" label="별칭 (영어)" />
       </Fieldset>
     </>
-  );
-};
+  )
+}

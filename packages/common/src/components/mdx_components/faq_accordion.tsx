@@ -1,19 +1,19 @@
-import styled from "@emotion/styled";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { Accordion as MuiAccordion, AccordionDetails, AccordionSummary } from "@mui/material";
-import { type FC, Fragment } from "react";
+import styled from '@emotion/styled'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import { Accordion as MuiAccordion, AccordionDetails, AccordionSummary } from '@mui/material'
+import { type FC, Fragment } from 'react'
 export interface FAQItem {
   /** 항목 고유 식별자이자 헤더 왼쪽에 표시되는 번호. */
-  id: string;
+  id: string
   /** 질문 텍스트. 아코디언 헤더에 표시된다. */
-  question: string;
+  question: string
   /** 펼쳤을 때 표시되는 답변 텍스트. */
-  answer: string;
+  answer: string
 }
 
 export interface FAQAccordionProps {
   /** 표시할 FAQ 항목 목록. 각 항목은 `{ id, question, answer }` (모두 string). 항목 사이에는 구분선이 들어간다. */
-  items: FAQItem[];
+  items: FAQItem[]
 }
 
 /**
@@ -36,21 +36,21 @@ export const FAQAccordion: FC<FAQAccordionProps> = ({ items }) => {
         </Fragment>
       ))}
     </AccordionWrapper>
-  );
-};
+  )
+}
 
 const AccordionWrapper = styled.div`
   display: flex;
   flex-direction: column;
   border-top: 1px solid ${({ theme }) => theme.palette.primary.dark};
   border-bottom: 1px solid ${({ theme }) => theme.palette.primary.dark};
-`;
+`
 
 const Divider = styled.div`
   height: 1px;
   background-color: ${({ theme }) => theme.palette.primary.light};
   margin: 0;
-`;
+`
 
 const StyledAccordion = styled(MuiAccordion)`
   box-shadow: none;
@@ -88,18 +88,18 @@ const StyledAccordion = styled(MuiAccordion)`
       max-height: 60px;
     }
   }
-`;
+`
 
 const Number = styled.span`
   font-size: 18px;
   font-weight: 400;
-`;
+`
 
 const Question = styled.span`
   font-size: 18px;
   font-weight: 400;
   margin-left: 60px;
-`;
+`
 
 const StyledAccordionDetails = styled(AccordionDetails)`
   background-color: ${({ theme }) => `${theme.palette.primary.light}26`}; // 15% opacity (26 in hex)
@@ -107,4 +107,4 @@ const StyledAccordionDetails = styled(AccordionDetails)`
   font-size: 14px;
   font-weight: 400;
   padding: 20px 0 20px calc(35px + 18px + 60px); // top right bottom left
-`;
+`

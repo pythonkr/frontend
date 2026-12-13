@@ -1,127 +1,127 @@
-import "@emotion/react";
-import type { Theme as MuiTheme } from "@mui/material/styles";
+import '@emotion/react'
+import type { Theme as MuiTheme } from '@mui/material/styles'
 
-declare module "@mui/material/styles" {
+declare module '@mui/material/styles' {
   interface Palette {
-    highlight: PaletteColor;
+    highlight: PaletteColor
     mobileHeader: {
       main: {
-        background: string;
-        text: string;
-        activeLanguage: string;
-      };
+        background: string
+        text: string
+        activeLanguage: string
+      }
       sub: {
-        background: string;
-        text: string;
-        activeLanguage: string;
-      };
-    };
+        background: string
+        text: string
+        activeLanguage: string
+      }
+    }
     mobileNavigation: {
       main: {
-        background: string;
-        text: string;
+        background: string
+        text: string
         chip: {
-          background: string;
-          hover: string;
-        };
-        divider: string;
+          background: string
+          hover: string
+        }
+        divider: string
         languageToggle: {
-          background: string;
+          background: string
           active: {
-            background: string;
-            hover: string;
-          };
+            background: string
+            hover: string
+          }
           inactive: {
-            hover: string;
-          };
-        };
-      };
+            hover: string
+          }
+        }
+      }
       sub: {
-        background: string;
-        text: string;
+        background: string
+        text: string
         chip: {
-          background: string;
-          hover: string;
-        };
-        divider: string;
+          background: string
+          hover: string
+        }
+        divider: string
         languageToggle: {
-          background: string;
+          background: string
           active: {
-            background: string;
-            hover: string;
-          };
+            background: string
+            hover: string
+          }
           inactive: {
-            hover: string;
-          };
-        };
-      };
-    };
+            hover: string
+          }
+        }
+      }
+    }
   }
 
   interface PaletteOptions {
-    highlight: PaletteColor;
+    highlight: PaletteColor
     mobileHeader?: {
       main: {
-        background: string;
-        text: string;
-        activeLanguage: string;
-      };
+        background: string
+        text: string
+        activeLanguage: string
+      }
       sub: {
-        background: string;
-        text: string;
-        activeLanguage: string;
-      };
-    };
+        background: string
+        text: string
+        activeLanguage: string
+      }
+    }
     mobileNavigation?: {
       main: {
-        background: string;
-        text: string;
+        background: string
+        text: string
         chip: {
-          background: string;
-          hover: string;
-        };
-        divider: string;
+          background: string
+          hover: string
+        }
+        divider: string
         languageToggle: {
-          background: string;
+          background: string
           active: {
-            background: string;
-            hover: string;
-          };
+            background: string
+            hover: string
+          }
           inactive: {
-            hover: string;
-          };
-        };
-      };
+            hover: string
+          }
+        }
+      }
       sub: {
-        background: string;
-        text: string;
+        background: string
+        text: string
         chip: {
-          background: string;
-          hover: string;
-        };
-        divider: string;
+          background: string
+          hover: string
+        }
+        divider: string
         languageToggle: {
-          background: string;
+          background: string
           active: {
-            background: string;
-            hover: string;
-          };
+            background: string
+            hover: string
+          }
           inactive: {
-            hover: string;
-          };
-        };
-      };
-    };
+            hover: string
+          }
+        }
+      }
+    }
   }
 
   interface PaletteColor {
-    nonFocus?: string;
+    nonFocus?: string
   }
   interface SimplePaletteColorOptions {
-    nonFocus?: string;
+    nonFocus?: string
   }
 }
 
-declare module "@emotion/react" {
-  export type Theme = MuiTheme;
+declare module '@emotion/react' {
+  export type Theme = MuiTheme
 }

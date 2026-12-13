@@ -1,69 +1,69 @@
-import { Close, Visibility } from "@mui/icons-material";
-import { Box, Button, Chip, CircularProgress, IconButton, Stack, TextField, Typography } from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { type FC, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Close, Visibility } from '@mui/icons-material'
+import { Box, Button, Chip, CircularProgress, IconButton, Stack, TextField, Typography } from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { type FC, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 
-import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
-import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { useBackendAdminClient, useRenderTemplateMutation, useRetrieveQuery } from "@frontend/common/hooks/useAdminAPI";
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
+import { useBackendAdminClient, useRenderTemplateMutation, useRetrieveQuery } from '@frontend/common/hooks/useAdminAPI'
 
-const APP = "notification";
-const RESOURCE = "nhncloudkakaoalimtalknotificationtemplate";
+const APP = 'notification'
+const RESOURCE = 'nhncloudkakaoalimtalknotificationtemplate'
 
 type KakaoAlimTalkTemplateSchema = {
-  id: string;
-  created_at: string;
-  created_by: string | null;
-  updated_at: string;
-  updated_by: string | null;
-  deleted_at: string | null;
-  deleted_by: string | null;
-  str_repr: string;
-  code: string;
-  title: string;
-  description: string;
-  data: string;
-  sent_from: string;
-  template_variables: string[];
-};
+  id: string
+  created_at: string
+  created_by: string | null
+  updated_at: string
+  updated_by: string | null
+  deleted_at: string | null
+  deleted_by: string | null
+  str_repr: string
+  code: string
+  title: string
+  description: string
+  data: string
+  sent_from: string
+  template_variables: string[]
+}
 
 const isValidJson = (s: string): boolean => {
-  if (!s.trim()) return true;
+  if (!s.trim()) return true
   try {
-    JSON.parse(s);
-    return true;
+    JSON.parse(s)
+    return true
   } catch {
-    return false;
+    return false
   }
-};
+}
 
 const InnerAdminKakaoAlimTalkTemplateEditor: FC = ErrorBoundary.with(
   { fallback: ErrorFallback },
   Suspense.with({ fallback: <CircularProgress /> }, () => {
-    const navigate = useNavigate();
-    const { id } = useParams<{ id?: string }>();
-    const backendAdminClient = useBackendAdminClient();
-    const { data: retrievedData } = useRetrieveQuery<KakaoAlimTalkTemplateSchema>(backendAdminClient, APP, RESOURCE, id || "");
+    const navigate = useNavigate()
+    const { id } = useParams<{ id?: string }>()
+    const backendAdminClient = useBackendAdminClient()
+    const { data: retrievedData } = useRetrieveQuery<KakaoAlimTalkTemplateSchema>(backendAdminClient, APP, RESOURCE, id || '')
 
-    const [contextJson, setContextJson] = useState("{}");
-    const renderMutation = useRenderTemplateMutation(backendAdminClient, APP, RESOURCE);
+    const [contextJson, setContextJson] = useState('{}')
+    const renderMutation = useRenderTemplateMutation(backendAdminClient, APP, RESOURCE)
 
-    const onClose = () => navigate(`/${APP}/${RESOURCE}`);
-    const jsonValid = isValidJson(contextJson);
+    const onClose = () => navigate(`/${APP}/${RESOURCE}`)
+    const jsonValid = isValidJson(contextJson)
 
     const handlePreview = () => {
-      if (!id || renderMutation.isPending || !jsonValid) return;
-      const context = contextJson.trim() ? JSON.parse(contextJson) : {};
-      renderMutation.mutate({ id, context });
-    };
+      if (!id || renderMutation.isPending || !jsonValid) return
+      const context = contextJson.trim() ? JSON.parse(contextJson) : {}
+      renderMutation.mutate({ id, context })
+    }
 
-    const title = `${APP.toUpperCase()} > ${RESOURCE.toUpperCase()} > ${id ? id : ""}`;
+    const title = `${APP.toUpperCase()} > ${RESOURCE.toUpperCase()} > ${id ? id : ''}`
 
-    if (!retrievedData) return null;
+    if (!retrievedData) return null
 
     return (
-      <Box sx={{ flexGrow: 1, width: "100%", minHeight: "100%" }}>
+      <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="h5">{title}</Typography>
           <IconButton onClick={onClose} children={<Close />} />
@@ -99,7 +99,7 @@ const InnerAdminKakaoAlimTalkTemplateEditor: FC = ErrorBoundary.with(
                   value={contextJson}
                   onChange={(e) => setContextJson(e.target.value)}
                   error={!jsonValid}
-                  helperText={jsonValid ? '예: {"name": "홍길동"}' : "유효한 JSON이 아닙니다."}
+                  helperText={jsonValid ? '예: {"name": "홍길동"}' : '유효한 JSON이 아닙니다.'}
                   multiline
                   minRows={3}
                   fullWidth
@@ -114,7 +114,7 @@ const InnerAdminKakaoAlimTalkTemplateEditor: FC = ErrorBoundary.with(
                 ) : renderMutation.data ? (
                   <iframe
                     srcDoc={renderMutation.data}
-                    style={{ width: "100%", height: 400, border: "1px solid #ccc", borderRadius: 4 }}
+                    style={{ width: '100%', height: 400, border: '1px solid #ccc', borderRadius: 4 }}
                     title="카카오 알림톡 템플릿 미리보기"
                   />
                 ) : (
@@ -127,12 +127,12 @@ const InnerAdminKakaoAlimTalkTemplateEditor: FC = ErrorBoundary.with(
           )}
         </Stack>
       </Box>
-    );
+    )
   })
-);
+)
 
 export const AdminKakaoAlimTalkTemplateEditor: FC = () => (
   <BackendAdminSignInGuard>
     <InnerAdminKakaoAlimTalkTemplateEditor />
   </BackendAdminSignInGuard>
-);
+)

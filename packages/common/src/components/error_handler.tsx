@@ -1,17 +1,17 @@
-import { Button, CircularProgress, Stack, Typography } from "@mui/material";
-import { Suspense } from "@suspensive/react";
-import { type FC, useEffect, useState } from "react";
+import { Button, CircularProgress, Stack, Typography } from '@mui/material'
+import { Suspense } from '@suspensive/react'
+import { type FC, useEffect, useState } from 'react'
 
-import { isChunkLoadError, reloadForChunkLoadError } from "@frontend/common/utils/chunk_load_error";
+import { isChunkLoadError, reloadForChunkLoadError } from '@frontend/common/utils/chunk_load_error'
 
-import { CenteredPage } from "./centered_page";
+import { CenteredPage } from './centered_page'
 
 const ChunkLoadErrorFallback: FC = () => {
-  const [reloadSkipped, setReloadSkipped] = useState(false);
+  const [reloadSkipped, setReloadSkipped] = useState(false)
 
   useEffect(() => {
-    if (!reloadForChunkLoadError()) setReloadSkipped(true);
-  }, []);
+    if (!reloadForChunkLoadError()) setReloadSkipped(true)
+  }, [])
 
   if (reloadSkipped) {
     return (
@@ -27,7 +27,7 @@ const ChunkLoadErrorFallback: FC = () => {
           </Button>
         </Stack>
       </CenteredPage>
-    );
+    )
   }
 
   return (
@@ -41,18 +41,18 @@ const ChunkLoadErrorFallback: FC = () => {
         </Typography>
       </Stack>
     </CenteredPage>
-  );
-};
+  )
+}
 
 const DetailedErrorFallback: FC<{ error: Error; reset: () => void }> = ({ error, reset }) => {
-  console.error(error);
+  console.error(error)
   const errorObject = Object.getOwnPropertyNames(error).reduce(
     (acc, key) => ({
       ...acc,
       [key]: (error as unknown as { [key: string]: unknown })[key],
     }),
     {}
-  );
+  )
   return (
     <>
       <Typography variant="body2" color="error">
@@ -62,13 +62,12 @@ const DetailedErrorFallback: FC<{ error: Error; reset: () => void }> = ({ error,
         <summary>오류 상세</summary>
         <pre
           style={{
-            whiteSpace: "pre-wrap",
-            backgroundColor: "#f5f5f5",
-            padding: "1em",
-            borderRadius: "4px",
-            userSelect: "text",
-          }}
-        >
+            whiteSpace: 'pre-wrap',
+            backgroundColor: '#f5f5f5',
+            padding: '1em',
+            borderRadius: '4px',
+            userSelect: 'text',
+          }}>
           <code>{JSON.stringify(errorObject, null, 2)}</code>
         </pre>
       </details>
@@ -77,8 +76,8 @@ const DetailedErrorFallback: FC<{ error: Error; reset: () => void }> = ({ error,
         다시 시도
       </Button>
     </>
-  );
-};
+  )
+}
 
 const SimplifiedErrorFallback: FC<{ reset: () => void }> = ({ reset }) => {
   return (
@@ -98,14 +97,14 @@ const SimplifiedErrorFallback: FC<{ reset: () => void }> = ({ reset }) => {
         다시 시도 | Retry
       </Button>
     </>
-  );
-};
+  )
+}
 
 export const ErrorFallback: FC<{ error: Error; reset: () => void; debug?: boolean }> = ({ error, reset, debug }) => {
-  if (isChunkLoadError(error)) return <ChunkLoadErrorFallback />;
+  if (isChunkLoadError(error)) return <ChunkLoadErrorFallback />
   return (
     <Suspense fallback={<>로딩 중...</>}>
       {debug ? <DetailedErrorFallback error={error} reset={reset} /> : <SimplifiedErrorFallback reset={reset} />}
     </Suspense>
-  );
-};
+  )
+}

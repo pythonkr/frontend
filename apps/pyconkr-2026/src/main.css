@@ -1,24 +1,24 @@
 @font-face {
-  font-family: "exqt";
-  src: url("assets/fonts/exqt_extra_height.ttf") format("truetype");
+  font-family: 'exqt';
+  src: url('assets/fonts/exqt_extra_height.ttf') format('truetype');
 }
 
 @font-face {
-  font-family: "exqtEnglish";
-  src: url("assets/fonts/exqt_extra_height.ttf") format("truetype");
+  font-family: 'exqtEnglish';
+  src: url('assets/fonts/exqt_extra_height.ttf') format('truetype');
   unicode-range: U+0041-005A, U+0061-007A; /* 표준 영문범위 https://jrgraphix.net/r/Unicode/0020-007F */
   size-adjust: 120%;
 }
 
 @font-face {
-  font-family: "exqtNumber";
-  src: url("assets/fonts/exqt_extra_height.ttf") format("truetype");
+  font-family: 'exqtNumber';
+  src: url('assets/fonts/exqt_extra_height.ttf') format('truetype');
   unicode-range: U+0030-0039; /* 숫자 */
   size-adjust: 120%;
 }
 
 @font-face {
-  font-family: "Galmuri11"; /* 갈무리11 (OFL, 닌텐도DS 스타일), https://galmuri.quiple.dev */
-  src: url("assets/fonts/galmuri11.woff2") format("woff2");
+  font-family: 'Galmuri11'; /* 갈무리11 (OFL, 닌텐도DS 스타일), https://galmuri.quiple.dev */
+  src: url('assets/fonts/galmuri11.woff2') format('woff2');
   font-display: swap;
 }

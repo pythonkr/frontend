@@ -1,4 +1,4 @@
-import { FileDownload } from "@mui/icons-material";
+import { FileDownload } from '@mui/icons-material'
 import {
   Button,
   Checkbox,
@@ -13,52 +13,52 @@ import {
   MenuItem,
   Select,
   Stack,
-} from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { type FC, useState } from "react";
+} from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { type FC, useState } from 'react'
 
-import { ChoicePicker } from "@apps/pyconkr-admin/components/elements/choice_picker";
-import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
-import { useBackendAdminClient, useExportOrdersMutation } from "@frontend/common/hooks/useAdminAPI";
-import { timestampedFilename, triggerBlobDownload } from "@frontend/common/utils";
+import { ChoicePicker } from '@apps/pyconkr-admin/components/elements/choice_picker'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
+import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
+import { useBackendAdminClient, useExportOrdersMutation } from '@frontend/common/hooks/useAdminAPI'
+import { timestampedFilename, triggerBlobDownload } from '@frontend/common/utils'
 
-type Scope = "event" | "categorygroup" | "category" | "product";
+type Scope = 'event' | 'categorygroup' | 'category' | 'product'
 
 const SCOPES: { value: Scope; label: string; paramKey: string; source: { app: string; resource: string } }[] = [
-  { value: "event", label: "이벤트별", paramKey: "event_id", source: { app: "event", resource: "event" } },
-  { value: "categorygroup", label: "카테고리 그룹별", paramKey: "category_group_id", source: { app: "shop", resource: "categorygroup" } },
-  { value: "category", label: "카테고리별", paramKey: "category_id", source: { app: "shop", resource: "category" } },
-  { value: "product", label: "상품별", paramKey: "product_id", source: { app: "shop", resource: "product" } },
-];
+  { value: 'event', label: '이벤트별', paramKey: 'event_id', source: { app: 'event', resource: 'event' } },
+  { value: 'categorygroup', label: '카테고리 그룹별', paramKey: 'category_group_id', source: { app: 'shop', resource: 'categorygroup' } },
+  { value: 'category', label: '카테고리별', paramKey: 'category_id', source: { app: 'shop', resource: 'category' } },
+  { value: 'product', label: '상품별', paramKey: 'product_id', source: { app: 'shop', resource: 'product' } },
+]
 
 const ExportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallback: ErrorFallback }, ({ onClose }) => {
-  const client = useBackendAdminClient();
-  const exportMutation = useExportOrdersMutation(client);
+  const client = useBackendAdminClient()
+  const exportMutation = useExportOrdersMutation(client)
 
-  const [scope, setScope] = useState<Scope>("event");
-  const [selectedIds, setSelectedIds] = useState<(string | number)[]>([]);
-  const [includeRefunded, setIncludeRefunded] = useState(false);
+  const [scope, setScope] = useState<Scope>('event')
+  const [selectedIds, setSelectedIds] = useState<(string | number)[]>([])
+  const [includeRefunded, setIncludeRefunded] = useState(false)
 
-  const { paramKey, source } = SCOPES.find((s) => s.value === scope)!;
+  const { paramKey, source } = SCOPES.find((s) => s.value === scope)!
 
   const changeScope = (next: Scope) => {
-    setScope(next);
-    setSelectedIds([]);
-  };
+    setScope(next)
+    setSelectedIds([])
+  }
 
   const handleExport = () => {
-    const params: Record<string, string> = { [paramKey]: selectedIds.join(",") };
-    if (includeRefunded) params.include_refunded = "true";
+    const params: Record<string, string> = { [paramKey]: selectedIds.join(',') }
+    if (includeRefunded) params.include_refunded = 'true'
     exportMutation.mutate(params, {
       onSuccess: (blob) => {
-        triggerBlobDownload(blob, timestampedFilename("order_export", "xlsx"));
-        addSnackbar("주문 내보내기를 완료했습니다.", "success");
-        onClose();
+        triggerBlobDownload(blob, timestampedFilename('order_export', 'xlsx'))
+        addSnackbar('주문 내보내기를 완료했습니다.', 'success')
+        onClose()
       },
       onError: addErrorSnackbar,
-    });
-  };
+    })
+  }
 
   return (
     <>
@@ -83,7 +83,7 @@ const ExportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallb
           <FormControlLabel
             control={<Checkbox size="small" checked={includeRefunded} onChange={(e) => setIncludeRefunded(e.target.checked)} />}
             label="환불 포함"
-            slotProps={{ typography: { variant: "body2" } }}
+            slotProps={{ typography: { variant: 'body2' } }}
           />
         </Stack>
       </DialogContent>
@@ -95,18 +95,17 @@ const ExportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallb
           variant="contained"
           startIcon={<FileDownload />}
           onClick={handleExport}
-          disabled={selectedIds.length === 0 || exportMutation.isPending}
-        >
-          {exportMutation.isPending ? "내보내는 중…" : `내보내기${selectedIds.length ? ` (${selectedIds.length})` : ""}`}
+          disabled={selectedIds.length === 0 || exportMutation.isPending}>
+          {exportMutation.isPending ? '내보내는 중…' : `내보내기${selectedIds.length ? ` (${selectedIds.length})` : ''}`}
         </Button>
       </DialogActions>
     </>
-  );
-});
+  )
+})
 
 export const OrderExportDialog: FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => (
   <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
     <DialogTitle>범위별 주문 내보내기</DialogTitle>
     <ExportDialogBody onClose={onClose} />
   </Dialog>
-);
+)

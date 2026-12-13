@@ -1,4 +1,4 @@
-import { ContentCopy, Delete, VpnKey } from "@mui/icons-material";
+import { ContentCopy, Delete, VpnKey } from '@mui/icons-material'
 import {
   Alert,
   Button,
@@ -21,87 +21,86 @@ import {
   TextField,
   Tooltip,
   Typography,
-} from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { useMutation } from "@tanstack/react-query";
-import { type FC, useState } from "react";
+} from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { useMutation } from '@tanstack/react-query'
+import { type FC, useState } from 'react'
 
-import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
-import { useBackendAdminClient, useListPaginatedQuery, useRemovePreparedMutation, useRetrieveQuery } from "@frontend/common/hooks/useAdminAPI";
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
+import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
+import { useBackendAdminClient, useListPaginatedQuery, useRemovePreparedMutation, useRetrieveQuery } from '@frontend/common/hooks/useAdminAPI'
 
 type McpTokenRow = {
-  id: string;
-  user: string;
-  last_used_at: string | null;
-  created_at: string;
-  str_repr: string;
-};
+  id: string
+  user: string
+  last_used_at: string | null
+  created_at: string
+  str_repr: string
+}
 
 type IssueTokenResponse = {
-  token: string;
-};
+  token: string
+}
 
 type UserStatus = {
-  is_active: boolean;
-  is_superuser: boolean;
-};
+  is_active: boolean
+  is_superuser: boolean
+}
 
-const formatDateTime = (value: string | null): string => (value ? new Date(value).toLocaleString("ko-KR") : "—");
+const formatDateTime = (value: string | null): string => (value ? new Date(value).toLocaleString('ko-KR') : '—')
 
 const InnerMcpTokenSection: FC<{ userId: string }> = ErrorBoundary.with(
   { fallback: ErrorFallback },
   Suspense.with({ fallback: <CircularProgress /> }, ({ userId }) => {
-    const client = useBackendAdminClient();
-    const listQuery = useListPaginatedQuery<McpTokenRow>(client, "user", "mcptoken", { user: userId });
-    const items = listQuery.data?.results ?? [];
+    const client = useBackendAdminClient()
+    const listQuery = useListPaginatedQuery<McpTokenRow>(client, 'user', 'mcptoken', { user: userId })
+    const items = listQuery.data?.results ?? []
 
     // 발급된 토큰은 사용자가 비활성/비슈퍼유저가 되면 무효가 된다(행은 남아있음). 발급 가능 여부와 토큰 유효성 표시에 사용.
-    const userQuery = useRetrieveQuery<UserStatus>(client, "user", "userext", userId);
-    const isActiveSuperuser = !!userQuery.data?.is_active && !!userQuery.data?.is_superuser;
+    const userQuery = useRetrieveQuery<UserStatus>(client, 'user', 'userext', userId)
+    const isActiveSuperuser = !!userQuery.data?.is_active && !!userQuery.data?.is_superuser
 
-    const [issuedToken, setIssuedToken] = useState<string | null>(null);
+    const [issuedToken, setIssuedToken] = useState<string | null>(null)
 
     const issueMutation = useMutation({
       mutationFn: async () => client.post<IssueTokenResponse, undefined>(`v1/admin-api/user/userext/${userId}/mcp-token/`, undefined),
       onSuccess: (data) => {
-        setIssuedToken(data.token);
-        addSnackbar("MCP 토큰을 발급했습니다.", "success");
+        setIssuedToken(data.token)
+        addSnackbar('MCP 토큰을 발급했습니다.', 'success')
       },
       onError: addErrorSnackbar,
-    });
+    })
 
-    const removeMutation = useRemovePreparedMutation(client, "user", "mcptoken");
+    const removeMutation = useRemovePreparedMutation(client, 'user', 'mcptoken')
 
     const handleRevoke = (id: string) => {
-      if (!window.confirm("이 토큰을 폐기하시겠습니까? 폐기 후에는 즉시 사용할 수 없습니다.")) return;
+      if (!window.confirm('이 토큰을 폐기하시겠습니까? 폐기 후에는 즉시 사용할 수 없습니다.')) return
       removeMutation.mutate(id, {
-        onSuccess: () => addSnackbar("토큰을 폐기했습니다.", "success"),
+        onSuccess: () => addSnackbar('토큰을 폐기했습니다.', 'success'),
         onError: addErrorSnackbar,
-      });
-    };
+      })
+    }
 
     const copyToken = () => {
-      if (!issuedToken) return;
+      if (!issuedToken) return
       navigator.clipboard.writeText(issuedToken).then(
-        () => addSnackbar("토큰이 클립보드에 복사되었습니다.", "success"),
-        () => addSnackbar("클립보드 복사에 실패했습니다.", "error")
-      );
-    };
+        () => addSnackbar('토큰이 클립보드에 복사되었습니다.', 'success'),
+        () => addSnackbar('클립보드 복사에 실패했습니다.', 'error')
+      )
+    }
 
     return (
       <Stack spacing={2} sx={{ mt: 4 }}>
         <Divider />
         <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1}>
           <Typography variant="h6">MCP 토큰 ({items.length})</Typography>
-          <Tooltip title={isActiveSuperuser ? "" : "활성 슈퍼유저에게만 발급할 수 있습니다."}>
+          <Tooltip title={isActiveSuperuser ? '' : '활성 슈퍼유저에게만 발급할 수 있습니다.'}>
             <span>
               <Button
                 variant="contained"
                 startIcon={<VpnKey />}
                 onClick={() => issueMutation.mutate()}
-                disabled={issueMutation.isPending || !isActiveSuperuser}
-              >
+                disabled={issueMutation.isPending || !isActiveSuperuser}>
                 토큰 발급
               </Button>
             </span>
@@ -131,7 +130,7 @@ const InnerMcpTokenSection: FC<{ userId: string }> = ErrorBoundary.with(
           <TableBody>
             {items.length === 0 && (
               <TableRow>
-                <TableCell colSpan={5} align="center" sx={{ color: "text.secondary" }}>
+                <TableCell colSpan={5} align="center" sx={{ color: 'text.secondary' }}>
                   발급된 MCP 토큰이 없습니다.
                 </TableCell>
               </TableRow>
@@ -172,11 +171,11 @@ const InnerMcpTokenSection: FC<{ userId: string }> = ErrorBoundary.with(
               fullWidth
               multiline
               maxRows={6}
-              value={issuedToken ?? ""}
+              value={issuedToken ?? ''}
               slotProps={{
                 input: {
                   readOnly: true,
-                  sx: { wordBreak: "break-all", fontFamily: "monospace", fontSize: "0.8rem" },
+                  sx: { wordBreak: 'break-all', fontFamily: 'monospace', fontSize: '0.8rem' },
                   endAdornment: (
                     <InputAdornment position="end">
                       <IconButton onClick={copyToken} edge="end" aria-label="복사">
@@ -193,8 +192,8 @@ const InnerMcpTokenSection: FC<{ userId: string }> = ErrorBoundary.with(
           </DialogActions>
         </Dialog>
       </Stack>
-    );
+    )
   })
-);
+)
 
-export const McpTokenSection: FC<{ userId: string }> = (props) => <InnerMcpTokenSection {...props} />;
+export const McpTokenSection: FC<{ userId: string }> = (props) => <InnerMcpTokenSection {...props} />

@@ -1,24 +1,24 @@
-import { ContentCopy } from "@mui/icons-material";
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton, InputAdornment, TextField } from "@mui/material";
-import type { FC } from "react";
+import { ContentCopy } from '@mui/icons-material'
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton, InputAdornment, TextField } from '@mui/material'
+import type { FC } from 'react'
 
-import { addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 
 type PasswordResultDialogProps = {
-  open: boolean;
-  password: string | null;
-  onClose: () => void;
-};
+  open: boolean
+  password: string | null
+  onClose: () => void
+}
 
 export const PasswordResultDialog: FC<PasswordResultDialogProps> = ({ open, password, onClose }) => {
   const copyPasswordToClipboard = () => {
     if (password) {
       navigator.clipboard.writeText(password).then(
-        () => addSnackbar("비밀번호가 클립보드에 복사되었습니다.", "success"),
-        () => addSnackbar("클립보드 복사에 실패했습니다.", "error")
-      );
+        () => addSnackbar('비밀번호가 클립보드에 복사되었습니다.', 'success'),
+        () => addSnackbar('클립보드 복사에 실패했습니다.', 'error')
+      )
     }
-  };
+  }
 
   return (
     <Dialog open={open} maxWidth="sm" fullWidth>
@@ -29,7 +29,7 @@ export const PasswordResultDialog: FC<PasswordResultDialogProps> = ({ open, pass
         </DialogContentText>
         <TextField
           fullWidth
-          value={password || ""}
+          value={password || ''}
           slotProps={{
             input: {
               readOnly: true,
@@ -48,5 +48,5 @@ export const PasswordResultDialog: FC<PasswordResultDialogProps> = ({ open, pass
         <Button onClick={onClose}>닫기</Button>
       </DialogActions>
     </Dialog>
-  );
-};
+  )
+}

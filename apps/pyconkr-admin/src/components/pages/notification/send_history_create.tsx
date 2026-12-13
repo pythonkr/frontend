@@ -1,4 +1,4 @@
-import { Add, Close, Delete, Send, Visibility } from "@mui/icons-material";
+import { Add, Close, Delete, Send, Visibility } from '@mui/icons-material'
 import {
   Box,
   Button,
@@ -17,99 +17,99 @@ import {
   TextField,
   Tooltip,
   Typography,
-} from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { type FC, Fragment, useState } from "react";
-import { useNavigate } from "react-router-dom";
+} from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { type FC, Fragment, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
-import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
-import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import type { NotificationChannel, NotificationChannelKind } from "@apps/pyconkr-admin/components/pages/notification/channels";
-import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
-import { Fieldset } from "@frontend/common/components";
-import { useBackendAdminClient, useCreateMutation, useListPaginatedQuery, useRenderTemplateMutation } from "@frontend/common/hooks/useAdminAPI";
-import type { NotificationTemplateSchema } from "@frontend/common/schemas/backendAdminAPI";
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
+import type { NotificationChannel, NotificationChannelKind } from '@apps/pyconkr-admin/components/pages/notification/channels'
+import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
+import { Fieldset } from '@frontend/common/components'
+import { useBackendAdminClient, useCreateMutation, useListPaginatedQuery, useRenderTemplateMutation } from '@frontend/common/hooks/useAdminAPI'
+import type { NotificationTemplateSchema } from '@frontend/common/schemas/backendAdminAPI'
 
 type AdminNotificationHistoryCreateProps = {
-  channel: NotificationChannel;
-};
+  channel: NotificationChannel
+}
 
 type NotificationHistorySentToCreateRequest = {
-  recipient: string;
-  context: Record<string, unknown>;
-};
+  recipient: string
+  context: Record<string, unknown>
+}
 
 type NotificationHistoryCreateRequest = {
-  id?: string;
-  template?: string | null;
-  template_data?: string;
-  sent_from?: string;
-  sent_to_list: NotificationHistorySentToCreateRequest[];
-};
+  id?: string
+  template?: string | null
+  template_data?: string
+  sent_from?: string
+  sent_to_list: NotificationHistorySentToCreateRequest[]
+}
 
 type OnMemorySentTo = {
-  trackId: string;
-  recipient: string;
-  context: Record<string, string>;
-};
+  trackId: string
+  recipient: string
+  context: Record<string, string>
+}
 
 const createEmptySentTo = (): OnMemorySentTo => ({
   trackId: Math.random().toString(36).substring(2, 15),
-  recipient: "",
+  recipient: '',
   context: {},
-});
+})
 
 const NotAppliableToAllRecipientsFieldList = [
-  "name",
-  "email",
-  "phone_number",
-  "organization",
-  "scancode_url",
-  "성함",
-  "성명",
-  "이메일",
-  "전화번호",
-  "소속",
-];
+  'name',
+  'email',
+  'phone_number',
+  'organization',
+  'scancode_url',
+  '성함',
+  '성명',
+  '이메일',
+  '전화번호',
+  '소속',
+]
 
 // ---- 검증 ----------------------------------------------------------------
-const URL_REGEX = /^[a-z0-9-]+(\.[a-z0-9-]+)+([/?].*)?$/;
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const INTERNATIONAL_PHONE_REGEX = /^\+\d{1,4}[-\s]?\d+(?:[-\s]?\d+)*$/;
-const KOREAN_PHONE_REGEX = /^01[016-9][-\s]?\d{3,4}[-\s]?\d{4}$/;
+const URL_REGEX = /^[a-z0-9-]+(\.[a-z0-9-]+)+([/?].*)?$/
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const INTERNATIONAL_PHONE_REGEX = /^\+\d{1,4}[-\s]?\d+(?:[-\s]?\d+)*$/
+const KOREAN_PHONE_REGEX = /^01[016-9][-\s]?\d{3,4}[-\s]?\d{4}$/
 
-const isValidEmail = (value: string) => EMAIL_REGEX.test(value);
-const isValidUrl = (value: string) => URL_REGEX.test(value);
-const isValidPhone = (value: string) => KOREAN_PHONE_REGEX.test(value) || INTERNATIONAL_PHONE_REGEX.test(value);
+const isValidEmail = (value: string) => EMAIL_REGEX.test(value)
+const isValidUrl = (value: string) => URL_REGEX.test(value)
+const isValidPhone = (value: string) => KOREAN_PHONE_REGEX.test(value) || INTERNATIONAL_PHONE_REGEX.test(value)
 
 const validateRecipientForKind = (kind: NotificationChannelKind, value: string): string | null => {
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-  if (kind === "email") return isValidEmail(trimmed) ? null : "이메일 형식이 아닙니다";
-  return isValidPhone(trimmed) ? null : "휴대폰번호 형식이 아닙니다";
-};
+  const trimmed = value.trim()
+  if (!trimmed) return null
+  if (kind === 'email') return isValidEmail(trimmed) ? null : '이메일 형식이 아닙니다'
+  return isValidPhone(trimmed) ? null : '휴대폰번호 형식이 아닙니다'
+}
 
 const validateTemplateVariable = (name: string, value: string): string | null => {
-  const trimmed = value.trim();
-  if (!trimmed) return null;
-  const lower = name.toLowerCase();
-  if (lower.includes("url")) return isValidUrl(trimmed) ? null : "URL 형식이 아닙니다";
-  if (lower.includes("email")) return isValidEmail(trimmed) ? null : "이메일 형식이 아닙니다";
-  if (lower.includes("phone")) return isValidPhone(trimmed) ? null : "휴대폰번호 형식이 아닙니다";
-  return null;
-};
+  const trimmed = value.trim()
+  if (!trimmed) return null
+  const lower = name.toLowerCase()
+  if (lower.includes('url')) return isValidUrl(trimmed) ? null : 'URL 형식이 아닙니다'
+  if (lower.includes('email')) return isValidEmail(trimmed) ? null : '이메일 형식이 아닙니다'
+  if (lower.includes('phone')) return isValidPhone(trimmed) ? null : '휴대폰번호 형식이 아닙니다'
+  return null
+}
 
 // ---- 컴포넌트 ------------------------------------------------------------
 
 type TemplateVariableFieldProps = {
-  name: string;
-  value: string;
-  onChange: (value: string) => void;
-  disabled?: boolean;
-};
+  name: string
+  value: string
+  onChange: (value: string) => void
+  disabled?: boolean
+}
 
 const TemplateVariableField: FC<TemplateVariableFieldProps> = ({ name, value, onChange, disabled }) => {
-  const error = validateTemplateVariable(name, value);
+  const error = validateTemplateVariable(name, value)
   return (
     <TextField
       label={name}
@@ -120,21 +120,21 @@ const TemplateVariableField: FC<TemplateVariableFieldProps> = ({ name, value, on
       helperText={error || undefined}
       fullWidth
     />
-  );
-};
+  )
+}
 
 type SentToFormProps = {
-  item: OnMemorySentTo;
-  kind: NotificationChannelKind;
-  perRecipientVarNames: string[];
-  onChange: (item: OnMemorySentTo) => void;
-  onRemove: (item: OnMemorySentTo) => void;
-  onPreview?: (item: OnMemorySentTo) => void;
-};
+  item: OnMemorySentTo
+  kind: NotificationChannelKind
+  perRecipientVarNames: string[]
+  onChange: (item: OnMemorySentTo) => void
+  onRemove: (item: OnMemorySentTo) => void
+  onPreview?: (item: OnMemorySentTo) => void
+}
 
 const SentToForm: FC<SentToFormProps> = ({ item, kind, perRecipientVarNames, onChange, onRemove, onPreview }) => {
-  const setContextField = (varName: string, value: string) => onChange({ ...item, context: { ...item.context, [varName]: value } });
-  const recipientError = validateRecipientForKind(kind, item.recipient);
+  const setContextField = (varName: string, value: string) => onChange({ ...item, context: { ...item.context, [varName]: value } })
+  const recipientError = validateRecipientForKind(kind, item.recipient)
   return (
     <Card variant="outlined">
       <CardContent>
@@ -154,7 +154,7 @@ const SentToForm: FC<SentToFormProps> = ({ item, kind, perRecipientVarNames, onC
                   <TemplateVariableField
                     key={varName}
                     name={varName}
-                    value={item.context[varName] ?? ""}
+                    value={item.context[varName] ?? ''}
                     onChange={(v) => setContextField(varName, v)}
                   />
                 ))}
@@ -174,96 +174,96 @@ const SentToForm: FC<SentToFormProps> = ({ item, kind, perRecipientVarNames, onC
         </Stack>
       </CardContent>
     </Card>
-  );
-};
+  )
+}
 
 const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProps> = ErrorBoundary.with(
   { fallback: ErrorFallback },
   Suspense.with({ fallback: <CircularProgress /> }, ({ channel }) => {
-    const { app, kind, historyResource, templateResource } = channel;
-    const navigate = useNavigate();
-    const backendAdminClient = useBackendAdminClient();
-    const createMutation = useCreateMutation<NotificationHistoryCreateRequest>(backendAdminClient, app, historyResource);
+    const { app, kind, historyResource, templateResource } = channel
+    const navigate = useNavigate()
+    const backendAdminClient = useBackendAdminClient()
+    const createMutation = useCreateMutation<NotificationHistoryCreateRequest>(backendAdminClient, app, historyResource)
 
     const [formData, setFormData] = useState<{
-      template: string | null;
-      template_data: string;
-      sent_from: string;
+      template: string | null
+      template_data: string
+      sent_from: string
     }>({
       template: null,
-      template_data: "",
-      sent_from: "",
-    });
-    const [sentToList, setSentToList] = useState<OnMemorySentTo[]>([]);
-    const [templateContext, setTemplateContext] = useState<Record<string, string>>({});
-    const [globalVarFlags, setGlobalVarFlags] = useState<Record<string, boolean>>({});
+      template_data: '',
+      sent_from: '',
+    })
+    const [sentToList, setSentToList] = useState<OnMemorySentTo[]>([])
+    const [templateContext, setTemplateContext] = useState<Record<string, string>>({})
+    const [globalVarFlags, setGlobalVarFlags] = useState<Record<string, boolean>>({})
 
-    const templateListQuery = useListPaginatedQuery<NotificationTemplateSchema>(backendAdminClient, app, templateResource, { page_size: "200" });
-    const renderTemplateMutation = useRenderTemplateMutation(backendAdminClient, app, templateResource);
-    const selectedTemplate = templateListQuery.data.results.find((t) => t.id === formData.template) ?? null;
-    const templateVariables = selectedTemplate?.template_variables ?? [];
+    const templateListQuery = useListPaginatedQuery<NotificationTemplateSchema>(backendAdminClient, app, templateResource, { page_size: '200' })
+    const renderTemplateMutation = useRenderTemplateMutation(backendAdminClient, app, templateResource)
+    const selectedTemplate = templateListQuery.data.results.find((t) => t.id === formData.template) ?? null
+    const templateVariables = selectedTemplate?.template_variables ?? []
 
-    const isGlobalVar = (varName: string) => globalVarFlags[varName] ?? !NotAppliableToAllRecipientsFieldList.includes(varName);
-    const perRecipientVarNames = templateVariables.filter((v) => !isGlobalVar(v));
+    const isGlobalVar = (varName: string) => globalVarFlags[varName] ?? !NotAppliableToAllRecipientsFieldList.includes(varName)
+    const perRecipientVarNames = templateVariables.filter((v) => !isGlobalVar(v))
 
-    const onClose = () => navigate(`/${app}/${historyResource}`);
-    const onAddSentTo = () => setSentToList((p) => [...p, createEmptySentTo()]);
-    const onChangeSentTo = (item: OnMemorySentTo) => setSentToList((p) => p.map((s) => (s.trackId === item.trackId ? item : s)));
-    const onRemoveSentTo = (item: OnMemorySentTo) => setSentToList((p) => p.filter((s) => s.trackId !== item.trackId));
+    const onClose = () => navigate(`/${app}/${historyResource}`)
+    const onAddSentTo = () => setSentToList((p) => [...p, createEmptySentTo()])
+    const onChangeSentTo = (item: OnMemorySentTo) => setSentToList((p) => p.map((s) => (s.trackId === item.trackId ? item : s)))
+    const onRemoveSentTo = (item: OnMemorySentTo) => setSentToList((p) => p.filter((s) => s.trackId !== item.trackId))
     const onTemplateChange = (templateId: string | null) => {
-      setFormData((p) => ({ ...p, template: templateId }));
-      setTemplateContext({});
-      setGlobalVarFlags({});
+      setFormData((p) => ({ ...p, template: templateId }))
+      setTemplateContext({})
+      setGlobalVarFlags({})
       if (templateId) {
-        renderTemplateMutation.mutate({ id: templateId, context: {} });
+        renderTemplateMutation.mutate({ id: templateId, context: {} })
       } else {
-        renderTemplateMutation.reset();
+        renderTemplateMutation.reset()
       }
-    };
+    }
     const onRefreshPreview = () => {
-      if (!formData.template) return;
-      renderTemplateMutation.mutate({ id: formData.template, context: templateContext });
-    };
+      if (!formData.template) return
+      renderTemplateMutation.mutate({ id: formData.template, context: templateContext })
+    }
     const onPreviewWithRecipient = (item: OnMemorySentTo) => {
-      if (!formData.template) return;
-      const globalContext: Record<string, string> = {};
+      if (!formData.template) return
+      const globalContext: Record<string, string> = {}
       templateVariables.forEach((varName) => {
-        if (isGlobalVar(varName)) globalContext[varName] = templateContext[varName] ?? "";
-      });
-      renderTemplateMutation.mutate({ id: formData.template, context: { ...globalContext, ...item.context } });
-    };
-    const onToggleGlobalVar = (varName: string, checked: boolean) => setGlobalVarFlags((p) => ({ ...p, [varName]: checked }));
+        if (isGlobalVar(varName)) globalContext[varName] = templateContext[varName] ?? ''
+      })
+      renderTemplateMutation.mutate({ id: formData.template, context: { ...globalContext, ...item.context } })
+    }
+    const onToggleGlobalVar = (varName: string, checked: boolean) => setGlobalVarFlags((p) => ({ ...p, [varName]: checked }))
 
-    const sentFromError = !selectedTemplate ? validateRecipientForKind(kind, formData.sent_from) : null;
+    const sentFromError = !selectedTemplate ? validateRecipientForKind(kind, formData.sent_from) : null
 
     // 발송 버튼 비활성화 사유: 우선순위에 따라 첫 번째로 매칭되는 메시지 반환. 모두 통과하면 null.
     // 우선순위: 템플릿 선택 → 수신자 연락처 (누락/형식) → sent_from 형식 → 템플릿 변수 (누락/형식).
     const submitBlockMessage = ((): string | null => {
-      if (!formData.template) return "템플릿을 선택해주세요";
-      if (sentToList.length === 0 || sentToList.some((s) => !s.recipient.trim())) return "수신자 연락처 입력이 누락되었습니다";
-      if (sentToList.some((s) => validateRecipientForKind(kind, s.recipient))) return "수신자 연락처 형식이 올바르지 않습니다";
-      if (sentFromError) return "sent_from 형식이 올바르지 않습니다";
+      if (!formData.template) return '템플릿을 선택해주세요'
+      if (sentToList.length === 0 || sentToList.some((s) => !s.recipient.trim())) return '수신자 연락처 입력이 누락되었습니다'
+      if (sentToList.some((s) => validateRecipientForKind(kind, s.recipient))) return '수신자 연락처 형식이 올바르지 않습니다'
+      if (sentFromError) return 'sent_from 형식이 올바르지 않습니다'
       for (const varName of templateVariables) {
         if (isGlobalVar(varName)) {
-          const value = templateContext[varName] ?? "";
-          if (!value.trim()) return "누락된 템플릿 변수 입력이 있습니다";
-          if (validateTemplateVariable(varName, value)) return "템플릿 변수 입력 형식이 올바르지 않습니다";
+          const value = templateContext[varName] ?? ''
+          if (!value.trim()) return '누락된 템플릿 변수 입력이 있습니다'
+          if (validateTemplateVariable(varName, value)) return '템플릿 변수 입력 형식이 올바르지 않습니다'
         } else {
           for (const s of sentToList) {
-            const value = s.context[varName] ?? "";
-            if (!value.trim()) return "누락된 템플릿 변수 입력이 있습니다";
-            if (validateTemplateVariable(varName, value)) return "템플릿 변수 입력 형식이 올바르지 않습니다";
+            const value = s.context[varName] ?? ''
+            if (!value.trim()) return '누락된 템플릿 변수 입력이 있습니다'
+            if (validateTemplateVariable(varName, value)) return '템플릿 변수 입력 형식이 올바르지 않습니다'
           }
         }
       }
-      return null;
-    })();
+      return null
+    })()
 
     const buildPayload = (): NotificationHistoryCreateRequest => {
-      const globalContext: Record<string, string> = {};
+      const globalContext: Record<string, string> = {}
       templateVariables.forEach((varName) => {
-        if (isGlobalVar(varName)) globalContext[varName] = templateContext[varName] ?? "";
-      });
+        if (isGlobalVar(varName)) globalContext[varName] = templateContext[varName] ?? ''
+      })
       return {
         template: formData.template,
         template_data: formData.template_data,
@@ -272,30 +272,30 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
           recipient: s.recipient,
           context: { ...globalContext, ...s.context },
         })),
-      };
-    };
+      }
+    }
 
     const handleSubmit = () => {
-      if (createMutation.isPending) return;
+      if (createMutation.isPending) return
       if (sentToList.length === 0) {
-        addSnackbar("수신자를 한 명 이상 추가해주세요.", "error");
-        return;
+        addSnackbar('수신자를 한 명 이상 추가해주세요.', 'error')
+        return
       }
 
       createMutation.mutate(buildPayload(), {
         onSuccess: (data) => {
-          addSnackbar("발송 요청을 완료했습니다.", "success");
-          const newId = data.id;
-          if (newId) navigate(`/${app}/${historyResource}/${newId}`);
+          addSnackbar('발송 요청을 완료했습니다.', 'success')
+          const newId = data.id
+          if (newId) navigate(`/${app}/${historyResource}/${newId}`)
         },
         onError: addErrorSnackbar,
-      });
-    };
+      })
+    }
 
-    const title = `${app.toUpperCase()} > ${historyResource.toUpperCase()} > 새로 발송`;
+    const title = `${app.toUpperCase()} > ${historyResource.toUpperCase()} > 새로 발송`
 
     return (
-      <Box sx={{ flexGrow: 1, width: "100%", minHeight: "100%" }}>
+      <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
         <Stack direction="row" justifyContent="space-between">
           <Typography variant="h5">{title}</Typography>
           <IconButton onClick={onClose} children={<Close />} />
@@ -308,9 +308,8 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
                 <Select
                   labelId="template-select-label"
                   label="template"
-                  value={formData.template ?? ""}
-                  onChange={(e) => onTemplateChange(e.target.value || null)}
-                >
+                  value={formData.template ?? ''}
+                  onChange={(e) => onTemplateChange(e.target.value || null)}>
                   <MenuItem value="">
                     <em>(없음)</em>
                   </MenuItem>
@@ -338,18 +337,18 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
                       onChange={(e) => setFormData((p) => ({ ...p, sent_from: e.target.value }))}
                       disabled={!!selectedTemplate}
                       error={!!sentFromError}
-                      helperText={selectedTemplate ? "선택된 템플릿의 sent_from 값을 사용합니다." : sentFromError || undefined}
+                      helperText={selectedTemplate ? '선택된 템플릿의 sent_from 값을 사용합니다.' : sentFromError || undefined}
                       fullWidth
                     />
                     <Fieldset legend="템플릿 변수">
                       {templateVariables.map((varName) => {
-                        const isAllRecipientsForbidden = NotAppliableToAllRecipientsFieldList.includes(varName);
-                        const globalChecked = isGlobalVar(varName);
+                        const isAllRecipientsForbidden = NotAppliableToAllRecipientsFieldList.includes(varName)
+                        const globalChecked = isGlobalVar(varName)
                         return (
                           <Fragment key={varName}>
                             <TemplateVariableField
                               name={varName}
-                              value={templateContext[varName] ?? ""}
+                              value={templateContext[varName] ?? ''}
                               onChange={(v) => setTemplateContext((p) => ({ ...p, [varName]: v }))}
                               disabled={!globalChecked}
                             />
@@ -364,7 +363,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
                               label="모든 수신자에게 적용"
                             />
                           </Fragment>
-                        );
+                        )
                       })}
                     </Fieldset>
                   </>
@@ -383,7 +382,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
               ) : renderTemplateMutation.data ? (
                 <iframe
                   srcDoc={renderTemplateMutation.data}
-                  style={{ width: "100%", minHeight: 500, maxHeight: "100%", height: "100%", border: "1px solid #ccc", borderRadius: 4 }}
+                  style={{ width: '100%', minHeight: 500, maxHeight: '100%', height: '100%', border: '1px solid #ccc', borderRadius: 4 }}
                   title="템플릿 미리보기"
                 />
               ) : (
@@ -419,28 +418,27 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
             </Stack>
           </Box>
         </Stack>
-        <Stack direction="row" spacing={2} sx={{ justifyContent: "flex-end" }}>
-          <Tooltip title={submitBlockMessage ?? ""}>
+        <Stack direction="row" spacing={2} sx={{ justifyContent: 'flex-end' }}>
+          <Tooltip title={submitBlockMessage ?? ''}>
             <span>
               <Button
                 variant="contained"
                 color="primary"
                 onClick={handleSubmit}
                 disabled={!!submitBlockMessage || createMutation.isPending}
-                startIcon={<Send />}
-              >
+                startIcon={<Send />}>
                 발송
               </Button>
             </span>
           </Tooltip>
         </Stack>
       </Box>
-    );
+    )
   })
-);
+)
 
 export const AdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProps> = (props) => (
   <BackendAdminSignInGuard>
     <InnerAdminNotificationHistoryCreate {...props} />
   </BackendAdminSignInGuard>
-);
+)

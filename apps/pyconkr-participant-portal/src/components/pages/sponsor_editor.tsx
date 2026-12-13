@@ -1,11 +1,11 @@
-import { FormControl, InputLabel, Select, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import type { FC } from "react";
+import { FormControl, InputLabel, Select, Stack, Tab, Tabs, TextField, Typography } from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import type { FC } from 'react'
 
-import { ErrorPage } from "@apps/pyconkr-participant-portal/components/elements/error_page";
-import { LoadingPage } from "@apps/pyconkr-participant-portal/components/elements/loading_page";
-import { SignInGuard } from "@apps/pyconkr-participant-portal/components/elements/signin_guard";
-import { Page } from "@apps/pyconkr-participant-portal/components/page";
+import { ErrorPage } from '@apps/pyconkr-participant-portal/components/elements/error_page'
+import { LoadingPage } from '@apps/pyconkr-participant-portal/components/elements/loading_page'
+import { SignInGuard } from '@apps/pyconkr-participant-portal/components/elements/signin_guard'
+import { Page } from '@apps/pyconkr-participant-portal/components/page'
 
 const InnerSponsorEditor: FC = () => {
   return (
@@ -28,10 +28,10 @@ const InnerSponsorEditor: FC = () => {
         </form>
       </Page>
     </SignInGuard>
-  );
-};
+  )
+}
 
 export const SponsorEditor: FC = ErrorBoundary.with(
   { fallback: ErrorPage },
   Suspense.with({ fallback: <LoadingPage /> }, () => <SignInGuard children={<InnerSponsorEditor />} />)
-);
+)

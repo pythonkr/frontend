@@ -1,27 +1,27 @@
-import { type Dispatch, type SetStateAction, createContext, useContext } from "react";
+import { type Dispatch, type SetStateAction, createContext, useContext } from 'react'
 
-import type { NestedSiteMapSchema, SponsorTierSchema } from "@frontend/common/schemas/backendAPI";
-type LanguageType = "ko" | "en";
+import type { NestedSiteMapSchema, SponsorTierSchema } from '@frontend/common/schemas/backendAPI'
+type LanguageType = 'ko' | 'en'
 
 export type AppContextType = {
-  language: LanguageType;
-  shouldShowTitleBanner: boolean;
-  shouldShowSponsorBanner: boolean;
+  language: LanguageType
+  shouldShowTitleBanner: boolean
+  shouldShowSponsorBanner: boolean
 
-  siteMapNode?: NestedSiteMapSchema;
-  sponsorTiers?: SponsorTierSchema[];
-  title: string;
-  currentSiteMapDepth: (NestedSiteMapSchema | undefined)[];
+  siteMapNode?: NestedSiteMapSchema
+  sponsorTiers?: SponsorTierSchema[]
+  title: string
+  currentSiteMapDepth: (NestedSiteMapSchema | undefined)[]
 
-  setAppContext: Dispatch<SetStateAction<Omit<AppContextType, "setAppContext">>>;
-};
+  setAppContext: Dispatch<SetStateAction<Omit<AppContextType, 'setAppContext'>>>
+}
 
-export const AppContext = createContext<AppContextType | undefined>(undefined);
+export const AppContext = createContext<AppContextType | undefined>(undefined)
 
 export const useAppContext = (): AppContextType => {
-  const context = useContext(AppContext);
+  const context = useContext(AppContext)
   if (!context) {
-    throw new Error("useAppContext must be used within an AppContextProvider");
+    throw new Error('useAppContext must be used within an AppContextProvider')
   }
-  return context;
-};
+  return context
+}

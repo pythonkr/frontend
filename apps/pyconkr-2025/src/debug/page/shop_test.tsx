@@ -1,7 +1,7 @@
-import { Divider, Stack, Typography } from "@mui/material";
-import React from "react";
+import { Divider, Stack, Typography } from '@mui/material'
+import React from 'react'
 
-import { CartStatus, OrderList, ProductImageCardList, ProductList, UserInfo } from "@frontend/shop/components/features";
+import { CartStatus, OrderList, ProductImageCardList, ProductList, UserInfo } from '@frontend/shop/components/features'
 
 export const ShopTestPage: React.FC = () => (
   <Stack>
@@ -34,4 +34,4 @@ export const ShopTestPage: React.FC = () => (
       <OrderList />
     </Stack>
   </Stack>
-);
+)

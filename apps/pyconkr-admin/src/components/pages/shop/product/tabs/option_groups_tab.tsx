@@ -1,4 +1,4 @@
-import { Add, Delete, Edit, ExpandMore } from "@mui/icons-material";
+import { Add, Delete, Edit, ExpandMore } from '@mui/icons-material'
 import {
   Accordion,
   AccordionDetails,
@@ -26,90 +26,90 @@ import {
   TableRow,
   TextField,
   Typography,
-} from "@mui/material";
-import { useMutation } from "@tanstack/react-query";
-import { type FC, useEffect, useState } from "react";
+} from '@mui/material'
+import { useMutation } from '@tanstack/react-query'
+import { type FC, useEffect, useState } from 'react'
 
-import type { OptionAdmin, OptionGroupAdmin, OptionGroupPlaceholderMode } from "@apps/pyconkr-admin/components/pages/shop/product/types";
-import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
-import { useBackendAdminClient, useCreateMutation, useUpdateMutation } from "@frontend/common/hooks/useAdminAPI";
+import type { OptionAdmin, OptionGroupAdmin, OptionGroupPlaceholderMode } from '@apps/pyconkr-admin/components/pages/shop/product/types'
+import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
+import { useBackendAdminClient, useCreateMutation, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
 
 // 백엔드 OptionGroup.PlaceholderMode 와 동일한 라벨.
 const PLACEHOLDER_MODE_OPTIONS: { value: OptionGroupPlaceholderMode; label: string }[] = [
-  { value: "hidden", label: "선택해주세요 미노출" },
-  { value: "optional", label: "노출, 선택해도 통과" },
-  { value: "required", label: "노출, 선택 시 검증 실패" },
-];
-const placeholderModeLabel = (mode: OptionGroupPlaceholderMode): string => PLACEHOLDER_MODE_OPTIONS.find((o) => o.value === mode)?.label ?? mode;
+  { value: 'hidden', label: '선택해주세요 미노출' },
+  { value: 'optional', label: '노출, 선택해도 통과' },
+  { value: 'required', label: '노출, 선택 시 검증 실패' },
+]
+const placeholderModeLabel = (mode: OptionGroupPlaceholderMode): string => PLACEHOLDER_MODE_OPTIONS.find((o) => o.value === mode)?.label ?? mode
 
 // 빈 값/NaN 일 때만 fallback 을 사용한다. (유효한 0 입력이 falsy 로 걸러지지 않도록)
 const parseNumberOr = (value: string, fallback: number): number => {
-  const trimmed = value.trim();
-  if (trimmed === "") return fallback;
-  const parsed = Number(trimmed);
-  return Number.isNaN(parsed) ? fallback : parsed;
-};
+  const trimmed = value.trim()
+  if (trimmed === '') return fallback
+  const parsed = Number(trimmed)
+  return Number.isNaN(parsed) ? fallback : parsed
+}
 
-const formatSoldCount = (v: number | undefined) => (v === undefined ? "—" : v.toLocaleString());
-const formatLeftover = (v: number | null | undefined) => (v === undefined ? "—" : v === null ? "무한대" : v.toLocaleString());
+const formatSoldCount = (v: number | undefined) => (v === undefined ? '—' : v.toLocaleString())
+const formatLeftover = (v: number | null | undefined) => (v === undefined ? '—' : v === null ? '무한대' : v.toLocaleString())
 
 // ----------------- Option dialog -----------------
 type OptionFormValues = {
-  name_ko: string;
-  name_en: string;
-  additional_price: string;
-  stock: string;
-  max_quantity_per_user: string;
-  priority: string;
-};
+  name_ko: string
+  name_en: string
+  additional_price: string
+  stock: string
+  max_quantity_per_user: string
+  priority: string
+}
 
 type OptionDialogProps = {
-  open: boolean;
-  onClose: () => void;
-  optionGroup: OptionGroupAdmin;
-  option?: OptionAdmin;
-};
+  open: boolean
+  onClose: () => void
+  optionGroup: OptionGroupAdmin
+  option?: OptionAdmin
+}
 
 const OptionDialog: FC<OptionDialogProps> = ({ open, onClose, optionGroup, option }) => {
-  const client = useBackendAdminClient();
-  const updateMutation = useUpdateMutation<OptionGroupAdmin>(client, "shop", "optiongroup", optionGroup.id);
+  const client = useBackendAdminClient()
+  const updateMutation = useUpdateMutation<OptionGroupAdmin>(client, 'shop', 'optiongroup', optionGroup.id)
   const [values, setValues] = useState<OptionFormValues>({
-    name_ko: "",
-    name_en: "",
-    additional_price: "0",
-    stock: "0",
-    max_quantity_per_user: "0",
-    priority: "0",
-  });
+    name_ko: '',
+    name_en: '',
+    additional_price: '0',
+    stock: '0',
+    max_quantity_per_user: '0',
+    priority: '0',
+  })
 
   useEffect(() => {
     if (open) {
       setValues({
-        name_ko: option?.name_ko ?? "",
-        name_en: option?.name_en ?? "",
-        additional_price: option ? String(option.additional_price) : "0",
-        stock: option ? String(option.stock) : "0",
-        max_quantity_per_user: option ? String(option.max_quantity_per_user) : "0",
+        name_ko: option?.name_ko ?? '',
+        name_en: option?.name_en ?? '',
+        additional_price: option ? String(option.additional_price) : '0',
+        stock: option ? String(option.stock) : '0',
+        max_quantity_per_user: option ? String(option.max_quantity_per_user) : '0',
         priority: option ? String(option.priority) : String(optionGroup.options.length * 10),
-      });
+      })
     }
-  }, [open, option, optionGroup.options.length]);
+  }, [open, option, optionGroup.options.length])
 
-  const soldCount = option?.sold_count ?? 0;
-  const stockValue = parseNumberOr(values.stock, 0);
+  const soldCount = option?.sold_count ?? 0
+  const stockValue = parseNumberOr(values.stock, 0)
 
   const onSubmit = () => {
     if (!values.name_ko.trim()) {
-      addSnackbar("한국어 이름은 필수입니다.", "error");
-      return;
+      addSnackbar('한국어 이름은 필수입니다.', 'error')
+      return
     }
     if (!values.name_en.trim()) {
-      addSnackbar("영어 이름은 필수입니다.", "error");
-      return;
+      addSnackbar('영어 이름은 필수입니다.', 'error')
+      return
     }
     if (soldCount > 0 && stockValue !== 0 && stockValue < soldCount) {
-      addSnackbar(`이미 ${soldCount.toLocaleString()}개가 판매된 옵션입니다. 재고는 그보다 작을 수 없습니다.`, "error");
-      return;
+      addSnackbar(`이미 ${soldCount.toLocaleString()}개가 판매된 옵션입니다. 재고는 그보다 작을 수 없습니다.`, 'error')
+      return
     }
     const optionPayload = {
       name_ko: values.name_ko,
@@ -119,22 +119,22 @@ const OptionDialog: FC<OptionDialogProps> = ({ open, onClose, optionGroup, optio
       max_quantity_per_user: parseNumberOr(values.max_quantity_per_user, 0),
       priority: parseNumberOr(values.priority, 0),
       group: optionGroup.id,
-    };
+    }
     const newOptions = option
       ? optionGroup.options.map((o) => (o.id === option.id ? { ...o, ...optionPayload } : o))
-      : [...optionGroup.options, optionPayload];
+      : [...optionGroup.options, optionPayload]
     updateMutation.mutate({ ...optionGroup, options: newOptions } as unknown as OptionGroupAdmin, {
       onSuccess: () => {
-        addSnackbar(`옵션 '${values.name_ko}'을(를) ${option ? "수정" : "생성"}했습니다.`, "success");
-        onClose();
+        addSnackbar(`옵션 '${values.name_ko}'을(를) ${option ? '수정' : '생성'}했습니다.`, 'success')
+        onClose()
       },
       onError: addErrorSnackbar,
-    });
-  };
+    })
+  }
 
   return (
     <Dialog open={open} onClose={updateMutation.isPending ? undefined : onClose} fullWidth maxWidth="sm">
-      <DialogTitle>{option ? `옵션 수정: ${option.name_ko}` : "새 옵션 추가"}</DialogTitle>
+      <DialogTitle>{option ? `옵션 수정: ${option.name_ko}` : '새 옵션 추가'}</DialogTitle>
       <DialogContent>
         <Stack spacing={2} sx={{ mt: 1 }}>
           <Stack direction="row" spacing={2}>
@@ -181,7 +181,7 @@ const OptionDialog: FC<OptionDialogProps> = ({ open, onClose, optionGroup, optio
               helperText={
                 soldCount > 0
                   ? `이미 ${soldCount.toLocaleString()}개 판매됨 — ${soldCount.toLocaleString()} 이상이거나 0이어야 합니다.`
-                  : "판매 이력 없음"
+                  : '판매 이력 없음'
               }
               fullWidth
             />
@@ -200,90 +200,90 @@ const OptionDialog: FC<OptionDialogProps> = ({ open, onClose, optionGroup, optio
           취소
         </Button>
         <Button variant="contained" onClick={onSubmit} disabled={updateMutation.isPending}>
-          {option ? "수정" : "추가"}
+          {option ? '수정' : '추가'}
         </Button>
       </DialogActions>
     </Dialog>
-  );
-};
+  )
+}
 
 // ----------------- OptionGroup dialog -----------------
 type OptionGroupFormValues = {
-  name_ko: string;
-  name_en: string;
-  min_quantity_per_product: string;
-  max_quantity_per_product: string;
-  max_quantity_per_user: string;
-  visible_starts_at: string;
-  visible_ends_at: string;
-  orderable_starts_at: string;
-  orderable_ends_at: string;
-  is_custom_response: boolean;
-  custom_response_pattern: string;
-  priority: string;
-  response_modifiable_ends_at: string;
-  placeholder_mode: OptionGroupPlaceholderMode;
-};
+  name_ko: string
+  name_en: string
+  min_quantity_per_product: string
+  max_quantity_per_product: string
+  max_quantity_per_user: string
+  visible_starts_at: string
+  visible_ends_at: string
+  orderable_starts_at: string
+  orderable_ends_at: string
+  is_custom_response: boolean
+  custom_response_pattern: string
+  priority: string
+  response_modifiable_ends_at: string
+  placeholder_mode: OptionGroupPlaceholderMode
+}
 
 type OptionGroupDialogProps = {
-  open: boolean;
-  onClose: () => void;
-  productId: string;
-  group?: OptionGroupAdmin;
-  existingGroupCount: number;
-};
+  open: boolean
+  onClose: () => void
+  productId: string
+  group?: OptionGroupAdmin
+  existingGroupCount: number
+}
 
 const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productId, group, existingGroupCount }) => {
-  const client = useBackendAdminClient();
-  const createMutation = useCreateMutation<OptionGroupAdmin>(client, "shop", "optiongroup");
-  const updateMutation = useUpdateMutation<OptionGroupAdmin>(client, "shop", "optiongroup", group?.id ?? "");
+  const client = useBackendAdminClient()
+  const createMutation = useCreateMutation<OptionGroupAdmin>(client, 'shop', 'optiongroup')
+  const updateMutation = useUpdateMutation<OptionGroupAdmin>(client, 'shop', 'optiongroup', group?.id ?? '')
 
   const [values, setValues] = useState<OptionGroupFormValues>({
-    name_ko: "",
-    name_en: "",
-    min_quantity_per_product: "0",
-    max_quantity_per_product: "1",
-    max_quantity_per_user: "0",
-    visible_starts_at: "",
-    visible_ends_at: "",
-    orderable_starts_at: "",
-    orderable_ends_at: "",
+    name_ko: '',
+    name_en: '',
+    min_quantity_per_product: '0',
+    max_quantity_per_product: '1',
+    max_quantity_per_user: '0',
+    visible_starts_at: '',
+    visible_ends_at: '',
+    orderable_starts_at: '',
+    orderable_ends_at: '',
     is_custom_response: false,
-    custom_response_pattern: "",
-    priority: "0",
-    response_modifiable_ends_at: "",
-    placeholder_mode: "hidden",
-  });
+    custom_response_pattern: '',
+    priority: '0',
+    response_modifiable_ends_at: '',
+    placeholder_mode: 'hidden',
+  })
 
   useEffect(() => {
     if (open) {
       setValues({
-        name_ko: group?.name_ko ?? "",
-        name_en: group?.name_en ?? "",
-        min_quantity_per_product: group ? String(group.min_quantity_per_product) : "0",
-        max_quantity_per_product: group ? String(group.max_quantity_per_product) : "1",
-        max_quantity_per_user: group ? String(group.max_quantity_per_user) : "0",
-        visible_starts_at: group?.visible_starts_at ?? "",
-        visible_ends_at: group?.visible_ends_at ?? "",
-        orderable_starts_at: group?.orderable_starts_at ?? "",
-        orderable_ends_at: group?.orderable_ends_at ?? "",
+        name_ko: group?.name_ko ?? '',
+        name_en: group?.name_en ?? '',
+        min_quantity_per_product: group ? String(group.min_quantity_per_product) : '0',
+        max_quantity_per_product: group ? String(group.max_quantity_per_product) : '1',
+        max_quantity_per_user: group ? String(group.max_quantity_per_user) : '0',
+        visible_starts_at: group?.visible_starts_at ?? '',
+        visible_ends_at: group?.visible_ends_at ?? '',
+        orderable_starts_at: group?.orderable_starts_at ?? '',
+        orderable_ends_at: group?.orderable_ends_at ?? '',
         is_custom_response: group?.is_custom_response ?? false,
-        custom_response_pattern: group?.custom_response_pattern ?? "",
+        custom_response_pattern: group?.custom_response_pattern ?? '',
         priority: group ? String(group.priority) : String(existingGroupCount * 10),
-        response_modifiable_ends_at: group?.response_modifiable_ends_at ?? "",
-        placeholder_mode: group?.placeholder_mode ?? "hidden",
-      });
+        response_modifiable_ends_at: group?.response_modifiable_ends_at ?? '',
+        placeholder_mode: group?.placeholder_mode ?? 'hidden',
+      })
     }
-  }, [open, group, existingGroupCount]);
+  }, [open, group, existingGroupCount])
 
   const onSubmit = () => {
     if (!values.name_ko.trim()) {
-      addSnackbar("한국어 이름은 필수입니다.", "error");
-      return;
+      addSnackbar('한국어 이름은 필수입니다.', 'error')
+      return
     }
     if (!values.name_en.trim()) {
-      addSnackbar("영어 이름은 필수입니다.", "error");
-      return;
+      addSnackbar('영어 이름은 필수입니다.', 'error')
+      return
     }
 
     const payload = {
@@ -299,30 +299,30 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
       orderable_starts_at: values.orderable_starts_at || null,
       orderable_ends_at: values.orderable_ends_at || null,
       is_custom_response: values.is_custom_response,
-      custom_response_pattern: values.is_custom_response ? values.custom_response_pattern : "",
+      custom_response_pattern: values.is_custom_response ? values.custom_response_pattern : '',
       response_modifiable_ends_at: values.response_modifiable_ends_at || null,
       // placeholder_mode 는 선택형 그룹에만 의미가 있음 — custom response 그룹은 hidden 으로 고정.
-      placeholder_mode: values.is_custom_response ? "hidden" : values.placeholder_mode,
+      placeholder_mode: values.is_custom_response ? 'hidden' : values.placeholder_mode,
       options: group?.options ?? [],
-    };
+    }
 
     const handlers = {
       onSuccess: () => {
-        addSnackbar(`옵션 그룹 '${values.name_ko}'을(를) ${group ? "수정" : "생성"}했습니다.`, "success");
-        onClose();
+        addSnackbar(`옵션 그룹 '${values.name_ko}'을(를) ${group ? '수정' : '생성'}했습니다.`, 'success')
+        onClose()
       },
       onError: addErrorSnackbar,
-    };
+    }
 
-    if (group) updateMutation.mutate(payload as unknown as OptionGroupAdmin, handlers);
-    else createMutation.mutate(payload as unknown as OptionGroupAdmin, handlers);
-  };
+    if (group) updateMutation.mutate(payload as unknown as OptionGroupAdmin, handlers)
+    else createMutation.mutate(payload as unknown as OptionGroupAdmin, handlers)
+  }
 
-  const pending = createMutation.isPending || updateMutation.isPending;
+  const pending = createMutation.isPending || updateMutation.isPending
 
   return (
     <Dialog open={open} onClose={pending ? undefined : onClose} fullWidth maxWidth="md">
-      <DialogTitle>{group ? `옵션 그룹 수정: ${group.name_ko}` : "새 옵션 그룹 추가"}</DialogTitle>
+      <DialogTitle>{group ? `옵션 그룹 수정: ${group.name_ko}` : '새 옵션 그룹 추가'}</DialogTitle>
       <DialogContent>
         <Stack spacing={2} sx={{ mt: 1 }}>
           <Stack direction="row" spacing={2}>
@@ -376,7 +376,7 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
             <TextField
               label="노출 시작 (그룹별)"
               type="datetime-local"
-              value={values.visible_starts_at?.slice(0, 16) ?? ""}
+              value={values.visible_starts_at?.slice(0, 16) ?? ''}
               onChange={(e) => setValues((p) => ({ ...p, visible_starts_at: e.target.value }))}
               fullWidth
               slotProps={{ inputLabel: { shrink: true } }}
@@ -385,7 +385,7 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
             <TextField
               label="노출 종료 (그룹별)"
               type="datetime-local"
-              value={values.visible_ends_at?.slice(0, 16) ?? ""}
+              value={values.visible_ends_at?.slice(0, 16) ?? ''}
               onChange={(e) => setValues((p) => ({ ...p, visible_ends_at: e.target.value }))}
               fullWidth
               slotProps={{ inputLabel: { shrink: true } }}
@@ -396,7 +396,7 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
             <TextField
               label="판매 시작 (그룹별)"
               type="datetime-local"
-              value={values.orderable_starts_at?.slice(0, 16) ?? ""}
+              value={values.orderable_starts_at?.slice(0, 16) ?? ''}
               onChange={(e) => setValues((p) => ({ ...p, orderable_starts_at: e.target.value }))}
               fullWidth
               slotProps={{ inputLabel: { shrink: true } }}
@@ -405,7 +405,7 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
             <TextField
               label="판매 종료 (그룹별)"
               type="datetime-local"
-              value={values.orderable_ends_at?.slice(0, 16) ?? ""}
+              value={values.orderable_ends_at?.slice(0, 16) ?? ''}
               onChange={(e) => setValues((p) => ({ ...p, orderable_ends_at: e.target.value }))}
               fullWidth
               slotProps={{ inputLabel: { shrink: true } }}
@@ -434,8 +434,7 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
                 labelId="placeholder-mode-label"
                 label='"선택해주세요" 옵션'
                 value={values.placeholder_mode}
-                onChange={(e) => setValues((p) => ({ ...p, placeholder_mode: e.target.value }))}
-              >
+                onChange={(e) => setValues((p) => ({ ...p, placeholder_mode: e.target.value }))}>
                 {PLACEHOLDER_MODE_OPTIONS.map((opt) => (
                   <MenuItem key={opt.value} value={opt.value}>
                     {opt.label}
@@ -447,7 +446,7 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
           <TextField
             label="응답 수정 가능 종료"
             type="datetime-local"
-            value={values.response_modifiable_ends_at?.slice(0, 16) ?? ""}
+            value={values.response_modifiable_ends_at?.slice(0, 16) ?? ''}
             onChange={(e) => setValues((p) => ({ ...p, response_modifiable_ends_at: e.target.value }))}
             fullWidth
             slotProps={{ inputLabel: { shrink: true } }}
@@ -460,52 +459,52 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
           취소
         </Button>
         <Button variant="contained" onClick={onSubmit} disabled={pending}>
-          {group ? "수정" : "추가"}
+          {group ? '수정' : '추가'}
         </Button>
       </DialogActions>
     </Dialog>
-  );
-};
+  )
+}
 
 // ----------------- Tab component -----------------
 type Props = {
-  productId: string;
-  optionGroups: OptionGroupAdmin[];
-};
+  productId: string
+  optionGroups: OptionGroupAdmin[]
+}
 
 export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
-  const client = useBackendAdminClient();
-  const [groupDialog, setGroupDialog] = useState<{ open: boolean; group?: OptionGroupAdmin }>({ open: false });
-  const [optionDialog, setOptionDialog] = useState<{ open: boolean; optionGroup?: OptionGroupAdmin; option?: OptionAdmin }>({ open: false });
+  const client = useBackendAdminClient()
+  const [groupDialog, setGroupDialog] = useState<{ open: boolean; group?: OptionGroupAdmin }>({ open: false })
+  const [optionDialog, setOptionDialog] = useState<{ open: boolean; optionGroup?: OptionGroupAdmin; option?: OptionAdmin }>({ open: false })
 
   const deleteGroupMutation = useMutation({
     mutationFn: async (groupId: string) => client.delete<void>(`v1/admin-api/shop/optiongroup/${groupId}/`),
-    onSuccess: () => addSnackbar("옵션 그룹을 삭제했습니다.", "success"),
+    onSuccess: () => addSnackbar('옵션 그룹을 삭제했습니다.', 'success'),
     onError: addErrorSnackbar,
-  });
+  })
 
   const deleteOptionMutation = useMutation({
     mutationFn: async (params: { group: OptionGroupAdmin; optionId: string }) => {
-      const newOptions = params.group.options.filter((o) => o.id !== params.optionId);
-      return client.patch(`v1/admin-api/shop/optiongroup/${params.group.id}/`, { ...params.group, options: newOptions });
+      const newOptions = params.group.options.filter((o) => o.id !== params.optionId)
+      return client.patch(`v1/admin-api/shop/optiongroup/${params.group.id}/`, { ...params.group, options: newOptions })
     },
-    onSuccess: () => addSnackbar("옵션을 삭제했습니다.", "success"),
+    onSuccess: () => addSnackbar('옵션을 삭제했습니다.', 'success'),
     onError: addErrorSnackbar,
-  });
+  })
 
   const handleDeleteGroup = (group: OptionGroupAdmin) => {
     if (window.confirm(`'${group.name_ko}' 옵션 그룹을 삭제하시겠습니까? 하위 옵션도 함께 삭제됩니다.`)) {
-      deleteGroupMutation.mutate(group.id);
+      deleteGroupMutation.mutate(group.id)
     }
-  };
+  }
 
   const handleDeleteOption = (group: OptionGroupAdmin, option: OptionAdmin) => {
     if (window.confirm(`'${option.name_ko}' 옵션을 삭제하시겠습니까?`)) {
-      deleteOptionMutation.mutate({ group, optionId: option.id });
+      deleteOptionMutation.mutate({ group, optionId: option.id })
     }
-  };
+  }
 
-  const sortedGroups = [...optionGroups].sort((a, b) => a.priority - b.priority);
+  const sortedGroups = [...optionGroups].sort((a, b) => a.priority - b.priority)
 
   return (
     <Stack spacing={2}>
@@ -523,14 +522,14 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
       )}
 
       {sortedGroups.map((group) => {
-        const options = [...group.options].sort((a, b) => a.priority - b.priority);
+        const options = [...group.options].sort((a, b) => a.priority - b.priority)
         return (
           <Accordion key={group.id} defaultExpanded>
             <AccordionSummary expandIcon={<ExpandMore />}>
-              <Stack direction="row" spacing={2} alignItems="center" sx={{ width: "100%", pr: 2 }}>
+              <Stack direction="row" spacing={2} alignItems="center" sx={{ width: '100%', pr: 2 }}>
                 <Typography sx={{ fontWeight: 500 }}>{group.name_ko}</Typography>
                 {group.is_custom_response && <Chip label="사용자 입력" size="small" />}
-                {!group.is_custom_response && group.placeholder_mode !== "hidden" && (
+                {!group.is_custom_response && group.placeholder_mode !== 'hidden' && (
                   <Chip label={`선택해주세요: ${placeholderModeLabel(group.placeholder_mode)}`} size="small" variant="outlined" />
                 )}
                 <Box sx={{ flexGrow: 1 }} />
@@ -556,13 +555,13 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
                 </Stack>
                 {group.is_custom_response ? (
                   <Alert severity="info" variant="outlined">
-                    이 그룹은 사용자 입력형이며, 옵션이 없습니다. 검증 정규식: <code>{group.custom_response_pattern || "(없음)"}</code>
+                    이 그룹은 사용자 입력형이며, 옵션이 없습니다. 검증 정규식: <code>{group.custom_response_pattern || '(없음)'}</code>
                   </Alert>
                 ) : (
                   <Table size="small">
                     <TableHead>
                       <TableRow>
-                        <TableCell sx={{ width: "30%" }}>이름</TableCell>
+                        <TableCell sx={{ width: '30%' }}>이름</TableCell>
                         <TableCell align="right">추가 금액</TableCell>
                         <TableCell align="right">재고</TableCell>
                         <TableCell align="right">판매 수량</TableCell>
@@ -575,7 +574,7 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
                     <TableBody>
                       {options.length === 0 && (
                         <TableRow>
-                          <TableCell colSpan={8} align="center" sx={{ color: "text.secondary" }}>
+                          <TableCell colSpan={8} align="center" sx={{ color: 'text.secondary' }}>
                             옵션이 없습니다.
                           </TableCell>
                         </TableRow>
@@ -584,11 +583,11 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
                         <TableRow key={option.id} hover>
                           <TableCell>{option.name_ko}</TableCell>
                           <TableCell align="right">₩{option.additional_price.toLocaleString()}</TableCell>
-                          <TableCell align="right">{option.stock === 0 ? "무한대" : option.stock.toLocaleString()}</TableCell>
+                          <TableCell align="right">{option.stock === 0 ? '무한대' : option.stock.toLocaleString()}</TableCell>
                           <TableCell align="right">{formatSoldCount(option.sold_count)}</TableCell>
                           <TableCell align="right">{formatLeftover(option.leftover_stock)}</TableCell>
                           <TableCell align="right">
-                            {option.max_quantity_per_user === 0 ? "제한 없음" : option.max_quantity_per_user.toLocaleString()}
+                            {option.max_quantity_per_user === 0 ? '제한 없음' : option.max_quantity_per_user.toLocaleString()}
                           </TableCell>
                           <TableCell align="right">{option.priority}</TableCell>
                           <TableCell>
@@ -607,7 +606,7 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
               </Stack>
             </AccordionDetails>
           </Accordion>
-        );
+        )
       })}
 
       <OptionGroupDialog
@@ -626,5 +625,5 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
         />
       )}
     </Stack>
-  );
-};
+  )
+}

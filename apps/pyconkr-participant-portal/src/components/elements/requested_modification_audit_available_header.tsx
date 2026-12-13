@@ -1,24 +1,24 @@
-import { Button, Card, CardContent, Stack, styled, Typography } from "@mui/material";
-import { type FC, useState } from "react";
+import { Button, Card, CardContent, Stack, styled, Typography } from '@mui/material'
+import { type FC, useState } from 'react'
 
-import { ModificationAuditCancelConfirmDialog } from "@apps/pyconkr-participant-portal/components/dialogs/modification_audit_cancel_confirm";
+import { ModificationAuditCancelConfirmDialog } from '@apps/pyconkr-participant-portal/components/dialogs/modification_audit_cancel_confirm'
 
 const StyledAlertCard = styled(Card)(({ theme }) => ({
-  width: "100%",
+  width: '100%',
   backgroundColor: theme.palette.info.light,
   color: theme.palette.info.contrastText,
   marginBottom: theme.spacing(2),
   fontWeight: 500,
-}));
+}))
 
-export const CurrentlyModAuditInProgress: FC<{ language: "ko" | "en"; modificationAuditId: string }> = ({ language, modificationAuditId }) => {
-  const [cardState, setCardState] = useState<{ openCancelConfirmDialog: boolean }>({ openCancelConfirmDialog: false });
-  const openCancelConfirmDialog = () => setCardState((ps) => ({ ...ps, openCancelConfirmDialog: true }));
-  const closeCancelConfirmDialog = () => setCardState((ps) => ({ ...ps, openCancelConfirmDialog: false }));
+export const CurrentlyModAuditInProgress: FC<{ language: 'ko' | 'en'; modificationAuditId: string }> = ({ language, modificationAuditId }) => {
+  const [cardState, setCardState] = useState<{ openCancelConfirmDialog: boolean }>({ openCancelConfirmDialog: false })
+  const openCancelConfirmDialog = () => setCardState((ps) => ({ ...ps, openCancelConfirmDialog: true }))
+  const closeCancelConfirmDialog = () => setCardState((ps) => ({ ...ps, openCancelConfirmDialog: false }))
 
-  const cancelModAuditStr = language === "ko" ? "수정 요청 취소하기" : "Cancel Request";
+  const cancelModAuditStr = language === 'ko' ? '수정 요청 취소하기' : 'Cancel Request'
   const sessionModAuditInProgress =
-    language === "ko" ? (
+    language === 'ko' ? (
       <Typography variant="body1" sx={{ flexGrow: 1 }}>
         현재 정보 수정 요청이 진행 중이에요. 수정 요청이 완료되기 전까지는 정보를 변경할 수 없어요.
         <br />
@@ -32,7 +32,7 @@ export const CurrentlyModAuditInProgress: FC<{ language: "ko" | "en"; modificati
         <br />
         If you have changes to make, please cancel the modification request and submit a new one.
       </Typography>
-    );
+    )
 
   return (
     <>
@@ -50,5 +50,5 @@ export const CurrentlyModAuditInProgress: FC<{ language: "ko" | "en"; modificati
         </CardContent>
       </StyledAlertCard>
     </>
-  );
-};
+  )
+}
