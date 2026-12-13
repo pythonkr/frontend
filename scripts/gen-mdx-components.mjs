@@ -55,7 +55,10 @@ const muiDocUrl = (name) =>
     .toLowerCase()}/`
 
 // 레지스트리 `Key: Identifier,`(`as 타입` 단언 허용) 라인에서 태그명과 JS 식별자 추출
-const registry = readFileSync(resolve(appDir, 'src/consts/mdx-components.ts'), 'utf8')
+// 공용 MUI 레지스트리를 앞에 두어 앱 레지스트리의 `...MuiMDXComponents` 펼침 순서와 맞춘다
+const registry = [resolve(repoRoot, 'packages/common/src/components/mdx-mui-components.ts'), resolve(appDir, 'src/consts/mdx-components.ts')]
+  .map((file) => readFileSync(file, 'utf8'))
+  .join('\n')
 const entries = [...registry.matchAll(/^\s*([A-Z][A-Za-z0-9_]*__[A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_.]+)(?:\s+as\s+[^,\n]+)?\s*,/gm)].map((m) => ({
   name: m[1],
   valueId: m[2].split('.').pop(),
