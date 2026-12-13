@@ -5,16 +5,17 @@ import { Link } from 'react-router'
 
 import { UserMenuButton } from '@apps/pyconkr-2026/components/layout/UserMenuButton'
 import { PyConLogo } from '@apps/pyconkr-2026/components/pycon-logo'
+import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
 import { CartBadgeButton } from '@frontend/site/components/cart-badge-button'
 import { LanguageSelector } from '@frontend/site/components/language-selector'
-import { hasVisibleChildren, type SiteMapMenu, useMobileNavigation, visibleChildren } from '@frontend/site/components/navigation'
+import { hasVisibleChildren, useMobileNavigation, visibleChildren } from '@frontend/site/components/navigation'
 
 import { HamburgerButton } from './HamburgerButton'
 
 interface MobileNavigationProps {
   isOpen: boolean
   onClose: () => void
-  siteMapNode?: SiteMapMenu
+  siteMapNode?: NestedSiteMapSchema
 }
 
 export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, siteMapNode }) => {

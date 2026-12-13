@@ -10,9 +10,8 @@ import type { SponsorTierSchema } from '@frontend/common/schemas/backendAPI'
 import { isHexColor } from '@frontend/common/utils'
 import { DescriptionBox } from '@frontend/site/components/description-box'
 import { PageLayout } from '@frontend/site/components/page-layout'
+import { PageNotFound } from '@frontend/site/components/page-not-found'
 import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
-
-const PageNotFound: FC = () => <>404 Not Found</>
 
 const LogoImageContainer = styled(Stack)(({ theme }) => ({
   width: '100%',

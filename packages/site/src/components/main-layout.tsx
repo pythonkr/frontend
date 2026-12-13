@@ -3,15 +3,15 @@ import { Stack } from '@mui/material'
 import type { FC, ReactNode } from 'react'
 import { Outlet } from 'react-router'
 
+import { SponsorBanner } from '@frontend/site/components/sponsor-banner'
 import { useAppContext } from '@frontend/site/contexts/app-context'
 
 type MainLayoutProps = {
   header: ReactNode
   footer: ReactNode
-  sponsor: ReactNode
 }
 
-export const MainLayout: FC<MainLayoutProps> = ({ header, footer, sponsor }) => {
+export const MainLayout: FC<MainLayoutProps> = ({ header, footer }) => {
   const { shouldShowSponsorBanner } = useAppContext()
 
   return (
@@ -20,7 +20,7 @@ export const MainLayout: FC<MainLayoutProps> = ({ header, footer, sponsor }) => 
       <MainContent>
         <Outlet />
       </MainContent>
-      {shouldShowSponsorBanner && sponsor}
+      {shouldShowSponsorBanner && <SponsorBanner />}
       {footer}
     </Stack>
   )

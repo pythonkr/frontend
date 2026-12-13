@@ -40,6 +40,6 @@ export const useSetLanguage = () => {
   const { setAppContext } = useAppContext()
   return (language: LanguageType) => {
     storeLanguage(language)
-    setAppContext((ps) => ({ ...ps, language }))
+    setAppContext((ps) => (ps.language === language ? ps : { ...ps, language }))
   }
 }

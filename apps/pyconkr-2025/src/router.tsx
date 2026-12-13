@@ -3,7 +3,6 @@ import { createBrowserRouter } from 'react-router'
 import { IS_DEBUG_ENV } from '@frontend/common/utils'
 import { App } from '@frontend/site/app'
 import { MainLayout } from '@frontend/site/components/main-layout'
-import { SponsorBanner } from '@frontend/site/components/sponsor-banner'
 import { PageIdParamRenderer, RouteRenderer } from '@frontend/site/pages/dynamic-route'
 import { MDXPreviewPage } from '@frontend/site/pages/mdx-preview'
 import { PresentationDetailPage } from '@frontend/site/pages/presentation-detail'
@@ -20,7 +19,7 @@ export const router = createBrowserRouter([
     element: <App eventName={EVENT_NAME} />,
     children: [
       {
-        element: <MainLayout header={<Header />} footer={<Footer />} sponsor={<SponsorBanner />} />,
+        element: <MainLayout header={<Header />} footer={<Footer />} />,
         children: [
           ...(IS_DEBUG_ENV ? [{ path: '/debug', element: <Test /> }] : []),
           { path: '/preview', element: <MDXPreviewPage /> },

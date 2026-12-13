@@ -5,7 +5,8 @@ import { Link, useLocation } from 'react-router'
 
 import { SignInButton } from '@apps/pyconkr-2025/components/layout/SignInButton'
 import { PythonKorea } from '@frontend/common/components'
-import { hasVisibleChildren, type SiteMapMenu, useMobileNavigation, visibleChildren } from '@frontend/site/components/navigation'
+import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
+import { hasVisibleChildren, useMobileNavigation, visibleChildren } from '@frontend/site/components/navigation'
 
 import { HamburgerButton } from './HamburgerButton'
 import { MobileLanguageToggle } from './MobileLanguageToggle'
@@ -13,7 +14,7 @@ import { MobileLanguageToggle } from './MobileLanguageToggle'
 interface MobileNavigationProps {
   isOpen: boolean
   onClose: () => void
-  siteMapNode?: SiteMapMenu
+  siteMapNode?: NestedSiteMapSchema
 }
 
 export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, siteMapNode }) => {

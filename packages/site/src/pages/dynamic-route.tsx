@@ -8,11 +8,11 @@ import { isEmpty, isString } from 'remeda'
 import { BackendAPIClientError } from '@frontend/common/apis'
 import { CenteredLoadingPage, ErrorFallback, MDXSections } from '@frontend/common/components'
 import { useBackendClient, usePageQuery } from '@frontend/common/hooks/useAPI'
-import { useAppContext } from '@frontend/site/contexts/app-context'
+import { PageNotFound } from '@frontend/site/components/page-not-found'
+import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
 
 const LoginRequired: FC = () => <>401 Login Required</>
 const PermissionDenied: FC = () => <>403 Permission Denied</>
-const PageNotFound: FC = () => <>404 Not Found</>
 
 const throwPageNotFound: (message: string) => never = (message) => {
   const errorStr = `RouteRenderer: ${message}`
@@ -51,18 +51,10 @@ const WaitedCenteredLoadingPage: FC = Suspense.with({ fallback: <CenteredLoading
 })
 
 const InnerPageRenderer: FC<{ id: string }> = Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ id }) => {
-  const { setAppContext } = useAppContext()
   const backendClient = useBackendClient()
   const { data } = usePageQuery(backendClient, id)
 
-  useEffect(() => {
-    setAppContext((prev) => ({
-      ...prev,
-      title: data.title,
-      shouldShowTitleBanner: data.show_top_title_banner,
-      shouldShowSponsorBanner: data.show_bottom_sponsor_banner,
-    }))
-  }, [data, setAppContext])
+  usePageMeta(data.title, { titleBanner: data.show_top_title_banner, sponsorBanner: data.show_bottom_sponsor_banner })
 
   return <MDXSections css={data.css} sections={data.sections} />
 })

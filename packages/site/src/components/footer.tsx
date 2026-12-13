@@ -1,11 +1,37 @@
 import styled from '@emotion/styled'
-import { Email, OpenInNew } from '@mui/icons-material'
+import { Article, Email, Facebook, GitHub, Instagram, LinkedIn, OpenInNew, X, YouTube } from '@mui/icons-material'
 import { Button } from '@mui/material'
 import { type FC, Fragment } from 'react'
 
 import { useEmail } from '@frontend/common/hooks/useEmail'
-import { FOOTER_SOCIAL_ICONS, getFooterLinks } from '@frontend/site/components/footer-items'
+import FlickrIcon from '@frontend/site/assets/flickr.svg?react'
 import { useAppContext } from '@frontend/site/contexts/app-context'
+
+type FooterIconItem = {
+  icon: FC<{ width?: number; height?: number }>
+  alt: string
+  href: string
+}
+
+const FOOTER_SOCIAL_ICONS: FooterIconItem[] = [
+  { icon: Facebook, alt: 'facebook', href: 'https://www.facebook.com/pyconkorea/' },
+  { icon: YouTube, alt: 'YouTube', href: 'https://www.youtube.com/c/PyConKRtube' },
+  { icon: X, alt: 'X', href: 'https://x.com/PyConKR' },
+  { icon: GitHub, alt: 'github', href: 'https://github.com/pythonkr' },
+  { icon: Instagram, alt: 'Instagram', href: 'https://www.instagram.com/pycon_korea/' },
+  { icon: LinkedIn, alt: 'LinkedIn', href: 'https://www.linkedin.com/company/pyconkorea/' },
+  { icon: Article, alt: 'blog', href: 'https://blog.pycon.kr/' },
+  { icon: FlickrIcon, alt: 'Flickr', href: 'https://www.flickr.com/photos/126829363@N08/' },
+]
+
+const getFooterLinks = (language: 'ko' | 'en') => [
+  {
+    text: language === 'ko' ? '파이콘 한국 행동 강령(CoC)' : 'PyCon Korea Code of Conduct',
+    href: 'https://pythonkr.github.io/pycon-code-of-conduct/ko/coc/a_intent_and_purpose.html',
+  },
+  { text: language === 'ko' ? '서비스 이용 약관' : 'Terms of Service', href: '/about/terms-of-service' },
+  { text: language === 'ko' ? '개인 정보 처리 방침' : 'Privacy Policy', href: '/about/privacy-policy' },
+]
 
 const Bar: FC = () => <div style={{ display: 'inline-block', padding: '0 0.25rem' }}>|</div>
 
