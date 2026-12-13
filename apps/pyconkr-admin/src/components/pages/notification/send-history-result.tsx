@@ -334,7 +334,11 @@ const InnerAdminNotificationHistoryEditor: FC<AdminNotificationHistoryEditorProp
                 ) : renderQuery.error ? (
                   <Typography color="error">렌더링 결과를 불러오지 못했습니다.</Typography>
                 ) : (
-                  <iframe srcDoc={renderQuery.data ?? ''} style={{ width: '100%', minHeight: 500, border: '1px solid #ccc', borderRadius: 4 }} />
+                  <iframe
+                    title="알림 렌더링 결과"
+                    srcDoc={renderQuery.data ?? ''}
+                    style={{ width: '100%', minHeight: 500, border: '1px solid #ccc', borderRadius: 4 }}
+                  />
                 )}
               </>
             ) : (

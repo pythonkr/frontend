@@ -183,9 +183,9 @@ export const MultiLanguageMarkdownField: FC<MultiLanguageMarkdownFieldProps> = (
   )
 }
 
-type MultiLanguagePublicFileSelect = Omit<SelectProps<string | null>, 'label'> & MultiLanguageCommonProps
+type MultiLanguagePublicFileSelectProps = Omit<SelectProps<string | null>, 'label'> & MultiLanguageCommonProps
 
-export const MultiLanguagePublicFileSelect: FC<MultiLanguagePublicFileSelect> = ({ label, description, ...props }) => {
+export const MultiLanguagePublicFileSelect: FC<MultiLanguagePublicFileSelectProps> = ({ label, description, ...props }) => {
   const { language } = useAppContext()
   const [fieldState, setFieldState] = useState<MultiLanguageFieldState>({ selectedFieldLanguage: language })
   const setFieldLanguage = (_: SyntheticEvent, selectedFieldLanguage: 'ko' | 'en') => setFieldState((ps) => ({ ...ps, selectedFieldLanguage }))

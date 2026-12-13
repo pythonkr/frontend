@@ -169,6 +169,8 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
     {}
   )
 
+  // React Compiler를 쓰지 않으므로 watch()의 메모이제이션 비호환은 영향이 없다
+  // oxlint-disable-next-line react/incompatible-library
   const watchedValues = watch()
   const hasModifiedOption = modifiableOptionRels.some((optionRel) => {
     const watchedValue = watchedValues[optionRel.product_option_group.id]

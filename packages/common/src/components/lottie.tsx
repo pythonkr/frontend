@@ -112,7 +112,7 @@ type NetworkLottiePlayerProps = Omit<LottiePlayerProps, 'data'> & {
 }
 
 type NetworkLottiePlayerStateType = {
-  data?: unknown | null
+  data?: unknown
 }
 
 /**

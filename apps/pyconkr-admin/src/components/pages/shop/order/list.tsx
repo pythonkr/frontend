@@ -115,7 +115,7 @@ const InnerOrderList: FC = ErrorBoundary.with(
 
     const ordersQuery = useListPaginatedQuery<OrderListAdmin>(client, 'shop', 'order', apiParams)
     const groupsQuery = useListPaginatedQuery<CategoryGroupAdminWithCategories>(client, 'shop', 'categorygroup', { page_size: '200' })
-    const { count = 0, results: orders = [] } = ordersQuery.data ?? {}
+    const { count, results: orders } = ordersQuery.data
     const groups = useMemo(() => groupsQuery.data.results, [groupsQuery.data])
 
     const setFilter = <K extends keyof FilterState>(key: K, value: FilterState[K]) => {

@@ -1,9 +1,9 @@
 import { isEmpty, isString } from 'remeda'
 export const isFilledString = (obj: unknown): obj is string => isString(obj) && !isEmpty(obj)
 
-export const isValidHttpUrl = (obj: unknown): obj is string => {
+export const isValidHttpUrl = (value: string): boolean => {
   try {
-    const url = new URL(obj as string)
+    const url = new URL(value)
     return url.protocol === 'http:' || url.protocol === 'https:'
   } catch {
     return false

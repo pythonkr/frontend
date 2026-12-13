@@ -169,13 +169,10 @@ export class BackendAPIClient {
     })
 
     if (withCredentials) {
-      this.backendAPI.interceptors.request.use(
-        (config) => {
-          config.headers['x-csrftoken'] = this.getCSRFToken()
-          return config
-        },
-        (error) => Promise.reject(error)
-      )
+      this.backendAPI.interceptors.request.use((config) => {
+        config.headers['x-csrftoken'] = this.getCSRFToken()
+        return config
+      })
     }
   }
 

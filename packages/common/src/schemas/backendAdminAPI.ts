@@ -329,7 +329,7 @@ export type DashboardChartParam = {
   label: string
   type: DashboardParamType
   required: boolean
-  default: unknown | null
+  default: unknown
   options: DashboardParamOption[] | null
 }
 

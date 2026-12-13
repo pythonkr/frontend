@@ -154,7 +154,7 @@ const MDRendererContainer = styled(Box)(({ theme }) => ({
 
 const MDEditorField: Field = ErrorBoundary.with({ fallback: ErrorFallback }, ({ disabled, formData, name, fieldPathId, onChange: rawOnChange }) => {
   const { baseUrl, mdxComponents } = useCommonContext()
-  const [valueState, setValueState] = useState<string | undefined>(formData?.toString() || '')
+  const [valueState, setValueState] = useState<string | undefined>(String(formData ?? ''))
   const onChange = (value?: string) => {
     setValueState(value)
     rawOnChange(value, fieldPathId.path)

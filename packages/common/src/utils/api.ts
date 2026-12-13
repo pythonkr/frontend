@@ -48,7 +48,7 @@ export const buildFlatSiteMap = <T extends GNestedSiteMap>(nested: GNestedSiteMa
 
 export const parseCss = (t: unknown): React.CSSProperties => {
   try {
-    if (isString(t) && !isEmpty(t)) return JSON.parse(t)
+    if (isString(t) && !isEmpty(t)) return JSON.parse(t) as React.CSSProperties
   } catch (e) {
     console.warn('Failed to parse CSS string:', t, e)
   }

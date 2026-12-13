@@ -167,9 +167,9 @@ export const Map: FC<MapPropType> = ({ geo, placeName, placeCode, googleMapIfram
           wordBreak: 'keep-all',
           color: '#000',
           textDecoration: 'none',
-        }}
-        children={placeName[language]}
-      />
+        }}>
+        {placeName[language]}
+      </a>
     )
     const position = new window.kakao.maps.LatLng(geo.lat, geo.lng)
     const map = new window.kakao.maps.Map(kakaoMapDiv, { center: position, level: 3 })
