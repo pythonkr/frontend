@@ -1,23 +1,6 @@
-import { isArray, isPlainObject, isString } from 'remeda'
-export type EmptyObject = Record<string, never>
+import type { SocialSignInProvider } from '@frontend/common/schemas/backendAPI'
 
-export type DetailedErrorSchema = {
-  code: string
-  detail: string
-  attr: string | null
-}
-
-export type ErrorResponseSchema = {
-  type: string
-  errors: DetailedErrorSchema[]
-}
-
-export type SocialSignInProvider = 'google' | 'naver' | 'kakao'
-
-export type SocialSignInRequest = {
-  provider: SocialSignInProvider
-  callback_url: string
-}
+export type { EmptyObject, SocialSignInProvider } from '@frontend/common/schemas/backendAPI'
 
 export type SocialSessionStatusType = {
   meta: { is_authenticated: boolean }
@@ -298,15 +281,4 @@ export type CertificateIssueRequest = {
 export type Patron = {
   name: string
   contribution_message: string
-}
-
-export const isObjectErrorResponseSchema = (obj?: unknown): obj is ErrorResponseSchema => {
-  return (
-    isPlainObject(obj) &&
-    isString(obj.type) &&
-    isArray(obj.errors) &&
-    obj.errors.every((error) => {
-      return isPlainObject(error) && isString(error.code) && isString(error.detail) && (error.attr === null || isString(error.attr))
-    })
-  )
 }
