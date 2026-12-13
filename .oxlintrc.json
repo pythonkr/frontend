@@ -194,7 +194,8 @@
               }
             ]
           }
-        ]
+        ],
+        "jsx-a11y/no-autofocus": "off"
       }
     },
     {
