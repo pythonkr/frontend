@@ -106,7 +106,7 @@
   "overrides": [
     {
       "filename": "apps/pyconkr-2025/**",
-      "ignoreWords": ["representator", "xdwb"]
+      "ignoreWords": ["xdwb"]
     }
   ]
 }
