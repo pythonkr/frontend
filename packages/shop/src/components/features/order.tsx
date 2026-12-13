@@ -22,6 +22,7 @@ import { OneDetailsOpener, PrimaryStyledDetails } from '@frontend/common/compone
 import { useBackendContext } from '@frontend/common/hooks/useAPI'
 import { formatBackendErrorMessage } from '@frontend/shop/apis'
 import { OrderProductRelationOptionInput, PriceDisplay, SignInGuard, TicketInfoDisplay } from '@frontend/shop/components/common'
+import { InfoRow, InfoTitleRow } from '@frontend/shop/components/common/info-table'
 import {
   useIssueCertificateMutation,
   useOneItemRefundMutation,
@@ -32,7 +33,7 @@ import {
   useShopContext,
 } from '@frontend/shop/hooks'
 import type { Order, OrderProductItem, PaymentHistoryStatus, TicketInfoRequest } from '@frontend/shop/schemas'
-import { isOrderProductOptionModifiable, isTicketFormFieldKey, PHONE_REGEX, TICKET_FORM_FIELD } from '@frontend/shop/utils'
+import { getTicketFieldLabels, isOrderProductOptionModifiable, isTicketFormFieldKey, PHONE_REGEX, TICKET_FORM_FIELD } from '@frontend/shop/utils'
 
 const PaymentHistoryStatusKo: {
   [k in PaymentHistoryStatus]: string
@@ -75,37 +76,26 @@ const TicketInfoEditFields: FC<{
   const { ref: phoneRef, ...phoneRest } = register(TICKET_FORM_FIELD.phone, { required: true, pattern: PHONE_REGEX })
   const { ref: contributionRef, ...contributionRest } = register(TICKET_FORM_FIELD.contribution_message)
 
-  const participantInfoStr = language === 'ko' ? '참가자 정보' : 'Participant Information'
-  const nameLabel = language === 'ko' ? '참가자명' : 'Name'
-  const orgLabel = language === 'ko' ? '소속' : 'Organization'
-  const emailLabel = language === 'ko' ? '이메일' : 'Email'
-  const phoneLabel = language === 'ko' ? '연락처' : 'Phone'
-  const contributionLabel = language === 'ko' ? '후원자 한마디' : 'Supporter Message'
+  const labels = getTicketFieldLabels(language)
   const phoneTitle = language === 'ko' ? '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678' : 'Invalid phone number format. e.g., 010-1234-5678'
 
   return (
     <>
       <Table size="small">
         <TableBody>
+          <InfoTitleRow title={labels.title} />
+          <InfoRow
+            label={labels.name}
+            value={<TextField inputRef={nameRef} {...nameRest} size="small" fullWidth required disabled={isPending} />}
+            labelSx={{ width: '30%' }}
+          />
+          <InfoRow label={labels.organization} value={<TextField inputRef={orgRef} {...orgRest} size="small" fullWidth disabled={isPending} />} />
+          <InfoRow
+            label={labels.email}
+            value={<TextField inputRef={emailRef} {...emailRest} size="small" fullWidth type="email" required disabled={isPending} />}
+          />
           <TableRow>
-            <TableCell colSpan={2} align="center" sx={{ fontWeight: 'bold' }} children={participantInfoStr} />
-          </TableRow>
-          <TableRow>
-            <TableCell sx={{ width: '30%' }} children={nameLabel} />
-            <TableCell children={<TextField inputRef={nameRef} {...nameRest} size="small" fullWidth required disabled={isPending} />} />
-          </TableRow>
-          <TableRow>
-            <TableCell children={orgLabel} />
-            <TableCell children={<TextField inputRef={orgRef} {...orgRest} size="small" fullWidth disabled={isPending} />} />
-          </TableRow>
-          <TableRow>
-            <TableCell children={emailLabel} />
-            <TableCell
-              children={<TextField inputRef={emailRef} {...emailRest} size="small" fullWidth type="email" required disabled={isPending} />}
-            />
-          </TableRow>
-          <TableRow>
-            <TableCell children={phoneLabel} />
+            <TableCell children={labels.phone} />
             <TableCell>
               <TextField
                 inputRef={phoneRef}
@@ -119,14 +109,10 @@ const TicketInfoEditFields: FC<{
             </TableCell>
           </TableRow>
           {donationAllowed && (
-            <TableRow>
-              <TableCell children={contributionLabel} />
-              <TableCell
-                children={
-                  <TextField inputRef={contributionRef} {...contributionRest} size="small" fullWidth multiline minRows={2} disabled={isPending} />
-                }
-              />
-            </TableRow>
+            <InfoRow
+              label={labels.contribution}
+              value={<TextField inputRef={contributionRef} {...contributionRest} size="small" fullWidth multiline minRows={2} disabled={isPending} />}
+            />
           )}
         </TableBody>
       </Table>
@@ -418,38 +404,16 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
           </TableRow>
         </TableHead>
         <TableBody>
-          <TableRow>
-            <TableCell colSpan={2} align="center" sx={{ fontWeight: 'bold' }} children={orderInfoStr} />
-          </TableRow>
-          <TableRow>
-            <TableCell children={orderedPriceStr} />
-            <TableCell children={<PriceDisplay price={order.first_paid_price} />} />
-          </TableRow>
-          <TableRow>
-            <TableCell children={statusStr} />
-            <TableCell children={PaymentHistoryStatus[order.current_status]} />
-          </TableRow>
+          <InfoTitleRow title={orderInfoStr} />
+          <InfoRow label={orderedPriceStr} value={<PriceDisplay price={order.first_paid_price} />} />
+          <InfoRow label={statusStr} value={PaymentHistoryStatus[order.current_status]} />
           {order.customer_info && (
             <>
-              <TableRow>
-                <TableCell colSpan={2} align="center" sx={{ fontWeight: 'bold' }} children={orderCustomerInfoStr} />
-              </TableRow>
-              <TableRow>
-                <TableCell children={customerNameStr} />
-                <TableCell children={order.customer_info.name} />
-              </TableRow>
-              <TableRow>
-                <TableCell children={customerOrganizationStr} />
-                <TableCell children={order.customer_info.organization || 'N/A'} />
-              </TableRow>
-              <TableRow>
-                <TableCell children={customerEmailStr} />
-                <TableCell children={order.customer_info.email} />
-              </TableRow>
-              <TableRow>
-                <TableCell children={customerPhoneStr} />
-                <TableCell children={order.customer_info.phone} />
-              </TableRow>
+              <InfoTitleRow title={orderCustomerInfoStr} />
+              <InfoRow label={customerNameStr} value={order.customer_info.name} />
+              <InfoRow label={customerOrganizationStr} value={order.customer_info.organization || 'N/A'} />
+              <InfoRow label={customerEmailStr} value={order.customer_info.email} />
+              <InfoRow label={customerPhoneStr} value={order.customer_info.phone} />
             </>
           )}
         </TableBody>

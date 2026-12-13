@@ -107,3 +107,12 @@ export const canRefundOrder = (order: Pick<Order, 'current_paid_price' | 'curren
 
 // 상품 부분 환불 가능: 해당 상품이 결제 완료(paid) 상태일 때.
 export const canRefundProduct = (product: Pick<OrderProductItem, 'status'>): boolean => product.status === 'paid'
+
+export const getTicketFieldLabels = (language: 'ko' | 'en') => ({
+  title: language === 'ko' ? '참가자 정보' : 'Participant Information',
+  name: language === 'ko' ? '참가자명' : 'Name',
+  organization: language === 'ko' ? '소속' : 'Organization',
+  email: language === 'ko' ? '이메일' : 'Email',
+  phone: language === 'ko' ? '연락처' : 'Phone',
+  contribution: language === 'ko' ? '후원자 한마디' : 'Supporter Message',
+})
