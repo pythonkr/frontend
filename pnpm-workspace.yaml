@@ -7,9 +7,6 @@ resolvePeersFromWorkspaceRoot: true
 
 minimumReleaseAge: 1440
 
-allowBuilds:
-  core-js: false
-
 # Faro tracing이 쓰는 OpenTelemetry SDK 2.x의 peer 범위(<1.10)에 맞춤
 overrides:
   '@opentelemetry/api': ~1.9.1

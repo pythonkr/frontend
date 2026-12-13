@@ -1,10 +1,25 @@
 import { evaluate } from '@mdx-js/mdx'
 import * as provider from '@mdx-js/react'
-import { CircularProgress, styled, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TableRow, type Theme } from '@mui/material'
+import {
+  CircularProgress,
+  darken,
+  lighten,
+  Paper,
+  styled,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableFooter,
+  TableHead,
+  TableRow,
+  type Theme,
+  Typography,
+  useTheme,
+} from '@mui/material'
 import { ErrorBoundary } from '@suspensive/react'
 import type { MDXComponents } from 'mdx/types'
-import muiComponents from 'mui-mdx-components'
-import { type FC, type ReactNode, useEffect, useState } from 'react'
+import { type ComponentProps, createContext, type FC, type ReactNode, useContext, useEffect, useState } from 'react'
 import * as runtime from 'react/jsx-runtime'
 import remarkGfm from 'remark-gfm'
 import { isEmpty } from 'remeda'
@@ -49,6 +64,25 @@ const responsiveListStyle = (theme: Theme) => ({
 const StyledUl = styled('ul')(({ theme }) => responsiveListStyle(theme))
 const StyledOl = styled('ol')(({ theme }) => responsiveListStyle(theme))
 
+// pre 안의 code 는 블록 코드라 인라인 코드 스타일을 적용하지 않는다
+const InlineCodeContext = createContext(true)
+
+const MDXCode: FC<ComponentProps<'code'>> = (props) => {
+  const isInline = useContext(InlineCodeContext)
+  const theme = useTheme()
+  if (!isInline) return <code {...props} />
+
+  const { mode, background } = theme.palette
+  const backgroundColor = mode === 'light' ? darken(background.default, 0.2) : lighten(background.default, 0.2)
+  return <code {...props} style={{ borderRadius: theme.shape.borderRadius, padding: '0.1rem', backgroundColor }} />
+}
+
+const MDXPre: FC<ComponentProps<'pre'>> = ({ children, ...props }) => (
+  <Paper {...props} component="pre" elevation={2} sx={{ p: 1, color: 'text.secondary', overflow: 'auto' }}>
+    <InlineCodeContext.Provider value={false}>{children}</InlineCodeContext.Provider>
+  </Paper>
+)
+
 const CustomMDXComponents: MDXComponents = {
   h1: (props) => <h1 style={{ margin: 0 }} {...props} />,
   h2: (props) => <h2 style={{ margin: 0 }} {...props} />,
@@ -76,6 +110,14 @@ const CustomMDXComponents: MDXComponents = {
   th: (props) => <TableCell {...props} />,
   td: (props) => <TableCell {...props} />,
   Content: (props) => <SubContentContainer {...props} />,
+  // 아래는 지원 종료된 mui-mdx-components에서 옮긴 기본 매핑
+  p: (props) => <Typography {...props} component="p" variant="body1" />,
+  blockquote: (props) => (
+    <Paper {...props} component="blockquote" square elevation={1} sx={{ pl: 1, pt: 0.5, pb: 0.5, pr: 0.5, color: 'text.secondary', borderLeft: 3 }} />
+  ),
+  pre: MDXPre,
+  code: MDXCode,
+  wrapper: (props) => <div {...props} className="markdown-body" />,
 }
 
 const lineFormatterForMDX = (line: string) => {
@@ -132,13 +174,7 @@ export const MDXRenderer: FC<MDXRendererPropType> = ({ text, resetKey, format, b
           baseUrl,
           remarkPlugins: [remarkGfm],
         })
-        setRenderResult(
-          <RenderResult
-            components={muiComponents({
-              overrides: { ...CustomMDXComponents, ...mdxComponents },
-            })}
-          />
-        )
+        setRenderResult(<RenderResult components={{ ...CustomMDXComponents, ...mdxComponents }} />)
       } catch (error) {
         setRenderResult(<ErrorFallback error={error as Error} reset={setRandomResetKey} />)
       }
