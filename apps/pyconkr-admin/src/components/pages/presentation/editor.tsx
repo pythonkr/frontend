@@ -6,7 +6,7 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { DateTime } from 'luxon'
 import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type ReactNode, type SyntheticEvent, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
 import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'

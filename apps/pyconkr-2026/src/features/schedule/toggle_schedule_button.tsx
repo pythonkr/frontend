@@ -3,7 +3,7 @@ import EventBusyRoundedIcon from '@mui/icons-material/EventBusyRounded'
 import { Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material'
 import { enqueueSnackbar } from 'notistack'
 import { type FC, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 import { useAppContext } from '@apps/pyconkr-2026/contexts/app_context'
 import { useMyScheduleQuery, useToggleMyScheduleMutation } from '@apps/pyconkr-2026/features/schedule/use_my_schedule'

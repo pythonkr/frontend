@@ -1,6 +1,6 @@
 import { Alert } from '@mui/material'
 import type { FC } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 
 import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'
 

@@ -2,7 +2,7 @@ import { ArrowForwardIos, OpenInNew } from '@mui/icons-material'
 import { Box, Button, CircularProgress, Divider, Stack, styled, type SxProps, type Theme, Typography, useMediaQuery, useTheme } from '@mui/material'
 import type { MUIStyledCommonProps } from '@mui/system'
 import { type CSSProperties, Fragment, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { isEmpty, isNonNullish, isString } from 'remeda'
 
 import { CartBadgeButton } from '@apps/pyconkr-2026/components/layout/CartBadgeButton'

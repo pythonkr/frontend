@@ -3,7 +3,7 @@ import { Box, Button, Divider, type SelectChangeEvent, Stack, TextField, Typogra
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type ReactNode, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router'
 
 import { SubmitConfirmDialog } from '@apps/pyconkr-participant-portal/components/dialogs/submit_confirm'
 import { BlockQuote } from '@apps/pyconkr-participant-portal/components/elements/blockquote'

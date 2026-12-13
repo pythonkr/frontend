@@ -16,7 +16,7 @@ import {
 } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router'
 
 import { AdminFilterFieldset } from '@apps/pyconkr-admin/components/elements/admin_filter_fieldset'
 import { AdminPagination } from '@apps/pyconkr-admin/components/elements/admin_pagination'

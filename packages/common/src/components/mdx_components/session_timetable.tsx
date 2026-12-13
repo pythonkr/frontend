@@ -3,7 +3,7 @@ import { Button, Chip, CircularProgress, Stack, styled, Table, TableBody, TableC
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { DateTime } from 'luxon'
 import { type FC, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router'
 import { isArray, isEmpty, isString } from 'remeda'
 
 import { CenteredPage } from '@frontend/common/components/centered_page'

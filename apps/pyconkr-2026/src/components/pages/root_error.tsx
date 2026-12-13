@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { useRouteError } from 'react-router-dom'
+import { useRouteError } from 'react-router'
 
 import { IS_DEBUG_ENV } from '@apps/pyconkr-2026/consts'
 import { CenteredPage, ErrorFallback } from '@frontend/common/components'

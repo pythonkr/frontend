@@ -17,7 +17,7 @@ import {
 } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
 import { ChoicePicker } from '@apps/pyconkr-admin/components/elements/choice_picker'

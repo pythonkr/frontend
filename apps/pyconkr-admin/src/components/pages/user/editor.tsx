@@ -2,7 +2,7 @@ import { KeyOff } from '@mui/icons-material'
 import { Button, type ButtonProps, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router'
 
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
 import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'

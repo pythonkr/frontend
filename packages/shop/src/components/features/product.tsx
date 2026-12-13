@@ -27,7 +27,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type FocusEventHandler, type PropsWithChildren, type ReactNode, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { type FieldErrors, useForm, type UseFormRegister } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { isEmpty, isNullish, isNumber, isString } from 'remeda'
 
 import { FallbackImage, MDXRenderer } from '@frontend/common/components'

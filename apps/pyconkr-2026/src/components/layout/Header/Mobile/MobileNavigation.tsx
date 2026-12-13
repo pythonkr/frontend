@@ -1,7 +1,7 @@
 import { ArrowBack, ArrowForward } from '@mui/icons-material'
 import { Box, Button, Chip, Drawer, IconButton, Stack, styled } from '@mui/material'
 import { type FC, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { isEmpty } from 'remeda'
 
 import { CartBadgeButton } from '@apps/pyconkr-2026/components/layout/CartBadgeButton'

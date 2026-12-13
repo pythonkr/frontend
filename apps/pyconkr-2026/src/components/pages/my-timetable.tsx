@@ -1,7 +1,7 @@
 import { Button, CircularProgress, Stack, Typography } from '@mui/material'
 import { DateTime } from 'luxon'
 import { type FC, useEffect, useMemo } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 
 import { PageLayout } from '@apps/pyconkr-2026/components/layout/PageLayout'
 import { EVENT_NAME } from '@apps/pyconkr-2026/consts'

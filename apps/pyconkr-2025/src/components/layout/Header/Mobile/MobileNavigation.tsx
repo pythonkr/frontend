@@ -1,7 +1,7 @@
 import { ArrowBack, ArrowForward } from '@mui/icons-material'
 import { Box, Button, Chip, Drawer, IconButton, Stack, styled, Typography } from '@mui/material'
 import { type FC, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router'
 import { isEmpty } from 'remeda'
 
 import { SignInButton } from '@apps/pyconkr-2025/components/layout/SignInButton'

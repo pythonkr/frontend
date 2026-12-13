@@ -20,7 +20,7 @@ import {
 } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, Fragment, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'

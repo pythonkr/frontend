@@ -2,7 +2,7 @@ import { Box, Chip, CircularProgress, Divider, Stack, styled, Table, TableBody, 
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { DateTime } from 'luxon'
 import { type CSSProperties, type FC, type ReactNode, useEffect } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router'
 import { isString } from 'remeda'
 
 import { PageLayout } from '@apps/pyconkr-2026/components/layout/PageLayout'

@@ -1,6 +1,6 @@
 import { Chip, Stack } from '@mui/material'
 import type { FC } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 
 import { AdminList, type AdminListColumn } from '@apps/pyconkr-admin/components/layouts/admin_list'
 import type { UserMergeHistoryListSchema, UserMergeUserSchema } from '@frontend/common/schemas/backendAdminAPI'

@@ -3,7 +3,7 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { AxiosError, type AxiosResponse } from 'axios'
 import { type FC, useEffect, useState } from 'react'
-import { useLocation, useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router'
 import { isEmpty, isString } from 'remeda'
 
 import { useAppContext } from '@apps/pyconkr-2026/contexts/app_context'

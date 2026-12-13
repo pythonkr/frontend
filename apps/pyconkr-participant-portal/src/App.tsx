@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router'
 
 import { Layout } from './components/layout.tsx'
 import { LandingPage } from './components/pages/home.tsx'

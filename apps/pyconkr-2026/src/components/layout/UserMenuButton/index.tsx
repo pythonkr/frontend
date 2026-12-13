@@ -2,7 +2,7 @@ import { AccountCircle, CalendarMonth, Login, Logout, ManageAccounts, Receipt } 
 import { Button, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, styled, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type MouseEvent, useState } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 
 import { useAppContext } from '@apps/pyconkr-2026/contexts/app_context'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'

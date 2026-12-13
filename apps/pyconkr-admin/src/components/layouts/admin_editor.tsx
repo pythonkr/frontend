@@ -36,7 +36,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router'
 import { isArray, isObjectType, isString } from 'remeda'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'

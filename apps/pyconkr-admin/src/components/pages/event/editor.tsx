@@ -1,6 +1,6 @@
 import { Stack, Tab, Tabs } from '@mui/material'
 import { type FC, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 
 import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'
 import { PresentationSettingsTabs } from '@apps/pyconkr-admin/components/pages/presentation/settings'

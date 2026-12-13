@@ -1,6 +1,6 @@
 import { Typography } from '@mui/material'
 import type { FC } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
 import { AdminList, type AdminListColumn } from '@apps/pyconkr-admin/components/layouts/admin_list'
 

@@ -1,5 +1,5 @@
 import { type FC, useEffect } from 'react'
-import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { isEmpty, isNullish } from 'remeda'
 
 import { useBackendClient, useFlattenSiteMapQuery, useSponsorQuery } from '@frontend/common/hooks/useAPI'

@@ -1,7 +1,7 @@
 import { Card, CardContent, type Palette, type PaletteColor, styled, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC, ReactNode } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router'
 import { isArray, isEmpty } from 'remeda'
 
 import { ErrorPage } from '@apps/pyconkr-participant-portal/components/elements/error_page'

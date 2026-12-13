@@ -18,7 +18,7 @@ import {
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { useMutation } from '@tanstack/react-query'
 import { type FC, useMemo } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'

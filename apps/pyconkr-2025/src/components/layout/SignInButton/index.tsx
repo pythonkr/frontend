@@ -1,7 +1,7 @@
 import { Login, Logout } from '@mui/icons-material'
 import { Button, Stack } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 
 import { useAppContext } from '@apps/pyconkr-2025/contexts/app_context'
 import { useShopClient, useSignOutMutation, useUserStatus } from '@frontend/shop/hooks'

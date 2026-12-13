@@ -2,7 +2,7 @@ import { ShoppingCart } from '@mui/icons-material'
 import { Badge, badgeClasses, IconButton, styled } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 
 import { useCart, useShopClient } from '@frontend/shop/hooks'
 

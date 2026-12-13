@@ -1,6 +1,6 @@
 import { Box, Stack, styled, Typography } from '@mui/material'
 import { type FC, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router'
 
 import { useAppContext } from '@apps/pyconkr-2025/contexts/app_context'
 import { PythonKorea } from '@frontend/common/components'

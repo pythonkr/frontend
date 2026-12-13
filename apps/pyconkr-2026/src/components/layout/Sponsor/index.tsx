@@ -1,6 +1,6 @@
 import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, type TypographyProps, alpha, darken, styled } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
 import { useAppContext } from '@apps/pyconkr-2026/contexts/app_context'
 import { isHexColor } from '@frontend/common/utils'

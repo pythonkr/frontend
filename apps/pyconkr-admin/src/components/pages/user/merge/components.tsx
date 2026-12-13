@@ -1,7 +1,7 @@
 import { ArrowRightAlt } from '@mui/icons-material'
 import { Box, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material'
 import type { FC } from 'react'
-import { Link as RouterLink } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router'
 
 import { adminDetailPathFor } from '@apps/pyconkr-admin/routes'
 import type { UserMergeObjectSchema, UserMergeUserSchema } from '@frontend/common/schemas/backendAdminAPI'

@@ -1,6 +1,6 @@
 import { Stack, styled } from '@mui/material'
 import type { FC } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { isNonNullish } from 'remeda'
 
 import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'

@@ -1,7 +1,7 @@
 import { Box, Button, Chip, CircularProgress, Stack, styled, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type CSSProperties, type FC, type ReactNode, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { isString } from 'remeda'
 
 import { ErrorFallback } from '@frontend/common/components/error_handler'

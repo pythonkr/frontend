@@ -1,6 +1,6 @@
 import { Box, FormControl, InputLabel, MenuItem, Pagination, Select, Stack } from '@mui/material'
 import type { FC } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router'
 
 import { PAGE_SIZE_OPTIONS, usePaginationParams } from '@apps/pyconkr-admin/components/elements/pagination'
 

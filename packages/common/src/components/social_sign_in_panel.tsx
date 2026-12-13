@@ -2,7 +2,7 @@ import { AccountCircleOutlined, Google } from '@mui/icons-material'
 import { Alert, alpha, Backdrop, Button, type ButtonProps, Link, Stack } from '@mui/material'
 import { enqueueSnackbar } from 'notistack'
 import { type FC, useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 import { useBackendClient, useSignInWithSNSMutation, useSocialSessionQuery } from '@frontend/common/hooks/useAPI'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'

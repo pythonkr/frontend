@@ -1,7 +1,7 @@
 import { VpnKey } from '@mui/icons-material'
 import { Box, Button, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material'
 import { type FC, type ReactNode, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 
 import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'

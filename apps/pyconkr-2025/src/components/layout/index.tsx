@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { Stack } from '@mui/material'
-import { Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router'
 
 import { useAppContext } from '@apps/pyconkr-2025/contexts/app_context'
 

@@ -2,7 +2,7 @@ import { AccountCircle, Login, Logout, OpenInNew } from '@mui/icons-material'
 import { CircularProgress, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Tooltip } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type MouseEvent, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useSignOutMutation, useSignedInUserQuery } from '@frontend/common/hooks/useAdminAPI'

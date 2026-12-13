@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type ReactNode, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { isArray } from 'remeda'
 
 import { OneDetailsOpener, PrimaryStyledDetails } from '@frontend/common/components/mdx_components'

@@ -1,7 +1,7 @@
 import { Box, Chip, CircularProgress, Divider, Stack, styled, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 import { isNonNullish } from 'remeda'
 
 import { PageLayout } from '@apps/pyconkr-2025/components/layout/PageLayout'

@@ -3,7 +3,7 @@ import { Box, Button, type ButtonProps, CircularProgress, Divider, Stack, Tab, T
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { commands } from '@uiw/react-md-editor'
 import { type FC, type SyntheticEvent, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
 import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'

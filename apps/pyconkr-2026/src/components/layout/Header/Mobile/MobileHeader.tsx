@@ -1,6 +1,6 @@
 import { Box, Stack, styled, Typography } from '@mui/material'
 import { type FC, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 
 import LanguageSelector from '@apps/pyconkr-2026/components/layout/LanguageSelector'
 import { PyConLogo } from '@apps/pyconkr-2026/components/pycon_logo'

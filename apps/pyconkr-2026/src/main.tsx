@@ -6,7 +6,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { SnackbarProvider } from 'notistack'
 import { type FC, StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { RouterProvider } from 'react-router-dom'
+import { RouterProvider } from 'react-router/dom'
 
 import { CenteredPage, CommonContextProvider, ErrorFallback } from '@frontend/common/components'
 import type { ContextOptions } from '@frontend/common/contexts'
