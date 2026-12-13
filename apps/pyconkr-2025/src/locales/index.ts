@@ -1,6 +1,4 @@
-import { useTranslation } from 'react-i18next'
-
-import { registerLocale, useLanguage } from '@frontend/common/i18n'
+import { defineLocale } from '@frontend/common/i18n'
 
 import { en } from './en'
 import { ko } from './ko'
@@ -11,9 +9,4 @@ declare module 'i18next' {
   }
 }
 
-registerLocale('pyconkr-2025', { ko, en })
-
-export const useAppTranslation = () => {
-  const language = useLanguage()
-  return useTranslation('pyconkr-2025', { lng: language })
-}
+export const useAppTranslation = defineLocale('pyconkr-2025', { ko, en })
