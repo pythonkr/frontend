@@ -15,11 +15,10 @@ import {
   TableRow,
   type Theme,
   Typography,
-  useTheme,
 } from '@mui/material'
 import { ErrorBoundary } from '@suspensive/react'
 import type { MDXComponents } from 'mdx/types'
-import { type ComponentProps, createContext, type FC, type ReactNode, useContext, useEffect, useState } from 'react'
+import { type FC, type ReactNode, useEffect, useState } from 'react'
 import * as runtime from 'react/jsx-runtime'
 import remarkGfm from 'remark-gfm'
 import { isEmpty } from 'remeda'
@@ -64,24 +63,14 @@ const responsiveListStyle = (theme: Theme) => ({
 const StyledUl = styled('ul')(({ theme }) => responsiveListStyle(theme))
 const StyledOl = styled('ol')(({ theme }) => responsiveListStyle(theme))
 
-// pre 안의 code 는 블록 코드라 인라인 코드 스타일을 적용하지 않는다
-const InlineCodeContext = createContext(true)
-
-const MDXCode: FC<ComponentProps<'code'>> = (props) => {
-  const isInline = useContext(InlineCodeContext)
-  const theme = useTheme()
-  if (!isInline) return <code {...props} />
-
-  const { mode, background } = theme.palette
-  const backgroundColor = mode === 'light' ? darken(background.default, 0.2) : lighten(background.default, 0.2)
-  return <code {...props} style={{ borderRadius: theme.shape.borderRadius, padding: '0.1rem', backgroundColor }} />
-}
-
-const MDXPre: FC<ComponentProps<'pre'>> = ({ children, ...props }) => (
-  <Paper {...props} component="pre" elevation={2} sx={{ p: 1, color: 'text.secondary', overflow: 'auto' }}>
-    <InlineCodeContext.Provider value={false}>{children}</InlineCodeContext.Provider>
-  </Paper>
-)
+// 인라인 code에만 배경을 준다. pre 안의 code는 블록 코드라 제외한다.
+const MDXWrapper = styled('div')(({ theme }) => ({
+  '& :not(pre) > code': {
+    borderRadius: theme.shape.borderRadius,
+    padding: '0.1rem',
+    backgroundColor: theme.palette.mode === 'light' ? darken(theme.palette.background.default, 0.2) : lighten(theme.palette.background.default, 0.2),
+  },
+}))
 
 const CustomMDXComponents: MDXComponents = {
   h1: (props) => <h1 style={{ margin: 0 }} {...props} />,
@@ -112,9 +101,8 @@ const CustomMDXComponents: MDXComponents = {
   blockquote: (props) => (
     <Paper {...props} component="blockquote" square elevation={1} sx={{ p: 0.5, pl: 1, color: 'text.secondary', borderLeft: 3 }} />
   ),
-  pre: MDXPre,
-  code: MDXCode,
-  wrapper: (props) => <div {...props} className="markdown-body" />,
+  pre: (props) => <Paper {...props} component="pre" elevation={2} sx={{ p: 1, color: 'text.secondary', overflow: 'auto' }} />,
+  wrapper: (props) => <MDXWrapper {...props} className="markdown-body" />,
 }
 
 const lineFormatterForMDX = (line: string) => {
