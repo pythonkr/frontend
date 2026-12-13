@@ -1,4 +1,4 @@
-import { Add, Delete, Edit } from '@mui/icons-material'
+import { Add, Edit } from '@mui/icons-material'
 import {
   Button,
   Chip,
@@ -24,12 +24,15 @@ import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
 import { ListPagination } from '@apps/pyconkr-admin/components/elements/list-pagination'
 import { usePaginationParams } from '@apps/pyconkr-admin/components/elements/pagination'
+import { DeleteIconButton, EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
+import { CategoryFilterSelects } from '@apps/pyconkr-admin/components/pages/shop/_common/category-filter'
+import { useCategoryGroups } from '@apps/pyconkr-admin/components/pages/shop/_common/category-groups'
 import { formatPrice, formatSoldCount } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
 import { PRODUCT_STATUS_LABEL } from '@apps/pyconkr-admin/components/pages/shop/_common/status-labels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useListPaginatedQuery } from '@frontend/common/hooks/useAdminAPI'
 
-import type { CategoryGroupAdminWithCategories, ProductCurrentStatus, ProductListAdmin } from './types'
+import type { ProductCurrentStatus, ProductListAdmin } from './types'
 
 const formatLeftoverStock = (leftover: number | null | undefined) => {
   if (leftover === null || leftover === undefined) return '무한대'
@@ -61,12 +64,10 @@ const InnerProductList: FC = ErrorBoundary.with(
     apiParams.page_size = String(pageSize)
 
     const productsQuery = useListPaginatedQuery<ProductListAdmin>(client, 'shop', 'product', apiParams)
-    // 카테고리 매핑·필터에 전체 그룹이 필요하므로 그룹은 한 번에 받는다.
-    const groupsQuery = useListPaginatedQuery<CategoryGroupAdminWithCategories>(client, 'shop', 'categorygroup', { page_size: '200' })
+    const groups = useCategoryGroups(client)
 
     const products = productsQuery.data.results
     const totalCount = productsQuery.data.count
-    const groups = useMemo(() => groupsQuery.data.results, [groupsQuery.data])
 
     const categoryToGroup: Record<string, { groupId: string; groupName: string; categoryName: string }> = useMemo(() => {
       const map: Record<string, { groupId: string; groupName: string; categoryName: string }> = {}
@@ -120,39 +121,20 @@ const InnerProductList: FC = ErrorBoundary.with(
             alignItems: 'center',
           }}>
           <TextField size="small" label="이름 검색" value={nameQuery} onChange={(e) => updateParam('name', e.target.value)} sx={{ minWidth: 240 }} />
-          <Select
-            size="small"
-            value={categoryGroupQuery}
-            onChange={(e) => {
+          <CategoryFilterSelects
+            groups={groups}
+            groupId={categoryGroupQuery}
+            categoryId={categoryQuery}
+            onGroupChange={(groupId) => {
               const next = new URLSearchParams(searchParams)
-              if (e.target.value) next.set('category_group', e.target.value)
+              if (groupId) next.set('category_group', groupId)
               else next.delete('category_group')
               next.delete('category') // 그룹 바꾸면 카테고리 선택 초기화
               next.delete('page') // 필터가 바뀌면 1페이지로
               setSearchParams(next, { replace: true })
             }}
-            displayEmpty
-            sx={{ minWidth: 200 }}>
-            <MenuItem value="">전체 카테고리 그룹</MenuItem>
-            {groups.map((g) => (
-              <MenuItem key={g.id} value={g.id}>
-                {g.name}
-              </MenuItem>
-            ))}
-          </Select>
-          <Select size="small" value={categoryQuery} onChange={(e) => updateParam('category', e.target.value)} displayEmpty sx={{ minWidth: 200 }}>
-            <MenuItem value="">전체 카테고리</MenuItem>
-            {(categoryGroupQuery ? groups.filter((g) => g.id === categoryGroupQuery) : groups).flatMap((group) => [
-              <MenuItem key={`group-${group.id}`} disabled sx={{ fontWeight: 600, opacity: '0.8 !important' }}>
-                {group.name}
-              </MenuItem>,
-              ...(group.categories ?? []).map((c) => (
-                <MenuItem key={c.id} value={c.id} sx={{ pl: 4 }}>
-                  {c.name}
-                </MenuItem>
-              )),
-            ])}
-          </Select>
+            onCategoryChange={(categoryId) => updateParam('category', categoryId)}
+          />
           <Select
             size="small"
             value={statusQuery}
@@ -186,13 +168,7 @@ const InnerProductList: FC = ErrorBoundary.with(
             </TableRow>
           </TableHead>
           <TableBody>
-            {products.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={7} align="center" sx={{ color: 'text.secondary' }}>
-                  조건에 맞는 상품이 없습니다.
-                </TableCell>
-              </TableRow>
-            )}
+            {products.length === 0 && <EmptyTableRow colSpan={7}>조건에 맞는 상품이 없습니다.</EmptyTableRow>}
             {products.map((product) => {
               const cat = categoryToGroup[product.category]
               const status = PRODUCT_STATUS_LABEL[product.current_status] ?? { label: product.current_status, color: 'default' as const }
@@ -212,14 +188,10 @@ const InnerProductList: FC = ErrorBoundary.with(
                     <IconButton size="small" onClick={() => void navigate(`/shop/product/${product.id}`)} aria-label="수정">
                       <Edit fontSize="small" />
                     </IconButton>
-                    <IconButton
-                      size="small"
-                      color="error"
+                    <DeleteIconButton
                       onClick={() => handleDelete(product.id, product.name_ko || product.str_repr)}
-                      aria-label="삭제"
-                      disabled={deleteMutation.isPending}>
-                      <Delete fontSize="small" />
-                    </IconButton>
+                      disabled={deleteMutation.isPending}
+                    />
                   </TableCell>
                 </TableRow>
               )

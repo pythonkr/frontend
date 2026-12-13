@@ -1,4 +1,4 @@
-import { Add, ArrowDownward, ArrowUpward, Delete, Edit } from '@mui/icons-material'
+import { Add, ArrowDownward, ArrowUpward, Edit } from '@mui/icons-material'
 import {
   Box,
   Button,
@@ -22,6 +22,7 @@ import { type FC, type FormEvent, type ReactNode, useEffect, useMemo, useState }
 
 import { ColorInput } from '@apps/pyconkr-admin/components/elements/color-input'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { DeleteIconButton, EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { BackendAPIClientError } from '@frontend/common/apis/client'
 import {
@@ -404,13 +405,7 @@ export const InlineResourceSection: FC<InlineResourceSectionProps> = ErrorBounda
             </TableRow>
           </TableHead>
           <TableBody>
-            {items.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={tableColumnCount} align="center" sx={{ color: 'text.secondary' }}>
-                  {label}이(가) 없습니다.
-                </TableCell>
-              </TableRow>
-            )}
+            {items.length === 0 && <EmptyTableRow colSpan={tableColumnCount}>{label}이(가) 없습니다.</EmptyTableRow>}
             {items.map((item, idx) => (
               <TableRow key={item.id} hover>
                 {columns.flatMap((c) => {
@@ -453,9 +448,7 @@ export const InlineResourceSection: FC<InlineResourceSectionProps> = ErrorBounda
                   <IconButton size="small" onClick={() => setDialog({ open: true, item })} aria-label="수정">
                     <Edit fontSize="small" />
                   </IconButton>
-                  <IconButton size="small" color="error" onClick={() => handleDelete(item)} disabled={removeMutation.isPending} aria-label="삭제">
-                    <Delete fontSize="small" />
-                  </IconButton>
+                  <DeleteIconButton onClick={() => handleDelete(item)} disabled={removeMutation.isPending} />
                 </TableCell>
               </TableRow>
             ))}

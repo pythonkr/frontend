@@ -2,6 +2,7 @@ import { Chip, Table, TableBody, TableCell, TableHead, TableRow, type TableProps
 import type { FC } from 'react'
 import { Link } from 'react-router'
 
+import { EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
 import { formatPrice } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
 import { PAYMENT_STATUS_LABEL } from '@apps/pyconkr-admin/components/pages/shop/_common/status-labels'
 import type { OrderListAdmin } from '@apps/pyconkr-admin/components/pages/shop/order/types'
@@ -33,13 +34,7 @@ export const OrderTable: FC<OrderTableProps> = ({ orders, emptyText, showUser = 
       </TableRow>
     </TableHead>
     <TableBody>
-      {orders.length === 0 && (
-        <TableRow>
-          <TableCell colSpan={showUser ? 7 : 6} align="center" sx={{ color: 'text.secondary' }}>
-            {emptyText}
-          </TableCell>
-        </TableRow>
-      )}
+      {orders.length === 0 && <EmptyTableRow colSpan={showUser ? 7 : 6}>{emptyText}</EmptyTableRow>}
       {orders.map((order) => {
         const status = PAYMENT_STATUS_LABEL[order.current_status] ?? { label: order.current_status, color: 'default' as const }
         return (

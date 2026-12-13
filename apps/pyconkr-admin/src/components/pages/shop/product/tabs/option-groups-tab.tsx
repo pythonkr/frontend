@@ -30,8 +30,10 @@ import {
 import { useMutation } from '@tanstack/react-query'
 import { type FC, useEffect, useState } from 'react'
 
+import { DeleteIconButton, EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
 import { formatSoldCount } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
 import type { OptionAdmin, OptionGroupAdmin, OptionGroupPlaceholderMode } from '@apps/pyconkr-admin/components/pages/shop/product/types'
+import { textFieldBinder } from '@apps/pyconkr-admin/utils/form'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useCreateMutation, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
 
@@ -81,6 +83,7 @@ const OptionDialog: FC<OptionDialogProps> = ({ open, onClose, optionGroup, optio
     max_quantity_per_user: '0',
     priority: '0',
   })
+  const bind = textFieldBinder(values, setValues)
 
   useEffect(() => {
     if (open) {
@@ -138,44 +141,18 @@ const OptionDialog: FC<OptionDialogProps> = ({ open, onClose, optionGroup, optio
       <DialogContent>
         <Stack spacing={2} sx={{ mt: 1 }}>
           <Stack direction="row" spacing={2}>
-            <TextField
-              label="이름 (한국어)"
-              required
-              value={values.name_ko}
-              onChange={(e) => setValues((p) => ({ ...p, name_ko: e.target.value }))}
-              fullWidth
-              autoFocus
-            />
-            <TextField
-              label="이름 (영어)"
-              required
-              value={values.name_en}
-              onChange={(e) => setValues((p) => ({ ...p, name_en: e.target.value }))}
-              fullWidth
-            />
+            <TextField label="이름 (한국어)" required {...bind('name_ko')} fullWidth autoFocus />
+            <TextField label="이름 (영어)" required {...bind('name_en')} fullWidth />
           </Stack>
           <Stack direction="row" spacing={2}>
-            <TextField
-              label="추가 금액"
-              type="number"
-              value={values.additional_price}
-              onChange={(e) => setValues((p) => ({ ...p, additional_price: e.target.value }))}
-              fullWidth
-            />
-            <TextField
-              label="우선순위"
-              type="number"
-              value={values.priority}
-              onChange={(e) => setValues((p) => ({ ...p, priority: e.target.value }))}
-              fullWidth
-            />
+            <TextField label="추가 금액" type="number" {...bind('additional_price')} fullWidth />
+            <TextField label="우선순위" type="number" {...bind('priority')} fullWidth />
           </Stack>
           <Stack direction="row" spacing={2}>
             <TextField
               label="재고 (0 = 무한대)"
               type="number"
-              value={values.stock}
-              onChange={(e) => setValues((p) => ({ ...p, stock: e.target.value }))}
+              {...bind('stock')}
               error={soldCount > 0 && stockValue !== 0 && stockValue < soldCount}
               // 재고는 "누적 판매 가능 수량"이라 판매분보다 작으면 남은 재고가 음수가 된다. 백엔드도 같은 값으로 거절.
               helperText={
@@ -185,13 +162,7 @@ const OptionDialog: FC<OptionDialogProps> = ({ open, onClose, optionGroup, optio
               }
               fullWidth
             />
-            <TextField
-              label="사용자당 최대 (0 = 제한 없음)"
-              type="number"
-              value={values.max_quantity_per_user}
-              onChange={(e) => setValues((p) => ({ ...p, max_quantity_per_user: e.target.value }))}
-              fullWidth
-            />
+            <TextField label="사용자당 최대 (0 = 제한 없음)" type="number" {...bind('max_quantity_per_user')} fullWidth />
           </Stack>
         </Stack>
       </DialogContent>
@@ -254,6 +225,7 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
     response_modifiable_ends_at: '',
     placeholder_mode: 'hidden',
   })
+  const bind = textFieldBinder(values, setValues)
 
   useEffect(() => {
     if (open) {
@@ -326,51 +298,14 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
       <DialogContent>
         <Stack spacing={2} sx={{ mt: 1 }}>
           <Stack direction="row" spacing={2}>
-            <TextField
-              label="이름 (한국어)"
-              required
-              value={values.name_ko}
-              onChange={(e) => setValues((p) => ({ ...p, name_ko: e.target.value }))}
-              fullWidth
-              autoFocus
-            />
-            <TextField
-              label="이름 (영어)"
-              required
-              value={values.name_en}
-              onChange={(e) => setValues((p) => ({ ...p, name_en: e.target.value }))}
-              fullWidth
-            />
+            <TextField label="이름 (한국어)" required {...bind('name_ko')} fullWidth autoFocus />
+            <TextField label="이름 (영어)" required {...bind('name_en')} fullWidth />
           </Stack>
           <Stack direction="row" spacing={2}>
-            <TextField
-              label="상품당 최소 수량"
-              type="number"
-              value={values.min_quantity_per_product}
-              onChange={(e) => setValues((p) => ({ ...p, min_quantity_per_product: e.target.value }))}
-              fullWidth
-            />
-            <TextField
-              label="상품당 최대 수량"
-              type="number"
-              value={values.max_quantity_per_product}
-              onChange={(e) => setValues((p) => ({ ...p, max_quantity_per_product: e.target.value }))}
-              fullWidth
-            />
-            <TextField
-              label="사용자당 최대 (0 = 제한 없음)"
-              type="number"
-              value={values.max_quantity_per_user}
-              onChange={(e) => setValues((p) => ({ ...p, max_quantity_per_user: e.target.value }))}
-              fullWidth
-            />
-            <TextField
-              label="우선순위"
-              type="number"
-              value={values.priority}
-              onChange={(e) => setValues((p) => ({ ...p, priority: e.target.value }))}
-              fullWidth
-            />
+            <TextField label="상품당 최소 수량" type="number" {...bind('min_quantity_per_product')} fullWidth />
+            <TextField label="상품당 최대 수량" type="number" {...bind('max_quantity_per_product')} fullWidth />
+            <TextField label="사용자당 최대 (0 = 제한 없음)" type="number" {...bind('max_quantity_per_user')} fullWidth />
+            <TextField label="우선순위" type="number" {...bind('priority')} fullWidth />
           </Stack>
           <Stack direction="row" spacing={2}>
             <TextField
@@ -419,13 +354,7 @@ const OptionGroupDialog: FC<OptionGroupDialogProps> = ({ open, onClose, productI
             label="사용자 입력 옵션 (custom response)"
           />
           {values.is_custom_response && (
-            <TextField
-              label="입력 검증 정규식"
-              value={values.custom_response_pattern}
-              onChange={(e) => setValues((p) => ({ ...p, custom_response_pattern: e.target.value }))}
-              fullWidth
-              helperText="예: ^.{1,20}$"
-            />
+            <TextField label="입력 검증 정규식" {...bind('custom_response_pattern')} fullWidth helperText="예: ^.{1,20}$" />
           )}
           {!values.is_custom_response && (
             <FormControl fullWidth>
@@ -597,13 +526,7 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
                       </TableRow>
                     </TableHead>
                     <TableBody>
-                      {options.length === 0 && (
-                        <TableRow>
-                          <TableCell colSpan={8} align="center" sx={{ color: 'text.secondary' }}>
-                            옵션이 없습니다.
-                          </TableCell>
-                        </TableRow>
-                      )}
+                      {options.length === 0 && <EmptyTableRow colSpan={8}>옵션이 없습니다.</EmptyTableRow>}
                       {options.map((option) => (
                         <TableRow key={option.id} hover>
                           <TableCell>{option.name_ko}</TableCell>
@@ -619,9 +542,7 @@ export const OptionGroupsTab: FC<Props> = ({ productId, optionGroups }) => {
                             <IconButton size="small" onClick={() => setOptionDialog({ open: true, optionGroup: group, option })} aria-label="수정">
                               <Edit fontSize="small" />
                             </IconButton>
-                            <IconButton size="small" color="error" onClick={() => handleDeleteOption(group, option)} aria-label="삭제">
-                              <Delete fontSize="small" />
-                            </IconButton>
+                            <DeleteIconButton onClick={() => handleDeleteOption(group, option)} />
                           </TableCell>
                         </TableRow>
                       ))}

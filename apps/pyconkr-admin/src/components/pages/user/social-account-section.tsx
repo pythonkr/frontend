@@ -1,10 +1,10 @@
-import { Delete } from '@mui/icons-material'
-import { Alert, CircularProgress, Divider, IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material'
+import { Alert, CircularProgress, Divider, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC } from 'react'
 import { Link } from 'react-router'
 
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { DeleteIconButton, EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useListPaginatedQuery, useRemovePreparedMutation } from '@frontend/common/hooks/useAdminAPI'
 
@@ -60,13 +60,7 @@ const InnerSocialAccountSection: FC<{ userId: string }> = ErrorBoundary.with(
             </TableRow>
           </TableHead>
           <TableBody>
-            {items.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={5} align="center" sx={{ color: 'text.secondary' }}>
-                  연결된 소셜 계정이 없습니다.
-                </TableCell>
-              </TableRow>
-            )}
+            {items.length === 0 && <EmptyTableRow colSpan={5}>연결된 소셜 계정이 없습니다.</EmptyTableRow>}
             {items.map((sa) => (
               <TableRow key={sa.id} hover>
                 <TableCell>{sa.provider}</TableCell>
@@ -78,14 +72,10 @@ const InnerSocialAccountSection: FC<{ userId: string }> = ErrorBoundary.with(
                 <TableCell>{sa.last_login ? new Date(sa.last_login).toLocaleString() : '—'}</TableCell>
                 <TableCell>{new Date(sa.date_joined).toLocaleString()}</TableCell>
                 <TableCell align="right">
-                  <IconButton
-                    size="small"
-                    color="error"
+                  <DeleteIconButton
                     onClick={() => handleDelete(sa.id, sa.str_repr || `${sa.provider}:${sa.uid}`)}
                     disabled={removeMutation.isPending}
-                    aria-label="삭제">
-                    <Delete fontSize="small" />
-                  </IconButton>
+                  />
                 </TableCell>
               </TableRow>
             ))}
