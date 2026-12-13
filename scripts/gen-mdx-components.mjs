@@ -33,14 +33,10 @@ const CUSTOM_SOURCES = [
   resolve(repoRoot, 'packages/shop/src/components/features/index.ts'),
 ]
 
-// 레지스트리 식별자(alias/래퍼) → props 출처. 없으면 valueId 그대로 사용.
+// 앱에서 감싼 래퍼 식별자 → props 출처. import/re-export 별칭은 AST가 원본 이름을 따라가므로 적지 않는다.
 // 문자열이면 원본 export 이름. 객체면 { export, omit }: omit 은 래퍼가 내부에서 채워(MDX 작성자가
 // 못 바꿈) 노출하면 안 되는 prop 목록, "*" 면 전부 제외(래퍼가 prop 을 받지 않는 경우).
 const OVERRIDES = {
-  MDXMap: 'Map',
-  SecondaryStyledDetails: 'HighlightedStyledDetails',
-  PyConKR2025SessionList: { export: 'SessionList', omit: ['fallbackImage'] },
-  PyConKR2025SessionTimeTable: 'SessionTimeTable',
   PyConKR2025MobileAccordion: { export: 'MobileAccordion', omit: '*' },
   PyConKR2025MobileCover: { export: 'MobileCover', omit: '*' },
 }
@@ -54,15 +50,58 @@ const muiDocUrl = (name) =>
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
     .toLowerCase()}/`
 
-// 레지스트리 `Key: Identifier,`(`as 타입` 단언 허용) 라인에서 태그명과 JS 식별자 추출
-// 공용 MUI 레지스트리를 앞에 두어 앱 레지스트리의 `...MuiMDXComponents` 펼침 순서와 맞춘다
-const registry = [resolve(repoRoot, 'packages/common/src/components/mdx-mui-components.ts'), resolve(appDir, 'src/consts/mdx-components.ts')]
-  .map((file) => readFileSync(file, 'utf8'))
-  .join('\n')
-const entries = [...registry.matchAll(/^\s*([A-Z][A-Za-z0-9_]*__[A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_.]+)(?:\s+as\s+[^,\n]+)?\s*,/gm)].map((m) => ({
-  name: m[1],
-  valueId: m[2].split('.').pop(),
-}))
+const fail = (message) => {
+  console.error(`[gen-mdx-components] ${message}`)
+  process.exit(1)
+}
+
+// 레지스트리(앱의 PyConKRMDXComponents 객체)를 TS AST로 읽어 태그명과 값 식별자를 추출한다.
+// `...X` 펼침은 import 별칭을 따라가 원본 객체 리터럴을 재귀로 읽으므로 root tsconfig의 paths가 필요하다.
+const REGISTRY_FILE = resolve(appDir, 'src/consts/mdx-components.ts')
+const REGISTRY_EXPORT = 'PyConKRMDXComponents'
+
+const { config: tsconfig } = ts.readConfigFile(resolve(repoRoot, 'tsconfig.json'), (path) => ts.sys.readFile(path))
+const { options: compilerOptions } = ts.parseJsonConfigFileContent(tsconfig, ts.sys, repoRoot)
+const program = ts.createProgram([REGISTRY_FILE], compilerOptions)
+const checker = program.getTypeChecker()
+
+const unwrap = (node) =>
+  ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isParenthesizedExpression(node) ? unwrap(node.expression) : node
+const resolveAlias = (symbol) => (symbol && symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol)
+
+const objectLiteralOf = (identifier) => {
+  const decl = resolveAlias(checker.getSymbolAtLocation(identifier))?.valueDeclaration
+  const init = decl && ts.isVariableDeclaration(decl) && decl.initializer && unwrap(decl.initializer)
+  if (!init || !ts.isObjectLiteralExpression(init)) fail(`객체 리터럴을 찾지 못함: ...${identifier.getText()}`)
+  return init
+}
+
+// valueId: OVERRIDES 조회용 지역 식별자, exportName: import/re-export 별칭을 따라간 원본 이름 (docgen displayName과 대응)
+const toEntry = (name, valueNode) => {
+  const value = unwrap(valueNode)
+  const id = ts.isPropertyAccessExpression(value) ? value.name : value
+  if (!ts.isIdentifier(id)) fail(`지원하지 않는 레지스트리 값: ${name}: ${valueNode.getText()}`)
+  return { name, valueId: id.text, exportName: resolveAlias(checker.getSymbolAtLocation(id))?.name ?? id.text }
+}
+
+const collectEntries = (object, out = new Map()) => {
+  for (const prop of object.properties) {
+    if (ts.isSpreadAssignment(prop)) collectEntries(objectLiteralOf(unwrap(prop.expression)), out)
+    else if (ts.isPropertyAssignment(prop) && !ts.isComputedPropertyName(prop.name))
+      out.set(prop.name.text, toEntry(prop.name.text, prop.initializer))
+    else if (ts.isShorthandPropertyAssignment(prop)) out.set(prop.name.text, toEntry(prop.name.text, prop.name))
+    else fail(`지원하지 않는 레지스트리 속성: ${prop.getText()}`)
+  }
+  return out
+}
+
+const registryDecl = program
+  .getSourceFile(REGISTRY_FILE)
+  ?.statements.filter(ts.isVariableStatement)
+  .flatMap((s) => s.declarationList.declarations)
+  .find((d) => d.name.getText() === REGISTRY_EXPORT)
+if (!registryDecl) fail(`${REGISTRY_FILE}에서 ${REGISTRY_EXPORT}를 찾지 못함`)
+const entries = [...collectEntries(objectLiteralOf(registryDecl.name)).values()]
 
 const isInNodeModules = (fileName) => /node_modules/.test(fileName)
 
@@ -109,11 +148,11 @@ const toProps = (props, omit) =>
       ...(p.description ? { description: p.description } : {}),
     }))
 
-const components = entries.map(({ name, valueId }) => {
+const components = entries.map(({ name, valueId, exportName: resolvedExport }) => {
   const group = groupOf(name)
   if (group === 'mui') return { name, group, docUrl: muiDocUrl(name) }
   const override = OVERRIDES[valueId]
-  const exportName = (typeof override === 'object' ? override.export : override) ?? valueId
+  const exportName = (typeof override === 'object' ? override.export : override) ?? resolvedExport
   const omit = typeof override === 'object' ? override.omit : undefined
   const doc = docByExport.get(exportName)
   if (!doc) {
