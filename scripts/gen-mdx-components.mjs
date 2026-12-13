@@ -39,6 +39,7 @@ const CUSTOM_SOURCES = [
 const OVERRIDES = {
   PyConKR2025MobileAccordion: { export: 'MobileAccordion', omit: '*' },
   PyConKR2025MobileCover: { export: 'MobileCover', omit: '*' },
+  PyConKR2026SessionList: { export: 'SessionList', omit: ['renderAction'] },
 }
 
 const groupOf = (name) => (name.startsWith('Mui__') ? 'mui' : name.startsWith('Common__') ? 'common' : name.startsWith('Shop__') ? 'shop' : 'other')
