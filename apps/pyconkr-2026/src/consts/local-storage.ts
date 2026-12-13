@@ -1,5 +1,3 @@
-export const LOCAL_STORAGE_LANGUAGE_KEY = 'language'
-
 /** 로그인 후 복귀할 위치를 잠시 보관하는 sessionStorage 키. */
 export const PENDING_REDIRECT_KEY = 'pyconkr-2026:pending-redirect'
 

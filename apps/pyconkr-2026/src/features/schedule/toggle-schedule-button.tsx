@@ -5,11 +5,11 @@ import { enqueueSnackbar } from 'notistack'
 import { type FC, useState } from 'react'
 import { useNavigate } from 'react-router'
 
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 import { useMyScheduleQuery, useToggleMyScheduleMutation } from '@apps/pyconkr-2026/features/schedule/use-my-schedule'
 import { useBackendClient } from '@frontend/common/hooks/useAPI'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
 import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 export type ToggleScheduleState = { kind: 'add' } | { kind: 'remove' } | { kind: 'pending'; was: 'add' | 'remove' }
 

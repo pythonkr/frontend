@@ -1,15 +1,16 @@
-import { Box, Chip, CircularProgress, Divider, Stack, styled, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material'
+import { Box, Chip, Divider, Stack, styled, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { DateTime } from 'luxon'
-import { type CSSProperties, type FC, type ReactNode, useEffect } from 'react'
+import type { CSSProperties, FC, ReactNode } from 'react'
 import { Navigate, useParams } from 'react-router'
 import { isString } from 'remeda'
 
-import { PageLayout } from '@apps/pyconkr-2025/components/layout/PageLayout'
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
-import { CenteredPage, ErrorFallback, FallbackImage, LinkHandler, MDXRenderer } from '@frontend/common/components'
+import { CenteredLoadingPage, ErrorFallback, FallbackImage, LinkHandler, MDXRenderer } from '@frontend/common/components'
 import { useBackendClient, useSessionQuery } from '@frontend/common/hooks/useAPI'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
+import { KOREA_TIME_ZONE } from '@frontend/common/utils'
+import { PageLayout } from '@frontend/site/components/page-layout'
+import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
 
 const PROFILE_IMAGE_SIZE = '7rem'
 const PROFILE_FALLBACK_IMAGE_STYLE: CSSProperties = { width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }
@@ -20,12 +21,6 @@ type SimplifiedSpeakerSchema = {
   image: string | null
   biography: string
 }
-
-const CenteredLoadingPage: FC = () => (
-  <CenteredPage>
-    <CircularProgress />
-  </CenteredPage>
-)
 
 const StyledPresentationImage = styled(FallbackImage)(({ theme }) => ({
   maxWidth: '75%',
@@ -105,11 +100,15 @@ const ProfileImageErrorFallback: FC<{ children?: ReactNode }> = ({ children }) =
   </Stack>
 )
 
-const PresentationSpeakerItem: FC<{ speaker: SimplifiedSpeakerSchema; fallbackImage?: ReactNode }> = ({ speaker, fallbackImage }) => {
+const PresentationSpeakerItem: FC<{ speaker: SimplifiedSpeakerSchema; fallbackImage?: ReactNode; wrapOnMobile: boolean }> = ({
+  speaker,
+  fallbackImage,
+  wrapOnMobile,
+}) => {
   const { baseUrl, mdxComponents } = useCommonContext()
   return (
     <>
-      <Stack direction="row" spacing={4} sx={{ px: 2, py: 1 }}>
+      <Stack direction="row" spacing={4} sx={{ px: 2, py: 1, ...(wrapOnMobile && { flexWrap: 'wrap' }) }}>
         <ProfileImageContainer sx={{ flexGrow: 0 }}>
           <ProfileImage
             alt="Speaker Image"
@@ -118,11 +117,15 @@ const PresentationSpeakerItem: FC<{ speaker: SimplifiedSpeakerSchema; fallbackIm
           />
         </ProfileImageContainer>
         <Stack
-          sx={{
-            alignItems: 'flex-start',
-            justifyContent: 'center',
-            flexGrow: 1,
-          }}>
+          sx={[
+            {
+              alignItems: 'flex-start',
+              justifyContent: 'center',
+            },
+            wrapOnMobile
+              ? (theme) => ({ flexGrow: 1, flexBasis: 0, minWidth: 0, [theme.breakpoints.down('sm')]: { flexBasis: '100%' } })
+              : { flexGrow: 1 },
+          ]}>
           <Typography
             variant="h4"
             children={speaker.nickname}
@@ -165,11 +168,19 @@ const PresentationImageFallback: FC<{ language: 'ko' | 'en' }> = ({ language }) 
   return <Typography variant="caption" color="textSecondary" children={message} />
 }
 
-export const PresentationDetailPage: FC = ErrorBoundary.with(
+type PresentationDetailPageProps = {
+  showTitleBanner: boolean
+  /** 발표 시각을 KST로 고정하고 라벨에 (KST)를 붙인다. false면 브라우저 시간대로 보여준다. */
+  fixKoreaTimeZone: boolean
+  /** 좁은 화면에서 발표자 소개를 사진 아래로 내린다. */
+  wrapSpeakerOnMobile: boolean
+}
+
+export const PresentationDetailPage: FC<PresentationDetailPageProps> = ErrorBoundary.with(
   { fallback: ErrorFallback },
-  Suspense.with({ fallback: <CenteredLoadingPage /> }, () => {
+  Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ showTitleBanner, fixKoreaTimeZone, wrapSpeakerOnMobile }: PresentationDetailPageProps) => {
     const { id } = useParams()
-    const { language, setAppContext } = useAppContext()
+    const { language } = useAppContext()
     const { baseUrl, mdxComponents } = useCommonContext()
     const backendClient = useBackendClient()
     const { data: presentation } = useSessionQuery(backendClient, id || '')
@@ -187,15 +198,15 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
     const slideShowStr = language === 'ko' ? '발표 슬라이드' : 'Presentation Slideshow'
     const slideShowLinkStr = language === 'ko' ? '링크' : 'Link'
 
-    const datetimeLabel = language === 'ko' ? '발표 시각' : 'Presentation Time'
+    const datetimeLabel = (language === 'ko' ? '발표 시각' : 'Presentation Time') + (fixKoreaTimeZone ? ' (KST)' : '')
     const datetimeSeparator = language === 'ko' ? ' ~ ' : ' - '
     const minText = language === 'ko' ? '분' : 'min.'
 
     // 동일 시간별로 모아서 보여줌. 단, 방은 콤마(,)로 join해서 보여줌
     const scheduleMap: Record<string, string[]> = presentation.room_schedules.reduce(
       (acc, schedule) => {
-        const startAt = DateTime.fromISO(schedule.start_at).setLocale(language)
-        const endAt = DateTime.fromISO(schedule.end_at).setLocale(language)
+        const startAt = DateTime.fromISO(schedule.start_at, fixKoreaTimeZone ? { zone: KOREA_TIME_ZONE } : undefined).setLocale(language)
+        const endAt = DateTime.fromISO(schedule.end_at, fixKoreaTimeZone ? { zone: KOREA_TIME_ZONE } : undefined).setLocale(language)
         if (!startAt.isValid || !endAt.isValid) return acc // 유효하지 않은 날짜는 무시
 
         const duration = Number.parseInt(endAt.diff(startAt, ['minutes']).minutes.toString())
@@ -212,14 +223,7 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
       {} as Record<string, string[]>
     )
 
-    useEffect(() => {
-      setAppContext((prev) => ({
-        ...prev,
-        title: language === 'ko' ? '발표 상세' : 'Presentation Detail',
-        shouldShowTitleBanner: true,
-        shouldShowSponsorBanner: true,
-      }))
-    }, [language, presentation, setAppContext])
+    usePageMeta(language === 'ko' ? '발표 상세' : 'Presentation Detail', { titleBanner: showTitleBanner, sponsorBanner: true })
 
     return (
       <PageLayout>
@@ -339,7 +343,7 @@ export const PresentationDetailPage: FC = ErrorBoundary.with(
             />
             <Stack spacing={2} sx={{ width: '100%', px: 3 }}>
               {presentation.speakers.map((speaker) => (
-                <PresentationSpeakerItem key={speaker.id} speaker={speaker} fallbackImage={speakerFallbackImage} />
+                <PresentationSpeakerItem key={speaker.id} speaker={speaker} fallbackImage={speakerFallbackImage} wrapOnMobile={wrapSpeakerOnMobile} />
               ))}
             </Stack>
           </>

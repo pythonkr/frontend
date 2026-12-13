@@ -1,4 +1,4 @@
-import { type Dispatch, type SetStateAction, createContext, useContext } from 'react'
+import { type Dispatch, type SetStateAction, createContext, useContext, useEffect } from 'react'
 
 import type { NestedSiteMapSchema, SponsorTierSchema } from '@frontend/common/schemas/backendAPI'
 type LanguageType = 'ko' | 'en'
@@ -24,4 +24,12 @@ export const useAppContext = (): AppContextType => {
     throw new Error('useAppContext must be used within an AppContextProvider')
   }
   return context
+}
+
+/** 페이지 제목과 상단 제목·하단 후원사 배너 표시 여부를 AppContext에 반영한다. */
+export const usePageMeta = (title: string, { titleBanner, sponsorBanner }: { titleBanner: boolean; sponsorBanner: boolean }) => {
+  const { setAppContext } = useAppContext()
+  useEffect(() => {
+    setAppContext((prev) => ({ ...prev, title, shouldShowTitleBanner: titleBanner, shouldShowSponsorBanner: sponsorBanner }))
+  }, [setAppContext, title, titleBanner, sponsorBanner])
 }

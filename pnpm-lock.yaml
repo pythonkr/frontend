@@ -378,6 +378,9 @@ importers:
       '@frontend/shop':
         specifier: workspace:*
         version: link:../../packages/shop
+      '@frontend/site':
+        specifier: workspace:*
+        version: link:../../packages/site
 
   apps/pyconkr-2026:
     dependencies:
@@ -387,6 +390,9 @@ importers:
       '@frontend/shop':
         specifier: workspace:*
         version: link:../../packages/shop
+      '@frontend/site':
+        specifier: workspace:*
+        version: link:../../packages/site
 
   apps/pyconkr-admin:
     dependencies:
@@ -396,6 +402,9 @@ importers:
       '@frontend/shop':
         specifier: workspace:*
         version: link:../../packages/shop
+      '@frontend/site':
+        specifier: workspace:*
+        version: link:../../packages/site
       '@mu-software/mail-editor':
         specifier: ^0.4.0
         version: 0.4.0(@floating-ui/dom@1.7.6)(@tiptap/core@3.30.1(@tiptap/pm@3.30.1))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)(use-sync-external-store@1.6.0(react@19.3.1))
@@ -416,6 +425,15 @@ importers:
       '@frontend/common':
         specifier: workspace:*
         version: link:../common
+
+  packages/site:
+    dependencies:
+      '@frontend/common':
+        specifier: workspace:*
+        version: link:../common
+      '@frontend/shop':
+        specifier: workspace:*
+        version: link:../shop
 
   scripts:
     devDependencies:

@@ -105,6 +105,30 @@
                 "message": "패키지는 앱에 의존할 수 없습니다."
               },
               {
+                "group": ["@frontend/site/**"],
+                "message": "shop은 site에 의존할 수 없습니다."
+              },
+              {
+                "regex": "(^|/)\\.\\.(/|$)",
+                "message": "상위 경로(../) 대신 @apps/… 또는 @frontend/… 별칭으로 import하세요."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["packages/site/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@apps/**"],
+                "message": "패키지는 앱에 의존할 수 없습니다."
+              },
+              {
                 "regex": "(^|/)\\.\\.(/|$)",
                 "message": "상위 경로(../) 대신 @apps/… 또는 @frontend/… 별칭으로 import하세요."
               }
@@ -125,8 +149,8 @@
                 "message": "패키지는 앱에 의존할 수 없습니다."
               },
               {
-                "group": ["@frontend/shop", "@frontend/shop/**"],
-                "message": "common은 shop에 의존할 수 없습니다."
+                "group": ["@frontend/shop", "@frontend/shop/**", "@frontend/site/**"],
+                "message": "common은 shop·site에 의존할 수 없습니다."
               },
               {
                 "regex": "(^|/)\\.\\.(/|$)",

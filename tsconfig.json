@@ -33,7 +33,8 @@
       "@frontend/common": ["./packages/common/src/index.ts"],
       "@frontend/common/*": ["./packages/common/src/*"],
       "@frontend/shop": ["./packages/shop/src/index.ts"],
-      "@frontend/shop/*": ["./packages/shop/src/*"]
+      "@frontend/shop/*": ["./packages/shop/src/*"],
+      "@frontend/site/*": ["./packages/site/src/*"]
     }
   },
   "include": ["types", "vite.shared.ts", "${configDir}/src", "${configDir}/vite.config.ts"]

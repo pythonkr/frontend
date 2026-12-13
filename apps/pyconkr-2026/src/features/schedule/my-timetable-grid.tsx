@@ -4,8 +4,8 @@ import { DateTime } from 'luxon'
 import { type FC, Fragment, useMemo } from 'react'
 import { Link as RouterLink, useSearchParams } from 'react-router'
 
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 import { KOREA_TIME_ZONE } from '@frontend/common/utils'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 const DAYS = ['2026-08-15', '2026-08-16'] as const
 

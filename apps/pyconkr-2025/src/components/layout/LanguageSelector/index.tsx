@@ -1,8 +1,8 @@
 import { Language } from '@mui/icons-material'
 import { Button, Stack, styled } from '@mui/material'
 
-import { LOCAL_STORAGE_LANGUAGE_KEY } from '@apps/pyconkr-2025/consts/local-storage'
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
+import { LOCAL_STORAGE_LANGUAGE_KEY } from '@frontend/common/utils'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 export default function LanguageSelector() {
   const { language, setAppContext } = useAppContext()

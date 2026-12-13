@@ -5,13 +5,11 @@ import { isEmpty, isNullish } from 'remeda'
 import { useBackendClient, useFlattenSiteMapQuery, useSponsorQuery } from '@frontend/common/hooks/useAPI'
 import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
 import { buildNestedSiteMap } from '@frontend/common/utils'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
-import { EVENT_NAME } from './consts'
-import { useAppContext } from './contexts/app-context'
-
-export const App: FC = () => {
+export const App: FC<{ eventName: string }> = ({ eventName }) => {
   const backendAPIClient = useBackendClient()
-  const { data: sponsorTiers } = useSponsorQuery(backendAPIClient, { event: EVENT_NAME })
+  const { data: sponsorTiers } = useSponsorQuery(backendAPIClient, { event: eventName })
   const { data: flatSiteMap } = useFlattenSiteMapQuery(backendAPIClient)
   const siteMapNode = buildNestedSiteMap(flatSiteMap)?.['']
 

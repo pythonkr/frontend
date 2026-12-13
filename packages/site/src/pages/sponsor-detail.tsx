@@ -1,22 +1,17 @@
-import { Box, Chip, CircularProgress, Divider, Stack, styled, Typography } from '@mui/material'
+import { Box, Chip, Divider, Stack, styled, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
-import { type FC, useEffect } from 'react'
+import type { FC } from 'react'
 import { useParams } from 'react-router'
 import { isNonNullish } from 'remeda'
 
-import { PageLayout } from '@apps/pyconkr-2026/components/layout/PageLayout'
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
-import { CenteredPage, ErrorFallback, MDXRenderer } from '@frontend/common/components'
+import { CenteredLoadingPage, ErrorFallback, MDXRenderer } from '@frontend/common/components'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import type { SponsorTierSchema } from '@frontend/common/schemas/backendAPI'
 import { isHexColor } from '@frontend/common/utils'
+import { PageLayout } from '@frontend/site/components/page-layout'
+import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
 
 const PageNotFound: FC = () => <>404 Not Found</>
-const CenteredLoadingPage: FC = () => (
-  <CenteredPage>
-    <CircularProgress />
-  </CenteredPage>
-)
 
 const LogoImageContainer = styled(Stack)(({ theme }) => ({
   width: '100%',
@@ -80,11 +75,18 @@ const DescriptionBox = styled(Box)(({ theme }) => ({
   },
 }))
 
-export const SponsorDetailPage: FC = ErrorBoundary.with(
+type SponsorDetailPageProps = {
+  /** 로고를 배경색 있는 상자에 담아 보여준다. */
+  framedLogo: boolean
+  /** 태그에 지정된 색을 칩에 입힌다. */
+  coloredTags: boolean
+}
+
+export const SponsorDetailPage: FC<SponsorDetailPageProps> = ErrorBoundary.with(
   { fallback: ErrorFallback },
-  Suspense.with({ fallback: <CenteredLoadingPage /> }, () => {
+  Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ framedLogo, coloredTags }: SponsorDetailPageProps) => {
     const { id } = useParams()
-    const { language, sponsorTiers, setAppContext } = useAppContext()
+    const { language, sponsorTiers } = useAppContext()
     const { baseUrl, mdxComponents } = useCommonContext()
     const sponsors = sponsorTiers?.reduce((acc, tier) => [...acc, ...tier.sponsors], [] as SponsorTierSchema['sponsors'])
     const sponsor = sponsors?.find((s) => s.id === id)
@@ -92,23 +94,20 @@ export const SponsorDetailPage: FC = ErrorBoundary.with(
     const title = language === 'ko' ? '후원사' : 'Sponsor'
     const descriptionFallback = language === 'ko' ? '해당 후원사의 설명은 준비 중이에요!' : "This sponsor's description is under preparation!"
 
-    useEffect(() => {
-      setAppContext((prev) => ({
-        ...prev,
-        title: `${title} - ${sponsor?.name || 'Detail'}`,
-        shouldShowTitleBanner: true,
-        shouldShowSponsorBanner: !isNonNullish(sponsor),
-      }))
-    }, [sponsor, title, setAppContext])
+    usePageMeta(`${title} - ${sponsor?.name || 'Detail'}`, { titleBanner: true, sponsorBanner: !isNonNullish(sponsor) })
 
     if (!id || !sponsorTiers) return <CenteredLoadingPage />
     if (!sponsor) return <PageNotFound />
 
     return (
       <PageLayout sx={{ maxWidth: '960px' }}>
-        <LogoImageContainer>
-          <LogoImage src={sponsor.logo} alt={sponsor.name} loading="lazy" />
-        </LogoImageContainer>
+        {framedLogo ? (
+          <LogoImageContainer>
+            <LogoImage src={sponsor.logo} alt={sponsor.name} loading="lazy" />
+          </LogoImageContainer>
+        ) : (
+          <LogoImage src={sponsor.logo} alt={sponsor.name} loading="lazy" sx={{ mb: 4 }} />
+        )}
         <Divider flexItem />
         <Typography
           variant="h4"
@@ -128,7 +127,7 @@ export const SponsorDetailPage: FC = ErrorBoundary.with(
                   variant="outlined"
                   color="primary"
                   label={tag.name}
-                  sx={isHexColor(tag.color) ? { color: tag.color, borderColor: tag.color } : undefined}
+                  sx={coloredTags && isHexColor(tag.color) ? { color: tag.color, borderColor: tag.color } : undefined}
                 />
               ))}
             </Stack>

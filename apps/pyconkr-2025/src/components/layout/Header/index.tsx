@@ -8,9 +8,9 @@ import { isEmpty, isNonNullish, isString } from 'remeda'
 import { CartBadgeButton } from '@apps/pyconkr-2025/components/layout/CartBadgeButton'
 import LanguageSelector from '@apps/pyconkr-2025/components/layout/LanguageSelector'
 import { SignInButton } from '@apps/pyconkr-2025/components/layout/SignInButton'
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
 import { PythonKorea } from '@frontend/common/components'
 import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 import { MobileHeader } from './Mobile/MobileHeader'
 

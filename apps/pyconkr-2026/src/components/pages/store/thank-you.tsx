@@ -1,23 +1,16 @@
 import { Stack, Typography } from '@mui/material'
-import { type FC, useEffect } from 'react'
+import type { FC } from 'react'
 
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 import { Confetti, StyledFullWidthButton } from '@frontend/common/components/mdx-components'
+import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
 
 export const StoreThankYouPage: FC = () => {
-  const { setAppContext, language } = useAppContext()
+  const { language } = useAppContext()
   const title = language === 'ko' ? '구매해주셔서 감사합니다!' : 'Thanks for your purchase!'
   const orderHistoryLabel = language === 'ko' ? '구매 내역 페이지로 가기' : 'Go to order history'
   const homeLabel = language === 'ko' ? '홈으로 가기' : 'Go to home'
 
-  useEffect(() => {
-    setAppContext((prev) => ({
-      ...prev,
-      title,
-      shouldShowTitleBanner: false,
-      shouldShowSponsorBanner: false,
-    }))
-  }, [setAppContext, title])
+  usePageMeta(title, { titleBanner: false, sponsorBanner: false })
 
   return (
     <Stack sx={{ minHeight: '70dvh', width: '100%', alignItems: 'center', justifyContent: 'center', py: 8, px: { xs: 2, sm: 4, lg: 16 } }}>

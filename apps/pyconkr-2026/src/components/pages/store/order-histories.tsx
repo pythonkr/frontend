@@ -1,15 +1,14 @@
-import { Box, Divider, Stack, Typography, useMediaQuery, useTheme } from '@mui/material'
-import { type FC, useEffect } from 'react'
+import { Box, Stack, Typography } from '@mui/material'
+import type { FC } from 'react'
 
-import { PageLayout } from '@apps/pyconkr-2026/components/layout/PageLayout'
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
+import { MobilePageTitle } from '@apps/pyconkr-2026/components/layout/MobilePageTitle'
 import { UserSignInAccount, UserSignInMethod } from '@frontend/shop/components/common'
 import { OrderList } from '@frontend/shop/components/features'
+import { PageLayout } from '@frontend/site/components/page-layout'
+import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
 
 export const StoreOrderHistoriesPage: FC = () => {
-  const { setAppContext, language } = useAppContext()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
+  const { language } = useAppContext()
   const title = language === 'ko' ? '주문 내역' : 'Order History'
   const noticeText =
     language === 'ko'
@@ -17,25 +16,11 @@ export const StoreOrderHistoriesPage: FC = () => {
       : 'It may take up to 3 minutes for an order to appear after purchase. Please contact the PyCon Korea organizing committee if you encounter any issues.'
   const signInInfoLabel = language === 'ko' ? '로그인 정보' : 'Signed in as'
 
-  useEffect(() => {
-    setAppContext((prev) => ({
-      ...prev,
-      title,
-      shouldShowTitleBanner: true,
-      shouldShowSponsorBanner: true,
-    }))
-  }, [setAppContext, title])
+  usePageMeta(title, { titleBanner: true, sponsorBanner: true })
 
   return (
     <PageLayout spacing={3}>
-      {isMobile && (
-        <>
-          <Typography variant="h4" sx={{ alignSelf: 'flex-start', fontWeight: 700 }}>
-            {title}
-          </Typography>
-          <Divider flexItem />
-        </>
-      )}
+      <MobilePageTitle title={title} />
       <Stack component="ul" sx={{ alignSelf: 'flex-start', pl: 3, m: 0, gap: 0.5 }}>
         <li>
           <Typography variant="body2">{noticeText}</Typography>

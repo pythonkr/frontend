@@ -1,25 +1,30 @@
 import { createBrowserRouter } from 'react-router'
 
-import { App } from './App.tsx'
-import MainLayout from './components/layout/index.tsx'
-import { PageIdParamRenderer, RouteRenderer } from './components/pages/dynamic-route.tsx'
-import { MDXPreviewPage } from './components/pages/mdx-preview.tsx'
+import { App } from '@frontend/site/app'
+import { MainLayout } from '@frontend/site/components/main-layout'
+import { PageIdParamRenderer, RouteRenderer } from '@frontend/site/pages/dynamic-route'
+import { MDXPreviewPage } from '@frontend/site/pages/mdx-preview'
+import { PresentationDetailPage } from '@frontend/site/pages/presentation-detail'
+import { ShopSignInPage } from '@frontend/site/pages/sign-in'
+import { SponsorDetailPage } from '@frontend/site/pages/sponsor-detail'
+
+import Footer from './components/layout/Footer'
+import Header from './components/layout/Header'
+import { Sponsor } from './components/layout/Sponsor'
 import { MyTimetablePage } from './components/pages/my-timetable.tsx'
-import { PresentationDetailPage } from './components/pages/presentation-detail.tsx'
 import { RootErrorPage } from './components/pages/root-error.tsx'
-import { ShopSignInPage } from './components/pages/sign-in.tsx'
-import { SponsorDetailPage } from './components/pages/sponsor-detail.tsx'
 import { StoreCartPage } from './components/pages/store/cart.tsx'
 import { StoreOrderHistoriesPage } from './components/pages/store/order-histories.tsx'
 import { StoreThankYouPage } from './components/pages/store/thank-you.tsx'
+import { EVENT_NAME } from './consts'
 
 export const router = createBrowserRouter([
   {
-    element: <App />,
+    element: <App eventName={EVENT_NAME} />,
     errorElement: <RootErrorPage />,
     children: [
       {
-        element: <MainLayout />,
+        element: <MainLayout header={<Header />} footer={<Footer />} sponsor={<Sponsor />} />,
         children: [
           { path: '/preview', element: <MDXPreviewPage /> },
           { path: '/account/sign-in', element: <ShopSignInPage /> },
@@ -27,8 +32,8 @@ export const router = createBrowserRouter([
           { path: '/store/cart', element: <StoreCartPage /> },
           { path: '/store/order-histories', element: <StoreOrderHistoriesPage /> },
           { path: '/store/thank-you-for-your-purchase', element: <StoreThankYouPage /> },
-          { path: '/sponsors/:id', element: <SponsorDetailPage /> },
-          { path: '/presentations/:id', element: <PresentationDetailPage /> },
+          { path: '/sponsors/:id', element: <SponsorDetailPage framedLogo coloredTags /> },
+          { path: '/presentations/:id', element: <PresentationDetailPage showTitleBanner={false} fixKoreaTimeZone wrapSpeakerOnMobile /> },
           { path: '/pages/:id', element: <PageIdParamRenderer /> },
           { path: '*', element: <RouteRenderer /> },
         ],

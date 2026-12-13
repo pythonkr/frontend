@@ -1,23 +1,27 @@
 import styled from '@emotion/styled'
 import { Stack } from '@mui/material'
+import type { FC, ReactNode } from 'react'
 import { Outlet } from 'react-router'
 
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
-import Footer from './Footer'
-import Header from './Header'
-import { Sponsor } from './Sponsor'
+type MainLayoutProps = {
+  header: ReactNode
+  footer: ReactNode
+  sponsor: ReactNode
+}
 
-export default function MainLayout() {
+export const MainLayout: FC<MainLayoutProps> = ({ header, footer, sponsor }) => {
   const { shouldShowSponsorBanner } = useAppContext()
+
   return (
     <Stack sx={{ minHeight: '100dvh' }}>
-      <Header />
+      {header}
       <MainContent>
         <Outlet />
       </MainContent>
-      {shouldShowSponsorBanner && <Sponsor />}
-      <Footer />
+      {shouldShowSponsorBanner && sponsor}
+      {footer}
     </Stack>
   )
 }

@@ -1,4 +1,3 @@
-import { CircularProgress } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { AxiosError, type AxiosResponse } from 'axios'
@@ -6,19 +5,14 @@ import { type FC, useEffect, useState } from 'react'
 import { useLocation, useParams } from 'react-router'
 import { isEmpty, isString } from 'remeda'
 
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
 import { BackendAPIClientError } from '@frontend/common/apis'
-import { CenteredPage, ErrorFallback, MDXSections } from '@frontend/common/components'
+import { CenteredLoadingPage, ErrorFallback, MDXSections } from '@frontend/common/components'
 import { useBackendClient, usePageQuery } from '@frontend/common/hooks/useAPI'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 const LoginRequired: FC = () => <>401 Login Required</>
 const PermissionDenied: FC = () => <>403 Permission Denied</>
 const PageNotFound: FC = () => <>404 Not Found</>
-const CenteredLoadingPage: FC = () => (
-  <CenteredPage>
-    <CircularProgress />
-  </CenteredPage>
-)
 
 const throwPageNotFound: (message: string) => never = (message) => {
   const errorStr = `RouteRenderer: ${message}`

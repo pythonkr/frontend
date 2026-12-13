@@ -1,8 +1,8 @@
 import { ButtonBase, styled } from '@mui/material'
 import type { FC } from 'react'
 
-import { LOCAL_STORAGE_LANGUAGE_KEY } from '@apps/pyconkr-2025/consts/local-storage'
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
+import { LOCAL_STORAGE_LANGUAGE_KEY } from '@frontend/common/utils'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 interface MobileLanguageToggleProps {
   isMainPath?: boolean

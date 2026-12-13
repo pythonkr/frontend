@@ -1,47 +1,9 @@
 import styled from '@emotion/styled'
-import { Article, Email, Facebook, GitHub, Instagram, LinkedIn, X, YouTube } from '@mui/icons-material'
-import type { FC } from 'react'
+import { Email } from '@mui/icons-material'
 
-import FlickrIcon from '@apps/pyconkr-2025/assets/thirdparty/flickr.svg?react'
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
 import { useEmail } from '@frontend/common/hooks/useEmail'
-
-interface IconItem {
-  icon: FC<{ width?: number; height?: number }>
-  alt: string
-  href: string
-}
-
-const defaultIcons: IconItem[] = [
-  {
-    icon: Facebook,
-    alt: 'facebook',
-    href: 'https://www.facebook.com/pyconkorea/',
-  },
-  {
-    icon: YouTube,
-    alt: 'YouTube',
-    href: 'https://www.youtube.com/c/PyConKRtube',
-  },
-  { icon: X, alt: 'X', href: 'https://x.com/PyConKR' },
-  { icon: GitHub, alt: 'github', href: 'https://github.com/pythonkr' },
-  {
-    icon: Instagram,
-    alt: 'Instagram',
-    href: 'https://www.instagram.com/pycon_korea/',
-  },
-  {
-    icon: LinkedIn,
-    alt: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/pyconkorea/',
-  },
-  { icon: Article, alt: 'blog', href: 'https://blog.pycon.kr/' },
-  {
-    icon: FlickrIcon,
-    alt: 'Flickr',
-    href: 'https://www.flickr.com/photos/126829363@N08/',
-  },
-]
+import { FOOTER_SOCIAL_ICONS, getFooterLinks } from '@frontend/site/components/footer-items'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 export default function MobileFooter() {
   const { sendEmail } = useEmail()
@@ -54,20 +16,7 @@ export default function MobileFooter() {
       : 'PyCon Korea 2025 is organized by the PyCon Korea Organizing Committee'
   const djangoTitle = language === 'ko' ? '파이썬 웹 프레임워크 Django로 만들었습니다' : 'Built with the Django web framework for Python'
 
-  const links = [
-    {
-      text: language === 'ko' ? '파이콘 한국 행동 강령(CoC)' : 'PyCon Korea Code of Conduct',
-      href: 'https://pythonkr.github.io/pycon-code-of-conduct/ko/coc/a_intent_and_purpose.html',
-    },
-    {
-      text: language === 'ko' ? '서비스 이용 약관' : 'Terms of Service',
-      href: '/about/terms-of-service',
-    },
-    {
-      text: language === 'ko' ? '개인 정보 처리 방침' : 'Privacy Policy',
-      href: '/about/privacy-policy',
-    },
-  ]
+  const links = getFooterLinks(language)
 
   return (
     <FooterContainer>
@@ -95,7 +44,7 @@ export default function MobileFooter() {
           <IconLink onClick={sendEmail} aria-label="이메일 보내기">
             <Email width={20} height={20} aria-hidden="true" />
           </IconLink>
-          {defaultIcons.map((icon) => (
+          {FOOTER_SOCIAL_ICONS.map((icon) => (
             <IconLink key={icon.alt} href={icon.href} target="_blank" rel="noopener noreferrer" aria-label={`${icon.alt}로 이동`}>
               <icon.icon width={20} height={20} aria-hidden="true" />
             </IconLink>

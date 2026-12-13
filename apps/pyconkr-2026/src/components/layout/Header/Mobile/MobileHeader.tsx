@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 
 import LanguageSelector from '@apps/pyconkr-2026/components/layout/LanguageSelector'
 import { PyConLogo } from '@apps/pyconkr-2026/components/pycon-logo'
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 import { HamburgerButton } from './HamburgerButton'
 import { MobileNavigation } from './MobileNavigation'

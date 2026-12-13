@@ -1,50 +1,13 @@
 import styled from '@emotion/styled'
-import { Article, Email, Facebook, GitHub, Instagram, LinkedIn, OpenInNew, X, YouTube } from '@mui/icons-material'
+import { Email, OpenInNew } from '@mui/icons-material'
 import { Button, useMediaQuery, useTheme } from '@mui/material'
 import { type FC, Fragment } from 'react'
 
-import FlickrIcon from '@apps/pyconkr-2026/assets/thirdparty/flickr.svg?react'
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 import { useEmail } from '@frontend/common/hooks/useEmail'
+import { FOOTER_SOCIAL_ICONS, getFooterLinks } from '@frontend/site/components/footer-items'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 import MobileFooter from './Mobile/MobileFooter'
-
-interface IconItem {
-  icon: FC<{ width?: number; height?: number }>
-  alt: string
-  href: string
-}
-
-const defaultIcons: IconItem[] = [
-  {
-    icon: Facebook,
-    alt: 'facebook',
-    href: 'https://www.facebook.com/pyconkorea/',
-  },
-  {
-    icon: YouTube,
-    alt: 'YouTube',
-    href: 'https://www.youtube.com/c/PyConKRtube',
-  },
-  { icon: X, alt: 'X', href: 'https://x.com/PyConKR' },
-  { icon: GitHub, alt: 'github', href: 'https://github.com/pythonkr' },
-  {
-    icon: Instagram,
-    alt: 'Instagram',
-    href: 'https://www.instagram.com/pycon_korea/',
-  },
-  {
-    icon: LinkedIn,
-    alt: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/pyconkorea/',
-  },
-  { icon: Article, alt: 'blog', href: 'https://blog.pycon.kr/' },
-  {
-    icon: FlickrIcon,
-    alt: 'Flickr',
-    href: 'https://www.flickr.com/photos/126829363@N08/',
-  },
-]
 
 const Bar: FC = () => <div style={{ display: 'inline-block', padding: '0 0.25rem' }}>|</div>
 
@@ -74,20 +37,7 @@ export default function Footer() {
   const contractEmailStr = language === 'ko' ? '문의: ' : 'Contact: '
   const copyrightStr = language === 'ko' ? '© 2026, 사단법인 파이썬사용자모임, All rights reserved.' : '© 2026, Python Korea, All rights reserved.'
 
-  const links = [
-    {
-      text: language === 'ko' ? '파이콘 한국 행동 강령(CoC)' : 'PyCon Korea Code of Conduct',
-      href: 'https://pythonkr.github.io/pycon-code-of-conduct/ko/coc/a_intent_and_purpose.html',
-    },
-    {
-      text: language === 'ko' ? '서비스 이용 약관' : 'Terms of Service',
-      href: '/about/terms-of-service',
-    },
-    {
-      text: language === 'ko' ? '개인 정보 처리 방침' : 'Privacy Policy',
-      href: '/about/privacy-policy',
-    },
-  ]
+  const links = getFooterLinks(language)
 
   return (
     <FooterContainer>
@@ -129,7 +79,7 @@ export default function Footer() {
           <IconLink onClick={sendEmail} aria-label="이메일 보내기">
             <Email width={20} height={20} aria-hidden="true" />
           </IconLink>
-          {defaultIcons.map((icon) => (
+          {FOOTER_SOCIAL_ICONS.map((icon) => (
             <IconLink key={icon.alt} href={icon.href} target="_blank" rel="noopener noreferrer" aria-label={`${icon.alt}로 이동`}>
               <icon.icon width={20} height={20} aria-hidden="true" />
             </IconLink>
