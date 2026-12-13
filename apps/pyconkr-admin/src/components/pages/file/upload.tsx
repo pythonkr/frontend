@@ -1,195 +1,42 @@
 import { CloudUpload, PermMedia } from '@mui/icons-material'
 import { Box, Button, Input, Stack, Typography } from '@mui/material'
-import {
-  type BaseSyntheticEvent,
-  type ChangeEvent,
-  type DragEvent,
-  type DragEventHandler,
-  type FC,
-  type MouseEventHandler,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
+import type { FC } from 'react'
 import { useNavigate } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useUploadPublicFileMutation } from '@frontend/common/hooks/useAdminAPI'
+import { type FileDropMessages, useFileDropInput } from '@frontend/common/hooks/useFileDropInput'
 
-type PublicFileUploadPageStateType = {
-  isMouseOnDragBox: boolean
-  _forceRerender: number
-}
+const isImageOrJsonFile = (file: File) => file.type.startsWith('image/') || file.type === 'application/json'
 
-const ignoreEvent = (e: BaseSyntheticEvent | Event) => {
-  e.preventDefault()
-  e.stopPropagation()
+const FILE_DROP_MESSAGES: FileDropMessages = {
+  fileNotSelected: '파일을 선택하지 않았습니다.',
+  fileIsEmpty: '파일을 찾을 수 없거나, 파일 크기가 0입니다.',
+  fileNotAccepted: '이미지 또는 JSON 파일만 업로드가 가능합니다.',
+  fileNotInClipboard: '클립보드에 파일이 없습니다. 파일을 선택해주세요.',
+  acceptedFileNotInClipboard: '클립보드에 이미지 또는 JSON 파일이 없습니다. 이미지 또는 JSON 파일을 선택해주세요.',
+  fileReadError: '파일을 읽는 중 오류가 발생했습니다.',
+  fileInputNotFound: '파일 선택 버튼을 찾을 수 없습니다.',
+  fileSelected: (name) => `파일 ${name} 선택 완료`,
 }
 
 const InnerPublicFileUploadPage: FC = () => {
   const navigate = useNavigate()
-  const [state, setState] = useState<PublicFileUploadPageStateType>({
-    isMouseOnDragBox: false,
-    _forceRerender: 0, // 강제 리렌더링을 위한 상태
-  })
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const fileDragBoxRef = useRef<HTMLDivElement>(null)
   const backendAdminClient = useBackendAdminClient()
   const uploadPublicFileMutation = useUploadPublicFileMutation(backendAdminClient)
-
-  const forceRerender = useCallback(
-    () =>
-      setState((prev) => {
-        let newValue = Math.random()
-        while (prev._forceRerender === newValue)
-          // 중복된 값 방지
-          newValue = Math.random()
-
-        return { ...prev, _forceRerender: newValue }
-      }),
-    []
-  )
-
-  const onFileSelectButtonClick: MouseEventHandler = () => {
-    if (fileInputRef.current) {
-      fileInputRef.current.click()
-    } else {
-      addSnackbar('파일 선택 버튼을 찾을 수 없습니다.', 'error')
-    }
-  }
-
-  const onDragEnter = (e: DragEvent<HTMLDivElement>) => {
-    ignoreEvent(e)
-    setState((prev) => ({ ...prev, isMouseOnDragBox: true }))
-  }
-  const onDragLeave = (e: DragEvent<HTMLDivElement>) => {
-    // onDragLeave 이벤트는 자식 요소에 마우스가 들어갈 때도 발생합니다.
-    // 따라서, 드래그 박스에 마우스가 있는지 확인하기 위해 마우스 위치를 확인하여 실제 onDragLeave 이벤트가 트리거되어야 하는지 확인합니다.
-    // (e.relatedTarget는 Safari에서 지원되지 않아 사용할 수 없습니다.)
-    ignoreEvent(e)
-    if (!fileDragBoxRef.current) return
-
-    const x = e.clientX,
-      y = e.clientY,
-      currentHoveredElement = document.elementFromPoint(x, y)
-    if (!fileDragBoxRef.current.contains(currentHoveredElement) || (x === 0 && y === 0)) setState((prev) => ({ ...prev, isMouseOnDragBox: false }))
-  }
-
-  const handleFile = useCallback(
-    (file: File) => {
-      if (!file || file.size === 0) {
-        addSnackbar('파일을 찾을 수 없거나, 파일 크기가 0입니다.', 'error')
-        return
-      } else if (!(file.type.startsWith('image/') || file.type === 'application/json')) {
-        addSnackbar('이미지 또는 JSON 파일만 업로드가 가능합니다.', 'error')
-        return
-      }
-
-      const fileReader = new FileReader()
-      fileReader.onload = (event) => {
-        if (fileInputRef.current && event.target?.result) {
-          addSnackbar(`파일 ${file.name} 선택 완료`, 'info')
-
-          const list = new DataTransfer()
-          list.items.add(file)
-          fileInputRef.current.files = list.files
-          forceRerender()
-        } else {
-          addSnackbar('파일을 읽는 중 오류가 발생했습니다.', 'error')
-          console.error('파일 읽기 오류:', event)
-        }
-      }
-      fileReader.onerror = (error) => {
-        addSnackbar(`파일 읽기 중 오류가 발생했습니다: ${fileReader.error?.message ?? ''}`, 'error')
-        console.error('파일 읽기 중 오류 발생:', error)
-      }
-      fileReader.readAsDataURL(file)
-    },
-    [forceRerender]
-  )
-
-  const resetFileSelect = useCallback(() => {
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '' // 파일 선택 초기화
-      fileInputRef.current.files = null // 파일 목록 초기화
-      forceRerender()
-    }
-  }, [forceRerender])
-
-  const onFileSelect = (e: ChangeEvent<HTMLInputElement>) => {
-    ignoreEvent(e)
-    setState((prev) => ({ ...prev, isMouseOnDragBox: false }))
-
-    const files = e.target.files
-    if (!files || files.length === 0) {
-      addSnackbar('파일을 선택하지 않았습니다.', 'error')
-      resetFileSelect()
-      return
-    }
-
-    const file = files[0]
-    if (file.size === 0) {
-      addSnackbar('선택한 파일의 크기가 0입니다.', 'error')
-      resetFileSelect()
-      return
-    } else if (!(file.type.startsWith('image/') || file.type === 'application/json')) {
-      addSnackbar('이미지 또는 JSON 파일만 업로드가 가능합니다.', 'error')
-      resetFileSelect()
-      return
-    }
-
-    handleFile(file)
-  }
-
-  const onClipboardPaste = useCallback(
-    (event: DocumentEventMap['paste']) => {
-      ignoreEvent(event)
-      setState((prev) => ({ ...prev, isMouseOnDragBox: false }))
-
-      const items = event.clipboardData?.items
-      if (!items || items.length === 0) {
-        addSnackbar('클립보드에 파일이 없습니다. 파일을 선택해주세요.', 'error')
-        return
-      }
-
-      if (items instanceof DataTransferItemList) {
-        for (let i = 0; i < items.length; i++) {
-          if (items[i].kind === 'file') {
-            const file = items[i].getAsFile()
-            if (!file || !file.size || !(file.type.startsWith('image/') || file.type === 'application/json')) continue
-
-            handleFile(file)
-            return
-          }
-        }
-        addSnackbar('클립보드에 이미지 또는 JSON 파일이 없습니다. 이미지 또는 JSON 파일을 선택해주세요.', 'error')
-      }
-    },
-    [handleFile]
-  )
-
-  const onDrop: DragEventHandler<HTMLDivElement> = (event) => {
-    ignoreEvent(event)
-    setState((prev) => ({ ...prev, isMouseOnDragBox: false }))
-
-    const items = event.dataTransfer.files
-    if (!items || items.length === 0) {
-      addSnackbar('파일이 없습니다. 파일을 선택해주세요.', 'error')
-      return
-    }
-
-    handleFile(items[0])
-  }
+  const { selectedFile, isHovering, openFilePicker, inputProps, dragBoxProps } = useFileDropInput({
+    isAcceptable: isImageOrJsonFile,
+    messages: FILE_DROP_MESSAGES,
+  })
 
   const onSubmit = () => {
-    if (!fileInputRef.current?.files?.length) {
+    if (!selectedFile) {
       addSnackbar('파일을 선택해주세요.', 'error')
       return
     }
 
-    uploadPublicFileMutation.mutate(fileInputRef.current.files[0], {
+    uploadPublicFileMutation.mutate(selectedFile, {
       onSuccess: (data) => {
         addSnackbar('파일 업로드 성공', 'success')
         void navigate(`/file/publicfile/${data.id}`)
@@ -198,28 +45,17 @@ const InnerPublicFileUploadPage: FC = () => {
     })
   }
 
-  useEffect(() => {
-    document.addEventListener('paste', onClipboardPaste)
-    return () => document.removeEventListener('paste', onClipboardPaste)
-  }, [onClipboardPaste, state.isMouseOnDragBox])
-
-  const selectedFile = (fileInputRef.current?.files?.length && fileInputRef.current.files[0]) || null
-
   return (
     <Stack spacing={2} sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
       <Typography variant="h5" gutterBottom>
         File &gt; PublicFile &gt; 새 파일 업로드
       </Typography>
-      <Input inputRef={fileInputRef} onChange={onFileSelect} type="file" name="file" sx={{ display: 'none' }} />
-      <Button variant="outlined" onClick={onFileSelectButtonClick} startIcon={<PermMedia />}>
+      <Input {...inputProps} type="file" name="file" sx={{ display: 'none' }} />
+      <Button variant="outlined" onClick={openFilePicker} startIcon={<PermMedia />}>
         파일 선택
       </Button>
       <Box
-        ref={fileDragBoxRef}
-        onDragOver={ignoreEvent}
-        onDragEnter={onDragEnter}
-        onDragLeave={onDragLeave}
-        onDrop={onDrop}
+        {...dragBoxProps}
         sx={{
           width: '100%',
           height: '100%',
@@ -227,7 +63,7 @@ const InnerPublicFileUploadPage: FC = () => {
           flexGrow: 1,
           border: '2px dashed #ccc',
           borderRadius: '8px',
-          backgroundColor: state.isMouseOnDragBox ? '#f0f0f0' : '#fff',
+          backgroundColor: isHovering ? '#f0f0f0' : '#fff',
           transition: 'background-color 0.3s ease-in-out',
         }}>
         위의 버튼을 눌러 사진을 선택하거나,
