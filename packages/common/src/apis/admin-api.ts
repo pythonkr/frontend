@@ -92,13 +92,8 @@ export const removePrepared = (client: BackendAPIClient, app: string, resource: 
 export const schema = (client: BackendAPIClient, app: string, resource: string) => () =>
   client.get<AdminSchemaDefinition>(`v1/admin-api/${app}/${resource}/json-schema/`)
 
-export const uploadPublicFile = (client: BackendAPIClient) => (file: File) => {
-  const formData = new FormData()
-  formData.append('file', file)
-  return client.post<PublicFileSchema, FormData>(`v1/admin-api/file/publicfile/upload/`, formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  })
-}
+export const uploadPublicFile = (client: BackendAPIClient) => (file: File) =>
+  client.postFile<PublicFileSchema>('v1/admin-api/file/publicfile/upload/', 'file', file)
 
 const parseVersion = (etag: unknown): string => (typeof etag === 'string' ? etag.replace(/^W\//, '').replaceAll('"', '') : '')
 const timetableUrl = (eventId: string) => `v1/admin-api/event/presentation/timetable/${eventId}/`
@@ -173,13 +168,8 @@ export const exportOrders = (client: BackendAPIClient) => (params: Record<string
 export const orderImportTemplate = (client: BackendAPIClient) => (productId: string) =>
   client.get<string>('v1/admin-api/shop/order/import-template/', { params: { product_id: productId }, responseType: 'text' })
 
-export const importOrders = (client: BackendAPIClient) => (csvFile: File) => {
-  const formData = new FormData()
-  formData.append('csv_file', csvFile)
-  return client.post<void, FormData>('v1/admin-api/shop/order/import/', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  })
-}
+export const importOrders = (client: BackendAPIClient) => (csvFile: File) =>
+  client.postFile<void>('v1/admin-api/shop/order/import/', 'csv_file', csvFile)
 
 export type OrderImportRowError = { row: number; messages: string[] }
 
