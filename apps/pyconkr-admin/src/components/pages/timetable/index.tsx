@@ -63,7 +63,7 @@ const TimetableBoardShell: FC = () => {
         }}>
         <Tabs
           value={selectedDate}
-          onChange={(_, value) => setSelectedDate(value)}
+          onChange={(_, value: string) => setSelectedDate(value)}
           variant="scrollable"
           scrollButtons="auto"
           sx={{ flexShrink: 1, minWidth: 0 }}>

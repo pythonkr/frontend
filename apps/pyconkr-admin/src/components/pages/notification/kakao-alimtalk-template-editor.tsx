@@ -54,7 +54,7 @@ const InnerAdminKakaoAlimTalkTemplateEditor: FC = ErrorBoundary.with(
 
     const handlePreview = () => {
       if (!id || renderMutation.isPending || !jsonValid) return
-      const context = contextJson.trim() ? JSON.parse(contextJson) : {}
+      const context = contextJson.trim() ? (JSON.parse(contextJson) as Record<string, unknown>) : {}
       renderMutation.mutate({ id, context })
     }
 

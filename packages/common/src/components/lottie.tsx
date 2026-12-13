@@ -127,7 +127,7 @@ export const NetworkLottiePlayer: FC<NetworkLottiePlayerProps> = ErrorBoundary.w
     void (async () => {
       if (!isValidHttpUrl(props.url)) throw new Error('Invalid URL for NetworkLottiePlayer: ' + props.url)
 
-      const data = JSON.parse(await (await fetch(props.url, props.fetchOptions)).text())
+      const data: unknown = JSON.parse(await (await fetch(props.url, props.fetchOptions)).text())
       setPlayerState((ps) => ({ ...ps, data }))
     })()
   }, [props.url, props.fetchOptions])

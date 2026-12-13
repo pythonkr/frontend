@@ -228,7 +228,7 @@ const InnerProductEditor: FC = ErrorBoundary.with(
           </Stack>
         )}
 
-        <Tabs value={tab} onChange={(_, v) => setTab(v)}>
+        <Tabs value={tab} onChange={(_, v: number) => setTab(v)}>
           <Tab label="기본 정보" />
           <Tab label="시간 설정" />
           <Tab label="가격 옵션" />

@@ -257,7 +257,7 @@ const NotificationDialogBody: FC<NotificationDialogBodyProps> = ({ scope, onClos
     <>
       {/* 발송 단위가 하나뿐인 scope 에서는 탭을 감춘다. */}
       {modes.length > 1 && (
-        <Tabs value={modeIndex} onChange={(_, v) => handleModeChange(v)} sx={{ px: 3, borderBottom: 1, borderColor: 'divider' }}>
+        <Tabs value={modeIndex} onChange={(_, v: number) => handleModeChange(v)} sx={{ px: 3, borderBottom: 1, borderColor: 'divider' }}>
           {modes.map((m) => (
             <Tab key={m.target} label={m.label} />
           ))}

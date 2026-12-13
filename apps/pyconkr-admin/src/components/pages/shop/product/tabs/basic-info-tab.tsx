@@ -91,7 +91,7 @@ export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, ta
       <Divider />
 
       <Stack direction="row" spacing={2}>
-        <Tabs orientation="vertical" value={langTab} onChange={(_, v) => setLangTab(v)} scrollButtons={false}>
+        <Tabs orientation="vertical" value={langTab} onChange={(_, v: 'ko' | 'en') => setLangTab(v)} scrollButtons={false}>
           <Tab value="ko" label="한국어" />
           <Tab value="en" label="영어" />
         </Tabs>

@@ -388,7 +388,7 @@ const ChoicePickerImpl: FC<ImplProps> = ({
           {multiple && tab === 0 && ` (${draft.length}개 선택됨)`}
         </DialogTitle>
         {publicFile ? (
-          <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ px: 2, borderBottom: 1, borderColor: 'divider' }}>
+          <Tabs value={tab} onChange={(_, v: number) => setTab(v)} sx={{ px: 2, borderBottom: 1, borderColor: 'divider' }}>
             <Tab label="선택" />
             <Tab label="새 파일 업로드" />
           </Tabs>

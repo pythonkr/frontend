@@ -199,7 +199,7 @@ export const SectionCssEditor: FC<SectionCssEditorPropType> = ({ disabled, defau
     let obj: Record<string, unknown> = {}
     if (value.trim()) {
       try {
-        const parsed = JSON.parse(value)
+        const parsed: unknown = JSON.parse(value)
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return
         obj = parsed as Record<string, unknown>
       } catch {

@@ -108,11 +108,12 @@ type SessionTimeTablePropType = {
 export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with(
   { fallback: ErrorFallback },
   Suspense.with({ fallback: <CenteredPage children={<CircularProgress />} /> }, ({ event, types, rowHeight = TD_HEIGHT }) => {
-    const location = useLocation()
+    // 라우터 state로 넘어온 선택 날짜가 있으면 우선한다
+    const stateSelectedDate = (useLocation().state as { selectedDate?: string } | null)?.selectedDate
     const tdHeight = Number(rowHeight) || TD_HEIGHT // MDX에서 문자열로 들어와도 안전하게 처리
     const { scrollRef, canScrollLeft, canScrollRight, scrollByViewport } = useHorizontalOverflow()
 
-    const [confDate, setConfDate] = useState<string>(location.state?.selectedDate ?? '')
+    const [confDate, setConfDate] = useState<string>(stateSelectedDate ?? '')
 
     const { language, appType } = Common.useCommonContext()
     const linkable = appType === 'main'
@@ -127,7 +128,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
     const roomOrders = getRoomOrders(sessionList)
     const sortedRoomList = Object.keys(rooms).sort((a, b) => roomOrders[a] - roomOrders[b] || a.localeCompare(b))
 
-    const [selectedDate, setSelectedDate] = useState<string>(location.state?.selectedDate ?? (confDate || dates[0]))
+    const [selectedDate, setSelectedDate] = useState<string>(stateSelectedDate ?? (confDate || dates[0]))
     const selectedTableData = timeTableData[selectedDate] ?? {}
 
     let breakCount = 0

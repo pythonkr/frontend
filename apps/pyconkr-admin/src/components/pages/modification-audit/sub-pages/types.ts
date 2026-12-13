@@ -1,6 +1,8 @@
-import type BackendAdminAPISchemas from '@frontend/common/schemas/backendAdminAPI'
+import type { FC } from 'react'
 
-export type ModificationAuditPreviewSchema<T> = BackendAdminAPISchemas.ModificationAuditPreviewSchema<T>
+import type { ModificationAuditSchema } from '@frontend/common/schemas/backendAdminAPI'
+
+export type { ModificationAuditPreviewSchema } from '@frontend/common/schemas/backendAdminAPI'
 
 export type PresentationPreviewSchema = {
   type: string
@@ -33,8 +35,8 @@ export type UserPreviewSchema = {
   nickname_en: string
 }
 
-export type SubModificationAuditPageType<T> = React.FC<{
-  modification_audit: BackendAdminAPISchemas.ModificationAuditSchema
+export type SubModificationAuditPageType<T> = FC<{
+  modification_audit: ModificationAuditSchema
   original: T
   modified: T
 }>

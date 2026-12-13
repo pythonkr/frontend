@@ -443,7 +443,7 @@ const InnerOrderEditor: FC = ErrorBoundary.with(
 
         <Divider />
 
-        <Tabs value={tab} onChange={(_, v) => setTab(v)}>
+        <Tabs value={tab} onChange={(_, v: number) => setTab(v)}>
           <Tab label="고객 정보" />
           <Tab label="상품" />
           <Tab label="결제 이력" />

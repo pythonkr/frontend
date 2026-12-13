@@ -207,7 +207,7 @@ const ReadOnlyValueField: FC<{
       // ui:field 가 없는 필드도 있다 (`uiSchema[name]` 자체가 undefined) — 옵셔널 체이닝을 빼면 여기서 던지고
       // loading 이 true 로 남아 스피너만 계속 돈다. fetch 실패도 마찬가지라 try/finally 로 반드시 내린다.
       try {
-        if (!(isString(value) && value.startsWith('http') && uiSchema?.[name]?.['ui:field'] === 'file')) return
+        if (!(isString(value) && value.startsWith('http') && (uiSchema?.[name] as UiSchema | undefined)?.['ui:field'] === 'file')) return
 
         const blob = await (await fetch(value)).blob()
         const blobText = await blob.text()
@@ -227,7 +227,7 @@ const ReadOnlyValueField: FC<{
 
   if (fieldState.loading) return <CircularProgress />
 
-  if (uiSchema?.[name]?.['ui:field'] === 'file' && fieldState.blob) {
+  if ((uiSchema?.[name] as UiSchema | undefined)?.['ui:field'] === 'file' && fieldState.blob) {
     return (
       <Stack
         spacing={2}
@@ -413,7 +413,7 @@ const InnerAdminEditor: FC<AppResourceIdType & AdminEditorPropsType> = ErrorBoun
           const opts = (fieldUi as UiSchema | undefined)?.['ui:options'] as { choiceResource?: string } | undefined
           const prop = props?.[fieldName]
           if (!opts?.choiceResource || !prop || prop.type === 'array') continue
-          enriched[fieldName] = { ...enriched[fieldName], 'ui:widget': 'choice_picker' }
+          enriched[fieldName] = { ...(enriched[fieldName] as UiSchema | undefined), 'ui:widget': 'choice_picker' }
         }
         return enriched
       }, [schemaInfo.schema, baseUiSchema])
@@ -507,7 +507,7 @@ const InnerAdminEditor: FC<AppResourceIdType & AdminEditorPropsType> = ErrorBoun
                 liveValidate="onChange"
                 focusOnFirstError
                 formContext={{ readonlyAsDisabled: true, fieldProps }}
-                onChange={({ formData }) => appendFormDataState(formData)}
+                onChange={({ formData }) => appendFormDataState(formData as Record<string, string> | undefined)}
                 onSubmit={onSubmitFunc}
                 disabled={disabled}
                 showErrorList={false}

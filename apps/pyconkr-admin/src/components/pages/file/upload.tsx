@@ -102,7 +102,7 @@ const InnerPublicFileUploadPage: FC = () => {
         }
       }
       fileReader.onerror = (error) => {
-        addSnackbar(`파일 읽기 중 오류가 발생했습니다: ${error}`, 'error')
+        addSnackbar(`파일 읽기 중 오류가 발생했습니다: ${fileReader.error?.message ?? ''}`, 'error')
         console.error('파일 읽기 중 오류 발생:', error)
       }
       fileReader.readAsDataURL(file)

@@ -158,7 +158,7 @@ export const DndFileInput: FC<DndFileInputProps> = ({ onFileChange, language }) 
         }
       }
       fileReader.onerror = (error) => {
-        addSnackbar(`${fileReadErrorStr}: ${error}`, 'error')
+        addSnackbar(`${fileReadErrorStr}: ${fileReader.error?.message ?? ''}`, 'error')
         console.error('파일 읽기 중 오류 발생:', error)
       }
       fileReader.readAsDataURL(file)

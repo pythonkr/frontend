@@ -4,7 +4,9 @@ import type { FC } from 'react'
 import { ColorInput } from '@apps/pyconkr-admin/components/elements/color-input'
 
 export const ColorPickerWidget: FC<WidgetProps> = (props) => {
-  const { id, value, label, schema, required, disabled, readonly, rawErrors, onChange, onBlur, onFocus } = props
+  const { id, label, schema, required, disabled, readonly, rawErrors, onChange, onBlur, onFocus } = props
+  // rjsf WidgetProps의 value는 항상 any라 여기서 한 번 좁힌다
+  const value = props.value as string | null | undefined
 
   return (
     <ColorInput

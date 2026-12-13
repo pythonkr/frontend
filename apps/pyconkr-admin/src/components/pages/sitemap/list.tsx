@@ -157,7 +157,7 @@ const InnerSiteMapList: FC<InnerSiteMapListProps> = ErrorBoundary.with(
             setIsMutating(false)
             addSnackbar('변경 사항이 성공적으로 적용되었습니다.', 'success')
           })
-          .catch((error) => {
+          .catch((error: Error) => {
             setIsMutating(false)
             addSnackbar(`변경 사항 적용에 실패했습니다:\n${error.message}`, 'error')
           })
