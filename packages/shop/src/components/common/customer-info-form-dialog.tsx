@@ -3,7 +3,8 @@ import { Suspense } from '@suspensive/react'
 import { type FC, type MouseEventHandler, useRef } from 'react'
 
 import { getFormValue, isFormValid } from '@frontend/common/utils'
-import { useShopClient, useShopContext, useUserStatus } from '@frontend/shop/hooks'
+import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
+import { useShopTranslation } from '@frontend/shop/locales'
 import type { CustomerInfo } from '@frontend/shop/schemas'
 import { PHONE_REGEX } from '@frontend/shop/utils'
 
@@ -19,7 +20,7 @@ export const CustomerInfoFormDialog: FC<CustomerInfoFormDialogPropsType> = Suspe
   ({ open, closeFunc, onSubmit, defaultValue }) => {
     const formRef = useRef<HTMLFormElement | null>(null)
 
-    const { language } = useShopContext()
+    const { t } = useShopTranslation()
     const shopAPIClient = useShopClient()
     const { data: userInfo } = useUserStatus(shopAPIClient)
 
@@ -29,30 +30,17 @@ export const CustomerInfoFormDialog: FC<CustomerInfoFormDialogPropsType> = Suspe
       if (isFormValid(formRef?.current)) onSubmit?.(getFormValue<CustomerInfo>({ form: formRef.current }))
     }
 
-    const titleStr = language === 'ko' ? '고객 정보 입력' : 'Customer Information'
-    const cancelButtonText = language === 'ko' ? '취소' : 'Cancel'
-    const submitButtonText = language === 'ko' ? '결제' : 'Proceed to Payment'
-    const nameLabelStr = language === 'ko' ? '성명' : 'Name'
-    const organizationLabelStr = language === 'ko' ? '소속' : 'Organization'
-    const emailLabelStr = language === 'ko' ? '이메일 주소' : 'Email Address'
-    const phoneLabelStr =
-      language === 'ko' ? '전화번호 (예: 010-1234-5678 또는 +821012345678)' : 'Phone Number (e.g., 010-1234-5678 or +821012345678)'
-    const phoneValidationFailedStr =
-      language === 'ko'
-        ? '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678 또는 +821012345678'
-        : 'Invalid phone number format. e.g., 010-1234-5678 or +821012345678'
-
     return (
       <Dialog open={open} onClose={closeFunc} fullWidth maxWidth="sm">
-        <DialogTitle>{titleStr}</DialogTitle>
+        <DialogTitle>{t('customerInfo.title')}</DialogTitle>
         <DialogContent>
           <form ref={formRef}>
             <Stack spacing={2} sx={{ py: 2 }}>
-              <TextField name="name" label={nameLabelStr} defaultValue={defaultValue?.name} required fullWidth />
-              <TextField name="organization" label={organizationLabelStr} defaultValue={defaultValue?.organization} fullWidth />
+              <TextField name="name" label={t('customerInfo.name')} defaultValue={defaultValue?.name} required fullWidth />
+              <TextField name="organization" label={t('customerInfo.organization')} defaultValue={defaultValue?.organization} fullWidth />
               <TextField
                 name="email"
-                label={emailLabelStr}
+                label={t('contactField.email')}
                 defaultValue={defaultValue?.email || userInfo?.data.user.email}
                 type="email"
                 required
@@ -60,12 +48,12 @@ export const CustomerInfoFormDialog: FC<CustomerInfoFormDialogPropsType> = Suspe
               />
               <TextField
                 name="phone"
-                label={phoneLabelStr}
+                label={t('contactField.phone')}
                 defaultValue={defaultValue?.phone}
                 slotProps={{
                   htmlInput: {
                     pattern: PHONE_REGEX.source,
-                    title: phoneValidationFailedStr,
+                    title: t('contactField.phoneInvalid'),
                   },
                 }}
                 fullWidth
@@ -75,8 +63,8 @@ export const CustomerInfoFormDialog: FC<CustomerInfoFormDialogPropsType> = Suspe
           </form>
         </DialogContent>
         <DialogActions>
-          <Button onClick={closeFunc} color="error" children={cancelButtonText} />
-          <Button onClick={onSubmitFunc} children={submitButtonText} />
+          <Button onClick={closeFunc} color="error" children={t('customerInfo.cancel')} />
+          <Button onClick={onSubmitFunc} children={t('customerInfo.submit')} />
         </DialogActions>
       </Dialog>
     )

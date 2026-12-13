@@ -4,8 +4,9 @@ import { DateTime } from 'luxon'
 import { type FC, Fragment, useMemo } from 'react'
 import { Link as RouterLink, useSearchParams } from 'react-router'
 
+import { useAppTranslation } from '@apps/pyconkr-2026/locales'
+import { useCommonTranslation } from '@frontend/common/locales'
 import { KOREA_TIME_ZONE } from '@frontend/common/utils'
-import { useAppContext } from '@frontend/site/contexts/app-context'
 
 const DAYS = ['2026-08-15', '2026-08-16'] as const
 
@@ -142,8 +143,8 @@ const SessionCard: FC<{ placement: TimetablePlacement; color: string }> = ({ pla
 }
 
 export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ placements }) => {
-  const { language } = useAppContext()
-  const isKo = language === 'ko'
+  const { t } = useAppTranslation()
+  const { t: commonT } = useCommonTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const placementsByDay = useMemo(() => {
@@ -186,11 +187,11 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
         color="inherit"
         endIcon={<NorthEastRoundedIcon />}
         sx={{ alignSelf: 'flex-end', fontWeight: 700, whiteSpace: 'nowrap' }}
-        children={isKo ? '발표 추가' : 'Add session'}
+        children={t('myTimetable.addSession')}
       />
       <Typography
         sx={{ alignSelf: 'flex-end', color: 'text.secondary', fontSize: { xs: '0.68rem', sm: '0.75rem' }, textAlign: 'right' }}
-        children={isKo ? '모든 시간은 한국 표준시(KST) 기준입니다.' : 'All times are shown in Korea Standard Time (KST).'}
+        children={commonT('timetable.kstNotice')}
       />
 
       <Box sx={{ width: '100%', minWidth: 0, overflow: 'hidden', border: '1px solid', borderColor: 'divider', borderRadius: '0.75rem' }}>
@@ -420,7 +421,7 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
             textAlign: 'center',
             fontSize: '0.82rem',
           }}>
-          {isKo ? '이 날 담은 발표가 없어요.' : 'No sessions saved for this day.'}
+          {t('myTimetable.noSessionsForDay')}
         </Typography>
       )}
     </Stack>

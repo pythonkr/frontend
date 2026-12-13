@@ -2,11 +2,10 @@ import { CircularProgress, Stack, Typography } from '@mui/material'
 import type { FC } from 'react'
 
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 
 export const LoadingPage: FC = () => {
-  const { language } = useAppContext()
-  const loadingStr = language === 'ko' ? '페이지를 불러오는 중입니다...' : 'Loading...'
+  const { t } = useAppTranslation()
 
   return (
     <Page>
@@ -17,7 +16,7 @@ export const LoadingPage: FC = () => {
           width: '100%',
           flexGrow: 1,
         }}>
-        <Typography variant="h4" component="h1" gutterBottom children={loadingStr} />
+        <Typography variant="h4" component="h1" gutterBottom children={t('loadingPage.message')} />
         <CircularProgress />
       </Stack>
     </Page>

@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 
 import { isHexColor } from '@frontend/common/utils'
 import { useAppContext } from '@frontend/site/contexts/app-context'
+import { useSiteTranslation } from '@frontend/site/locales'
 
 const LogoHeight: React.CSSProperties['height'] = '8rem'
 const LogoWidth: React.CSSProperties['width'] = '15rem'
@@ -127,20 +128,19 @@ export const SponsorBanner: React.FC = ErrorBoundary.with(
     ),
   },
   Suspense.with({ fallback: <CircularProgress /> }, () => {
-    const { sponsorTiers, language } = useAppContext()
+    const { sponsorTiers } = useAppContext()
+    const { t } = useSiteTranslation()
     if (!sponsorTiers) return <CircularProgress />
 
     const textSx = { textAlign: 'center', fontWeight: 'bold' } as const
 
-    const titleStr = language === 'ko' ? '후원사 목록' : 'Sponsor List'
-
-    const visibleSponsorTiers = sponsorTiers.filter((t) => t.sponsors.length)
+    const visibleSponsorTiers = sponsorTiers.filter((tier) => tier.sponsors.length)
     if (!visibleSponsorTiers.length) return null
 
     return (
       <SponsorContainer>
         <SponsorSection aria-label="후원사 섹션">
-          <Typography variant="h4" sx={textSx} children={titleStr} area-level={4} />
+          <Typography variant="h4" sx={textSx} children={t('sponsorBanner.title')} area-level={4} />
           <Stack spacing={4} sx={{ my: 4 }} aria-label="후원사 목록 그리드">
             {visibleSponsorTiers.map((sponsorTier, i, a) => (
               <Stack spacing={6} key={sponsorTier.id} aria-label={`후원사 티어: ${sponsorTier.name}`}>

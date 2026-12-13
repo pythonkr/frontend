@@ -1,14 +1,13 @@
 import { Stack, Typography } from '@mui/material'
 import type { FC } from 'react'
 
+import { useAppTranslation } from '@apps/pyconkr-2026/locales'
 import { Confetti, StyledFullWidthButton } from '@frontend/common/components/mdx-components'
-import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
+import { usePageMeta } from '@frontend/site/contexts/app-context'
 
 export const StoreThankYouPage: FC = () => {
-  const { language } = useAppContext()
-  const title = language === 'ko' ? '구매해주셔서 감사합니다!' : 'Thanks for your purchase!'
-  const orderHistoryLabel = language === 'ko' ? '구매 내역 페이지로 가기' : 'Go to order history'
-  const homeLabel = language === 'ko' ? '홈으로 가기' : 'Go to home'
+  const { t } = useAppTranslation()
+  const title = t('store.thankYou.title')
 
   usePageMeta(title, { titleBanner: false, sponsorBanner: false })
 
@@ -21,10 +20,10 @@ export const StoreThankYouPage: FC = () => {
         </Typography>
         <Stack spacing={2}>
           <StyledFullWidthButton link="/store/order-histories" transparency={10}>
-            {orderHistoryLabel}
+            {t('store.thankYou.goToOrderHistory')}
           </StyledFullWidthButton>
           <StyledFullWidthButton link="/" transparency={10}>
-            {homeLabel}
+            {t('store.thankYou.goToHome')}
           </StyledFullWidthButton>
         </Stack>
       </Stack>

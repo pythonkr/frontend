@@ -16,15 +16,16 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type ChangeEvent, type FC, useRef, useState } from 'react'
 
 import { PublicFileUploadDialog } from '@apps/pyconkr-participant-portal/components/dialogs/public-file-upload'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { ErrorFallback, FallbackImage, Fieldset } from '@frontend/common/components'
 import { useParticipantPortalClient, usePublicFilesQuery } from '@frontend/common/hooks/useParticipantPortalAPI'
 
 type PublicFileSelectorProps = Omit<SelectProps<string | null>, 'inputRef'>
 
-const ImageFallback: FC<{ language: 'ko' | 'en' }> = ({ language }) => (
-  <Box children={language === 'ko' ? '이미지가 없습니다.' : 'No image available.'} />
-)
+const ImageFallback: FC = () => {
+  const { t } = useAppTranslation()
+  return <Box children={t('fileSelector.noImage')} />
+}
 
 type PublicFileSelectorState = {
   value?: string | null
@@ -42,7 +43,7 @@ export const PublicFileSelector: FC<PublicFileSelectorProps> = ErrorBoundary.wit
   Suspense.with({ fallback: <CircularProgress /> }, ({ value, onChange, disabled, ...props }) => {
     const selectInputRef = useRef<HTMLSelectElement | null>(null)
     const [selectorState, setSelectorState] = useState<PublicFileSelectorState>({ value })
-    const { language } = useAppContext()
+    const { t } = useAppTranslation()
     const participantPortalClient = useParticipantPortalClient()
     const { data } = usePublicFilesQuery(participantPortalClient)
     const isMobile = useMediaQuery((theme) => theme.breakpoints.down('md'))
@@ -60,8 +61,7 @@ export const PublicFileSelector: FC<PublicFileSelectorProps> = ErrorBoundary.wit
     const openUploadDialog = () => setSelectorState((ps) => ({ ...ps, openUploadDialog: true }))
     const closeUploadDialog = () => setSelectorState((ps) => ({ ...ps, openUploadDialog: false }))
 
-    const emptyValueStr = language === 'ko' ? '선택 안 함' : 'Not selected'
-    const uploadStr = language === 'ko' ? '파일 업로드' : 'Upload File'
+    const emptyValueStr = t('fileSelector.notSelected')
     const files = [...(props.required ? [] : [{ id: '', file: emptyValueStr, name: emptyValueStr }]), ...data]
     const selectedFile = data.find((file) => file.id === (selectorState.value || ''))
 
@@ -81,7 +81,7 @@ export const PublicFileSelector: FC<PublicFileSelectorProps> = ErrorBoundary.wit
               src={selectedFile?.file}
               alt="Selected File"
               loading="lazy"
-              errorFallback={<ImageFallback language={language} />}
+              errorFallback={<ImageFallback />}
             />
             <Stack
               direction={isMobile ? 'column' : 'row'}
@@ -112,7 +112,7 @@ export const PublicFileSelector: FC<PublicFileSelectorProps> = ErrorBoundary.wit
                   onClick={openUploadDialog}
                   startIcon={<PermMedia />}
                   fullWidth={isMobile}
-                  children={uploadStr}
+                  children={t('fileSelector.upload')}
                   sx={{ wordBreak: 'keep-all' }}
                 />
               )}

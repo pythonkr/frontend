@@ -4,12 +4,12 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type MouseEvent, useState } from 'react'
 import { Link as RouterLink } from 'react-router'
 
+import { useAppTranslation } from '@apps/pyconkr-2026/locales'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { UserSignInAccount, UserSignInMethod } from '@frontend/shop/components/common'
 import { useShopClient, useSignOutMutation, useUserStatus } from '@frontend/shop/hooks'
 import type { UserSignedInStatus } from '@frontend/shop/schemas'
 import { ColoredIconButton } from '@frontend/site/components/colored-icon-button'
-import { useAppContext } from '@frontend/site/contexts/app-context'
 
 const ColoredTextButton = styled(Button)(({ theme }) => ({
   color: theme.palette.primary.nonFocus,
@@ -37,7 +37,7 @@ type InnerUserMenuButtonPropType = UserMenuButtonProps & {
 }
 
 const InnerUserMenuButton: FC<InnerUserMenuButtonPropType> = ({ loading, user, onSignOut, onClose, showLabel }) => {
-  const { language } = useAppContext()
+  const { t } = useAppTranslation()
   const { accountsDomain } = useCommonContext()
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
   const open = Boolean(anchorEl)
@@ -45,11 +45,7 @@ const InnerUserMenuButton: FC<InnerUserMenuButtonPropType> = ({ loading, user, o
   const handleOpen = (event: MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget)
   const handleMenuClose = () => setAnchorEl(null)
 
-  const signInLabel = language === 'ko' ? '로그인' : 'Sign In'
-  const myTimetableLabel = language === 'ko' ? '나의 세션 시간표 보기' : 'View My Session Schedule'
-  const orderHistoryLabel = language === 'ko' ? '결제 내역' : 'Order History'
-  const manageAccountLabel = language === 'ko' ? '계정 관리' : 'Manage Account'
-  const signOutLabel = language === 'ko' ? '로그아웃' : 'Sign Out'
+  const signInLabel = t('userMenu.signIn')
 
   const closeAll = () => {
     handleMenuClose()
@@ -107,25 +103,25 @@ const InnerUserMenuButton: FC<InnerUserMenuButtonPropType> = ({ loading, user, o
               <ListItemIcon>
                 <CalendarMonth fontSize="small" />
               </ListItemIcon>
-              <ListItemText>{myTimetableLabel}</ListItemText>
+              <ListItemText>{t('userMenu.myTimetable')}</ListItemText>
             </MenuItem>,
             <MenuItem key="orders" component={RouterLink} to="/store/order-histories" onClick={closeAll}>
               <ListItemIcon>
                 <Receipt fontSize="small" />
               </ListItemIcon>
-              <ListItemText>{orderHistoryLabel}</ListItemText>
+              <ListItemText>{t('userMenu.orderHistory')}</ListItemText>
             </MenuItem>,
             <MenuItem key="accounts" onClick={goToAccounts}>
               <ListItemIcon>
                 <ManageAccounts fontSize="small" />
               </ListItemIcon>
-              <ListItemText>{manageAccountLabel}</ListItemText>
+              <ListItemText>{t('userMenu.manageAccount')}</ListItemText>
             </MenuItem>,
             <MenuItem key="signout" onClick={handleSignOut}>
               <ListItemIcon>
                 <Logout fontSize="small" />
               </ListItemIcon>
-              <ListItemText>{signOutLabel}</ListItemText>
+              <ListItemText>{t('userMenu.signOut')}</ListItemText>
             </MenuItem>,
           ]
         ) : (

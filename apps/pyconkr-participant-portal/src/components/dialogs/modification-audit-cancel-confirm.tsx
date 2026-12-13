@@ -1,8 +1,9 @@
 import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material'
 import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type ReactNode, useRef } from 'react'
+import { Trans } from 'react-i18next'
 
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { BackendAPIClientError } from '@frontend/common/apis'
 import { useCancelModificationAuditMutation, useParticipantPortalClient } from '@frontend/common/hooks/useParticipantPortalAPI'
 
@@ -14,36 +15,14 @@ type ModificationAuditCancelConfirmDialogProps = {
 
 export const ModificationAuditCancelConfirmDialog: FC<ModificationAuditCancelConfirmDialogProps> = ({ open, onClose, modificationAuditId }) => {
   const reasonInputRef = useRef<HTMLInputElement>(null)
-  const { language } = useAppContext()
+  const { t } = useAppTranslation()
   const participantPortalClient = useParticipantPortalClient()
   const cancelModificationAuditMutation = useCancelModificationAuditMutation(participantPortalClient)
 
   const addSnackbar = (c: string | ReactNode, variant: OptionsObject['variant']) =>
     enqueueSnackbar(c, { variant, anchorOrigin: { vertical: 'bottom', horizontal: 'center' } })
 
-  const titleStr = language === 'ko' ? '수정 요청 철회 확인' : 'Confirm Withdrawal of Modification Request'
-  const content =
-    language === 'ko' ? (
-      <Typography variant="body1" gutterBottom>
-        제출하신 수정 요청을 철회하시겠습니까?
-        <br />
-        철회 후에는 다시 수정 요청을 하셔야 합니다.
-        <br />
-        계속하시려면 <Chip label="철회" color="error" size="small" /> 버튼을 클릭해 주세요.
-      </Typography>
-    ) : (
-      <Typography>
-        Are you sure you want to withdraw your modification request?
-        <br />
-        After withdrawal, you will need to submit a new modification request.
-        <br />
-        To continue, please click the <Chip label="Cancel" color="error" size="small" /> button below.
-      </Typography>
-    )
   // const reasonStr = language === "ko" ? "철회 사유 (선택)" : "Reason for Withdrawal (Optional)";
-  const submitStr = language === 'ko' ? '철회' : 'Withdraw Request'
-  const cancelStr = language === 'ko' ? '취소' : 'Cancel'
-  const successStr = language === 'ko' ? '수정 요청이 철회되었습니다.' : 'Modification request has been canceled.'
 
   const onClick = () => {
     cancelModificationAuditMutation.mutate(
@@ -53,7 +32,7 @@ export const ModificationAuditCancelConfirmDialog: FC<ModificationAuditCancelCon
       },
       {
         onSuccess: () => {
-          addSnackbar(successStr, 'success')
+          addSnackbar(t('auditCancelDialog.succeeded'), 'success')
           onClose()
 
           // 수정 요청 철회 후 현재 페이지의 상태를 전부 초기화하기 위해 페이지를 새로고침합니다.
@@ -75,15 +54,21 @@ export const ModificationAuditCancelConfirmDialog: FC<ModificationAuditCancelCon
 
   return (
     <Dialog open={open} maxWidth="sm" fullWidth>
-      <DialogTitle children={titleStr} />
+      <DialogTitle children={t('auditCancelDialog.title')} />
       <DialogContent>
-        {content}
+        <Typography variant="body1" gutterBottom>
+          <Trans
+            t={t}
+            i18nKey="auditCancelDialog.content"
+            components={{ chip: <Chip label={t('auditCancelDialog.withdraw')} color="error" size="small" /> }}
+          />
+        </Typography>
         {/* <br />
         <TextField ref={reasonInputRef} disabled={disabled} label={reasonStr} fullWidth variant="filled" /> */}
       </DialogContent>
       <DialogActions>
-        <Button disabled={disabled} onClick={onClose} color="error" children={cancelStr} />
-        <Button disabled={disabled} onClick={onClick} color="error" children={submitStr} variant="contained" />
+        <Button disabled={disabled} onClick={onClose} color="error" children={t('actions.cancel')} />
+        <Button disabled={disabled} onClick={onClick} color="error" children={t('auditCancelDialog.withdraw')} variant="contained" />
       </DialogActions>
     </Dialog>
   )

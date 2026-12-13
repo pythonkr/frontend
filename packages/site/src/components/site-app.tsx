@@ -24,7 +24,6 @@ export type SiteAppProps = {
 }
 
 const SHOP_OPTIONS: ShopContextOptions = {
-  language: 'ko',
   shopImpAccountId: import.meta.env.VITE_PYCONKR_SHOP_IMP_ACCOUNT_ID,
 }
 
@@ -46,7 +45,7 @@ export const SiteApp: FC<SiteAppProps> = ({ queryClient, commonOptions, title, r
         <SnackbarProvider>
           <AppContext.Provider value={{ ...appState, setAppContext }}>
             <CommonContextProvider options={{ ...commonOptions, language: appState.language }}>
-              <ShopContextProvider options={{ ...SHOP_OPTIONS, language: appState.language }}>
+              <ShopContextProvider options={SHOP_OPTIONS}>
                 <ErrorBoundary fallback={ErrorFallback}>
                   <Suspense fallback={<CenteredLoadingPage />}>
                     <ThemeProvider theme={muiTheme}>

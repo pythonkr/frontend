@@ -3,32 +3,27 @@ import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type ReactNode, useState } from 'react'
 import { isEmpty, isString } from 'remeda'
 
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { BackendAPIClientError } from '@frontend/common/apis'
 import { DndFileInput } from '@frontend/common/components'
 import { useParticipantPortalClient, useUploadPublicFileMutation } from '@frontend/common/hooks/useParticipantPortalAPI'
 
 type SetUploadedFileAsValueConfirmDialogProps = {
-  language: 'ko' | 'en'
   open: boolean
   closeAll: () => void
   setValueAndCloseAll: () => void
 }
 
-const SetUploadedFileAsValueConfirmDialog: FC<SetUploadedFileAsValueConfirmDialogProps> = ({ language, open, closeAll, setValueAndCloseAll }) => {
-  const titleStr = language === 'ko' ? '파일 업로드 완료' : 'File Upload Completed'
-  const confirmStr =
-    language === 'ko' ? '업로드한 파일을 현재 값으로 설정하시겠습니까?' : 'Do you want to set the uploaded file as the current value?'
-  const yesStr = language === 'ko' ? '네' : 'Yes'
-  const noStr = language === 'ko' ? '아니요' : 'No'
+const SetUploadedFileAsValueConfirmDialog: FC<SetUploadedFileAsValueConfirmDialogProps> = ({ open, closeAll, setValueAndCloseAll }) => {
+  const { t } = useAppTranslation()
 
   return (
     <Dialog open={open} maxWidth="xs" fullWidth>
-      <DialogTitle children={titleStr} />
-      <DialogContent children={confirmStr} />
+      <DialogTitle children={t('fileUpload.completedTitle')} />
+      <DialogContent children={t('fileUpload.setAsValueConfirm')} />
       <DialogActions>
-        <Button variant="contained" onClick={closeAll} color="error" children={noStr} />
-        <Button variant="contained" onClick={setValueAndCloseAll} children={yesStr} />
+        <Button variant="contained" onClick={closeAll} color="error" children={t('fileUpload.no')} />
+        <Button variant="contained" onClick={setValueAndCloseAll} children={t('fileUpload.yes')} />
       </DialogActions>
     </Dialog>
   )
@@ -46,7 +41,7 @@ type PublicFileUploadDialogState = {
 }
 
 export const PublicFileUploadDialog: FC<PublicFileUploadDialogProps> = ({ open, onClose, setFileIdAsValue }) => {
-  const { language } = useAppContext()
+  const { t } = useAppTranslation()
   const [dialogState, setDialogState] = useState<PublicFileUploadDialogState>({ selectedFile: null, uploadedFileId: null })
   const participantPortalClient = useParticipantPortalClient()
   const uploadPublicFileMutation = useUploadPublicFileMutation(participantPortalClient)
@@ -54,11 +49,6 @@ export const PublicFileUploadDialog: FC<PublicFileUploadDialogProps> = ({ open, 
   const addSnackbar = (c: string | ReactNode, variant: OptionsObject['variant']) =>
     enqueueSnackbar(c, { variant, anchorOrigin: { vertical: 'bottom', horizontal: 'center' } })
 
-  const titleStr = language === 'ko' ? '파일 업로드' : 'Upload File'
-  const cancelStr = language === 'ko' ? '취소' : 'Cancel'
-  const uploadStr = language === 'ko' ? '업로드' : 'Upload'
-  const fileNotSelectedStr = language === 'ko' ? '파일이 선택되지 않았습니다.' : 'No file selected.'
-  const failedToUploadStr = language === 'ko' ? '파일 업로드에 실패했습니다.' : 'Failed to upload file.'
   const loading = uploadPublicFileMutation.isPending
 
   const cleanUpDialogState = () => setDialogState({ selectedFile: null, uploadedFileId: null })
@@ -67,7 +57,7 @@ export const PublicFileUploadDialog: FC<PublicFileUploadDialogProps> = ({ open, 
 
   const uploadFile = async () => {
     if (!dialogState.selectedFile) {
-      addSnackbar(fileNotSelectedStr, 'error')
+      addSnackbar(t('fileUpload.fileNotSelected'), 'error')
       return
     }
 
@@ -79,7 +69,7 @@ export const PublicFileUploadDialog: FC<PublicFileUploadDialogProps> = ({ open, 
         let errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.'
         if (error instanceof BackendAPIClientError) errorMessage = error.message
 
-        addSnackbar(`${failedToUploadStr}\n${errorMessage}`, 'error')
+        addSnackbar(`${t('fileUpload.uploadFailed')}\n${errorMessage}`, 'error')
       },
     })
   }
@@ -95,19 +85,24 @@ export const PublicFileUploadDialog: FC<PublicFileUploadDialogProps> = ({ open, 
   return (
     <>
       <SetUploadedFileAsValueConfirmDialog
-        language={language}
         open={isString(dialogState.uploadedFileId) && !isEmpty(dialogState.uploadedFileId)}
         closeAll={closeAllDialogs}
         setValueAndCloseAll={setValueAndCloseAllDialogs}
       />
       <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-        <DialogTitle children={titleStr} />
+        <DialogTitle children={t('fileUpload.title')} />
         <DialogContent>
-          <DndFileInput onFileChange={setFile} language={language} />
+          <DndFileInput onFileChange={setFile} />
         </DialogContent>
         <DialogActions>
-          <Button variant="contained" loading={loading} children={cancelStr} color="error" onClick={onClose} />
-          <Button variant="contained" loading={loading} children={uploadStr} disabled={!dialogState.selectedFile} onClick={() => void uploadFile()} />
+          <Button variant="contained" loading={loading} children={t('actions.cancel')} color="error" onClick={onClose} />
+          <Button
+            variant="contained"
+            loading={loading}
+            children={t('fileUpload.upload')}
+            disabled={!dialogState.selectedFile}
+            onClick={() => void uploadFile()}
+          />
         </DialogActions>
       </Dialog>
     </>

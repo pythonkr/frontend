@@ -2,7 +2,7 @@ import { CircularProgress } from '@mui/material'
 import { Suspense } from '@suspensive/react'
 import type { FC } from 'react'
 
-import { useShopContext } from '@frontend/shop/hooks'
+import { useShopTranslation } from '@frontend/shop/locales'
 
 /**
  * 금액을 통화 단위(한국어 `원`, 영어 `KRW`)와 천 단위 구분 기호를 붙여 보여주는 인라인 텍스트.
@@ -15,7 +15,6 @@ export const PriceDisplay: FC<{
   /** 금액 앞에 붙일 라벨. 지정하면 `라벨 : 금액` 형태로 표시된다. */
   label?: string
 }> = Suspense.with({ fallback: <CircularProgress /> }, ({ price, label }) => {
-  const { language } = useShopContext()
-  const priceStr = language === 'ko' ? '원' : 'KRW'
-  return <>{(label ? `${label} : ` : '') + price.toLocaleString() + priceStr}</>
+  const { t, i18n } = useShopTranslation()
+  return <>{(label ? `${label} : ` : '') + price.toLocaleString(i18n.language) + t('priceDisplay.currency')}</>
 })

@@ -2,7 +2,8 @@ import { CircularProgress, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC, ReactNode } from 'react'
 
-import { useShopClient, useShopContext, useUserStatus } from '@frontend/shop/hooks'
+import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
+import { useShopTranslation } from '@frontend/shop/locales'
 
 type SignInGuardProps = {
   /** 로그인 상태일 때 보여줄 내용. */
@@ -20,22 +21,17 @@ type SignInGuardProps = {
  * </Shop__Common__SignInGuard>
  */
 export const SignInGuard: FC<SignInGuardProps> = Suspense.with({ fallback: <CircularProgress /> }, ({ children, fallback }) => {
-  const { language } = useShopContext()
+  const { t } = useShopTranslation()
   const shopAPIClient = useShopClient()
   const { data } = useUserStatus(shopAPIClient)
 
-  const errorFallbackStr =
-    language === 'ko'
-      ? '로그인 정보를 불러오는 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.'
-      : 'An error occurred while loading sign-in information. Please try again later.'
-  const signInRequiredStr =
-    language === 'ko' ? '로그인이 필요합니다. 로그인 후 다시 시도해주세요.' : 'You need to sign in. Please sign in and try again.'
-
   const signInRequiredFallback = fallback || (
     <Typography variant="h6" gutterBottom>
-      {signInRequiredStr}
+      {t('signInGuard.signInRequired')}
     </Typography>
   )
 
-  return <ErrorBoundary fallback={errorFallbackStr}>{data?.meta?.is_authenticated === true ? children : signInRequiredFallback}</ErrorBoundary>
+  return (
+    <ErrorBoundary fallback={t('signInGuard.loadFailed')}>{data?.meta?.is_authenticated === true ? children : signInRequiredFallback}</ErrorBoundary>
+  )
 })

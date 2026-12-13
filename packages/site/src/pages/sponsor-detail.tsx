@@ -12,6 +12,7 @@ import { DescriptionBox } from '@frontend/site/components/description-box'
 import { PageLayout } from '@frontend/site/components/page-layout'
 import { PageNotFound } from '@frontend/site/components/page-not-found'
 import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
+import { useSiteTranslation } from '@frontend/site/locales'
 
 const LogoImageContainer = styled(Stack)(({ theme }) => ({
   width: '100%',
@@ -62,15 +63,13 @@ export const SponsorDetailPage: FC = ErrorBoundary.with(
   { fallback: ErrorFallback },
   Suspense.with({ fallback: <CenteredLoadingPage /> }, () => {
     const { id } = useParams()
-    const { language, sponsorTiers } = useAppContext()
+    const { sponsorTiers } = useAppContext()
+    const { t } = useSiteTranslation()
     const { baseUrl, mdxComponents } = useCommonContext()
     const sponsors = sponsorTiers?.reduce((acc, tier) => [...acc, ...tier.sponsors], [] as SponsorTierSchema['sponsors'])
     const sponsor = sponsors?.find((s) => s.id === id)
 
-    const title = language === 'ko' ? '후원사' : 'Sponsor'
-    const descriptionFallback = language === 'ko' ? '해당 후원사의 설명은 준비 중이에요!' : "This sponsor's description is under preparation!"
-
-    usePageMeta(`${title} - ${sponsor?.name || 'Detail'}`, { titleBanner: true, sponsorBanner: !isNonNullish(sponsor) })
+    usePageMeta(`${t('sponsor.title')} - ${sponsor?.name || 'Detail'}`, { titleBanner: true, sponsorBanner: !isNonNullish(sponsor) })
 
     if (!id || !sponsorTiers) return <CenteredLoadingPage />
     if (!sponsor) return <PageNotFound />
@@ -107,7 +106,7 @@ export const SponsorDetailPage: FC = ErrorBoundary.with(
         </Typography>
         <Divider flexItem />
         <DescriptionBox>
-          <MDXRenderer text={sponsor.description || descriptionFallback} format="md" baseUrl={baseUrl} mdxComponents={mdxComponents} />
+          <MDXRenderer text={sponsor.description || t('sponsor.descriptionFallback')} format="md" baseUrl={baseUrl} mdxComponents={mdxComponents} />
         </DescriptionBox>
       </PageLayout>
     )

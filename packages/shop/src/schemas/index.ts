@@ -136,8 +136,8 @@ export type Product = {
   category: string
 
   donation_allowed: boolean
-  donation_min_price: number | null
-  donation_max_price: number | null
+  donation_min_price: number
+  donation_max_price: number
 
   option_groups: OptionGroup[]
   leftover_stock: number

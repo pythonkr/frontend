@@ -3,12 +3,13 @@ import type { FC } from 'react'
 
 import { SocialSignInPanel } from '@frontend/common/components'
 import { PageLayout } from '@frontend/site/components/page-layout'
-import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
+import { usePageMeta } from '@frontend/site/contexts/app-context'
+import { useSiteTranslation } from '@frontend/site/locales'
 
 export const ShopSignInPage: FC = () => {
-  const { language } = useAppContext()
+  const { t } = useSiteTranslation()
 
-  const signInTitleStr = language === 'ko' ? '로그인' : 'Sign In'
+  const signInTitleStr = t('signIn.title')
 
   usePageMeta(signInTitleStr, { titleBanner: true, sponsorBanner: false })
 

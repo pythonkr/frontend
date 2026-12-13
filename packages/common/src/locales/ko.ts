@@ -1,0 +1,45 @@
+export const ko = {
+  fileInput: {
+    selectFile: '파일 선택',
+    resetSelection: '파일 선택 초기화',
+    guide:
+      '아래 <selectButton/> 버튼을 눌러 사진을 선택하거나,<br/>이 상자에 직접 파일을 드래그 앤 드롭하여 업로드하거나,<br/>또는 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 사진을 붙여넣어 주세요!',
+    imageOnly: '이미지 파일만 업로드가 가능합니다.',
+    notModifiable: '업로드 후에는 파일을 수정할 수 없습니다.',
+    publicUrl: '파일은 공개적으로 접근 가능한 URL로 제공됩니다.',
+    currentFile: '현재 선택된 파일 : {{name}}',
+    noFile: '없음',
+    fileNotSelected: '파일을 선택하지 않았습니다.',
+    fileNotInClipboard: '클립보드에 파일이 없습니다.',
+    acceptedFileNotInClipboard: '클립보드에 이미지 파일이 없습니다.',
+    fileIsEmpty: '파일을 찾을 수 없거나, 파일 크기가 0입니다.',
+    fileNotAccepted: '이미지 파일만 업로드가 가능합니다.',
+    fileReadError: '파일을 읽는 중 오류가 발생했습니다.',
+    fileSelected: '파일 {{name}} 선택 완료',
+  },
+  signIn: {
+    alreadySignedIn: '이미 {{username}}님으로 로그인되어 있습니다!',
+    google: '구글로 로그인',
+    naver: '네이버로 로그인',
+    kakao: '카카오로 로그인',
+    failed: '소셜 로그인이 실패했습니다: {{error}}',
+    syncSessionCookie: '[localhost] 세션 쿠키 동기화 (로그인 전 클릭)',
+    emailNotice: '이메일 로그인은 <link/> 에서 진행해주세요.',
+  },
+  session: {
+    listMayChange: '* 발표 목록은 발표자 사정에 따라 변동될 수 있습니다.',
+  },
+  timetable: {
+    breakTime: '휴식 ({{duration}}분)',
+    scrollable: '좌우로 스크롤할 수 있습니다',
+    kstNotice: '모든 시간은 한국 표준시(KST) 기준입니다.',
+    scrollLeft: '이전 화면으로 스크롤',
+    scrollRight: '다음 화면으로 스크롤',
+    noSessions: '표시할 세션이 없습니다.',
+  },
+  map: {
+    services: { kakao: '카카오맵', naver: '네이버 지도', google: '구글 지도' },
+    loadFailed: '카카오맵을 불러오지 못했어요. 아래 버튼으로 열어주세요.',
+    openIn: '{{name}}에서 열기',
+  },
+} as const
