@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router'
 import { IS_DEBUG_ENV } from '@frontend/common/utils'
 import { App } from '@frontend/site/app'
 import { MainLayout } from '@frontend/site/components/main-layout'
+import { SponsorBanner } from '@frontend/site/components/sponsor-banner'
 import { PageIdParamRenderer, RouteRenderer } from '@frontend/site/pages/dynamic-route'
 import { MDXPreviewPage } from '@frontend/site/pages/mdx-preview'
 import { PresentationDetailPage } from '@frontend/site/pages/presentation-detail'
@@ -11,7 +12,6 @@ import { SponsorDetailPage } from '@frontend/site/pages/sponsor-detail'
 
 import Footer from './components/layout/Footer'
 import Header from './components/layout/Header'
-import { Sponsor } from './components/layout/Sponsor'
 import { Test } from './components/pages/test.tsx'
 import { EVENT_NAME } from './consts'
 
@@ -20,7 +20,13 @@ export const router = createBrowserRouter([
     element: <App eventName={EVENT_NAME} />,
     children: [
       {
-        element: <MainLayout header={<Header />} footer={<Footer />} sponsor={<Sponsor />} />,
+        element: (
+          <MainLayout
+            header={<Header />}
+            footer={<Footer />}
+            sponsor={<SponsorBanner tintedTiles={false} coloredTags={false} hideWhenEmpty={false} />}
+          />
+        ),
         children: [
           ...(IS_DEBUG_ENV ? [{ path: '/debug', element: <Test /> }] : []),
           { path: '/preview', element: <MDXPreviewPage /> },

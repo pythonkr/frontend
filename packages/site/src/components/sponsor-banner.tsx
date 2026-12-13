@@ -31,7 +31,7 @@ const SponsorStack = styled(Stack)({
   gap: '4rem',
 })
 
-const LogoImageEqualWidthContainer = styled(Stack)(({ theme }) => ({
+const LogoImageEqualWidthContainer = styled(Stack, { shouldForwardProp: (prop) => prop !== 'tinted' })<{ tinted: boolean }>(({ theme, tinted }) => ({
   position: 'relative',
   alignItems: 'center',
   justifyContent: 'center',
@@ -42,12 +42,12 @@ const LogoImageEqualWidthContainer = styled(Stack)(({ theme }) => ({
   maxWidth: LogoContainerWidth,
   border: `1px solid ${theme.palette.primary.light}`,
   borderRadius: '0.5rem',
-  backgroundColor: alpha(theme.palette.primary.light, 0.66),
+  ...(tinted && { backgroundColor: alpha(theme.palette.primary.light, 0.66) }),
 
   transition: 'all 0.3s ease-in-out',
 
   '&:hover': {
-    backgroundColor: `color-mix(in srgb, ${alpha(theme.palette.primary.light, 1)}, #fff)`,
+    ...(tinted && { backgroundColor: `color-mix(in srgb, ${alpha(theme.palette.primary.light, 1)}, #fff)` }),
     borderColor: theme.palette.primary.dark,
     boxShadow: theme.shadows[3],
   },
@@ -116,7 +116,16 @@ const LogoBadge = styled(Badge, { shouldForwardProp: (prop) => prop !== 'tagColo
   }
 })
 
-export const Sponsor: React.FC = ErrorBoundary.with(
+type SponsorBannerProps = {
+  /** 로고 타일에 primary.light 배경을 깐다. */
+  tintedTiles: boolean
+  /** 태그에 지정된 색을 배지에 입힌다. */
+  coloredTags: boolean
+  /** 보여줄 후원사가 없으면 섹션 전체를 숨긴다. */
+  hideWhenEmpty: boolean
+}
+
+export const SponsorBanner: React.FC<SponsorBannerProps> = ErrorBoundary.with(
   {
     fallback: (
       <Typography variant="h6" color="error">
@@ -126,7 +135,7 @@ export const Sponsor: React.FC = ErrorBoundary.with(
       </Typography>
     ),
   },
-  Suspense.with({ fallback: <CircularProgress /> }, () => {
+  Suspense.with({ fallback: <CircularProgress /> }, ({ tintedTiles, coloredTags, hideWhenEmpty }: SponsorBannerProps) => {
     const { sponsorTiers, language } = useAppContext()
     if (!sponsorTiers) return <CircularProgress />
 
@@ -135,7 +144,7 @@ export const Sponsor: React.FC = ErrorBoundary.with(
     const titleStr = language === 'ko' ? '후원사 목록' : 'Sponsor List'
 
     const visibleSponsorTiers = sponsorTiers.filter((t) => t.sponsors.length)
-    if (!visibleSponsorTiers.length) return null
+    if (hideWhenEmpty && !visibleSponsorTiers.length) return null
 
     return (
       <SponsorContainer>
@@ -152,10 +161,10 @@ export const Sponsor: React.FC = ErrorBoundary.with(
                     return (
                       <Link to={`/sponsors/${sponsor.id}`} key={sponsor.id} style={{ textDecoration: 'none' }}>
                         <Tooltip title={sponsorNameContent} arrow placement="top">
-                          <LogoImageEqualWidthContainer>
+                          <LogoImageEqualWidthContainer tinted={tintedTiles}>
                             <LogoBadgeContainer>
                               {sponsor.tags.map((tag) => (
-                                <LogoBadge key={tag.id} badgeContent={tag.name} tagColor={tag.color} />
+                                <LogoBadge key={tag.id} badgeContent={tag.name} tagColor={coloredTags ? tag.color : undefined} />
                               ))}
                             </LogoBadgeContainer>
                             <LogoImageContainer>
