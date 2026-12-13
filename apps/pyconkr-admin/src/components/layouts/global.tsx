@@ -21,8 +21,8 @@ import {
 import { type CSSProperties, type FC, useState } from 'react'
 import { Outlet, useNavigate } from 'react-router'
 
-import { AppBarAccountMenu } from '@apps/pyconkr-admin/components/elements/app_bar_account_menu'
-import { useAppContext } from '@apps/pyconkr-admin/contexts/app_context'
+import { AppBarAccountMenu } from '@apps/pyconkr-admin/components/elements/app-bar-account-menu'
+import { useAppContext } from '@apps/pyconkr-admin/contexts/app-context'
 
 import { MiniVariantAppBar, MiniVariantDrawer } from './sidebar'
 

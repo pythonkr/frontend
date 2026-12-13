@@ -4,8 +4,8 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type ReactNode, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
-import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
-import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import {
   useBackendAdminClient,
@@ -17,10 +17,10 @@ import {
 } from '@frontend/common/hooks/useAdminAPI'
 
 import { buildDefaultFormValues, type ProductFormValues, toPayload } from './form'
-import { BasicInfoTab } from './tabs/basic_info_tab'
-import { OptionGroupsTab } from './tabs/option_groups_tab'
-import { PriceOptionsTab } from './tabs/price_options_tab'
-import { TimeSettingsTab } from './tabs/time_settings_tab'
+import { BasicInfoTab } from './tabs/basic-info-tab'
+import { OptionGroupsTab } from './tabs/option-groups-tab'
+import { PriceOptionsTab } from './tabs/price-options-tab'
+import { TimeSettingsTab } from './tabs/time-settings-tab'
 import type { CategoryGroupAdminWithCategories, ProductAdmin, TagAdmin } from './types'
 
 const formatLeftover = (v: number | null | undefined): ReactNode =>

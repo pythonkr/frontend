@@ -31,7 +31,7 @@ import { useNavigate } from 'react-router'
 import { isEmpty, isNullish, isNumber, isString } from 'remeda'
 
 import { FallbackImage, MDXRenderer } from '@frontend/common/components'
-import { OneDetailsOpener, PrimaryStyledDetails } from '@frontend/common/components/mdx_components'
+import { OneDetailsOpener, PrimaryStyledDetails } from '@frontend/common/components/mdx-components'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { formatBackendErrorMessage } from '@frontend/shop/apis'
 import { CustomerInfoFormDialog, OptionGroupInput, PriceDisplay, SignInGuard } from '@frontend/shop/components/common'

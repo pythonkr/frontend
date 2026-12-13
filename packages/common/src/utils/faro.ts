@@ -1,7 +1,7 @@
 import { getWebInstrumentations, initializeFaro, type Faro, type Instrumentation } from '@grafana/faro-web-sdk'
 import { TracingInstrumentation } from '@grafana/faro-web-tracing'
 
-import { filterNoisyFaroExceptions } from '@frontend/common/utils/faro_noise'
+import { filterNoisyFaroExceptions } from '@frontend/common/utils/faro-noise'
 
 export interface InitFaroOptions {
   enabled: boolean

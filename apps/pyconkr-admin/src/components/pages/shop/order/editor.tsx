@@ -21,16 +21,16 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type FormEvent, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
-import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
-import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
-import { ORDER_PRODUCT_STATUS_LABEL, PAYMENT_STATUS_LABEL } from '@apps/pyconkr-admin/components/pages/shop/_common/status_labels'
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { ORDER_PRODUCT_STATUS_LABEL, PAYMENT_STATUS_LABEL } from '@apps/pyconkr-admin/components/pages/shop/_common/status-labels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useRetrieveQuery, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
 import { canRefundOrder, canRefundProduct } from '@frontend/shop/utils'
 
-import { OrderNotificationDialog } from './notification_dialog'
-import { OrderProductTags } from './product_tags'
-import { RefundDialog } from './refund_dialog'
+import { OrderNotificationDialog } from './notification-dialog'
+import { OrderProductTags } from './product-tags'
+import { RefundDialog } from './refund-dialog'
 import type { OrderAdmin, SimpleCustomerInfo, SimpleOrderProductRelation } from './types'
 
 const formatPrice = (price: number) => `₩${price.toLocaleString()}`

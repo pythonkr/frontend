@@ -15,9 +15,9 @@ import { ShopContextProvider } from '@frontend/shop/components/common'
 import type { ContextOptions as ShopContextOptions } from '@frontend/shop/contexts'
 
 import { IS_DEBUG_ENV } from './consts'
-import { LOCAL_STORAGE_LANGUAGE_KEY } from './consts/local_stroage.ts'
-import { PyConKRMDXComponents } from './consts/mdx_components.ts'
-import { AppContext, type AppContextType } from './contexts/app_context.tsx'
+import { LOCAL_STORAGE_LANGUAGE_KEY } from './consts/local-storage.ts'
+import { PyConKRMDXComponents } from './consts/mdx-components.ts'
+import { AppContext, type AppContextType } from './contexts/app-context.tsx'
 import { router } from './router.tsx'
 import { globalStyles, muiTheme } from './styles/globalStyles.ts'
 

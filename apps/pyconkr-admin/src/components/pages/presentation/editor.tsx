@@ -8,8 +8,8 @@ import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type ReactNode, type SyntheticEvent, useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 
-import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
-import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin-editor'
 import { Fieldset, MDXRenderer, MarkdownEditor } from '@frontend/common/components'
 import {
   useBackendAdminClient,

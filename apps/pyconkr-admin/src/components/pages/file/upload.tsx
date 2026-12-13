@@ -14,7 +14,7 @@ import {
 } from 'react'
 import { useNavigate } from 'react-router'
 
-import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useUploadPublicFileMutation } from '@frontend/common/hooks/useAdminAPI'
 

@@ -7,7 +7,7 @@ import { isEmpty } from 'remeda'
 import { CartBadgeButton } from '@apps/pyconkr-2026/components/layout/CartBadgeButton'
 import LanguageSelector from '@apps/pyconkr-2026/components/layout/LanguageSelector'
 import { UserMenuButton } from '@apps/pyconkr-2026/components/layout/UserMenuButton'
-import { PyConLogo } from '@apps/pyconkr-2026/components/pycon_logo'
+import { PyConLogo } from '@apps/pyconkr-2026/components/pycon-logo'
 import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
 
 import { HamburgerButton } from './HamburgerButton'

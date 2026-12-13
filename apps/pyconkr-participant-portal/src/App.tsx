@@ -3,11 +3,11 @@ import { Navigate, Route, Routes } from 'react-router'
 
 import { Layout } from './components/layout.tsx'
 import { LandingPage } from './components/pages/home.tsx'
-import { ModificationAuditPreview } from './components/pages/modification_audit_preview.tsx'
-import { ProfileEditor } from './components/pages/profile_editor.tsx'
-import { SessionEditor } from './components/pages/session_editor'
+import { ModificationAuditPreview } from './components/pages/modification-audit-preview.tsx'
+import { ProfileEditor } from './components/pages/profile-editor.tsx'
+import { SessionEditor } from './components/pages/session-editor'
 import { SignInPage } from './components/pages/signin.tsx'
-import { SponsorEditor } from './components/pages/sponsor_editor'
+import { SponsorEditor } from './components/pages/sponsor-editor'
 
 export const App: FC = () => (
   <Routes>

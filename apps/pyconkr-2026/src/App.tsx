@@ -7,7 +7,7 @@ import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
 import { buildNestedSiteMap } from '@frontend/common/utils'
 
 import { EVENT_NAME } from './consts'
-import { useAppContext } from './contexts/app_context'
+import { useAppContext } from './contexts/app-context'
 
 export const App: FC = () => {
   const backendAPIClient = useBackendClient()

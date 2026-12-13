@@ -23,9 +23,9 @@ import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type CSSProperties, type FC, type ReactElement, type ReactNode, cloneElement, useEffect, useState } from 'react'
 import { type GroupOptions, ReactSortable, type SortableEvent, type SortableOptions } from 'react-sortablejs'
 
-import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
-import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
-import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin-editor'
 import {
   useBackendAdminClient,
   useListAllQuery,

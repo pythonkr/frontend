@@ -16,7 +16,7 @@ import {
   signOut,
   updateMe,
   uploadPublicFile,
-} from '@frontend/common/apis/participant_portal_api'
+} from '@frontend/common/apis/participant-portal-api'
 
 import { useBackendContext } from './useAPI'
 

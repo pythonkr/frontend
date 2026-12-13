@@ -2,7 +2,7 @@ import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, type Typo
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { Link } from 'react-router'
 
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app_context'
+import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 import { isHexColor } from '@frontend/common/utils'
 
 const LogoHeight: React.CSSProperties['height'] = '8rem'

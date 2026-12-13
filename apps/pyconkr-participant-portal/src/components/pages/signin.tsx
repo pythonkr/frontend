@@ -2,7 +2,7 @@ import { Stack, Typography } from '@mui/material'
 import type { FC } from 'react'
 
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app_context'
+import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
 import { SocialSignInPanel } from '@frontend/common/components'
 import { useEmail } from '@frontend/common/hooks/useEmail'
 

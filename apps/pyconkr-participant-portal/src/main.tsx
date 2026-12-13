@@ -12,10 +12,10 @@ import type { ContextOptions } from '@frontend/common/contexts'
 import { initFaro, registerChunkLoadErrorReloadHandler } from '@frontend/common/utils'
 
 import { App } from './App.tsx'
-import { ErrorPage } from './components/elements/error_page.tsx'
+import { ErrorPage } from './components/elements/error-page.tsx'
 import { IS_DEBUG_ENV } from './consts/index.ts'
-import { LOCAL_STORAGE_LANGUAGE_KEY } from './consts/local_stroage.ts'
-import { AppContext, type AppContextType } from './contexts/app_context.tsx'
+import { LOCAL_STORAGE_LANGUAGE_KEY } from './consts/local-storage.ts'
+import { AppContext, type AppContextType } from './contexts/app-context.tsx'
 
 const queryClient = new QueryClient({
   defaultOptions: {

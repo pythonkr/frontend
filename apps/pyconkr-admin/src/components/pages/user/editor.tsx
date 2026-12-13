@@ -4,16 +4,16 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
-import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
-import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin_editor'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin-editor'
 import { addErrorSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useResetUserPasswordMutation } from '@frontend/common/hooks/useAdminAPI'
 
-import { EmailAddressSection } from './email_address_section'
-import { McpTokenSection } from './mcp_token_section'
-import { PasswordResultDialog } from './password_result_dialog'
-import { ShopOrderSection } from './shop_order_section'
-import { SocialAccountSection } from './social_account_section'
+import { EmailAddressSection } from './email-address-section'
+import { McpTokenSection } from './mcp-token-section'
+import { PasswordResultDialog } from './password-result-dialog'
+import { ShopOrderSection } from './shop-order-section'
+import { SocialAccountSection } from './social-account-section'
 
 type PageStateType = {
   isConfirmDialogOpen: boolean

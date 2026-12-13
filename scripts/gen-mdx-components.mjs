@@ -28,7 +28,7 @@ const MUI_DOCS_BASE = 'https://mui.com/material-ui/api/'
 // 커스텀 컴포넌트 props 출처 (앱 공통)
 const CUSTOM_SOURCES = [
   resolve(repoRoot, 'packages/common/src/components/index.ts'),
-  resolve(repoRoot, 'packages/common/src/components/mdx_components/index.ts'),
+  resolve(repoRoot, 'packages/common/src/components/mdx-components/index.ts'),
   resolve(repoRoot, 'packages/shop/src/components/common/index.ts'),
   resolve(repoRoot, 'packages/shop/src/components/features/index.ts'),
 ]
@@ -55,7 +55,7 @@ const muiDocUrl = (name) =>
     .toLowerCase()}/`
 
 // 레지스트리 `Key: Identifier,`(`as 타입` 단언 허용) 라인에서 태그명과 JS 식별자 추출
-const registry = readFileSync(resolve(appDir, 'src/consts/mdx_components.ts'), 'utf8')
+const registry = readFileSync(resolve(appDir, 'src/consts/mdx-components.ts'), 'utf8')
 const entries = [...registry.matchAll(/^\s*([A-Z][A-Za-z0-9_]*__[A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_.]+)(?:\s+as\s+[^,\n]+)?\s*,/gm)].map((m) => ({
   name: m[1],
   valueId: m[2].split('.').pop(),

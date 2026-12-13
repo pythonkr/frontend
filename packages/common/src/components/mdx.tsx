@@ -11,10 +11,10 @@ import { isEmpty } from 'remeda'
 
 import { rtrim } from '@frontend/common/utils/string'
 
-import { ErrorFallback } from './error_handler'
-import { StyledDivider } from './mdx_components/styled_divider'
-import { SubContentContainer } from './mdx_components/sub_content_container'
-import { MDXLink } from './mdx_link'
+import { ErrorFallback } from './error-handler'
+import { StyledDivider } from './mdx-components/styled-divider'
+import { SubContentContainer } from './mdx-components/sub-content-container'
+import { MDXLink } from './mdx-link'
 
 const REGISTERED_KEYWORDS = [
   'import',

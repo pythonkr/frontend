@@ -15,8 +15,8 @@ import type { ContextOptions as ShopContextOptions } from '@frontend/shop/contex
 
 import { Layout } from './components/layouts/global'
 import { LandingPage } from './components/pages/home'
-import { PyConKRMDXComponents } from './consts/mdx_components'
-import { AppContextProvider } from './contexts/app_context_provider'
+import { PyConKRMDXComponents } from './consts/mdx-components'
+import { AppContextProvider } from './contexts/app-context-provider'
 import { RegisteredRoutes, RouteDefinitions } from './routes'
 
 const queryClient = new QueryClient({

@@ -7,7 +7,7 @@ import { useBackendAdminClient, useListAllQuery } from '@frontend/common/hooks/u
 import type { PresentationSchema } from '@frontend/common/schemas/backendAdminAPI'
 
 import { APP, TIMETABLE_DIM_OPACITY, TIMETABLE_PALETTE_DROP_ATTR, TIMETABLE_PRESENTATION_DND_MIME } from '../const'
-import { useTimetable } from '../contexts/use_timetable'
+import { useTimetable } from '../contexts/use-timetable'
 
 export const TimetablePalette: FC = () => {
   const { eventId, placedPresentationIds, presentationTypes, setDraggingPresentationId } = useTimetable()

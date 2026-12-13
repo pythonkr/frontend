@@ -4,8 +4,8 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type MouseEventHandler, useState } from 'react'
 import { Link, Outlet } from 'react-router'
 
-import { LOCAL_STORAGE_LANGUAGE_KEY } from '@apps/pyconkr-participant-portal/consts/local_stroage'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app_context'
+import { LOCAL_STORAGE_LANGUAGE_KEY } from '@apps/pyconkr-participant-portal/consts/local-storage'
+import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { useParticipantPortalClient, useSignOutMutation, useSignedInUserQuery } from '@frontend/common/hooks/useParticipantPortalAPI'
 

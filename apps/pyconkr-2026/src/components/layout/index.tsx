@@ -2,7 +2,7 @@ import styled from '@emotion/styled'
 import { Stack } from '@mui/material'
 import { Outlet } from 'react-router'
 
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app_context'
+import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 
 import Footer from './Footer'
 import Header from './Header'

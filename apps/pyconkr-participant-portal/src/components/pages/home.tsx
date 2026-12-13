@@ -17,12 +17,12 @@ import { type CSSProperties, type FC, useState } from 'react'
 import { Link as RouterLink } from 'react-router'
 import { isEmpty } from 'remeda'
 
-import { ErrorPage } from '@apps/pyconkr-participant-portal/components/elements/error_page'
+import { ErrorPage } from '@apps/pyconkr-participant-portal/components/elements/error-page'
 import { Fieldset } from '@apps/pyconkr-participant-portal/components/elements/fieldset'
-import { LoadingPage } from '@apps/pyconkr-participant-portal/components/elements/loading_page'
-import { SignInGuard } from '@apps/pyconkr-participant-portal/components/elements/signin_guard'
+import { LoadingPage } from '@apps/pyconkr-participant-portal/components/elements/loading-page'
+import { SignInGuard } from '@apps/pyconkr-participant-portal/components/elements/signin-guard'
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app_context'
+import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
 import { FallbackImage } from '@frontend/common/components'
 import {
   useListPresentationsQuery,

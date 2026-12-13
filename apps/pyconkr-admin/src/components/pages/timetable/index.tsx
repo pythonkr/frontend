@@ -19,19 +19,19 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC } from 'react'
 import { Link as RouterLink } from 'react-router'
 
-import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin_signin_guard'
-import { ChoicePicker } from '@apps/pyconkr-admin/components/elements/choice_picker'
-import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error_fallback'
-import { useAppContext } from '@apps/pyconkr-admin/contexts/app_context'
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
+import { ChoicePicker } from '@apps/pyconkr-admin/components/elements/choice-picker'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { useAppContext } from '@apps/pyconkr-admin/contexts/app-context'
 import { resourceLabel } from '@apps/pyconkr-admin/utils/label'
 import { dayTabLabel } from '@frontend/common/utils'
 
 import { TimetablePalette } from './components/palette'
-import { RoomDialog } from './components/room_dialog'
-import { TimetableGrid } from './components/timetable_grid'
-import { TimetableProvider } from './contexts/timetable_provider'
-import { useSelectedEvent } from './contexts/use_selected_event'
-import { useTimetable } from './contexts/use_timetable'
+import { RoomDialog } from './components/room-dialog'
+import { TimetableGrid } from './components/timetable-grid'
+import { TimetableProvider } from './contexts/timetable-provider'
+import { useSelectedEvent } from './contexts/use-selected-event'
+import { useTimetable } from './contexts/use-timetable'
 
 const TimetableBoardShell: FC = () => {
   const {

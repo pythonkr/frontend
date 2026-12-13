@@ -1,10 +1,10 @@
 import { Button, Stack } from '@mui/material'
 import { type FC, type ReactNode, useState } from 'react'
 
-import { ComponentTestPage } from '@apps/pyconkr-2025/debug/page/component_test'
-import { MapTestPage } from '@apps/pyconkr-2025/debug/page/map_test'
-import { MdiTestPage } from '@apps/pyconkr-2025/debug/page/mdi_test'
-import { ShopTestPage } from '@apps/pyconkr-2025/debug/page/shop_test'
+import { ComponentTestPage } from '@apps/pyconkr-2025/debug/page/component-test'
+import { MapTestPage } from '@apps/pyconkr-2025/debug/page/map-test'
+import { MdiTestPage } from '@apps/pyconkr-2025/debug/page/mdi-test'
+import { ShopTestPage } from '@apps/pyconkr-2025/debug/page/shop-test'
 
 const LOCAL_STORAGE_KEY = 'selectedTab'
 type SelectedTabType = 'shop' | 'mdi' | 'map' | 'component'

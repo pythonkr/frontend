@@ -1,7 +1,7 @@
 import { Box, Stack, Tab, Tabs } from '@mui/material'
 import { type FC, useState } from 'react'
 
-import { InlineResourceSection } from '@apps/pyconkr-admin/components/elements/inline_resource_section'
+import { InlineResourceSection } from '@apps/pyconkr-admin/components/elements/inline-resource-section'
 
 type PresentationTab = 'type' | 'room'
 

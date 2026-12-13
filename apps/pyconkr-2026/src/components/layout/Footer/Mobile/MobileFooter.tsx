@@ -3,7 +3,7 @@ import { Article, Email, Facebook, GitHub, Instagram, LinkedIn, X, YouTube } fro
 import type { FC } from 'react'
 
 import FlickrIcon from '@apps/pyconkr-2026/assets/thirdparty/flickr.svg?react'
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app_context'
+import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 import { useEmail } from '@frontend/common/hooks/useEmail'
 
 interface IconItem {

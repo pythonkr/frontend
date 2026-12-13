@@ -3,7 +3,7 @@ import { Button, Stack } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { Link as RouterLink } from 'react-router'
 
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app_context'
+import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
 import { useShopClient, useSignOutMutation, useUserStatus } from '@frontend/shop/hooks'
 
 type InnerSignInButtonImplPropType = {

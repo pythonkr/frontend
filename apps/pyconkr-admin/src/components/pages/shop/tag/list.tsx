@@ -2,7 +2,7 @@ import { Chip } from '@mui/material'
 import type { FC } from 'react'
 import { Link } from 'react-router'
 
-import { AdminList, type AdminListColumn } from '@apps/pyconkr-admin/components/layouts/admin_list'
+import { AdminList, type AdminListColumn } from '@apps/pyconkr-admin/components/layouts/admin-list'
 
 const formatStock = (stock: number) => (stock === 0 ? '무한대' : stock.toLocaleString())
 const formatMaxPerUser = (qty: number) => (qty === 0 ? '제한 없음' : qty.toLocaleString())

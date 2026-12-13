@@ -39,7 +39,7 @@ import {
   update,
   updatePrepared,
   uploadPublicFile,
-} from '@frontend/common/apis/admin_api'
+} from '@frontend/common/apis/admin-api'
 import { BackendAPIClient } from '@frontend/common/apis/client'
 import type { ChoicesResponse, DashboardChartDefinition, OrderNotificationTarget, PublicFileSchema } from '@frontend/common/schemas/backendAdminAPI'
 

@@ -4,7 +4,7 @@ import { Button, useMediaQuery, useTheme } from '@mui/material'
 import { type FC, Fragment } from 'react'
 
 import FlickrIcon from '@apps/pyconkr-2025/assets/thirdparty/flickr.svg?react'
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app_context'
+import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
 import { useEmail } from '@frontend/common/hooks/useEmail'
 
 import MobileFooter from './Mobile/MobileFooter'

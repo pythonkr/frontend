@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router'
 import { isArray } from 'remeda'
 
-import { OneDetailsOpener, PrimaryStyledDetails } from '@frontend/common/components/mdx_components'
+import { OneDetailsOpener, PrimaryStyledDetails } from '@frontend/common/components/mdx-components'
 import { BackendAPIClientError, formatBackendErrorMessage } from '@frontend/shop/apis'
 import {
   CustomerInfoFormDialog,

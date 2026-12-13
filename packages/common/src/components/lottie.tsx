@@ -6,7 +6,7 @@ import Lottie, { type Options } from 'react-lottie'
 
 import { isValidHttpUrl } from '@frontend/common/utils/string'
 
-import { ErrorFallback } from './error_handler'
+import { ErrorFallback } from './error-handler'
 
 type PlayState = 'playing' | 'paused' | 'stopped'
 
