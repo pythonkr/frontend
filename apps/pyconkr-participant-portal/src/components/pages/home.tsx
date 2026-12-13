@@ -21,7 +21,7 @@ import { ErrorPage } from '@apps/pyconkr-participant-portal/components/elements/
 import { LoadingPage } from '@apps/pyconkr-participant-portal/components/elements/loading-page'
 import { SignInGuard } from '@apps/pyconkr-participant-portal/components/elements/signin-guard'
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { FallbackImage, Fieldset } from '@frontend/common/components'
 import {
   useListPresentationsQuery,
@@ -31,15 +31,6 @@ import {
 } from '@frontend/common/hooks/useParticipantPortalAPI'
 
 const ProfileImageSize: CSSProperties['width' | 'height'] = '8rem'
-
-type AuditState = 'requested' | 'approved' | 'rejected' | 'cancelled'
-
-const TranslatedAuditState: Record<AuditState, { ko: string; en: string }> = {
-  requested: { ko: '심사 진행 중', en: 'Under review' },
-  approved: { ko: '승인 후 반영됨', en: 'Approved and applied' },
-  rejected: { ko: '거절됨', en: 'Rejected' },
-  cancelled: { ko: '취소됨', en: 'Cancelled' },
-}
 
 const FieldsetContainer = styled(Stack)({
   width: '100%',
@@ -76,9 +67,8 @@ const ProfileImageStyle: CSSProperties = {
 
 const ProfileImage = styled(FallbackImage)(ProfileImageStyle)
 
-const ProfileImageFallback: FC<{ language: 'ko' | 'en' }> = ({ language }) => {
-  const noProfileImageText = language === 'ko' ? '프로필 이미지가 없어요.' : 'No profile image.'
-  const registerProfileImageText = language === 'ko' ? '이미지를 등록해주세요.' : 'Please register your profile image.'
+const ProfileImageFallback: FC = () => {
+  const { t } = useAppTranslation()
 
   return (
     <Stack
@@ -90,9 +80,9 @@ const ProfileImageFallback: FC<{ language: 'ko' | 'en' }> = ({ language }) => {
         ...(Array.isArray(ProfileImageStyle) ? ProfileImageStyle : [ProfileImageStyle]),
       ]}>
       <Typography variant="caption" color="textSecondary">
-        {noProfileImageText}
+        {t('home.noProfileImage')}
         <br />
-        {registerProfileImageText}
+        {t('home.registerProfileImage')}
       </Typography>
     </Stack>
   )
@@ -103,7 +93,7 @@ type InnerLandingPageState = {
 }
 
 const InnerLandingPage: FC = () => {
-  const { language } = useAppContext()
+  const { t } = useAppTranslation()
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'))
   const participantPortalAPIClient = useParticipantPortalClient()
   const { data: profile } = useSignedInUserQuery(participantPortalAPIClient)
@@ -117,7 +107,7 @@ const InnerLandingPage: FC = () => {
     return (
       <Page>
         <Typography variant="h4" component="h1" gutterBottom>
-          {language === 'ko' ? '로그인이 필요합니다.' : 'Login is required.'}
+          {t('home.loginRequired')}
         </Typography>
       </Page>
     )
@@ -126,24 +116,15 @@ const InnerLandingPage: FC = () => {
   const filteredAudits = state.showAllAudits ? audits : ongoingAudits
   const toggleShowAllAudits = () => setState((ps) => ({ ...ps, showAllAudits: !ps.showAllAudits }))
 
-  const greetingStr = language === 'ko' ? `안녕하세요, ${profile.nickname}님!` : `Hello, ${profile.nickname}!`
-  const myInfoStr = language === 'ko' ? '내 정보' : 'My Information'
-  const auditStr = language === 'ko' ? '수정 요청' : 'Modification Requests'
-  const sessionsStr = language === 'ko' ? '발표 목록' : 'Sessions'
+  // i18next는 null을 ''로 보간하므로, 기존 템플릿 문자열 표시('null')와 같게 String()으로 넘긴다
+  const nickname = String(profile.nickname)
   // const sponsorsStr = language === "ko" ? "후원사 정보" : "Sponsor information";
-  const userNameStr = language === 'ko' ? `계정명 : ${profile.username}` : `Username : ${profile.username}`
-  const nickNameStr = language === 'ko' ? `별칭 : ${profile.nickname}` : `Nickname : ${profile.nickname}`
-  const emailStr = language === 'ko' ? `이메일 : ${profile.email}` : `Email : ${profile.email}`
-  const editProfileStr = language === 'ko' ? '프로필 수정' : 'Edit Profile'
-  const showReviewOngoingAuditsStr = language === 'ko' ? '현재 심사가 진행 중인 수정 요청만 보기' : 'Show only review ongoing modification requests'
-  const ongoingAuditEmptyStr = language === 'ko' ? '진행 중인 수정 요청이 없습니다.' : 'No ongoing modification requests.'
-  const auditEmptyStr = language === 'ko' ? '수정 요청이 없습니다.' : 'No modification requests.'
 
   return (
     <Page>
-      <Typography variant="h4" component="h1" gutterBottom children={greetingStr} />
+      <Typography variant="h4" component="h1" gutterBottom children={t('home.greeting', { nickname })} />
       <Stack direction="column" sx={{ width: '100%', gap: '1rem' }}>
-        <Fieldset legend={myInfoStr} style={{ width: '100%' }}>
+        <Fieldset legend={t('home.myInfo')} style={{ width: '100%' }}>
           <Stack
             spacing={2}
             sx={{
@@ -159,26 +140,26 @@ const InnerLandingPage: FC = () => {
                 gap: '1rem',
               }}>
               <ProfileImageContainer>
-                <ProfileImage src={profile.profile_image || ''} alt="Profile Image" errorFallback={<ProfileImageFallback language={language} />} />
+                <ProfileImage src={profile.profile_image || ''} alt="Profile Image" errorFallback={<ProfileImageFallback />} />
               </ProfileImageContainer>
               <Stack direction="column" sx={{ gap: '0.5rem', maxWidth: isMobile ? 'max-content' : '100%', flexGrow: isMobile ? 0 : 1 }}>
-                <Typography variant="h6" children={nickNameStr} />
-                <Typography variant="body1" children={userNameStr} />
-                <Typography variant="body1" children={emailStr} />
+                <Typography variant="h6" children={t('home.nickname', { nickname })} />
+                <Typography variant="body1" children={t('home.username', { username: profile.username })} />
+                <Typography variant="body1" children={t('home.email', { email: profile.email })} />
               </Stack>
               <Stack sx={{ width: '100%', maxWidth: '8rem' }}>
-                <Button variant="contained" size="small" component={RouterLink} to="/user" children={editProfileStr} />
+                <Button variant="contained" size="small" component={RouterLink} to="/user" children={t('home.editProfile')} />
               </Stack>
             </Stack>
           </Stack>
         </Fieldset>
         <FieldsetContainer>
-          <ProperWidthFieldset legend={auditStr}>
+          <ProperWidthFieldset legend={t('home.audits')}>
             {audits.length !== 0 && (
               <FormGroup>
                 <FormControlLabel
                   control={<Switch value={!state.showAllAudits} onChange={toggleShowAllAudits} size="small" />}
-                  label={showReviewOngoingAuditsStr}
+                  label={t('home.showOnlyOngoingAudits')}
                   labelPlacement="start"
                 />
               </FormGroup>
@@ -197,20 +178,20 @@ const InnerLandingPage: FC = () => {
                       <ListItemButton
                         component={RouterLink}
                         to={navigateTo}
-                        children={<ListItemText primary={audit.str_repr} secondary={TranslatedAuditState[audit.status][language]} />}
+                        children={<ListItemText primary={audit.str_repr} secondary={t(`home.auditStatus.${audit.status}`)} />}
                       />
                     </ListItem>
                   )
                 })
               ) : (
                 <ListItem disablePadding sx={{ cursor: 'pointer', border: '1px solid #ccc' }}>
-                  <ListItemButton children={<ListItemText primary={state.showAllAudits ? auditEmptyStr : ongoingAuditEmptyStr} />} />
+                  <ListItemButton children={<ListItemText primary={state.showAllAudits ? t('home.auditEmpty') : t('home.ongoingAuditEmpty')} />} />
                 </ListItem>
               )}
             </List>
           </ProperWidthFieldset>
           {sessions && (
-            <ProperWidthFieldset legend={sessionsStr}>
+            <ProperWidthFieldset legend={t('home.sessions')}>
               <List>
                 {sessions.map((s) => (
                   <ListItem key={s.id} disablePadding sx={{ cursor: 'pointer', border: '1px solid #ccc' }}>

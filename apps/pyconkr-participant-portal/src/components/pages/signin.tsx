@@ -1,31 +1,15 @@
 import { Stack, Typography } from '@mui/material'
 import type { FC } from 'react'
+import { Trans } from 'react-i18next'
 
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { SocialSignInPanel } from '@frontend/common/components'
 import { useEmail } from '@frontend/common/hooks/useEmail'
 
 export const SignInPage: FC = () => {
   const { mailtoHref } = useEmail()
-  const { language } = useAppContext()
-
-  const signInStr = language === 'ko' ? '로그인' : 'Sign In'
-  const contactToTeamStr =
-    language === 'ko' ? (
-      <>
-        계정 관련 문의는&nbsp;
-        <a href={mailtoHref}>파이콘 준비 위원회 (pyconkr@pycon.kr)</a>
-        로 부탁드립니다.
-      </>
-    ) : (
-      <>
-        For account-related inquiries,
-        <br />
-        please contact the&nbsp;
-        <a href={mailtoHref}>PyCon Korea Organizing Committee (pyconkr@pycon.kr)</a>
-      </>
-    )
+  const { t } = useAppTranslation()
 
   return (
     <Page>
@@ -36,9 +20,14 @@ export const SignInPage: FC = () => {
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <Typography variant="h4" component="h1" gutterBottom children={signInStr} />
+        <Typography variant="h4" component="h1" gutterBottom children={t('signIn.title')} />
         <SocialSignInPanel dev={import.meta.env.DEV} maxWidth="480px" />
-        <Typography variant="body2" color="textSecondary" style={{ marginTop: '1rem' }} children={contactToTeamStr} />
+        <Typography
+          variant="body2"
+          color="textSecondary"
+          style={{ marginTop: '1rem' }}
+          children={<Trans t={t} i18nKey="signIn.contact" components={{ mail: <a href={mailtoHref}>{t('signIn.organizingCommittee')}</a> }} />}
+        />
       </Stack>
     </Page>
   )

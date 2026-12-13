@@ -8,7 +8,7 @@ import { ErrorPage } from '@apps/pyconkr-participant-portal/components/elements/
 import { LoadingPage } from '@apps/pyconkr-participant-portal/components/elements/loading-page'
 import { SignInGuard } from '@apps/pyconkr-participant-portal/components/elements/signin-guard'
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { useModificationAuditPreviewQuery, useParticipantPortalClient } from '@frontend/common/hooks/useParticipantPortalAPI'
 
 import { ProfileEditorForm, type ProfileSchema } from './profile-editor'
@@ -36,7 +36,6 @@ const StyledNoticeHeader: FC<{ pName: keyof Palette; text: ReactNode }> = ({ pNa
 type ModificationAuditStatus = 'requested' | 'approved' | 'rejected' | 'cancelled'
 
 type AuditNoticeHeaderProps = {
-  language: 'ko' | 'en'
   audit: {
     status: ModificationAuditStatus
     comments: {
@@ -46,22 +45,20 @@ type AuditNoticeHeaderProps = {
   }
 }
 
-const ApprovedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ language }) => {
-  const text = language === 'ko' ? '승인되어 반영된 수정 요청입니다.' : 'This is a modification request that has been approved and applied.'
-  return <StyledNoticeHeader pName="success" text={text} />
+const ApprovedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = () => {
+  const { t } = useAppTranslation()
+  return <StyledNoticeHeader pName="success" text={t('auditPreview.approved')} />
 }
 
-const RequestedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ language }) => {
-  const text =
-    language === 'ko'
-      ? '현재 파이콘 준비 위원회가 수정 요청을 확인 중입니다.'
-      : 'The PyCon Korea Organizing Committee is currently reviewing your modification request.'
-  return <StyledNoticeHeader pName="info" text={text} />
+const RequestedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = () => {
+  const { t } = useAppTranslation()
+  return <StyledNoticeHeader pName="info" text={t('auditPreview.requested')} />
 }
 
-const RejectedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ language, audit }) => {
-  const auditRejectedText = language === 'ko' ? '수정 요청이 반려되었습니다. ' : 'Your modification request has been rejected. '
-  const rejectReasonIsText = language === 'ko' ? '반려 사유는 다음과 같습니다: ' : 'The reason for rejection is as follows: '
+const RejectedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ audit }) => {
+  const { t } = useAppTranslation()
+  const auditRejectedText = t('auditPreview.rejected')
+  const rejectReasonIsText = t('auditPreview.rejectReason')
 
   let body: ReactNode = auditRejectedText
   if (isArray(audit.comments) && !isEmpty(audit.comments.filter((c) => c.created_by.is_superuser))) {
@@ -78,28 +75,27 @@ const RejectedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ language, audit
   return <StyledNoticeHeader pName="error" text={body} />
 }
 
-const CancelledAuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ language }) => {
-  const text = language === 'ko' ? '취소한 수정 요청입니다.' : 'This is a modification request that you have cancelled.'
-  return <StyledNoticeHeader pName="warning" text={text} />
+const CancelledAuditNoticeHeader: FC<AuditNoticeHeaderProps> = () => {
+  const { t } = useAppTranslation()
+  return <StyledNoticeHeader pName="warning" text={t('auditPreview.cancelled')} />
 }
 
-const AuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ language, audit }) => {
+const AuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ audit }) => {
   switch (audit.status) {
     case 'approved':
-      return <ApprovedAuditNoticeHeader language={language} audit={audit} />
+      return <ApprovedAuditNoticeHeader audit={audit} />
     case 'requested':
-      return <RequestedAuditNoticeHeader language={language} audit={audit} />
+      return <RequestedAuditNoticeHeader audit={audit} />
     case 'rejected':
-      return <RejectedAuditNoticeHeader language={language} audit={audit} />
+      return <RejectedAuditNoticeHeader audit={audit} />
     case 'cancelled':
-      return <CancelledAuditNoticeHeader language={language} audit={audit} />
+      return <CancelledAuditNoticeHeader audit={audit} />
     default:
       return <StyledAlertCard children={<CardContent children="알 수 없는 상태입니다." />} />
   }
 }
 
 export const InnerModificationAuditPreview: FC = () => {
-  const { language } = useAppContext()
   const { auditId } = useParams<{ auditId?: string }>()
   const participantPortalClient = useParticipantPortalClient()
   const { data: auditData } = useModificationAuditPreviewQuery(participantPortalClient, auditId ?? '')
@@ -108,13 +104,11 @@ export const InnerModificationAuditPreview: FC = () => {
 
   return (
     <Page>
-      <AuditNoticeHeader language={language} audit={auditData.modification_audit} />
+      <AuditNoticeHeader audit={auditData.modification_audit} />
       {auditData.modification_audit.instance_type === 'presentation' && (
-        <SessionEditorForm disabled language={language} defaultValue={auditData.modified as SessionSchema} />
+        <SessionEditorForm disabled defaultValue={auditData.modified as SessionSchema} />
       )}
-      {auditData.modification_audit.instance_type === 'userext' && (
-        <ProfileEditorForm disabled language={language} defaultValue={auditData.modified as ProfileSchema} />
-      )}
+      {auditData.modification_audit.instance_type === 'userext' && <ProfileEditorForm disabled defaultValue={auditData.modified as ProfileSchema} />}
     </Page>
   )
 }

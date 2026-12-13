@@ -5,6 +5,7 @@ import { type FC, type MouseEventHandler, useState } from 'react'
 import { Link, Outlet } from 'react-router'
 
 import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { useParticipantPortalClient, useSignOutMutation, useSignedInUserQuery } from '@frontend/common/hooks/useParticipantPortalAPI'
 import { storeLanguage } from '@frontend/common/utils'
@@ -64,13 +65,8 @@ const InnerProfileMenuButton: FC<ProfileMenuButtonProps> = ({ loading, signedIn 
   const [btnState, setBtnState] = useState<ProfileMenuButtonState>({})
   const openMenu: MouseEventHandler<HTMLButtonElement> = (evt) => setBtnState((ps) => ({ ...ps, anchorEl: evt.currentTarget }))
   const closeMenu = () => setBtnState((ps) => ({ ...ps, anchorEl: undefined }))
-  const { language } = useAppContext()
+  const { t } = useAppTranslation()
   const { accountsDomain } = useCommonContext()
-  const accountStr = language === 'ko' ? '계정' : 'Account'
-  const signInStr = language === 'ko' ? '로그인' : 'Sign In'
-  const signOutStr = language === 'ko' ? '로그아웃' : 'Sign Out'
-  const editProfileStr = language === 'ko' ? '프로필 편집' : 'Edit Profile'
-  const manageAccountStr = language === 'ko' ? '계정 관리' : 'Manage Account'
 
   const goToAccounts = () => {
     window.open(accountsDomain, '_blank', 'noopener,noreferrer')
@@ -84,16 +80,16 @@ const InnerProfileMenuButton: FC<ProfileMenuButtonProps> = ({ loading, signedIn 
 
   return (
     <>
-      <Tooltip title={accountStr} placement="bottom">
+      <Tooltip title={t('layout.account')} placement="bottom">
         <IconButton children={loading ? <CircularProgress size={24} /> : <AccountCircle />} disabled={loading} onClick={openMenu} />
       </Tooltip>
       <Menu open={!!btnState.anchorEl} anchorEl={btnState.anchorEl} onClose={closeMenu}>
-        {signedIn && <MenuItem children={editProfileStr} component={Link} to="/user" onClick={closeMenu} />}
-        {signedIn && <MenuItem children={manageAccountStr} onClick={goToAccounts} />}
+        {signedIn && <MenuItem children={t('layout.editProfile')} component={Link} to="/user" onClick={closeMenu} />}
+        {signedIn && <MenuItem children={t('layout.manageAccount')} onClick={goToAccounts} />}
         {signedIn ? (
-          <MenuItem children={signOutStr} onClick={handleSignOut} />
+          <MenuItem children={t('layout.signOut')} onClick={handleSignOut} />
         ) : (
-          <MenuItem children={signInStr} component={Link} to="/signin" onClick={closeMenu} />
+          <MenuItem children={t('layout.signIn')} component={Link} to="/signin" onClick={closeMenu} />
         )}
       </Menu>
     </>
@@ -112,6 +108,7 @@ const ProfileMenuButton: FC = ErrorBoundary.with(
 
 export const Layout: FC = () => {
   const { language, setAppContext } = useAppContext()
+  const { t } = useAppTranslation()
   const toggleLanguage = () =>
     setAppContext((ps) => {
       const language = ps.language === 'ko' ? 'en' : 'ko'
@@ -119,14 +116,12 @@ export const Layout: FC = () => {
       return { ...ps, language }
     })
 
-  const titleStr = language === 'ko' ? 'PyCon Korea 참가자 포탈' : 'PyCon Korea Participant Portal'
-
   return (
     <FullPage>
       <AppBar position="fixed" sx={{ backgroundColor: 'rgba(192, 224, 256, 0.25)', backdropFilter: 'blur(10px)' }}>
         <Toolbar sx={{ justifyContent: 'flex-start', gap: '1rem', px: '2rem' }} disableGutters>
           <Link to="/" style={{ textDecoration: 'none' }}>
-            <Typography variant="h6" children={titleStr} sx={{ color: 'black', fontWeight: 'bolder' }} />
+            <Typography variant="h6" children={t('layout.title')} sx={{ color: 'black', fontWeight: 'bolder' }} />
           </Link>
           <Stack
             direction="row"

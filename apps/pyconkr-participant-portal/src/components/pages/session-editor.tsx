@@ -15,7 +15,7 @@ import { CurrentlyModAuditInProgress } from '@apps/pyconkr-participant-portal/co
 import { SignInGuard } from '@apps/pyconkr-participant-portal/components/elements/signin-guard'
 import { PrimaryTitle, SecondaryTitle } from '@apps/pyconkr-participant-portal/components/elements/titles'
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { BackendAPIClientError } from '@frontend/common/apis'
 import { Fieldset } from '@frontend/common/components'
 import {
@@ -58,13 +58,13 @@ type SessionEditorFormProps = {
   disabled?: boolean
   showSubmitButton?: boolean
   onSubmit?: (session: SessionUpdateSchema) => void
-  language: 'ko' | 'en'
   defaultValue: SessionSchema
 }
 
 type SessionEditorFormState = SessionSchema
 
-export const SessionEditorForm: FC<SessionEditorFormProps> = ({ disabled, language, defaultValue, showSubmitButton, onSubmit }) => {
+export const SessionEditorForm: FC<SessionEditorFormProps> = ({ disabled, defaultValue, showSubmitButton, onSubmit }) => {
+  const { t } = useAppTranslation()
   const [formState, setFormState] = useState<SessionEditorFormState>(defaultValue)
 
   const setTitle = (value: string | undefined, lang: 'ko' | 'en') => setFormState((ps) => ({ ...ps, [`title_${lang}`]: value }))
@@ -83,69 +83,30 @@ export const SessionEditorForm: FC<SessionEditorFormProps> = ({ disabled, langua
   // 유저는 하나의 세션에 발표자가 한번만 가능하고, 백엔드에서 본 유저의 세션 발표자 정보만 제공하므로, 첫 번째 발표자 정보를 사용해도 안전합니다.
   const speaker = formState.speakers[0]
 
-  const titleStr = language === 'ko' ? '발표 정보 수정' : 'Edit Session Information'
-  const slideShowStr = language === 'ko' ? '발표 슬라이드쇼 URL' : 'Session Slideshow URL'
-  const slideShowDescription =
-    language === 'ko' ? (
-      <Typography variant="body2" color="textSecondary">
-        발표 중에 사용할 슬라이드 자료 URL을 입력해주세요. (선택 사항)
-      </Typography>
-    ) : (
-      <Typography variant="body2" color="textSecondary">
-        Please enter the URL of the slideshow material to be used during the session. (Optional)
-      </Typography>
-    )
-  const sessionEditDescription =
-    language === 'ko' ? (
-      <Typography variant="body2" color="textSecondary">
-        청취자가 발표에 흥미를 가질 수 있도록 제목과 요약, 설명을 작성해주세요.
-        <br />
-        (한국어와 영어 둘 중 하나만 작성하면, 홈페이지가 다른 언어로 설정되어 있더라도 작성한 언어의 내용만 보여져요. 해외에서 오시는 분들을 위해
-        &nbsp;양 언어를 작성하는 것을 추천합니다.)
-      </Typography>
-    ) : (
-      <Typography variant="body2" color="textSecondary">
-        Please write the title, summary, and description to spark the interest of the audience in your session.
-        <br />
-        (If you write in only one of the languages, the content will be displayed in that language even if the website is set to a different language.
-        &nbsp;We recommend writing in both languages for the benefit of international attendees.)
-      </Typography>
-    )
-  const titleStrForSpeaker = language === 'ko' ? '발표자 정보 수정' : 'Edit Speaker Information'
-  const speakerEditDescription =
-    language === 'ko' ? (
-      <Typography variant="body2" color="textSecondary">
-        발표자 소개는 청취자가 발표자를 이해하는 데 도움이 됩니다.
-        <br />
-        (한국어와 영어 둘 중 하나만 작성하면, 홈페이지가 다른 언어로 설정되어 있더라도 작성한 언어의 내용만 보여져요. 해외에서 오시는 분들을 위해
-        &nbsp;양 언어를 작성하는 것을 추천합니다.)
-      </Typography>
-    ) : (
-      <Typography variant="body2" color="textSecondary">
-        The speaker biography helps the audience understand the speaker.
-        <br />
-        (If you write in only one of the languages, the content will be displayed in that language even if the website is set to a different language.
-        &nbsp;We recommend writing in both languages for the benefit of international attendees.)
-      </Typography>
-    )
-  const sessionImageStr = language === 'ko' ? '발표 이미지' : 'Session Image'
-  const speakerImageStr = language === 'ko' ? '발표자 이미지' : 'Speaker Image'
-  const submitStr = language === 'ko' ? '제출' : 'Submit'
+  const slideShowStr = t('sessionEditor.slideshowUrl')
 
   return (
     <>
-      <PrimaryTitle variant="h4" children={titleStr} />
-      <Box sx={{ width: '100%', mb: 2, textAlign: 'start' }} children={sessionEditDescription} />
+      <PrimaryTitle variant="h4" children={t('sessionEditor.title')} />
+      <Box sx={{ width: '100%', mb: 2, textAlign: 'start' }}>
+        <Typography variant="body2" color="textSecondary">
+          {t('sessionEditor.sessionGuide')}
+          <br />
+          {t('sessionEditor.bothLanguagesRecommended')}
+        </Typography>
+      </Box>
       <Stack spacing={2} sx={{ width: '100%' }}>
         <MultiLanguageField
-          label={{ ko: '발표 제목', en: 'Session Title' }}
+          label={t('sessionEditor.sessionTitle')}
           value={{ ko: formState.title_ko, en: formState.title_en }}
           onChange={setTitle}
           disabled={disabled}
           fullWidth
         />
         <Fieldset legend={slideShowStr}>
-          <BlockQuote children={slideShowDescription} />
+          <BlockQuote>
+            <Typography variant="body2" color="textSecondary" children={t('sessionEditor.slideshowUrlDescription')} />
+          </BlockQuote>
           <TextField
             label={slideShowStr}
             value={formState.slideshow_url || ''}
@@ -156,8 +117,8 @@ export const SessionEditorForm: FC<SessionEditorFormProps> = ({ disabled, langua
           />
         </Fieldset>
         <MultiLanguageField
-          label={{ ko: '발표 요약', en: 'Session Summary' }}
-          description={{ ko: '발표를 짧게 요약해주세요.', en: 'Please enter the short session summary.' }}
+          label={t('sessionEditor.summary')}
+          description={t('sessionEditor.summaryDescription')}
           value={{ ko: formState.summary_ko, en: formState.summary_en }}
           onChange={setSummary}
           disabled={disabled}
@@ -166,53 +127,51 @@ export const SessionEditorForm: FC<SessionEditorFormProps> = ({ disabled, langua
           fullWidth
         />
         <MultiLanguageMarkdownField
-          label={{ ko: '발표 상세', en: 'Session Description' }}
-          description={{
-            ko: '발표의 상세 내용을 입력해주세요.\n상세 설명은 마크다운 문법을 지원합니다.',
-            en: 'Please enter the description of the session.\nDetailed descriptions support Markdown syntax.',
-          }}
+          label={t('sessionEditor.description')}
+          description={t('sessionEditor.descriptionDescription')}
           value={{ ko: formState.description_ko, en: formState.description_en }}
           disabled={disabled}
           onChange={setDescription}
         />
-        <PublicFileSelector label={sessionImageStr} value={formState.image} disabled={disabled} onChange={onImageSelectChange} />
+        <PublicFileSelector label={t('sessionEditor.sessionImage')} value={formState.image} disabled={disabled} onChange={onImageSelectChange} />
         <Divider />
 
-        <SecondaryTitle variant="h5" children={titleStrForSpeaker} />
-        <Box sx={{ width: '100%', mb: 2, textAlign: 'start' }} children={speakerEditDescription} />
+        <SecondaryTitle variant="h5" children={t('sessionEditor.speakerTitle')} />
+        <Box sx={{ width: '100%', mb: 2, textAlign: 'start' }}>
+          <Typography variant="body2" color="textSecondary">
+            {t('sessionEditor.speakerGuide')}
+            <br />
+            {t('sessionEditor.bothLanguagesRecommended')}
+          </Typography>
+        </Box>
         <MultiLanguageField
-          label={{ ko: '발표자 별칭', en: 'Speaker Nickname' }}
-          description={{
-            ko: (
-              <Stack spacing={1}>
-                <Typography variant="body2" color="textSecondary" children="발표자 별칭은 프로필 편집에서 변경할 수 있어요." />
-                <Link to="/user" children={<Button size="small" variant="contained" children="프로필 수정 페이지로 이동" />} />
-              </Stack>
-            ),
-            en: (
-              <Stack spacing={1}>
-                <Typography variant="body2" color="textSecondary" children="You can change speaker nickname in the profile editor." />
-                <Link to="/user" children={<Button size="small" variant="contained" children="Go to Profile Editor" />} />
-              </Stack>
-            ),
-          }}
+          label={t('sessionEditor.speakerNickname')}
+          description={
+            <Stack spacing={1}>
+              <Typography variant="body2" color="textSecondary" children={t('sessionEditor.speakerNicknameDescription')} />
+              <Link to="/user" children={<Button size="small" variant="contained" children={t('sessionEditor.goToProfileEditor')} />} />
+            </Stack>
+          }
           // value={{ ko: speaker.user.nickname_ko || "", en: speaker.user.nickname_en || "" }}
           disabled
           fullWidth
         />
         <MultiLanguageMarkdownField
-          label={{ ko: '발표자 소개', en: 'Speaker Biography' }}
+          label={t('sessionEditor.speakerBiography')}
           value={{ ko: speaker.biography_ko || '', en: speaker.biography_en || '' }}
           onChange={setSpeakerBiography}
           disabled={disabled}
-          description={{
-            ko: '본인의 소개를 입력해주세요.\n본인 소개는 마크다운 문법을 지원합니다.',
-            en: 'Please enter your biography.\nBiographies support Markdown syntax.',
-          }}
+          description={t('sessionEditor.speakerBiographyDescription')}
         />
-        <PublicFileSelector label={speakerImageStr} value={speaker.image} disabled={disabled} onChange={onSpeakerImageSelectChange} />
+        <PublicFileSelector label={t('sessionEditor.speakerImage')} value={speaker.image} disabled={disabled} onChange={onSpeakerImageSelectChange} />
         {showSubmitButton && (
-          <Button variant="contained" startIcon={<SendAndArchive />} onClick={onSubmitButtonClick} disabled={disabled} children={submitStr} />
+          <Button
+            variant="contained"
+            startIcon={<SendAndArchive />}
+            onClick={onSubmitButtonClick}
+            disabled={disabled}
+            children={t('actions.submit')}
+          />
         )}
       </Stack>
     </>
@@ -226,18 +185,13 @@ type SessionEditorState = {
 
 const InnerSessionEditor: FC = () => {
   const { sessionId } = useParams<{ sessionId?: string }>()
-  const { language } = useAppContext()
+  const { t } = useAppTranslation()
   const [editorState, setEditorState] = useState<SessionEditorState>({ openSubmitConfirmDialog: false })
   const participantPortalClient = useParticipantPortalClient()
   const updateSessionMutation = useUpdatePresentationMutation(participantPortalClient)
   const { data: session } = useRetrievePresentationQuery(participantPortalClient, sessionId || '')
 
   if (!sessionId || !session) return <Navigate to="/" replace />
-
-  const submitSucceedStr =
-    language === 'ko'
-      ? '발표 정보 수정을 요청했어요. 검토 후 반영될 예정이에요.'
-      : 'Presentation information update requested. It will be applied after review.'
 
   const addSnackbar = (c: string | ReactNode, variant: OptionsObject['variant']) =>
     enqueueSnackbar(c, { variant, anchorOrigin: { vertical: 'bottom', horizontal: 'center' } })
@@ -250,7 +204,7 @@ const InnerSessionEditor: FC = () => {
 
     updateSessionMutation.mutate(editorState.formData, {
       onSuccess: () => {
-        addSnackbar(submitSucceedStr, 'success')
+        addSnackbar(t('sessionEditor.submitSucceeded'), 'success')
         closeSubmitConfirmDialog()
       },
       onError: (error) => {
@@ -276,8 +230,8 @@ const InnerSessionEditor: FC = () => {
         disabled={formDisabled}
       />
       <Page>
-        {session.has_requested_modification_audit && <CurrentlyModAuditInProgress language={language} modificationAuditId={modificationAuditId} />}
-        <SessionEditorForm disabled={formDisabled} language={language} defaultValue={session} onSubmit={openSubmitConfirmDialog} showSubmitButton />
+        {session.has_requested_modification_audit && <CurrentlyModAuditInProgress modificationAuditId={modificationAuditId} />}
+        <SessionEditorForm disabled={formDisabled} defaultValue={session} onSubmit={openSubmitConfirmDialog} showSubmitButton />
       </Page>
     </>
   )

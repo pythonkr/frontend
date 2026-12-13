@@ -2,6 +2,7 @@ import { Box, type SelectProps, Stack, styled, Tab, Tabs, TextField, type TextFi
 import { type CSSProperties, type ChangeEvent, type FC, type ReactNode, type SyntheticEvent, useState } from 'react'
 
 import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { Fieldset, MDXRenderer, MarkdownEditor } from '@frontend/common/components'
 import { markdownBodyStyle } from '@frontend/common/components/markdown-body-style'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
@@ -63,14 +64,9 @@ type TranslatedText = {
   en: string
 }
 
-type TranslatedNode = {
-  ko: ReactNode
-  en: ReactNode
-}
-
 type MultiLanguageCommonProps = {
-  label: TranslatedText
-  description?: TranslatedNode
+  label: string
+  description?: ReactNode
 }
 
 type MultiLanguageFieldProps = Omit<TextFieldProps, 'label' | 'defaultValue' | 'value' | 'onChange'> &
@@ -86,21 +82,20 @@ const MultiLanguageFieldShell: FC<MultiLanguageCommonProps & { children: (fieldL
   children,
 }) => {
   const { language } = useAppContext()
+  const { t } = useAppTranslation()
   const [fieldLanguage, setFieldLanguage] = useState<'ko' | 'en'>(language)
-  const koreanStr = language === 'ko' ? '한국어' : 'Korean'
-  const englishStr = language === 'ko' ? '영어' : 'English'
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'))
   const tabOrientation = isMobile ? 'horizontal' : 'vertical'
 
   return (
-    <Fieldset legend={label[language]}>
+    <Fieldset legend={label}>
       <Stack spacing={2}>
-        {description && <BlockQuote children={<Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }} children={description[language]} />} />}
+        {description && <BlockQuote children={<Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }} children={description} />} />}
         <FieldContainer>
           <SmallTabs orientation={tabOrientation} value={fieldLanguage} onChange={(_: SyntheticEvent, v: 'ko' | 'en') => setFieldLanguage(v)}>
-            <SmallTab value="ko" sx={{ textTransform: 'none' }} label={koreanStr} />
-            <SmallTab value="en" sx={{ textTransform: 'none' }} label={englishStr} />
+            <SmallTab value="ko" sx={{ textTransform: 'none' }} label={t('multiLanguageField.korean')} />
+            <SmallTab value="en" sx={{ textTransform: 'none' }} label={t('multiLanguageField.english')} />
           </SmallTabs>
           {children(fieldLanguage)}
         </FieldContainer>
@@ -110,12 +105,11 @@ const MultiLanguageFieldShell: FC<MultiLanguageCommonProps & { children: (fieldL
 }
 
 export const MultiLanguageField: FC<MultiLanguageFieldProps> = ({ label, description, defaultValue, value, onChange, ...props }) => {
-  const { language } = useAppContext()
   return (
     <MultiLanguageFieldShell label={label} description={description}>
       {(fieldLanguage) => (
         <TextField
-          label={label[language]}
+          label={label}
           defaultValue={defaultValue?.[fieldLanguage]}
           value={value?.[fieldLanguage]}
           onChange={(event: ChangeEvent<HTMLInputElement>) => onChange?.(event.target.value, fieldLanguage)}
@@ -179,10 +173,9 @@ export const MultiLanguageMarkdownField: FC<MultiLanguageMarkdownFieldProps> = (
 type MultiLanguagePublicFileSelectProps = Omit<SelectProps<string | null>, 'label'> & MultiLanguageCommonProps
 
 export const MultiLanguagePublicFileSelect: FC<MultiLanguagePublicFileSelectProps> = ({ label, description, ...props }) => {
-  const { language } = useAppContext()
   return (
     <MultiLanguageFieldShell label={label} description={description}>
-      {() => <PublicFileSelector label={label[language]} {...props} />}
+      {() => <PublicFileSelector label={label} {...props} />}
     </MultiLanguageFieldShell>
   )
 }

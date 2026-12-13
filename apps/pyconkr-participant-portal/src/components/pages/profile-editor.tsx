@@ -3,6 +3,7 @@ import { Alert, Button, Link as MuiLink, type SelectChangeEvent, Stack } from '@
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type ReactNode, useState } from 'react'
+import { Trans } from 'react-i18next'
 
 import { SubmitConfirmDialog } from '@apps/pyconkr-participant-portal/components/dialogs/submit-confirm'
 import { ErrorPage } from '@apps/pyconkr-participant-portal/components/elements/error-page'
@@ -13,7 +14,7 @@ import { CurrentlyModAuditInProgress } from '@apps/pyconkr-participant-portal/co
 import { SignInGuard } from '@apps/pyconkr-participant-portal/components/elements/signin-guard'
 import { PrimaryTitle } from '@apps/pyconkr-participant-portal/components/elements/titles'
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
-import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
+import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { BackendAPIClientError } from '@frontend/common/apis'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { useParticipantPortalClient, useSignedInUserQuery, useUpdateMeMutation } from '@frontend/common/hooks/useParticipantPortalAPI'
@@ -37,7 +38,7 @@ const DummyProfile: ProfileSchema = {
 }
 
 const InnerProfileEditor: FC = () => {
-  const { language } = useAppContext()
+  const { t } = useAppTranslation()
   const { accountsDomain } = useCommonContext()
   const participantPortalClient = useParticipantPortalClient()
   const { data: profile } = useSignedInUserQuery(participantPortalClient)
@@ -46,14 +47,6 @@ const InnerProfileEditor: FC = () => {
     openSubmitConfirmDialog: false,
     ...(profile || DummyProfile),
   })
-
-  const titleStr = language === 'ko' ? '프로필 정보 수정' : 'Edit Profile Information'
-  const submitStr = language === 'ko' ? '제출' : 'Submit'
-  const speakerImageStr = language === 'ko' ? '프로필 이미지' : 'Profile Image'
-  const submitSucceedStr =
-    language === 'ko'
-      ? '프로필 정보 수정을 요청했어요. 검토 후 반영될 예정이에요.'
-      : 'Profile information update requested. It will be applied after review.'
 
   const openSubmitConfirmDialog = () => setEditorState((ps) => ({ ...ps, openSubmitConfirmDialog: true }))
   const closeSubmitConfirmDialog = () => setEditorState((ps) => ({ ...ps, openSubmitConfirmDialog: false }))
@@ -75,7 +68,7 @@ const InnerProfileEditor: FC = () => {
       },
       {
         onSuccess: () => {
-          addSnackbar(submitSucceedStr, 'success')
+          addSnackbar(t('profileEditor.submitSucceeded'), 'success')
           closeSubmitConfirmDialog()
         },
         onError: (error) => {
@@ -98,7 +91,7 @@ const InnerProfileEditor: FC = () => {
       accounts.pycon.kr
     </MuiLink>
   ) : (
-    'accounts.pycon.kr'
+    <>accounts.pycon.kr</>
   )
 
   return (
@@ -110,38 +103,31 @@ const InnerProfileEditor: FC = () => {
         disabled={formDisabled}
       />
       <Page>
-        {profile?.has_requested_modification_audit && <CurrentlyModAuditInProgress language={language} modificationAuditId={modificationAuditId} />}
-        <PrimaryTitle variant="h4" children={titleStr} />
+        {profile?.has_requested_modification_audit && <CurrentlyModAuditInProgress modificationAuditId={modificationAuditId} />}
+        <PrimaryTitle variant="h4" children={t('profileEditor.title')} />
         <Stack spacing={2} sx={{ width: '100%', flexGrow: 1 }}>
-          <PublicFileSelector label={speakerImageStr} value={editorState.image} onChange={onImageSelectChange} disabled={formDisabled} />
+          <PublicFileSelector label={t('profileEditor.image')} value={editorState.image} onChange={onImageSelectChange} disabled={formDisabled} />
           <MultiLanguageField
-            label={{ ko: '닉네임', en: 'Nickname' }}
+            label={t('profileEditor.nickname')}
             value={{
               ko: editorState.nickname_ko || '',
               en: editorState.nickname_en || '',
             }}
             disabled={formDisabled}
             onChange={setNickname}
-            description={{
-              ko: '닉네임은 발표자 소개에 사용됩니다. 청중이 기억하기 쉬운 이름을 입력해주세요.',
-              en: 'The nickname will be used in the speaker biography. Please enter a name that is easy for the audience to remember.',
-            }}
+            description={t('profileEditor.nicknameDescription')}
             name="nickname"
             fullWidth
           />
           <Alert severity="info">
-            {language === 'ko' ? (
-              <>소셜 로그인 및 비밀번호 변경 등 로그인 계정 관리는 {accountsLink} 에서 수정해주세요.</>
-            ) : (
-              <>Login account management such as social login and password change can be done at {accountsLink}.</>
-            )}
+            <Trans t={t} i18nKey="profileEditor.accountNotice" components={{ link: accountsLink }} />
           </Alert>
           <Button
             variant="contained"
             fullWidth
             startIcon={<SendAndArchive />}
             onClick={openSubmitConfirmDialog}
-            children={submitStr}
+            children={t('actions.submit')}
             disabled={formDisabled}
           />
         </Stack>
@@ -159,12 +145,12 @@ type ProfileEditorFormProps = {
   disabled?: boolean
   showSubmitButton?: boolean
   onSubmit?: (profile: ProfileSchema) => void
-  language: 'ko' | 'en'
   defaultValue: ProfileSchema
 }
 
 // TODO: FIXME: 언젠간 위의 ProfileEditor를 아래 ProfileEditorForm에 마이그레이션해야 함
-export const ProfileEditorForm: FC<ProfileEditorFormProps> = ({ disabled, language, defaultValue, showSubmitButton, onSubmit }) => {
+export const ProfileEditorForm: FC<ProfileEditorFormProps> = ({ disabled, defaultValue, showSubmitButton, onSubmit }) => {
+  const { t } = useAppTranslation()
   const [formState, setFormState] = useState<ProfileSchema>(defaultValue)
   const setImageId = (image: string | null) => setFormState((ps) => ({ ...ps, image }))
   const onImageSelectChange = (e: SelectChangeEvent<string | null>) => setImageId(e.target.value)
@@ -172,32 +158,32 @@ export const ProfileEditorForm: FC<ProfileEditorFormProps> = ({ disabled, langua
 
   const onSubmitClick = () => onSubmit?.(formState)
 
-  const titleStr = language === 'ko' ? '프로필 정보 수정' : 'Edit Profile Information'
-  const submitStr = language === 'ko' ? '제출' : 'Submit'
-  const speakerImageStr = language === 'ko' ? '프로필 이미지' : 'Profile Image'
-
   return (
     <>
-      <PrimaryTitle variant="h4" children={titleStr} />
+      <PrimaryTitle variant="h4" children={t('profileEditor.title')} />
       <Stack spacing={2} sx={{ width: '100%', flexGrow: 1 }}>
-        <PublicFileSelector label={speakerImageStr} value={formState.image} disabled={disabled} onChange={onImageSelectChange} />
+        <PublicFileSelector label={t('profileEditor.image')} value={formState.image} disabled={disabled} onChange={onImageSelectChange} />
         <MultiLanguageField
-          label={{ ko: '닉네임', en: 'Nickname' }}
+          label={t('profileEditor.nickname')}
           value={{
             ko: formState.nickname_ko || '',
             en: formState.nickname_en || '',
           }}
           disabled={disabled}
           onChange={setNickname}
-          description={{
-            ko: '닉네임은 발표자 소개에 사용됩니다. 청중이 기억하기 쉬운 이름을 입력해주세요.',
-            en: 'The nickname will be used in the speaker biography. Please enter a name that is easy for the audience to remember.',
-          }}
+          description={t('profileEditor.nicknameDescription')}
           name="nickname"
           fullWidth
         />
         {showSubmitButton && (
-          <Button variant="contained" fullWidth startIcon={<SendAndArchive />} onClick={onSubmitClick} children={submitStr} disabled={disabled} />
+          <Button
+            variant="contained"
+            fullWidth
+            startIcon={<SendAndArchive />}
+            onClick={onSubmitClick}
+            children={t('actions.submit')}
+            disabled={disabled}
+          />
         )}
       </Stack>
     </>
