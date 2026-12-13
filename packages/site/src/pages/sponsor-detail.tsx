@@ -1,4 +1,4 @@
-import { Box, Chip, Divider, Stack, styled, Typography } from '@mui/material'
+import { Chip, Divider, Stack, styled, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC } from 'react'
 import { useParams } from 'react-router'
@@ -8,6 +8,7 @@ import { CenteredLoadingPage, ErrorFallback, MDXRenderer } from '@frontend/commo
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import type { SponsorTierSchema } from '@frontend/common/schemas/backendAPI'
 import { isHexColor } from '@frontend/common/utils'
+import { DescriptionBox } from '@frontend/site/components/description-box'
 import { PageLayout } from '@frontend/site/components/page-layout'
 import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
 
@@ -54,24 +55,6 @@ const LogoImage = styled('img')(({ theme }) => ({
   },
   [theme.breakpoints.down('sm')]: {
     padding: theme.spacing(2),
-  },
-}))
-
-const DescriptionBox = styled(Box)(({ theme }) => ({
-  width: '100%',
-  padding: theme.spacing(2, 4),
-
-  [theme.breakpoints.down('lg')]: {
-    padding: theme.spacing(2),
-  },
-  [theme.breakpoints.down('sm')]: {
-    padding: theme.spacing(1),
-  },
-
-  '& .markdown-body': {
-    width: '100%',
-    p: { margin: theme.spacing(2, 0) },
-    a: { color: theme.palette.primary.main },
   },
 }))
 

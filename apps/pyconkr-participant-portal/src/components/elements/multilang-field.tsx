@@ -3,6 +3,7 @@ import { type CSSProperties, type ChangeEvent, type FC, type ReactNode, type Syn
 
 import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
 import { Fieldset, MDXRenderer, MarkdownEditor } from '@frontend/common/components'
+import { markdownBodyStyle } from '@frontend/common/components/markdown-body-style'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 
 import { BlockQuote } from './blockquote'
@@ -138,12 +139,7 @@ const MDRendererContainer = styled(Box)<{ fullWidth?: boolean }>(({ theme, fullW
   maxWidth: fullWidth ? '100%' : '50%',
   backgroundColor: '#fff',
 
-  '& .markdown-body': {
-    padding: theme.spacing(1, 2),
-    width: '100%',
-    p: { margin: theme.spacing(2, 0) },
-    a: { color: theme.palette.primary.main },
-  },
+  ...markdownBodyStyle(theme, { padding: theme.spacing(1, 2) }),
 }))
 
 export const MultiLanguageMarkdownField: FC<MultiLanguageMarkdownFieldProps> = ({

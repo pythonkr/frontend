@@ -6,9 +6,11 @@ import { Navigate, useParams } from 'react-router'
 import { isString } from 'remeda'
 
 import { CenteredLoadingPage, ErrorFallback, FallbackImage, LinkHandler, MDXRenderer } from '@frontend/common/components'
+import { markdownBodyStyle } from '@frontend/common/components/markdown-body-style'
 import { useBackendClient, useSessionQuery } from '@frontend/common/hooks/useAPI'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { KOREA_TIME_ZONE } from '@frontend/common/utils'
+import { DescriptionBox } from '@frontend/site/components/description-box'
 import { PageLayout } from '@frontend/site/components/page-layout'
 import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
 
@@ -41,32 +43,10 @@ const HeaderTableCell = styled(TableCell)({
   textAlign: 'center',
 })
 
-const DescriptionBox = styled(Box)(({ theme }) => ({
-  width: '100%',
-  padding: theme.spacing(2, 4),
-
-  [theme.breakpoints.down('lg')]: {
-    padding: theme.spacing(2),
-  },
-  [theme.breakpoints.down('sm')]: {
-    padding: theme.spacing(1),
-  },
-
-  '& .markdown-body': {
-    width: '100%',
-    p: { margin: theme.spacing(2, 0) },
-    a: { color: theme.palette.primary.main },
-  },
-}))
-
 const BiographyBox = styled(Box)(({ theme }) => ({
   width: '100%',
 
-  '& .markdown-body': {
-    width: '100%',
-    p: { margin: theme.spacing(2, 0) },
-    a: { color: theme.palette.primary.main },
-  },
+  ...markdownBodyStyle(theme),
 }))
 
 const ProfileImageContainer = styled(Stack)({
