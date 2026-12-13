@@ -1,13 +1,16 @@
 import { type DragEvent, type RefObject, useEffect, useState } from 'react'
 
+import {
+  TIMETABLE_DEFAULT_DURATION_MS,
+  TIMETABLE_PRESENTATION_DND_MIME,
+  TIMETABLE_SLOT_MS,
+} from '@apps/pyconkr-admin/components/pages/timetable/const'
+import type { GridBounds, ScheduleOp } from '@apps/pyconkr-admin/components/pages/timetable/types'
+import { cellFromPoint } from '@apps/pyconkr-admin/components/pages/timetable/utils/grid'
+import { opsForCreate, overlaps } from '@apps/pyconkr-admin/components/pages/timetable/utils/schedule'
 import { addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import type { TimetableScheduleSchema, TimetableRoomSchema } from '@frontend/common/schemas/backendAdminAPI'
 import { clamp } from '@frontend/common/utils'
-
-import { TIMETABLE_DEFAULT_DURATION_MS, TIMETABLE_PRESENTATION_DND_MIME, TIMETABLE_SLOT_MS } from '../const'
-import type { GridBounds, ScheduleOp } from '../types'
-import { cellFromPoint } from '../utils/grid'
-import { opsForCreate, overlaps } from '../utils/schedule'
 
 type UsePaletteDropParams = {
   elRef: RefObject<HTMLDivElement | null>

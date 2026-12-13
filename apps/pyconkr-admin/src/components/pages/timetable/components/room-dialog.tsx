@@ -1,7 +1,7 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from '@mui/material'
 import { type FC, type FormEvent, useEffect, useState } from 'react'
 
-import { useTimetable } from '../contexts/use-timetable'
+import { useTimetable } from '@apps/pyconkr-admin/components/pages/timetable/contexts/use-timetable'
 
 export const RoomDialog: FC = () => {
   const { roomDialogRoom, setRoomDialogRoom, dialogRoomScheduleCount: scheduleCount, submitRoom: onSubmit, deleteRoom: onDelete } = useTimetable()

@@ -3,7 +3,7 @@ import { type FC, createElement } from 'react'
 import { MainCoverParallax, type ParallaxLayer } from './main-cover-parallax'
 
 const PyConKR2026CoverLayerUrlByName: Record<string, string> = Object.fromEntries(
-  Object.entries(import.meta.glob<string>('../../assets/main_cover_layers/*.webp', { eager: true, query: '?url', import: 'default' })).map(
+  Object.entries(import.meta.glob<string>('@frontend/common/assets/main_cover_layers/*.webp', { eager: true, query: '?url', import: 'default' })).map(
     ([path, url]) => [path.split('/').pop() as string, url]
   )
 )

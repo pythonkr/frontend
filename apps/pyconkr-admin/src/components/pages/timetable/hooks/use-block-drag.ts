@@ -1,11 +1,10 @@
 import { type PointerEvent as ReactPointerEvent, type RefObject, useEffect, useRef, useState } from 'react'
 
+import type { Block, DragMode, DragState, GridBounds, ScheduleOp } from '@apps/pyconkr-admin/components/pages/timetable/types'
+import { computeDragPreview, geomChanged, geomOf, isOverPalette } from '@apps/pyconkr-admin/components/pages/timetable/utils/grid'
+import { opsForBlockDelete, opsForBlockTransform, overlaps } from '@apps/pyconkr-admin/components/pages/timetable/utils/schedule'
 import { addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import type { TimetableScheduleSchema, TimetableRoomSchema } from '@frontend/common/schemas/backendAdminAPI'
-
-import type { Block, DragMode, DragState, GridBounds, ScheduleOp } from '../types'
-import { computeDragPreview, geomChanged, geomOf, isOverPalette } from '../utils/grid'
-import { opsForBlockDelete, opsForBlockTransform, overlaps } from '../utils/schedule'
 
 type UseBlockDragParams = {
   elRef: RefObject<HTMLDivElement | null>

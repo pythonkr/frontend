@@ -2,8 +2,6 @@ import { UnfoldMore } from '@mui/icons-material'
 import { Box, Chip, Paper, Stack, Typography } from '@mui/material'
 import { type FC, useMemo, useRef } from 'react'
 
-import { dayBoundsMs, formatMs, stepsBetween } from '@frontend/common/utils'
-
 import {
   TIMETABLE_DEFAULT_DAY_END_HOUR,
   TIMETABLE_DEFAULT_DAY_START_HOUR,
@@ -14,15 +12,17 @@ import {
   TIMETABLE_MIN_COL,
   TIMETABLE_ROW_H,
   TIMETABLE_SLOT_MS,
-} from '../const'
-import { useTimetable } from '../contexts/use-timetable'
-import { useBlockDrag } from '../hooks/use-block-drag'
-import { useEdgeAutoScroll } from '../hooks/use-edge-auto-scroll'
-import { usePaletteDrop } from '../hooks/use-palette-drop'
-import { useRoomReorder } from '../hooks/use-room-reorder'
-import type { GridBounds } from '../types'
-import { geomOf } from '../utils/grid'
-import { groupSchedulesToBlocks, opsForBlockDelete } from '../utils/schedule'
+} from '@apps/pyconkr-admin/components/pages/timetable/const'
+import { useTimetable } from '@apps/pyconkr-admin/components/pages/timetable/contexts/use-timetable'
+import { useBlockDrag } from '@apps/pyconkr-admin/components/pages/timetable/hooks/use-block-drag'
+import { useEdgeAutoScroll } from '@apps/pyconkr-admin/components/pages/timetable/hooks/use-edge-auto-scroll'
+import { usePaletteDrop } from '@apps/pyconkr-admin/components/pages/timetable/hooks/use-palette-drop'
+import { useRoomReorder } from '@apps/pyconkr-admin/components/pages/timetable/hooks/use-room-reorder'
+import type { GridBounds } from '@apps/pyconkr-admin/components/pages/timetable/types'
+import { geomOf } from '@apps/pyconkr-admin/components/pages/timetable/utils/grid'
+import { groupSchedulesToBlocks, opsForBlockDelete } from '@apps/pyconkr-admin/components/pages/timetable/utils/schedule'
+import { dayBoundsMs, formatMs, stepsBetween } from '@frontend/common/utils'
+
 import { RoomHeaderCell } from './room-header-cell'
 import { TimetableBlock } from './timetable-block'
 

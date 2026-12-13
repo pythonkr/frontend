@@ -1,13 +1,12 @@
 import { createContext, useContext } from 'react'
 
+import type { RoomInput, ScheduleOp } from '@apps/pyconkr-admin/components/pages/timetable/types'
 import type {
   PresentationSchema,
   PresentationTypeSchema,
   TimetableRoomSchema,
   TimetableScheduleSchema,
 } from '@frontend/common/schemas/backendAdminAPI'
-
-import type { RoomInput, ScheduleOp } from '../types'
 
 export type TimetableContextValue = {
   eventId: string

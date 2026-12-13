@@ -1,7 +1,6 @@
+import type { Block, ScheduleOp } from '@apps/pyconkr-admin/components/pages/timetable/types'
 import type { TimetableScheduleSchema } from '@frontend/common/schemas/backendAdminAPI'
 import { floorToMinute, toMs, toNaiveISO } from '@frontend/common/utils'
-
-import type { Block, ScheduleOp } from '../types'
 
 // ── 자동저장 연산(op) ───────────────────────────────────────────────────────
 

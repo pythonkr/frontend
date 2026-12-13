@@ -8,10 +8,10 @@ import { isEmpty, isNonNullish, isString } from 'remeda'
 import { CartBadgeButton } from '@apps/pyconkr-2026/components/layout/CartBadgeButton'
 import LanguageSelector from '@apps/pyconkr-2026/components/layout/LanguageSelector'
 import { UserMenuButton } from '@apps/pyconkr-2026/components/layout/UserMenuButton'
+import { PyConLogo } from '@apps/pyconkr-2026/components/pycon-logo'
 import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
 
-import { PyConLogo } from '../../pycon-logo'
 import { MobileHeader } from './Mobile/MobileHeader'
 
 type MenuType = NestedSiteMapSchema

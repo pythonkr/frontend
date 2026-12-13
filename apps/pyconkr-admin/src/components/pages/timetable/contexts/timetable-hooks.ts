@@ -1,6 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 
+import { APP } from '@apps/pyconkr-admin/components/pages/timetable/const'
+import type { RoomInput, ScheduleOp } from '@apps/pyconkr-admin/components/pages/timetable/types'
+import { computeTimetableOps } from '@apps/pyconkr-admin/components/pages/timetable/utils/diff'
+import { applyOps, makeTempId } from '@apps/pyconkr-admin/components/pages/timetable/utils/schedule'
 import { addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { saveTimetable } from '@frontend/common/apis/admin-api'
 import { formatBackendErrorMessage } from '@frontend/common/apis/client'
@@ -18,11 +22,6 @@ import type {
   TimetableRoomSchema,
   TimetableScheduleSchema,
 } from '@frontend/common/schemas/backendAdminAPI'
-
-import { APP } from '../const'
-import type { RoomInput, ScheduleOp } from '../types'
-import { computeTimetableOps } from '../utils/diff'
-import { applyOps, makeTempId } from '../utils/schedule'
 
 export const useTimetableReferenceData = (eventId: string) => {
   const client = useBackendAdminClient()

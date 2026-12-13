@@ -1,8 +1,7 @@
 import { useState } from 'react'
 
+import { moveItem } from '@apps/pyconkr-admin/components/pages/timetable/utils/grid'
 import type { TimetableRoomSchema } from '@frontend/common/schemas/backendAdminAPI'
-
-import { moveItem } from '../utils/grid'
 
 type RoomDragState = { fromIndex: number; overIndex: number }
 

@@ -1,7 +1,6 @@
+import { TIMETABLE_PALETTE_DROP_ATTR, TIMETABLE_ROW_H, TIMETABLE_SLOT_MS } from '@apps/pyconkr-admin/components/pages/timetable/const'
+import type { Block, DragState, Geometry, GridBounds } from '@apps/pyconkr-admin/components/pages/timetable/types'
 import { clamp, snapToStep } from '@frontend/common/utils'
-
-import { TIMETABLE_PALETTE_DROP_ATTR, TIMETABLE_ROW_H, TIMETABLE_SLOT_MS } from '../const'
-import type { Block, DragState, Geometry, GridBounds } from '../types'
 
 // 포인터 좌표가 팔레트 위인지 (블록을 팔레트로 끌어 미배치 처리하기 위한 hit-test).
 export const isOverPalette = (x: number, y: number): boolean => !!document.elementFromPoint(x, y)?.closest(`[${TIMETABLE_PALETTE_DROP_ATTR}]`)

@@ -1,6 +1,6 @@
 import { type DragEvent, useEffect, useRef } from 'react'
 
-import { TIMETABLE_SCROLL_EDGE_THRESHOLD, TIMETABLE_SCROLL_MAX_SPEED } from '../const'
+import { TIMETABLE_SCROLL_EDGE_THRESHOLD, TIMETABLE_SCROLL_MAX_SPEED } from '@apps/pyconkr-admin/components/pages/timetable/const'
 
 export const useEdgeAutoScroll = (active: boolean) => {
   const scrollRef = useRef<HTMLDivElement | null>(null)

@@ -2,9 +2,8 @@ import { DragIndicator, Edit, UnfoldLess } from '@mui/icons-material'
 import { Box, IconButton, Stack, Typography } from '@mui/material'
 import type { FC } from 'react'
 
+import { TIMETABLE_MIN_COL } from '@apps/pyconkr-admin/components/pages/timetable/const'
 import type { TimetableRoomSchema } from '@frontend/common/schemas/backendAdminAPI'
-
-import { TIMETABLE_MIN_COL } from '../const'
 
 type RoomHeaderCellProps = {
   room: TimetableRoomSchema

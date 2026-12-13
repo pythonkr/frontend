@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { TIMETABLE_EVENT_STORAGE_KEY } from '../const'
+import { TIMETABLE_EVENT_STORAGE_KEY } from '@apps/pyconkr-admin/components/pages/timetable/const'
 
 const readStoredEventId = (): string | null => {
   try {

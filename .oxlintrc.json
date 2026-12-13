@@ -94,7 +94,7 @@
       }
     },
     {
-      "files": ["packages/shop/**"],
+      "files": ["packages/shop/src/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -103,6 +103,10 @@
               {
                 "group": ["@apps/**"],
                 "message": "패키지는 앱에 의존할 수 없습니다."
+              },
+              {
+                "regex": "^\\.\\.(/|$)",
+                "message": "상위 경로(../) 대신 @apps/… 또는 @frontend/… 별칭으로 import하세요."
               }
             ]
           }
@@ -110,7 +114,7 @@
       }
     },
     {
-      "files": ["packages/common/**"],
+      "files": ["packages/common/src/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -123,6 +127,10 @@
               {
                 "group": ["@frontend/shop", "@frontend/shop/**"],
                 "message": "common은 shop에 의존할 수 없습니다."
+              },
+              {
+                "regex": "^\\.\\.(/|$)",
+                "message": "상위 경로(../) 대신 @apps/… 또는 @frontend/… 별칭으로 import하세요."
               }
             ]
           }
@@ -130,7 +138,7 @@
       }
     },
     {
-      "files": ["apps/pyconkr-2025/**"],
+      "files": ["apps/pyconkr-2025/src/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -139,6 +147,10 @@
               {
                 "group": ["@apps/**", "!@apps/pyconkr-2025/**"],
                 "message": "앱끼리는 서로 import할 수 없습니다."
+              },
+              {
+                "regex": "^\\.\\.(/|$)",
+                "message": "상위 경로(../) 대신 @apps/… 또는 @frontend/… 별칭으로 import하세요."
               }
             ]
           }
@@ -146,7 +158,7 @@
       }
     },
     {
-      "files": ["apps/pyconkr-2026/**"],
+      "files": ["apps/pyconkr-2026/src/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -155,6 +167,10 @@
               {
                 "group": ["@apps/**", "!@apps/pyconkr-2026/**"],
                 "message": "앱끼리는 서로 import할 수 없습니다."
+              },
+              {
+                "regex": "^\\.\\.(/|$)",
+                "message": "상위 경로(../) 대신 @apps/… 또는 @frontend/… 별칭으로 import하세요."
               }
             ]
           }
@@ -162,7 +178,7 @@
       }
     },
     {
-      "files": ["apps/pyconkr-admin/**"],
+      "files": ["apps/pyconkr-admin/src/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -171,6 +187,10 @@
               {
                 "group": ["@apps/**", "!@apps/pyconkr-admin/**"],
                 "message": "앱끼리는 서로 import할 수 없습니다."
+              },
+              {
+                "regex": "^\\.\\.(/|$)",
+                "message": "상위 경로(../) 대신 @apps/… 또는 @frontend/… 별칭으로 import하세요."
               }
             ]
           }
@@ -178,7 +198,7 @@
       }
     },
     {
-      "files": ["apps/pyconkr-participant-portal/**"],
+      "files": ["apps/pyconkr-participant-portal/src/**"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -187,6 +207,10 @@
               {
                 "group": ["@apps/**", "!@apps/pyconkr-participant-portal/**"],
                 "message": "앱끼리는 서로 import할 수 없습니다."
+              },
+              {
+                "regex": "^\\.\\.(/|$)",
+                "message": "상위 경로(../) 대신 @apps/… 또는 @frontend/… 별칭으로 import하세요."
               }
             ]
           }

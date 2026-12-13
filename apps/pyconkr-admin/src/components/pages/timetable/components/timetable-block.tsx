@@ -2,12 +2,11 @@ import { Close } from '@mui/icons-material'
 import { Box, IconButton, Typography } from '@mui/material'
 import type { PointerEvent as ReactPointerEvent, FC } from 'react'
 
+import { TIMETABLE_DIM_OPACITY, TIMETABLE_HANDLE, TIMETABLE_ROW_H, TIMETABLE_SLOT_MS } from '@apps/pyconkr-admin/components/pages/timetable/const'
+import type { Block, DragMode, Geometry } from '@apps/pyconkr-admin/components/pages/timetable/types'
 import { resourceLabel } from '@apps/pyconkr-admin/utils/label'
 import type { PresentationSchema } from '@frontend/common/schemas/backendAdminAPI'
 import { formatMs, stepsBetween } from '@frontend/common/utils'
-
-import { TIMETABLE_DIM_OPACITY, TIMETABLE_HANDLE, TIMETABLE_ROW_H, TIMETABLE_SLOT_MS } from '../const'
-import type { Block, DragMode, Geometry } from '../types'
 
 const HANDLE_BASE = { position: 'absolute' as const, zIndex: 6, touchAction: 'none' as const }
 const HANDLE_SX = {
