@@ -63,7 +63,7 @@ export const MyTimetablePage: FC = () => {
           }}>
           <Typography
             variant="h5"
-            children={t('myTimetable.signInRequired')}
+            children={t('signInRequired')}
             sx={{
               fontWeight: 800,
             }}

@@ -45,20 +45,9 @@ type AuditNoticeHeaderProps = {
   }
 }
 
-const ApprovedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = () => {
-  const { t } = useAppTranslation()
-  return <StyledNoticeHeader pName="success" text={t('auditPreview.approved')} />
-}
-
-const RequestedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = () => {
-  const { t } = useAppTranslation()
-  return <StyledNoticeHeader pName="info" text={t('auditPreview.requested')} />
-}
-
 const RejectedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ audit }) => {
   const { t } = useAppTranslation()
   const auditRejectedText = t('auditPreview.rejected')
-  const rejectReasonIsText = t('auditPreview.rejectReason')
 
   let body: ReactNode = auditRejectedText
   if (isArray(audit.comments) && !isEmpty(audit.comments.filter((c) => c.created_by.is_superuser))) {
@@ -66,7 +55,7 @@ const RejectedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ audit }) => {
     const rejectedReason = audit.comments.filter((c) => c.created_by.is_superuser)[0].content
     body = (
       <>
-        {auditRejectedText + rejectReasonIsText}
+        {auditRejectedText + t('auditPreview.rejectReason')}
         <br />
         <pre style={{ whiteSpace: 'pre-wrap' }}>{rejectedReason}</pre>
       </>
@@ -75,21 +64,17 @@ const RejectedAuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ audit }) => {
   return <StyledNoticeHeader pName="error" text={body} />
 }
 
-const CancelledAuditNoticeHeader: FC<AuditNoticeHeaderProps> = () => {
-  const { t } = useAppTranslation()
-  return <StyledNoticeHeader pName="warning" text={t('auditPreview.cancelled')} />
-}
-
 const AuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ audit }) => {
+  const { t } = useAppTranslation()
   switch (audit.status) {
     case 'approved':
-      return <ApprovedAuditNoticeHeader audit={audit} />
+      return <StyledNoticeHeader pName="success" text={t('auditPreview.approved')} />
     case 'requested':
-      return <RequestedAuditNoticeHeader audit={audit} />
+      return <StyledNoticeHeader pName="info" text={t('auditPreview.requested')} />
     case 'rejected':
       return <RejectedAuditNoticeHeader audit={audit} />
     case 'cancelled':
-      return <CancelledAuditNoticeHeader audit={audit} />
+      return <StyledNoticeHeader pName="warning" text={t('auditPreview.cancelled')} />
     default:
       return <StyledAlertCard children={<CardContent children="알 수 없는 상태입니다." />} />
   }

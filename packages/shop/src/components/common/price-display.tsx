@@ -16,6 +16,5 @@ export const PriceDisplay: FC<{
   label?: string
 }> = Suspense.with({ fallback: <CircularProgress /> }, ({ price, label }) => {
   const { t } = useShopTranslation()
-  const priceStr = t('priceDisplay.currency')
-  return <>{(label ? `${label} : ` : '') + price.toLocaleString() + priceStr}</>
+  return <>{(label ? `${label} : ` : '') + price.toLocaleString() + t('priceDisplay.currency')}</>
 })

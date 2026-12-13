@@ -30,11 +30,6 @@ const FOOTER_LINKS = [
   { key: 'privacyPolicy', href: '/about/privacy-policy' },
 ] as const
 
-const useFooterLinks = () => {
-  const { t } = useSiteTranslation()
-  return FOOTER_LINKS.map(({ key, href }) => ({ text: t(`footer.links.${key}`), href }))
-}
-
 const Bar: FC = () => <div style={{ display: 'inline-block', padding: '0 0.25rem' }}>|</div>
 
 const FooterSocialIcons: FC = () => {
@@ -56,7 +51,6 @@ const FooterSocialIcons: FC = () => {
 /** 데스크톱 푸터 본문(사업자 정보·약관 링크·SNS·저작권). 배경 등 바깥 컨테이너는 앱이 감싼다. */
 export const DesktopFooterContent: FC<{ year: number }> = ({ year }) => {
   const { t } = useSiteTranslation()
-  const links = useFooterLinks()
 
   return (
     <FooterContent>
@@ -84,12 +78,12 @@ export const DesktopFooterContent: FC<{ year: number }> = ({ year }) => {
         <a href="mailto:pyconkr@pycon.kr">pyconkr@pycon.kr</a>
       </FooterText>
       <FooterLinks>
-        {links.map((link, index) => (
+        {FOOTER_LINKS.map(({ key, href }, index) => (
           <Fragment key={index}>
-            <Link key={link.text} href={link.href}>
-              {link.text}
+            <Link key={key} href={href}>
+              {t(`footer.links.${key}`)}
             </Link>
-            {index < links.length - 1 && <Separator>|</Separator>}
+            {index < FOOTER_LINKS.length - 1 && <Separator>|</Separator>}
           </Fragment>
         ))}
       </FooterLinks>
@@ -102,7 +96,6 @@ export const DesktopFooterContent: FC<{ year: number }> = ({ year }) => {
 /** 모바일 푸터 본문. 링크·아이콘 색은 앱 컨테이너의 color를 따른다. */
 export const MobileFooterContent: FC<{ title: string; committeeTitle: string }> = ({ title, committeeTitle }) => {
   const { t } = useSiteTranslation()
-  const links = useFooterLinks()
 
   return (
     <FooterContent>
@@ -116,10 +109,10 @@ export const MobileFooterContent: FC<{ title: string; committeeTitle: string }> 
         <br />
       </FooterSlogan>
       <MobileFooterLinks>
-        {links.map((link, index) => (
+        {FOOTER_LINKS.map(({ key, href }, index) => (
           <FooterLinkSlogan key={index}>
-            <MobileLink href={link.href}>{link.text}</MobileLink>
-            {index < links.length - 1 && <MobileSeparator>|</MobileSeparator>}
+            <MobileLink href={href}>{t(`footer.links.${key}`)}</MobileLink>
+            {index < FOOTER_LINKS.length - 1 && <MobileSeparator>|</MobileSeparator>}
           </FooterLinkSlogan>
         ))}
       </MobileFooterLinks>

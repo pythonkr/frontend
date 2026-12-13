@@ -27,9 +27,6 @@ const CartItem: FC<
 > = ({ cartProdRel, disabled, removeItemFromCartFunc, ...props }) => {
   const { t } = useShopTranslation()
   const { control } = useForm<Record<string, unknown>>()
-  const cannotModifyOptionsStr = t('cart.cannotModifyOptions')
-  const productPriceStr = t('cart.productPrice')
-  const removeFromCartStr = t('cart.removeFromCart')
 
   return (
     <PrimaryStyledDetails
@@ -42,7 +39,7 @@ const CartItem: FC<
           color="secondary"
           onClick={() => removeItemFromCartFunc(cartProdRel.id)}
           disabled={disabled}
-          children={removeFromCartStr}
+          children={t('cart.removeFromCart')}
         />,
       ]}>
       {cartProdRel.ticket_info && <TicketInfoDisplay ticketInfo={cartProdRel.ticket_info} />}
@@ -52,7 +49,7 @@ const CartItem: FC<
             key={optionRel.product_option_group.id + (optionRel.product_option?.id || '')}
             optionRel={optionRel}
             disabled
-            disabledReason={cannotModifyOptionsStr}
+            disabledReason={t('cart.cannotModifyOptions')}
             control={control}
           />
         ))}
@@ -61,7 +58,7 @@ const CartItem: FC<
       <Divider />
       <br />
       <Typography variant="h6" sx={{ textAlign: 'end' }}>
-        {productPriceStr}: <PriceDisplay price={cartProdRel.price + cartProdRel.donation_price} />
+        {t('cart.productPrice')}: <PriceDisplay price={cartProdRel.price + cartProdRel.donation_price} />
       </Typography>
     </PrimaryStyledDetails>
   )
@@ -82,27 +79,20 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
   const addSnackbar = (c: string | ReactNode, variant: OptionsObject['variant']) =>
     enqueueSnackbar(c, { variant, anchorOrigin: { vertical: 'bottom', horizontal: 'center' } })
 
-  const cartIsEmptyStr = t('cart.empty')
-  const totalPriceStr = t('cart.totalPrice')
-  const orderCartStr = t('cart.checkout')
-  const succeededToRemoveItemFromCartStr = t('cart.removed')
-  const errorWhileLoadingCartStr = t('cart.loadFailed')
-  const cartDisabledStr = t('cart.unavailable')
   const errorWhilePreparingOrderStr = t('cart.prepareFailed')
-  const failedToOrderStr = t('cart.paymentFailed')
 
   const removeItemFromCart = (cartProductId: string) =>
     removeItemFromCartMutation.mutate(
       { cartProductId },
       {
-        onSuccess: () => addSnackbar(succeededToRemoveItemFromCartStr, 'success'),
+        onSuccess: () => addSnackbar(t('cart.removed'), 'success'),
         onError: (error) => addSnackbar(formatBackendErrorMessage(error, errorWhilePreparingOrderStr), 'error'),
       }
     )
 
   const { checkout, isPaying } = usePortOneCheckout(cartOrderStartMutation, {
     preparingFailed: errorWhilePreparingOrderStr,
-    paymentFailed: failedToOrderStr,
+    paymentFailed: t('cart.paymentFailed'),
   })
   const closeDialog = () => setOpenDialog(false)
 
@@ -118,7 +108,7 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
 
     return !isArray(data.products) || data.products.length === 0 ? (
       <Typography variant="body1" color="error">
-        {cartIsEmptyStr}
+        {t('cart.empty')}
       </Typography>
     ) : (
       <>
@@ -134,10 +124,10 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
         <br />
         <Divider />
         <Typography variant="h6" sx={{ textAlign: 'end' }}>
-          {totalPriceStr}: <PriceDisplay price={data.first_paid_price} />
+          {t('cart.totalPrice')}: <PriceDisplay price={data.first_paid_price} />
         </Typography>
         <Button variant="contained" color="secondary" onClick={() => setOpenDialog(true)} disabled={disabled}>
-          {orderCartStr}
+          {t('cart.checkout')}
         </Button>
       </>
     )
@@ -146,7 +136,7 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
   return (
     <SignInGuard>
       <ErrorBoundary
-        fallback={({ error }) => (error instanceof BackendAPIClientError && error.isRouteDisabled() ? cartDisabledStr : errorWhileLoadingCartStr)}>
+        fallback={({ error }) => (error instanceof BackendAPIClientError && error.isRouteDisabled() ? t('cart.unavailable') : t('cart.loadFailed'))}>
         <Suspense fallback={<CircularProgress />}>
           <WrappedShopCartList />
         </Suspense>

@@ -30,26 +30,17 @@ export const CustomerInfoFormDialog: FC<CustomerInfoFormDialogPropsType> = Suspe
       if (isFormValid(formRef?.current)) onSubmit?.(getFormValue<CustomerInfo>({ form: formRef.current }))
     }
 
-    const titleStr = t('customerInfo.title')
-    const cancelButtonText = t('customerInfo.cancel')
-    const submitButtonText = t('customerInfo.submit')
-    const nameLabelStr = t('customerInfo.name')
-    const organizationLabelStr = t('customerInfo.organization')
-    const emailLabelStr = t('customerInfo.email')
-    const phoneLabelStr = t('customerInfo.phone')
-    const phoneValidationFailedStr = t('customerInfo.phoneInvalid')
-
     return (
       <Dialog open={open} onClose={closeFunc} fullWidth maxWidth="sm">
-        <DialogTitle>{titleStr}</DialogTitle>
+        <DialogTitle>{t('customerInfo.title')}</DialogTitle>
         <DialogContent>
           <form ref={formRef}>
             <Stack spacing={2} sx={{ py: 2 }}>
-              <TextField name="name" label={nameLabelStr} defaultValue={defaultValue?.name} required fullWidth />
-              <TextField name="organization" label={organizationLabelStr} defaultValue={defaultValue?.organization} fullWidth />
+              <TextField name="name" label={t('customerInfo.name')} defaultValue={defaultValue?.name} required fullWidth />
+              <TextField name="organization" label={t('customerInfo.organization')} defaultValue={defaultValue?.organization} fullWidth />
               <TextField
                 name="email"
-                label={emailLabelStr}
+                label={t('contactField.email')}
                 defaultValue={defaultValue?.email || userInfo?.data.user.email}
                 type="email"
                 required
@@ -57,12 +48,12 @@ export const CustomerInfoFormDialog: FC<CustomerInfoFormDialogPropsType> = Suspe
               />
               <TextField
                 name="phone"
-                label={phoneLabelStr}
+                label={t('contactField.phone')}
                 defaultValue={defaultValue?.phone}
                 slotProps={{
                   htmlInput: {
                     pattern: PHONE_REGEX.source,
-                    title: phoneValidationFailedStr,
+                    title: t('contactField.phoneInvalid'),
                   },
                 }}
                 fullWidth
@@ -72,8 +63,8 @@ export const CustomerInfoFormDialog: FC<CustomerInfoFormDialogPropsType> = Suspe
           </form>
         </DialogContent>
         <DialogActions>
-          <Button onClick={closeFunc} color="error" children={cancelButtonText} />
-          <Button onClick={onSubmitFunc} children={submitButtonText} />
+          <Button onClick={closeFunc} color="error" children={t('customerInfo.cancel')} />
+          <Button onClick={onSubmitFunc} children={t('customerInfo.submit')} />
         </DialogActions>
       </Dialog>
     )

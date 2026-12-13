@@ -33,7 +33,7 @@ import {
 } from '@frontend/shop/hooks'
 import { useShopTranslation } from '@frontend/shop/locales'
 import type { Order, OrderProductItem, TicketInfoRequest } from '@frontend/shop/schemas'
-import { getTicketFieldLabels, isOrderProductOptionModifiable, isTicketFormFieldKey, PHONE_REGEX, TICKET_FORM_FIELD } from '@frontend/shop/utils'
+import { isOrderProductOptionModifiable, isTicketFormFieldKey, PHONE_REGEX, TICKET_FORM_FIELD } from '@frontend/shop/utils'
 
 type OrderProductRelationItemProps = Omit<AccordionProps, 'children'> & {
   order: Order
@@ -57,26 +57,26 @@ const TicketInfoEditFields: FC<{
   const { ref: phoneRef, ...phoneRest } = register(TICKET_FORM_FIELD.phone, { required: true, pattern: PHONE_REGEX })
   const { ref: contributionRef, ...contributionRest } = register(TICKET_FORM_FIELD.contribution_message)
 
-  const labels = getTicketFieldLabels(t)
-  const phoneTitle = t('order.phoneInvalid')
-
   return (
     <>
       <Table size="small">
         <TableBody>
-          <InfoTitleRow title={labels.title} />
+          <InfoTitleRow title={t('ticketInfo.title')} />
           <InfoRow
-            label={labels.name}
+            label={t('ticketInfo.name')}
             value={<TextField inputRef={nameRef} {...nameRest} size="small" fullWidth required disabled={isPending} />}
             labelSx={{ width: '30%' }}
           />
-          <InfoRow label={labels.organization} value={<TextField inputRef={orgRef} {...orgRest} size="small" fullWidth disabled={isPending} />} />
           <InfoRow
-            label={labels.email}
+            label={t('ticketInfo.organization')}
+            value={<TextField inputRef={orgRef} {...orgRest} size="small" fullWidth disabled={isPending} />}
+          />
+          <InfoRow
+            label={t('ticketInfo.email')}
             value={<TextField inputRef={emailRef} {...emailRest} size="small" fullWidth type="email" required disabled={isPending} />}
           />
           <InfoRow
-            label={labels.phone}
+            label={t('ticketInfo.phone')}
             value={
               <TextField
                 inputRef={phoneRef}
@@ -85,13 +85,13 @@ const TicketInfoEditFields: FC<{
                 fullWidth
                 required
                 disabled={isPending}
-                slotProps={{ htmlInput: { pattern: PHONE_REGEX.source, title: phoneTitle } }}
+                slotProps={{ htmlInput: { pattern: PHONE_REGEX.source, title: t('order.phoneInvalid') } }}
               />
             }
           />
           {donationAllowed && (
             <InfoRow
-              label={labels.contribution}
+              label={t('ticketInfo.contribution')}
               value={<TextField inputRef={contributionRef} {...contributionRest} size="small" fullWidth multiline minRows={2} disabled={isPending} />}
             />
           )}
@@ -161,34 +161,23 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
     optionHasError ||
     (hasModifiedTicket && ticketHasError)
 
-  const refundOneProductStr = t('order.refundOneItem')
-  const refundedStr = t('order.itemRefunded')
-  const saveStr = t('order.save')
-  const succeededToRefundOrderStr = t('order.refundSucceeded')
-  const failedToRefundOrderStr = t('order.refundOneItemFailed')
-  const succeededToSaveStr = t('order.saveSucceeded')
-  const failedToSaveStr = t('order.saveFailed')
-
   const refundBtnDisabled = isPending || !isNullish(prodRel.not_refundable_reason)
   const refundBtnText = isNullish(prodRel.not_refundable_reason)
-    ? refundOneProductStr
+    ? t('order.refundOneItem')
     : prodRel.status === 'refunded'
-      ? refundedStr
+      ? t('order.itemRefunded')
       : prodRel.not_refundable_reason
 
   const scanCodeDisabled = isPending || prodRel.status === 'refunded'
-  const scanCodeBtnText = t('order.scanCode')
 
   const certificateDownloadable = prodRel.certificate_status === 'issuable' || prodRel.certificate_status === 'issued'
-  const certificateBtnText = t('order.downloadCertificate')
-  const failedToIssueCertificateStr = t('order.issueCertificateFailed')
 
   const issueCertificate = () =>
     issueCertificateMutation.mutate(
       { order_id: order.id, order_product_relation_id: prodRel.id },
       {
         onSuccess: ({ download_url }) => window.open(download_url, '_blank', 'noopener,noreferrer'),
-        onError: (error) => addSnackbar(formatBackendErrorMessage(error, failedToIssueCertificateStr), 'error'),
+        onError: (error) => addSnackbar(formatBackendErrorMessage(error, t('order.issueCertificateFailed')), 'error'),
       }
     )
 
@@ -196,8 +185,8 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
     oneItemRefundMutation.mutate(
       { order_id: order.id, order_product_relation_id: prodRel.id },
       {
-        onSuccess: () => addSnackbar(succeededToRefundOrderStr, 'success'),
-        onError: (error) => addSnackbar(formatBackendErrorMessage(error, failedToRefundOrderStr), 'error'),
+        onSuccess: () => addSnackbar(t('order.refundSucceeded'), 'success'),
+        onError: (error) => addSnackbar(formatBackendErrorMessage(error, t('order.refundOneItemFailed')), 'error'),
       }
     )
   // 변경된 옵션 답변과 (티켓이면) 참가자 정보를 한 번의 PATCH로 저장.
@@ -232,8 +221,8 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
         ...(ticket_info ? { ticket_info } : {}),
       },
       {
-        onSuccess: () => addSnackbar(succeededToSaveStr, 'success'),
-        onError: (error) => addSnackbar(formatBackendErrorMessage(error, failedToSaveStr), 'error'),
+        onSuccess: () => addSnackbar(t('order.saveSucceeded'), 'success'),
+        onError: (error) => addSnackbar(formatBackendErrorMessage(error, t('order.saveFailed')), 'error'),
       }
     )
   }
@@ -247,11 +236,11 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
       }}>
       {prodRel.scancode_url && (
         <a href={prodRel.scancode_url} target="_blank" rel="noopener noreferrer">
-          <Button variant="contained" fullWidth children={scanCodeBtnText} disabled={scanCodeDisabled} />
+          <Button variant="contained" fullWidth children={t('order.scanCode')} disabled={scanCodeDisabled} />
         </a>
       )}
       {certificateDownloadable && (
-        <Button variant="contained" fullWidth onClick={issueCertificate} disabled={isPending} children={certificateBtnText} />
+        <Button variant="contained" fullWidth onClick={issueCertificate} disabled={isPending} children={t('order.downloadCertificate')} />
       )}
       <Stack
         direction="row"
@@ -261,7 +250,7 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
         }}>
         {canModify && (
           <Button variant="contained" fullWidth onClick={onSave} disabled={saveBtnDisabled}>
-            {saveStr}
+            {t('order.save')}
           </Button>
         )}
         <Button variant="contained" fullWidth onClick={refundOneItem} disabled={refundBtnDisabled}>
@@ -309,21 +298,12 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
   const addSnackbar = (c: string | ReactNode, variant: OptionsObject['variant']) =>
     enqueueSnackbar(c, { variant, anchorOrigin: { vertical: 'bottom', horizontal: 'center' } })
 
-  const refundFullOrderStr = t('order.refundFullOrder')
-  const orderFullyRefundedStr = t('order.fullyRefunded')
-  const receiptStr = t('order.receipt')
-  const orderedPriceStr = t('order.orderedPrice')
-  const statusStr = t('order.status')
-  const productsInOrderStr = t('order.productsInOrder')
-  const succeededToRefundFullOrderStr = t('order.refundSucceeded')
-  const failedToRefundFullOrderStr = t('order.refundFullOrderFailed')
-
   const refundOrder = () =>
     orderRefundMutation.mutate(
       { order_id: order.id },
       {
-        onSuccess: () => addSnackbar(succeededToRefundFullOrderStr, 'success'),
-        onError: (error) => addSnackbar(formatBackendErrorMessage(error, failedToRefundFullOrderStr), 'error'),
+        onSuccess: () => addSnackbar(t('order.refundSucceeded'), 'success'),
+        onError: (error) => addSnackbar(formatBackendErrorMessage(error, t('order.refundFullOrderFailed')), 'error'),
       }
     )
   const openReceipt = () => window.open(`${backendApiDomain}/v1/shop/orders/${order.id}/receipt/`, '_blank')
@@ -337,20 +317,14 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
   const refundBtnDisabled = isPending || !isNullish(order.not_fully_refundable_reason)
   const receiptBtnDisabled = isPending || order.current_status === 'pending'
   const btnText = isNullish(order.not_fully_refundable_reason)
-    ? refundFullOrderStr
+    ? t('order.refundFullOrder')
     : order.current_status === 'refunded'
-      ? orderFullyRefundedStr
+      ? t('order.fullyRefunded')
       : order.not_fully_refundable_reason
-  const orderInfoStr = t('order.orderInfo')
-  const orderCustomerInfoStr = t('order.customerInfo')
-  const customerNameStr = t('order.customerName')
-  const customerOrganizationStr = t('order.customerOrganization')
-  const customerEmailStr = t('order.customerEmail')
-  const customerPhoneStr = t('order.customerPhone')
 
   const actionButtons = (
     <>
-      <Button variant="contained" fullWidth onClick={openReceipt} disabled={receiptBtnDisabled} children={receiptStr} />
+      <Button variant="contained" fullWidth onClick={openReceipt} disabled={receiptBtnDisabled} children={t('order.receipt')} />
       <Button variant="contained" fullWidth onClick={refundOrder} disabled={refundBtnDisabled} children={btnText} />
     </>
   )
@@ -372,22 +346,22 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
           </TableRow>
         </TableHead>
         <TableBody>
-          <InfoTitleRow title={orderInfoStr} />
-          <InfoRow label={orderedPriceStr} value={<PriceDisplay price={order.first_paid_price} />} />
-          <InfoRow label={statusStr} value={t(`order.paymentStatus.${order.current_status}`)} />
+          <InfoTitleRow title={t('order.orderInfo')} />
+          <InfoRow label={t('order.orderedPrice')} value={<PriceDisplay price={order.first_paid_price} />} />
+          <InfoRow label={t('order.status')} value={t(`order.paymentStatus.${order.current_status}`)} />
           {order.customer_info && (
             <>
-              <InfoTitleRow title={orderCustomerInfoStr} />
-              <InfoRow label={customerNameStr} value={order.customer_info.name} />
-              <InfoRow label={customerOrganizationStr} value={order.customer_info.organization || 'N/A'} />
-              <InfoRow label={customerEmailStr} value={order.customer_info.email} />
-              <InfoRow label={customerPhoneStr} value={order.customer_info.phone} />
+              <InfoTitleRow title={t('order.customerInfo')} />
+              <InfoRow label={t('order.customerName')} value={order.customer_info.name} />
+              <InfoRow label={t('order.customerOrganization')} value={order.customer_info.organization || 'N/A'} />
+              <InfoRow label={t('order.customerEmail')} value={order.customer_info.email} />
+              <InfoRow label={t('order.customerPhone')} value={order.customer_info.phone} />
             </>
           )}
         </TableBody>
       </Table>
       <br />
-      <Typography variant="h6">{productsInOrderStr}</Typography>
+      <Typography variant="h6">{t('order.productsInOrder')}</Typography>
       <br />
       <Stack spacing={2}>
         <OneDetailsOpener>
@@ -420,12 +394,10 @@ const OrderListContent: FC<{ groupByYear: boolean }> = ({ groupByYear }) => {
   const shopAPIClient = useShopClient()
   const { data } = useOrders(shopAPIClient)
 
-  const noOrdersStr = t('order.empty')
-
   if (isEmpty(data)) {
     return (
       <Typography variant="body1" color="error">
-        {noOrdersStr}
+        {t('order.empty')}
       </Typography>
     )
   }

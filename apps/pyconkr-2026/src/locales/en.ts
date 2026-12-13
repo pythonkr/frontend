@@ -3,6 +3,7 @@ import type { LocaleShape } from '@frontend/common/i18n'
 import type { ko } from './ko'
 
 export const en: LocaleShape<typeof ko> = {
+  signInRequired: 'Sign in required',
   footer: {
     title: 'PyCon Korea 2026',
     committee: 'PyCon Korea 2026 is organized by the PyCon Korea Organizing Team',
@@ -32,11 +33,9 @@ export const en: LocaleShape<typeof ko> = {
   },
   myTimetable: {
     title: 'My Schedule',
-    signInRequired: 'Sign in required',
     signInToView: 'Sign in to view your session schedule.',
     signIn: 'Sign in',
     addSession: 'Add session',
-    kstNotice: 'All times are shown in Korea Standard Time (KST).',
     noSessionsForDay: 'No sessions saved for this day.',
   },
   scheduleToggle: {
@@ -47,7 +46,6 @@ export const en: LocaleShape<typeof ko> = {
     added: 'Added to your schedule',
     removed: 'Removed from your schedule',
     failed: 'Something went wrong. Please try again.',
-    signInRequired: 'Sign in required',
     signInDescription: 'You need to sign in to add sessions to your schedule.',
     cancel: 'Cancel',
     goToSignIn: 'Go to sign in',

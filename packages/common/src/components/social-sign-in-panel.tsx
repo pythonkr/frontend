@@ -1,5 +1,5 @@
 import { AccountCircleOutlined, Google } from '@mui/icons-material'
-import { Alert, alpha, Backdrop, Button, type ButtonProps, Link, Stack } from '@mui/material'
+import { Alert, alpha, Backdrop, Button, type ButtonProps, Stack } from '@mui/material'
 import { enqueueSnackbar } from 'notistack'
 import { type FC, useEffect, useState } from 'react'
 import { Trans } from 'react-i18next'
@@ -10,6 +10,7 @@ import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { useCommonTranslation } from '@frontend/common/locales'
 import type { SocialSignInProvider } from '@frontend/common/schemas/backendAPI'
 
+import { AccountsLink } from './accounts-link'
 import { DevSetCookieButton } from './dev-set-cookie-button'
 
 type OAuthErrorType = { error: string; errorProcess: string | null }
@@ -23,7 +24,7 @@ export const SocialSignInPanel: FC<SocialSignInPanelProps> = ({ dev, maxWidth = 
   const navigate = useNavigate()
   const client = useBackendClient()
   const { t } = useCommonTranslation()
-  const { accountsDomain, backendApiAbsoluteDomain, backendApiSessionCookieName } = useCommonContext()
+  const { backendApiAbsoluteDomain, backendApiSessionCookieName } = useCommonContext()
   const signInMutation = useSignInWithSNSMutation(client)
   const { data: session } = useSocialSessionQuery(client)
   const [openBackdrop, setOpenBackdrop] = useState(false)
@@ -55,14 +56,6 @@ export const SocialSignInPanel: FC<SocialSignInPanelProps> = ({ dev, maxWidth = 
     setOpenBackdrop(true)
     signInMutation.mutate({ provider, callback_url: window.location.origin })
   }
-
-  const accountsLink = accountsDomain ? (
-    <Link href={accountsDomain} target="_blank" rel="noopener noreferrer">
-      accounts.pycon.kr
-    </Link>
-  ) : (
-    <>accounts.pycon.kr</>
-  )
 
   const commonBtnProps: ButtonProps = { variant: 'contained', fullWidth: true, size: 'large', disabled: signInMutation.isPending }
   const commonSx: ButtonProps['sx'] = { textTransform: 'none' }
@@ -113,7 +106,7 @@ export const SocialSignInPanel: FC<SocialSignInPanelProps> = ({ dev, maxWidth = 
           <Button key={index} {...commonBtnProps} {...props} />
         ))}
         <Alert severity="info">
-          <Trans t={t} i18nKey="signIn.emailNotice" components={{ link: accountsLink }} />
+          <Trans t={t} i18nKey="signIn.emailNotice" components={{ link: <AccountsLink /> }} />
         </Alert>
       </Stack>
       <Backdrop sx={({ zIndex }) => ({ zIndex: zIndex.drawer + 1 })} open={signInMutation.isPending || openBackdrop} />

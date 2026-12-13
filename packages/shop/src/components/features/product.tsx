@@ -42,7 +42,6 @@ import type { CartItemAppendRequest, CustomerInfo, OptionGroup, Product, TicketI
 import {
   getCannotAddMoreOptionGroupReason,
   getOptionGroupNotOrderableReason,
-  getTicketFieldLabels,
   isOptionGroupSoldOut,
   isOptionSoldOut,
   isTicketFormFieldKey,
@@ -77,7 +76,7 @@ const getTicketFieldErrorMessage = (t: TFunction<'shop'>, errors: FieldErrors<Re
     case TICKET_FORM_FIELD.email:
       return t('product.ticketForm.emailRequired')
     case TICKET_FORM_FIELD.phone:
-      return error.type === 'pattern' ? t('product.ticketForm.phoneInvalid') : t('product.ticketForm.phoneRequired')
+      return error.type === 'pattern' ? t('contactField.phoneInvalid') : t('product.ticketForm.phoneRequired')
     default:
       return undefined
   }
@@ -90,14 +89,6 @@ const TicketInfoFormSection: FC<{
   disabled?: boolean
 }> = ({ product, register, errors, disabled }) => {
   const { t } = useShopTranslation()
-  const labels = getTicketFieldLabels(t)
-  const helpStr = t('product.ticketForm.help')
-  const nameLabel = t('product.ticketForm.name')
-  const emailLabel = t('product.ticketForm.email')
-  const phoneLabel = t('product.ticketForm.phone')
-  const contributionLabel = t('product.ticketForm.contribution')
-  const phoneTitle = t('product.ticketForm.phoneInvalid')
-
   const { ref: nameRef, ...nameRest } = register(TICKET_FORM_FIELD.name, { required: true })
   const { ref: phoneRef, ...phoneRest } = register(TICKET_FORM_FIELD.phone, { required: true, pattern: PHONE_REGEX })
   const { ref: emailRef, ...emailRest } = register(TICKET_FORM_FIELD.email, { required: true })
@@ -111,30 +102,30 @@ const TicketInfoFormSection: FC<{
   return (
     <Stack spacing={2}>
       <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-        {labels.title}
+        {t('ticketInfo.title')}
       </Typography>
       <Typography
         variant="body2"
         sx={{
           color: 'text.secondary',
         }}>
-        {helpStr}
+        {t('product.ticketForm.help')}
       </Typography>
       <TextField
         inputRef={nameRef}
         {...nameRest}
-        label={nameLabel}
+        label={t('product.ticketForm.name')}
         disabled={disabled}
         required
         fullWidth
         error={!!nameError}
         helperText={nameError}
       />
-      <TextField inputRef={orgRef} {...orgRest} label={labels.organization} disabled={disabled} fullWidth />
+      <TextField inputRef={orgRef} {...orgRest} label={t('ticketInfo.organization')} disabled={disabled} fullWidth />
       <TextField
         inputRef={emailRef}
         {...emailRest}
-        label={emailLabel}
+        label={t('contactField.email')}
         type="email"
         disabled={disabled}
         required
@@ -145,16 +136,24 @@ const TicketInfoFormSection: FC<{
       <TextField
         inputRef={phoneRef}
         {...phoneRest}
-        label={phoneLabel}
+        label={t('contactField.phone')}
         disabled={disabled}
         required
         fullWidth
         error={!!phoneError}
         helperText={phoneError}
-        slotProps={{ htmlInput: { pattern: PHONE_REGEX.source, title: phoneTitle } }}
+        slotProps={{ htmlInput: { pattern: PHONE_REGEX.source, title: t('contactField.phoneInvalid') } }}
       />
       {product.donation_allowed && (
-        <TextField inputRef={contributionRef} {...contributionRest} label={contributionLabel} disabled={disabled} fullWidth multiline minRows={2} />
+        <TextField
+          inputRef={contributionRef}
+          {...contributionRest}
+          label={t('product.ticketForm.contribution')}
+          disabled={disabled}
+          fullWidth
+          multiline
+          minRows={2}
+        />
       )}
       <Divider />
     </Stack>
@@ -262,38 +261,6 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
     return () => callback()
   }, [subscribe])
 
-  const requiresSignInStr = t('product.requiresSignIn')
-  const addOptionGroupLabel = (name: string) => t('product.addOptionGroup', { name })
-  const removeOptionGroupAriaLabel = t('product.removeOption')
-  const addToCartStr = t('product.addToCart')
-  const orderOneItemStr = t('product.buyNow')
-  const orderPriceStr = t('product.price')
-  const succeededToAddOneItemToCartStr = t('product.addedToCart')
-  const failedToAddOneItemToCartStr = t('product.addToCartFailed')
-  const gotoCartPageStr = t('product.goToCart')
-  const cannotAddToCartZeroPriceProductStr = t('product.zeroPriceCannotAddToCart')
-  const cannotPurchaseZeroPriceProductStr = t('product.zeroPriceCannotPurchase')
-  const pleaseFillRequiredStr = t('product.fillRequired')
-  const donationLabelStr = t('product.donation.label')
-  const thankYouForDonationStr = t('product.donation.thanks')
-  const pleaseEnterDonationAmountStr = t('product.donation.guide')
-  // i18next는 null을 ''로 넣으므로 기존처럼 'null'이 보이게 String()으로 넘긴다.
-  const errDonationPriceShouldBetweenMinAndMaxStr = t('product.donation.outOfRange', {
-    min: String(product.donation_min_price),
-    max: String(product.donation_max_price),
-  })
-  const errDonationPriceIsNotNumberStr = t('product.donation.notNumber')
-  const possibleDonationAmountStr = (
-    <Trans
-      t={t}
-      i18nKey="product.donation.possibleRange"
-      components={{
-        min: <PriceDisplay price={product.donation_min_price || 0} />,
-        max: <PriceDisplay price={product.donation_max_price || 0} />,
-      }}
-    />
-  )
-
   const disabled = rootDisabled || addItemToCartMutation.isPending
 
   const notPurchasableReason = getProductNotPurchasableReason(t, product)
@@ -324,13 +291,19 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
     const value = e.target.value || '0'
 
     if (!/^[0-9]*$/.test(value)) {
-      setHelperText(errDonationPriceIsNotNumberStr)
+      setHelperText(t('product.donation.notNumber'))
       return
     }
 
     const parsedValue = parseInt(value)
     if (parsedValue < (product.donation_min_price || 0) || parsedValue > (product.donation_max_price || 0)) {
-      setHelperText(errDonationPriceShouldBetweenMinAndMaxStr)
+      // i18next는 null을 ''로 넣으므로 기존처럼 'null'이 보이게 String()으로 넘긴다.
+      setHelperText(
+        t('product.donation.outOfRange', {
+          min: String(product.donation_min_price),
+          max: String(product.donation_max_price),
+        })
+      )
       return
     }
     setHelperText(undefined)
@@ -365,7 +338,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
   const addItemToCart = () => {
     const formData = getCartAppendRequestPayload(product, getValues(), instanceToGroup)
     if (!isZeroPriceProduct(product) && getTotalProductPrice(getValues()) <= 0) {
-      alert(cannotAddToCartZeroPriceProductStr)
+      alert(t('product.zeroPriceCannotAddToCart'))
       return
     }
 
@@ -380,12 +353,12 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
               width: '100%',
               flexGrow: 1,
             }}>
-            <div>{succeededToAddOneItemToCartStr}</div>
+            <div>{t('product.addedToCart')}</div>
             <Button
               variant="outlined"
               color="primary"
               onClick={() => void navigate('/store/cart')}
-              children={gotoCartPageStr}
+              children={t('product.goToCart')}
               sx={{ backgroundColor: 'white' }}
               fullWidth
             />
@@ -394,13 +367,13 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
         )
         onAddToCartSuccess?.()
       },
-      onError: (error) => alert(formatBackendErrorMessage(error, failedToAddOneItemToCartStr)),
+      onError: (error) => alert(formatBackendErrorMessage(error, t('product.addToCartFailed'))),
     })
   }
   const onOrderOneItemButtonClick = () => {
     const formData = getCartAppendRequestPayload(product, getValues(), instanceToGroup)
     if (!isZeroPriceProduct(product) && getTotalProductPrice(getValues()) <= 0) {
-      alert(cannotPurchaseZeroPriceProductStr)
+      alert(t('product.zeroPriceCannotPurchase'))
       return
     }
 
@@ -415,7 +388,8 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
     : []
   const validationMessages = [...(helperText ? [helperText] : []), ...ticketValidationMessages]
   // 구체적 오류가 없더라도 필수 입력이 비어 폼이 무효한 경우(사용자가 한 번이라도 입력을 건드린 뒤)엔 안내 메시지를 보여준다.
-  const summaryMessages = validationMessages.length > 0 ? validationMessages : !formState.isValid && formState.isDirty ? [pleaseFillRequiredStr] : []
+  const summaryMessages =
+    validationMessages.length > 0 ? validationMessages : !formState.isValid && formState.isDirty ? [t('product.fillRequired')] : []
 
   return (
     <>
@@ -430,15 +404,24 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
               {product.donation_allowed && (
                 <>
                   <Typography variant="body1" sx={{ mb: 1 }}>
-                    {thankYouForDonationStr}
+                    {t('product.donation.thanks')}
                     <br />
-                    {pleaseEnterDonationAmountStr}
+                    {t('product.donation.guide')}
                   </Typography>
-                  <Typography variant="body2" sx={{ mb: 1 }} children={possibleDonationAmountStr} />
+                  <Typography variant="body2" sx={{ mb: 1 }}>
+                    <Trans
+                      t={t}
+                      i18nKey="product.donation.possibleRange"
+                      components={{
+                        min: <PriceDisplay price={product.donation_min_price || 0} />,
+                        max: <PriceDisplay price={product.donation_max_price || 0} />,
+                      }}
+                    />
+                  </Typography>
                   <TextField
                     inputRef={donationPriceRef}
                     {...donationPriceInputProps}
-                    label={donationLabelStr}
+                    label={t('product.donation.label')}
                     defaultValue={product.donation_min_price || 0}
                     fullWidth
                     type="number"
@@ -491,7 +474,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
                             control={control}
                           />
                         </Box>
-                        <IconButton onClick={() => removeInstance(instance.id)} disabled={disabled} aria-label={removeOptionGroupAriaLabel}>
+                        <IconButton onClick={() => removeInstance(instance.id)} disabled={disabled} aria-label={t('product.removeOption')}>
                           <Close />
                         </IconButton>
                       </Stack>
@@ -505,7 +488,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
                           onClick={() => addInstance(group.id)}
                           disabled={addDisabled}
                           fullWidth>
-                          {addOptionGroupLabel(group.name)}
+                          {t('product.addOptionGroup', { name: group.name })}
                         </Button>
                       </span>
                     </Tooltip>
@@ -528,14 +511,14 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
           </form>
           <br />
           <Typography variant="h6" sx={{ textAlign: 'right' }}>
-            {orderPriceStr}: <PriceDisplay price={getTotalProductPrice(getValues())} />
+            {t('product.price')}: <PriceDisplay price={getTotalProductPrice(getValues())} />
           </Typography>
         </>
       ) : (
         <NotPurchasable>{notPurchasableReason}</NotPurchasable>
       )}
       {isNullish(notPurchasableReason) && (
-        <SignInGuard fallback={<NotPurchasable>{requiresSignInStr}</NotPurchasable>}>
+        <SignInGuard fallback={<NotPurchasable>{t('product.requiresSignIn')}</NotPurchasable>}>
           {disabledRequiredGroupReason && <NotPurchasable>{disabledRequiredGroupReason}</NotPurchasable>}
           {summaryMessages.length > 0 && (
             <Stack spacing={0.5} sx={{ mt: 2 }}>
@@ -547,8 +530,8 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
             </Stack>
           )}
           <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end', mt: 2 }}>
-            <Button {...actionButtonProps} onClick={addItemToCart} children={addToCartStr} />
-            <Button {...actionButtonProps} onClick={onOrderOneItemButtonClick} children={orderOneItemStr} />
+            <Button {...actionButtonProps} onClick={addItemToCart} children={t('product.addToCart')} />
+            <Button {...actionButtonProps} onClick={onOrderOneItemButtonClick} children={t('product.buyNow')} />
           </Stack>
         </SignInGuard>
       )}
@@ -594,11 +577,10 @@ type DialogedProductItemPropType = Omit<DialogProps, 'children'> &
 
 const DialogedProductItem: FC<DialogedProductItemPropType> = ({ disabled, product, startPurchaseProcess, ...props }) => {
   const { t } = useShopTranslation()
-  const dialogTitle = t('product.detailsTitle')
   const onCloseClick = (props.onClose as () => void) || (() => {})
   return (
     <Dialog maxWidth="md" fullWidth {...props}>
-      <DialogTitle>{dialogTitle}</DialogTitle>
+      <DialogTitle>{t('product.detailsTitle')}</DialogTitle>
       <CloseButton onClick={onCloseClick} children={<Close />} />
       <DialogContent>
         {product && (
@@ -630,7 +612,6 @@ const StyledProductImageCard = styled(Card)(({ theme }) => ({
 
 const ProductImageCard: FC<ProductImageCardPropType> = ({ product, disabled, showDetail }) => {
   const { t } = useShopTranslation()
-  const showDetailStr = t('product.viewDetails')
   const notPurchasableReason = getProductNotPurchasableReason(t, product)
   return (
     <StyledProductImageCard onClick={() => showDetail(product)} elevation={0}>
@@ -665,7 +646,7 @@ const ProductImageCard: FC<ProductImageCardPropType> = ({ product, disabled, sho
         </Stack>
       </CardContent>
       <CardActions>
-        <Button variant="outlined" color="primary" disabled={disabled} children={showDetailStr} fullWidth />
+        <Button variant="outlined" color="primary" disabled={disabled} children={t('product.viewDetails')} fullWidth />
       </CardActions>
     </StyledProductImageCard>
   )
@@ -723,12 +704,10 @@ const ProductListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
     checkout({ ...state.oneItemOrderData, customer_info })
   }
 
-  const noProductsStr = t('product.empty')
-
   if (isEmpty(data)) {
     return (
       <Typography variant="body1" color="error">
-        {noProductsStr}
+        {t('product.empty')}
       </Typography>
     )
   }
@@ -808,12 +787,10 @@ const ProductImageCardListContent: FC<{ qs: ProductListProps }> = ({ qs }) => {
     checkout({ ...state.oneItemOrderData, customer_info })
   }
 
-  const noProductsStr = t('product.empty')
-
   if (isEmpty(data)) {
     return (
       <Typography variant="body1" color="error">
-        {noProductsStr}
+        {t('product.empty')}
       </Typography>
     )
   }

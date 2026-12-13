@@ -73,7 +73,7 @@ export const SessionScheduleToggleButton: FC<{ session: SessionSchema }> = ({ se
     <>
       <ToggleScheduleButton state={state} onClick={handleClick} />
       <Dialog open={loginDialogOpen} onClose={() => setLoginDialogOpen(false)} maxWidth="xs" fullWidth>
-        <DialogTitle children={t('scheduleToggle.signInRequired')} />
+        <DialogTitle children={t('signInRequired')} />
         <DialogContent>
           <DialogContentText children={t('scheduleToggle.signInDescription')} />
         </DialogContent>

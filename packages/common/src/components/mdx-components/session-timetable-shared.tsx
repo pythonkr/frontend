@@ -15,11 +15,10 @@ import { StyledDivider } from './styled-divider'
 
 export const BreakTime: FC<{ duration: number }> = ({ duration }) => {
   const { t } = useCommonTranslation()
-  const text = t('timetable.breakTime', { duration })
   return (
     <Typography
       variant="subtitle2"
-      children={text}
+      children={t('timetable.breakTime', { duration })}
       sx={{
         fontWeight: '500',
       }}

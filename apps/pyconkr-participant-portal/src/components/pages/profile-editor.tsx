@@ -1,5 +1,5 @@
 import { SendAndArchive } from '@mui/icons-material'
-import { Alert, Button, Link as MuiLink, type SelectChangeEvent, Stack } from '@mui/material'
+import { Alert, Button, type SelectChangeEvent, Stack } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { enqueueSnackbar, type OptionsObject } from 'notistack'
 import { type FC, type ReactNode, useState } from 'react'
@@ -16,7 +16,7 @@ import { PrimaryTitle } from '@apps/pyconkr-participant-portal/components/elemen
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
 import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
 import { BackendAPIClientError } from '@frontend/common/apis'
-import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
+import { AccountsLink } from '@frontend/common/components'
 import { useParticipantPortalClient, useSignedInUserQuery, useUpdateMeMutation } from '@frontend/common/hooks/useParticipantPortalAPI'
 
 export type ProfileSchema = {
@@ -39,7 +39,6 @@ const DummyProfile: ProfileSchema = {
 
 const InnerProfileEditor: FC = () => {
   const { t } = useAppTranslation()
-  const { accountsDomain } = useCommonContext()
   const participantPortalClient = useParticipantPortalClient()
   const { data: profile } = useSignedInUserQuery(participantPortalClient)
   const updateMeMutation = useUpdateMeMutation(participantPortalClient)
@@ -86,14 +85,6 @@ const InnerProfileEditor: FC = () => {
   const modificationAuditId = profile?.requested_modification_audit_id || ''
   const formDisabled = profile?.has_requested_modification_audit || updateMeMutation.isPending
 
-  const accountsLink = accountsDomain ? (
-    <MuiLink href={accountsDomain} target="_blank" rel="noopener noreferrer">
-      accounts.pycon.kr
-    </MuiLink>
-  ) : (
-    <>accounts.pycon.kr</>
-  )
-
   return (
     <>
       <SubmitConfirmDialog
@@ -120,7 +111,7 @@ const InnerProfileEditor: FC = () => {
             fullWidth
           />
           <Alert severity="info">
-            <Trans t={t} i18nKey="profileEditor.accountNotice" components={{ link: accountsLink }} />
+            <Trans t={t} i18nKey="profileEditor.accountNotice" components={{ link: <AccountsLink /> }} />
           </Alert>
           <Button
             variant="contained"

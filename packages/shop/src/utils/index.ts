@@ -104,12 +104,3 @@ export const canRefundOrder = (order: Pick<Order, 'current_paid_price' | 'curren
 
 // 상품 부분 환불 가능: 해당 상품이 결제 완료(paid) 상태일 때.
 export const canRefundProduct = (product: Pick<OrderProductItem, 'status'>): boolean => product.status === 'paid'
-
-export const getTicketFieldLabels = (t: TFunction<'shop'>) => ({
-  title: t('ticketInfo.title'),
-  name: t('ticketInfo.name'),
-  organization: t('ticketInfo.organization'),
-  email: t('ticketInfo.email'),
-  phone: t('ticketInfo.phone'),
-  contribution: t('ticketInfo.contribution'),
-})

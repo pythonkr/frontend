@@ -5,11 +5,10 @@ import { isArray, isEmpty } from 'remeda'
 
 import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
 import { useShopTranslation } from '@frontend/shop/locales'
+import { ko } from '@frontend/shop/locales/ko'
 
 // 번역이 있는 소셜 로그인 제공자. 그 외 제공자는 이름을 그대로 보여준다.
-const TRANSLATED_PROVIDERS = ['google', 'kakao', 'naver'] as const
-type TranslatedProvider = (typeof TRANSLATED_PROVIDERS)[number]
-const isTranslatedProvider = (provider: string): provider is TranslatedProvider => (TRANSLATED_PROVIDERS as readonly string[]).includes(provider)
+const isTranslatedProvider = (provider: string): provider is keyof typeof ko.userIdent.providers => Object.hasOwn(ko.userIdent.providers, provider)
 
 const ErrorBoundariedText: FC<{ i18nKey: 'userIdent.guest' | 'userIdent.signedOut' }> = ({ i18nKey }) => {
   const { t } = useShopTranslation()
@@ -28,11 +27,8 @@ export const UserSignInMethod: FC = ErrorBoundary.with(
     const shopAPIClient = useShopClient()
     const { data } = useUserStatus(shopAPIClient)
 
-    const notSignedInStr = t('userIdent.guest')
-    const directSignInStr = t('userIdent.directSignIn')
-
-    if (!data?.meta?.is_authenticated) return notSignedInStr
-    if (!isArray(data.data.methods) || isEmpty(data.data.methods)) return directSignInStr
+    if (!data?.meta?.is_authenticated) return t('userIdent.guest')
+    if (!isArray(data.data.methods) || isEmpty(data.data.methods)) return t('userIdent.directSignIn')
 
     const signInMethod = data.data.methods[0]
     if (signInMethod.method !== 'socialaccount') return signInMethod.method
@@ -52,7 +48,6 @@ export const UserSignInAccount: FC = ErrorBoundary.with(
     const shopAPIClient = useShopClient()
     const { data } = useUserStatus(shopAPIClient)
 
-    const notSignedInStr = t('userIdent.signedOut')
-    return data?.meta?.is_authenticated ? data.data.user.email : notSignedInStr
+    return data?.meta?.is_authenticated ? data.data.user.email : t('userIdent.signedOut')
   })
 )

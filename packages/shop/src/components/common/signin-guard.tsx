@@ -25,14 +25,13 @@ export const SignInGuard: FC<SignInGuardProps> = Suspense.with({ fallback: <Circ
   const shopAPIClient = useShopClient()
   const { data } = useUserStatus(shopAPIClient)
 
-  const errorFallbackStr = t('signInGuard.loadFailed')
-  const signInRequiredStr = t('signInGuard.signInRequired')
-
   const signInRequiredFallback = fallback || (
     <Typography variant="h6" gutterBottom>
-      {signInRequiredStr}
+      {t('signInGuard.signInRequired')}
     </Typography>
   )
 
-  return <ErrorBoundary fallback={errorFallbackStr}>{data?.meta?.is_authenticated === true ? children : signInRequiredFallback}</ErrorBoundary>
+  return (
+    <ErrorBoundary fallback={t('signInGuard.loadFailed')}>{data?.meta?.is_authenticated === true ? children : signInRequiredFallback}</ErrorBoundary>
+  )
 })

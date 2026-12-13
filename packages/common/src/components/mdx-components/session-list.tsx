@@ -106,8 +106,6 @@ export const SessionList: FC<SessionListPropType> = ErrorBoundary.with(
     const params = { ...(event && { event }), ...(types && { types: isString(types) ? types : types.join(',') }) }
     const { data: sessions } = BackendAPI.useSessionsQuery(backendAPIClient, params)
 
-    const warningMessage = t('session.listMayChange')
-
     const [selectedCategoryIds, setSelectedCategories] = useState<string[]>([])
     const toggleCategory = (catId: string) => setSelectedCategories((ps) => (ps.includes(catId) ? ps.filter((id) => id !== catId) : [...ps, catId]))
     const categories = useMemo(
@@ -129,7 +127,7 @@ export const SessionList: FC<SessionListPropType> = ErrorBoundary.with(
     return (
       <Box sx={{ my: 2 }}>
         <Box>
-          <Typography variant="body2" sx={{ width: '100%', textAlign: 'right', my: 0.5, fontSize: '0.6rem' }} children={warningMessage} />
+          <Typography variant="body2" sx={{ width: '100%', textAlign: 'right', my: 0.5, fontSize: '0.6rem' }} children={t('session.listMayChange')} />
           <StyledDivider />
           {categories && categories.length > 1 && (
             <>

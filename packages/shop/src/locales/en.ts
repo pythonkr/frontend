@@ -22,6 +22,8 @@ export const en: LocaleShape<typeof ko> = {
     submit: 'Proceed to Payment',
     name: 'Name',
     organization: 'Organization',
+  },
+  contactField: {
     email: 'Email Address',
     phone: 'Phone Number (e.g., 010-1234-5678 or +821012345678)',
     phoneInvalid: 'Invalid phone number format. e.g., 010-1234-5678 or +821012345678',
@@ -104,10 +106,7 @@ export const en: LocaleShape<typeof ko> = {
     ticketForm: {
       help: "Please enter the participant's information for this ticket.",
       name: 'Participant Name',
-      email: 'Email Address',
-      phone: 'Phone Number (e.g., 010-1234-5678 or +821012345678)',
       contribution: 'Supporter Message (optional)',
-      phoneInvalid: 'Invalid phone number format. e.g., 010-1234-5678 or +821012345678',
       nameRequired: "Please enter the participant's name.",
       emailRequired: 'Please enter the email address.',
       phoneRequired: 'Please enter the phone number.',

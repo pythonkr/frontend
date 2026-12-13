@@ -5,6 +5,7 @@ import { type FC, Fragment, useMemo } from 'react'
 import { Link as RouterLink, useSearchParams } from 'react-router'
 
 import { useAppTranslation } from '@apps/pyconkr-2026/locales'
+import { useCommonTranslation } from '@frontend/common/locales'
 import { KOREA_TIME_ZONE } from '@frontend/common/utils'
 
 const DAYS = ['2026-08-15', '2026-08-16'] as const
@@ -143,6 +144,7 @@ const SessionCard: FC<{ placement: TimetablePlacement; color: string }> = ({ pla
 
 export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ placements }) => {
   const { t } = useAppTranslation()
+  const { t: commonT } = useCommonTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const placementsByDay = useMemo(() => {
@@ -189,7 +191,7 @@ export const MyTimetableGrid: FC<{ placements: TimetablePlacement[] }> = ({ plac
       />
       <Typography
         sx={{ alignSelf: 'flex-end', color: 'text.secondary', fontSize: { xs: '0.68rem', sm: '0.75rem' }, textAlign: 'right' }}
-        children={t('myTimetable.kstNotice')}
+        children={commonT('timetable.kstNotice')}
       />
 
       <Box sx={{ width: '100%', minWidth: 0, overflow: 'hidden', border: '1px solid', borderColor: 'divider', borderRadius: '0.75rem' }}>

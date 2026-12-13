@@ -18,6 +18,8 @@ export const ko = {
     submit: '결제',
     name: '성명',
     organization: '소속',
+  },
+  contactField: {
     email: '이메일 주소',
     phone: '전화번호 (예: 010-1234-5678 또는 +821012345678)',
     phoneInvalid: '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678 또는 +821012345678',
@@ -100,10 +102,7 @@ export const ko = {
     ticketForm: {
       help: '티켓에 기재될 참가자 정보를 입력해주세요.',
       name: '참가자 성명',
-      email: '이메일 주소',
-      phone: '전화번호 (예: 010-1234-5678 또는 +821012345678)',
       contribution: '후원자 한마디 (선택)',
-      phoneInvalid: '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678 또는 +821012345678',
       nameRequired: '참가자 성명을 입력해주세요.',
       emailRequired: '이메일 주소를 입력해주세요.',
       phoneRequired: '전화번호를 입력해주세요.',

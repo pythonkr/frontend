@@ -55,25 +55,22 @@ export const DndFileInput: FC<DndFileInputProps> = ({ onFileChange }) => {
       <img src={URL.createObjectURL(selectedFile)} alt="Preview" style={{ maxWidth: '100%' }} />
     </Stack>
   )
-  const content = (
-    <>
-      <Trans t={t} i18nKey="fileInput.guide" components={{ selectButton: <kbd children={t('fileInput.selectFile')} />, kbd: <kbd /> }} />
-      <br />
-      <ul>
-        <li>{t('fileInput.imageOnly')}</li>
-        <li>{t('fileInput.notModifiable')}</li>
-        <li>{t('fileInput.publicUrl')}</li>
-      </ul>
-      {selectedFilePreview}
-      <br />
-      {t('fileInput.currentFile', { name: selectedFile?.name || t('fileInput.noFile') })}
-    </>
-  )
 
   return (
     <Stack spacing={2}>
       <Input {...inputProps} type="file" name="file" sx={{ display: 'none' }} />
-      <FileDragBox {...dragBoxProps} isMouseHover={isHovering} children={content} />
+      <FileDragBox {...dragBoxProps} isMouseHover={isHovering}>
+        <Trans t={t} i18nKey="fileInput.guide" components={{ selectButton: <kbd children={t('fileInput.selectFile')} />, kbd: <kbd /> }} />
+        <br />
+        <ul>
+          <li>{t('fileInput.imageOnly')}</li>
+          <li>{t('fileInput.notModifiable')}</li>
+          <li>{t('fileInput.publicUrl')}</li>
+        </ul>
+        {selectedFilePreview}
+        <br />
+        {t('fileInput.currentFile', { name: selectedFile?.name || t('fileInput.noFile') })}
+      </FileDragBox>
       <Stack direction="row" spacing={2} sx={{ width: '100%', mb: 2 }}>
         <Button
           fullWidth
