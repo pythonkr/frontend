@@ -1,4 +1,4 @@
-import { Chip, Divider, Stack, styled, Typography } from '@mui/material'
+import { Chip, Divider, lighten, Stack, styled, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC } from 'react'
 import { useParams } from 'react-router'
@@ -19,8 +19,8 @@ const LogoImageContainer = styled(Stack)(({ theme }) => ({
   justifyContent: 'center',
   alignItems: 'center',
 
-  // 어두운 테마에서도 로고가 잘 보이도록 테마 색을 흰색에 섞은 밝은 바탕을 쓴다.
-  backgroundColor: `color-mix(in srgb, ${theme.palette.primary.light} 45%, #fff)`,
+  // 어두운 테마에서도 로고가 잘 보이도록 테마 색을 흰색에 섞은 밝은 바탕을 쓴다(color-mix 미지원 브라우저도 고려해 JS에서 계산).
+  backgroundColor: lighten(theme.palette.primary.light, 0.55),
 
   border: `1px solid ${theme.palette.primary.dark}`,
   borderRadius: '0.5rem',
@@ -28,7 +28,7 @@ const LogoImageContainer = styled(Stack)(({ theme }) => ({
   transition: 'all 0.3s ease-in-out',
 
   '&:hover': {
-    backgroundColor: `color-mix(in srgb, ${theme.palette.primary.light} 30%, #fff)`,
+    backgroundColor: lighten(theme.palette.primary.light, 0.7),
     border: `1px solid ${theme.palette.primary.light}`,
     boxShadow: theme.shadows[3],
   },

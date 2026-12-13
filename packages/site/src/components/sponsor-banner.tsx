@@ -1,4 +1,4 @@
-import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, alpha, darken, styled } from '@mui/material'
+import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, alpha, darken, lighten, styled } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { Link } from 'react-router'
 
@@ -47,7 +47,7 @@ const LogoImageEqualWidthContainer = styled(Stack)(({ theme }) => ({
   transition: 'all 0.3s ease-in-out',
 
   '&:hover': {
-    backgroundColor: `color-mix(in srgb, ${alpha(theme.palette.primary.light, 1)}, #fff)`,
+    backgroundColor: lighten(theme.palette.primary.light, 0.5),
     borderColor: theme.palette.primary.dark,
     boxShadow: theme.shadows[3],
   },
