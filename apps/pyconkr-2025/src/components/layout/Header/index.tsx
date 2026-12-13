@@ -22,9 +22,9 @@ export default function Header() {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('md'))
   const { navState, resetDepths, setDepth1, setDepth2, setDepth3, getDepth2Route, getDepth3Route } = useDesktopNavigation()
-  // 홈만 히어로 위에 투명 헤더를 겹친다. 다른 페이지는 제목 배너가 없어도 헤더 높이만큼 띄운다.
+  // 홈만 히어로 위에 투명 헤더를 겹친다(/preview는 주로 홈을 미리 보므로 홈과 같게). 다른 페이지는 제목 배너가 없어도 헤더 높이만큼 띄운다.
   const { pathname } = useLocation()
-  const isHeroHeader = !shouldShowTitleBanner && pathname === '/'
+  const isHeroHeader = !shouldShowTitleBanner && (pathname === '/' || pathname === '/preview')
 
   if (isMobile) {
     return <MobileHeader />
