@@ -1,28 +1,14 @@
 import { FileDownload, FileUpload, LocalOffer, RestartAlt, Send } from '@mui/icons-material'
-import {
-  Button,
-  Chip,
-  CircularProgress,
-  MenuItem,
-  Select,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableRow,
-  TextField,
-  Typography,
-} from '@mui/material'
+import { Button, CircularProgress, MenuItem, Select, Stack, TextField, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 
 import { AdminFilterFieldset } from '@apps/pyconkr-admin/components/elements/admin-filter-fieldset'
 import { AdminPagination } from '@apps/pyconkr-admin/components/elements/admin-pagination'
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
-import { PAYMENT_STATUS_LABEL } from '@apps/pyconkr-admin/components/pages/shop/_common/status-labels'
+import { OrderTable } from '@apps/pyconkr-admin/components/pages/shop/_common/order-table'
 import { OrderExportDialog } from '@apps/pyconkr-admin/components/pages/shop/order/export-dialog'
 import { OrderImportDialog } from '@apps/pyconkr-admin/components/pages/shop/order/import-dialog'
 import { OrderNotificationDialog } from '@apps/pyconkr-admin/components/pages/shop/order/notification-dialog'
@@ -31,8 +17,6 @@ import type { CategoryGroupAdminWithCategories } from '@apps/pyconkr-admin/compo
 import { useBackendAdminClient, useListPaginatedQuery } from '@frontend/common/hooks/useAdminAPI'
 
 import type { OrderListAdmin, PaymentStatus } from './types'
-
-const formatPrice = (price: number) => `₩${price.toLocaleString()}`
 
 const DEFAULT_PAGE_SIZE = 50
 
@@ -317,48 +301,7 @@ const InnerOrderList: FC = ErrorBoundary.with(
         )}
         {tagDialogOpen && <OrderProductTagDialog orderParams={filterParams} onClose={() => setTagDialogOpen(false)} />}
 
-        <Table>
-          <TableHead>
-            <TableRow>
-              <TableCell sx={{ width: '12%' }}>주문 ID</TableCell>
-              <TableCell>사용자</TableCell>
-              <TableCell>이름</TableCell>
-              <TableCell>상태</TableCell>
-              <TableCell align="right">결제액</TableCell>
-              <TableCell>결제일</TableCell>
-              <TableCell>생성일</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {orders.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={7} align="center" sx={{ color: 'text.secondary' }}>
-                  조건에 맞는 주문이 없습니다.
-                </TableCell>
-              </TableRow>
-            )}
-            {orders.map((order) => {
-              const status = PAYMENT_STATUS_LABEL[order.current_status] ?? { label: order.current_status, color: 'default' as const }
-              return (
-                <TableRow key={order.id} hover>
-                  <TableCell>
-                    <Link to={`/shop/order/${order.id}`}>
-                      <code>{order.id.slice(0, 8)}</code>
-                    </Link>
-                  </TableCell>
-                  <TableCell>{order.user?.email ?? '—'}</TableCell>
-                  <TableCell>{order.name_ko || order.str_repr}</TableCell>
-                  <TableCell>
-                    <Chip label={status.label} size="small" color={status.color} />
-                  </TableCell>
-                  <TableCell align="right">{formatPrice(order.current_paid_price)}</TableCell>
-                  <TableCell>{order.first_paid_at ? new Date(order.first_paid_at).toLocaleString() : '—'}</TableCell>
-                  <TableCell>{new Date(order.created_at).toLocaleString()}</TableCell>
-                </TableRow>
-              )
-            })}
-          </TableBody>
-        </Table>
+        <OrderTable orders={orders} emptyText="조건에 맞는 주문이 없습니다." showUser />
 
         <AdminPagination count={count} page={page} pageSize={pageSize} onPageChange={setPage} onPageSizeChange={setPageSize} />
       </Stack>

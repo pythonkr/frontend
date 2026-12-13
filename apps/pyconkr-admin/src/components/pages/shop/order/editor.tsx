@@ -23,6 +23,7 @@ import { useNavigate, useParams } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { formatPrice } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
 import { ORDER_PRODUCT_STATUS_LABEL, PAYMENT_STATUS_LABEL } from '@apps/pyconkr-admin/components/pages/shop/_common/status-labels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useRetrieveQuery, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
@@ -32,8 +33,6 @@ import { OrderNotificationDialog } from './notification-dialog'
 import { OrderProductTags } from './product-tags'
 import { RefundDialog } from './refund-dialog'
 import type { OrderAdmin, SimpleCustomerInfo, SimpleOrderProductRelation } from './types'
-
-const formatPrice = (price: number) => `₩${price.toLocaleString()}`
 
 // ----------------- Customer Info Tab (editable) -----------------
 const CustomerInfoTab: FC<{ order: OrderAdmin }> = ({ order }) => {

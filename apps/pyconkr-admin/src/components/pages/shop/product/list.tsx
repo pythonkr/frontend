@@ -24,18 +24,17 @@ import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
 import { ListPagination } from '@apps/pyconkr-admin/components/elements/list-pagination'
 import { usePaginationParams } from '@apps/pyconkr-admin/components/elements/pagination'
+import { formatPrice, formatSoldCount } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
 import { PRODUCT_STATUS_LABEL } from '@apps/pyconkr-admin/components/pages/shop/_common/status-labels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useListPaginatedQuery } from '@frontend/common/hooks/useAdminAPI'
 
 import type { CategoryGroupAdminWithCategories, ProductCurrentStatus, ProductListAdmin } from './types'
 
-const formatPrice = (price: number) => `₩${price.toLocaleString()}`
 const formatLeftoverStock = (leftover: number | null | undefined) => {
   if (leftover === null || leftover === undefined) return '무한대'
   return leftover.toLocaleString()
 }
-const formatSoldCount = (sold: number | undefined) => (sold === undefined ? '—' : sold.toLocaleString())
 
 type StatusFilter = 'all' | ProductCurrentStatus
 

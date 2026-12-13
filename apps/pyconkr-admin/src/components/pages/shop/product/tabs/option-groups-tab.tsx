@@ -30,6 +30,7 @@ import {
 import { useMutation } from '@tanstack/react-query'
 import { type FC, useEffect, useState } from 'react'
 
+import { formatSoldCount } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
 import type { OptionAdmin, OptionGroupAdmin, OptionGroupPlaceholderMode } from '@apps/pyconkr-admin/components/pages/shop/product/types'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useCreateMutation, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
@@ -50,7 +51,6 @@ const parseNumberOr = (value: string, fallback: number): number => {
   return Number.isNaN(parsed) ? fallback : parsed
 }
 
-const formatSoldCount = (v: number | undefined) => (v === undefined ? '—' : v.toLocaleString())
 const formatLeftover = (v: number | null | undefined) => (v === undefined ? '—' : v === null ? '무한대' : v.toLocaleString())
 
 // ----------------- Option dialog -----------------
