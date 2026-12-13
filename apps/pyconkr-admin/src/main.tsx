@@ -27,7 +27,6 @@ const CommonOptions = buildCommonContextOptions({
 })
 
 const ShopOptions: ShopContextOptions = {
-  language: 'ko',
   shopImpAccountId: import.meta.env.VITE_PYCONKR_SHOP_IMP_ACCOUNT_ID,
 }
 
