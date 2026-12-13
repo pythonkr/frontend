@@ -2,7 +2,7 @@ import { ArrowForwardIos } from '@mui/icons-material'
 import { Box, Button, CircularProgress, Divider, Stack, styled, type SxProps, type Theme, Typography, useMediaQuery, useTheme } from '@mui/material'
 import type { MUIStyledCommonProps } from '@mui/system'
 import { type CSSProperties, Fragment } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { isEmpty, isString } from 'remeda'
 
 import { SignInButton } from '@apps/pyconkr-2025/components/layout/SignInButton'
@@ -22,17 +22,20 @@ export default function Header() {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('md'))
   const { navState, resetDepths, setDepth1, setDepth2, setDepth3, getDepth2Route, getDepth3Route } = useDesktopNavigation()
+  // 홈만 히어로 위에 투명 헤더를 겹친다. 다른 페이지는 제목 배너가 없어도 헤더 높이만큼 띄운다.
+  const { pathname } = useLocation()
+  const isHeroHeader = !shouldShowTitleBanner && pathname === '/'
 
   if (isMobile) {
     return <MobileHeader />
   }
 
-  const headerContainerStyle: SxProps<Theme> = shouldShowTitleBanner
-    ? {}
-    : {
+  const headerContainerStyle: SxProps<Theme> = isHeroHeader
+    ? {
         backgroundColor: 'transparent',
         [':hover']: { backgroundColor: (theme) => theme.palette.primary.light },
       }
+    : {}
 
   return (
     <Box sx={{ position: 'relative' }} onMouseLeave={resetDepths}>
@@ -138,7 +141,7 @@ export default function Header() {
           </Stack>
         </NavSideElementContainer>
       </HeaderContainer>
-      {shouldShowTitleBanner && (
+      {shouldShowTitleBanner ? (
         <>
           <BreadCrumbContainer>
             <Stack
@@ -161,6 +164,8 @@ export default function Header() {
           {/* Spacer for fixed header */}
           <Box sx={{ height: `calc(${HeaderHeight} + ${BreadCrumbHeight})` }} />
         </>
+      ) : (
+        !isHeroHeader && <Box sx={{ height: HeaderHeight }} />
       )}
     </Box>
   )

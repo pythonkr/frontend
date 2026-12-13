@@ -142,14 +142,9 @@ const PresentationImageFallback: FC<{ language: 'ko' | 'en' }> = ({ language }) 
   return <Typography variant="caption" color="textSecondary" children={message} />
 }
 
-type PresentationDetailPageProps = {
-  /** 2025 헤더는 제목 배너가 없으면 헤더 높이만큼 띄우지 않아 본문 위쪽이 가려지므로 2025에서는 켠다. */
-  showTitleBanner?: boolean
-}
-
-export const PresentationDetailPage: FC<PresentationDetailPageProps> = ErrorBoundary.with(
+export const PresentationDetailPage: FC = ErrorBoundary.with(
   { fallback: ErrorFallback },
-  Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ showTitleBanner = false }: PresentationDetailPageProps) => {
+  Suspense.with({ fallback: <CenteredLoadingPage /> }, () => {
     const { id } = useParams()
     const { language } = useAppContext()
     const { baseUrl, mdxComponents } = useCommonContext()
@@ -194,7 +189,7 @@ export const PresentationDetailPage: FC<PresentationDetailPageProps> = ErrorBoun
       {} as Record<string, string[]>
     )
 
-    usePageMeta(language === 'ko' ? '발표 상세' : 'Presentation Detail', { titleBanner: showTitleBanner, sponsorBanner: true })
+    usePageMeta(language === 'ko' ? '발표 상세' : 'Presentation Detail', { titleBanner: false, sponsorBanner: true })
 
     return (
       <PageLayout>

@@ -25,7 +25,7 @@ export const router = createBrowserRouter([
           { path: '/preview', element: <MDXPreviewPage /> },
           { path: '/account/sign-in', element: <ShopSignInPage /> },
           { path: '/sponsors/:id', element: <SponsorDetailPage /> },
-          { path: '/presentations/:id', element: <PresentationDetailPage showTitleBanner /> },
+          { path: '/presentations/:id', element: <PresentationDetailPage /> },
           { path: '/pages/:id', element: <PageIdParamRenderer /> },
           { path: '*', element: <RouteRenderer /> },
         ],
