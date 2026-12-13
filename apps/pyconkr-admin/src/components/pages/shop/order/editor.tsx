@@ -339,7 +339,7 @@ const InnerOrderEditor: FC = ErrorBoundary.with(
         <Stack sx={{ flexGrow: 1, width: '100%' }} spacing={2}>
           <Typography variant="h5">SHOP &gt; ORDERS</Typography>
           <Alert severity="error">해당 ID의 주문을 찾을 수 없습니다.</Alert>
-          <Button variant="outlined" onClick={() => navigate('/shop/order')} sx={{ alignSelf: 'flex-start' }}>
+          <Button variant="outlined" onClick={() => void navigate('/shop/order')} sx={{ alignSelf: 'flex-start' }}>
             목록으로
           </Button>
         </Stack>

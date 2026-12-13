@@ -82,7 +82,7 @@ const ImportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallb
     e.preventDefault()
     e.stopPropagation()
     setDragOver(false)
-    pickFile(e.dataTransfer.files?.[0])
+    void pickFile(e.dataTransfer.files?.[0])
   }
 
   const handleDownloadTemplate = () => {
@@ -169,7 +169,7 @@ const ImportDialogBody: FC<{ onClose: () => void }> = ErrorBoundary.with({ fallb
               accept=".csv,text/csv"
               hidden
               onChange={(e) => {
-                pickFile(e.target.files?.[0])
+                void pickFile(e.target.files?.[0])
                 e.target.value = '' // 같은 파일 재선택 허용
               }}
             />

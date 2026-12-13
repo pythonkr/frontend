@@ -38,7 +38,7 @@ export const AdminUserExtEditor: FC = ErrorBoundary.with(
     const closeResultDialog = () => {
       const userId = pageState.createdUserId
       setPageState((ps) => ({ ...ps, isResultDialogOpen: false, newPassword: null, createdUserId: null }))
-      if (userId) navigate(`/user/userext/${userId}`)
+      if (userId) void navigate(`/user/userext/${userId}`)
     }
 
     const backendAdminClient = useBackendAdminClient()

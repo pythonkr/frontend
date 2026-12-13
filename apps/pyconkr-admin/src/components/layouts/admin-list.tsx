@@ -130,7 +130,7 @@ const InnerAdminList: FC<AdminListProps> = ErrorBoundary.with(
           <AdminListFilter parameters={queryParameters} values={filterParams} choices={mergedChoices} onApply={handleFilterApply} />
           <Box>
             {!hideCreateNew && (
-              <Button variant="contained" onClick={() => navigate(`/${app}/${resource}/create`)} startIcon={<Add />}>
+              <Button variant="contained" onClick={() => void navigate(`/${app}/${resource}/create`)} startIcon={<Add />}>
                 새 객체 추가
               </Button>
             )}
@@ -189,7 +189,7 @@ const InnerAdminList: FC<AdminListProps> = ErrorBoundary.with(
                   {!hideUpdatedAt && <TableCell>{new Date(item.updated_at).toLocaleString()}</TableCell>}
                   {enableRowActions && (
                     <TableCell>
-                      <IconButton size="small" onClick={() => navigate(detailPath(item.id))} aria-label="수정">
+                      <IconButton size="small" onClick={() => void navigate(detailPath(item.id))} aria-label="수정">
                         <Edit fontSize="small" />
                       </IconButton>
                       <IconButton

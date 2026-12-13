@@ -95,7 +95,7 @@ const TimetableBoardShell: FC = () => {
           size="small"
           variant="contained"
           startIcon={saving ? <CircularProgress size={14} color="inherit" /> : <Save />}
-          onClick={save}
+          onClick={() => void save()}
           disabled={!dirty || saving}
           sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
           children="저장"

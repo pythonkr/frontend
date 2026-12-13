@@ -96,7 +96,7 @@ export const SessionScheduleToggleButton: FC<{ session: SessionSchema }> = ({ se
             variant="contained"
             onClick={() => {
               setLoginDialogOpen(false)
-              navigate('/account/sign-in')
+              void navigate('/account/sign-in')
             }}
             children={isKo ? '로그인하러 가기' : 'Go to sign in'}
           />

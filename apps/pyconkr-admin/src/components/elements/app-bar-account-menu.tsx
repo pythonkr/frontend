@@ -20,7 +20,7 @@ const SignedInMenu: FC<{ id: number; username: string; email: string }> = ({ id,
 
   const handleViewProfile = () => {
     handleClose()
-    navigate(`/user/userext/${id}`)
+    void navigate(`/user/userext/${id}`)
   }
 
   const handleOpenAccountsPortal = () => {
@@ -33,7 +33,7 @@ const SignedInMenu: FC<{ id: number; username: string; email: string }> = ({ id,
     signOutMutation.mutate(undefined, {
       onSuccess: () => {
         addSnackbar('로그아웃 되었습니다.', 'success')
-        navigate('/account/sign-in')
+        void navigate('/account/sign-in')
       },
       onError: addErrorSnackbar,
     })
@@ -76,7 +76,7 @@ const AppBarAccountMenuInner: FC = () => {
   if (!userInfo) {
     return (
       <Tooltip title="로그인">
-        <IconButton color="inherit" onClick={() => navigate('/account/sign-in')}>
+        <IconButton color="inherit" onClick={() => void navigate('/account/sign-in')}>
           <Login />
         </IconButton>
       </Tooltip>

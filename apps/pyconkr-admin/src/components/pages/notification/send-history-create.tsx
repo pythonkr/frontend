@@ -211,7 +211,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
     const isGlobalVar = (varName: string) => globalVarFlags[varName] ?? !NotApplicableToAllRecipientsFieldList.includes(varName)
     const perRecipientVarNames = templateVariables.filter((v) => !isGlobalVar(v))
 
-    const onClose = () => navigate(`/${app}/${historyResource}`)
+    const onClose = () => void navigate(`/${app}/${historyResource}`)
     const onAddSentTo = () => setSentToList((p) => [...p, createEmptySentTo()])
     const onChangeSentTo = (item: OnMemorySentTo) => setSentToList((p) => p.map((s) => (s.trackId === item.trackId ? item : s)))
     const onRemoveSentTo = (item: OnMemorySentTo) => setSentToList((p) => p.filter((s) => s.trackId !== item.trackId))
@@ -291,7 +291,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
         onSuccess: (data) => {
           addSnackbar('발송 요청을 완료했습니다.', 'success')
           const newId = data.id
-          if (newId) navigate(`/${app}/${historyResource}/${newId}`)
+          if (newId) void navigate(`/${app}/${historyResource}/${newId}`)
         },
         onError: addErrorSnackbar,
       })

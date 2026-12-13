@@ -49,7 +49,7 @@ const InnerAdminKakaoAlimTalkTemplateEditor: FC = ErrorBoundary.with(
     const [contextJson, setContextJson] = useState('{}')
     const renderMutation = useRenderTemplateMutation(backendAdminClient, APP, RESOURCE)
 
-    const onClose = () => navigate(`/${APP}/${RESOURCE}`)
+    const onClose = () => void navigate(`/${APP}/${RESOURCE}`)
     const jsonValid = isValidJson(contextJson)
 
     const handlePreview = () => {

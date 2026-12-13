@@ -103,7 +103,7 @@ const InnerProductEditor: FC = ErrorBoundary.with(
         createMutation.mutate(payload as unknown as ProductAdmin, {
           onSuccess: (data) => {
             addSnackbar('상품을 생성했습니다.', 'success')
-            navigate(`/shop/product/${data.id}`)
+            void navigate(`/shop/product/${data.id}`)
           },
           onError: addErrorSnackbar,
         })
@@ -116,7 +116,7 @@ const InnerProductEditor: FC = ErrorBoundary.with(
         deleteMutation.mutate(undefined, {
           onSuccess: () => {
             addSnackbar('상품을 삭제했습니다.', 'success')
-            navigate('/shop/product')
+            void navigate('/shop/product')
           },
           onError: addErrorSnackbar,
         })
@@ -248,7 +248,7 @@ const InnerProductEditor: FC = ErrorBoundary.with(
           }}>
           {existing ? (
             <>
-              <Button variant="outlined" color="info" startIcon={<Add />} onClick={() => navigate('/shop/product/create')} disabled={disabled}>
+              <Button variant="outlined" color="info" startIcon={<Add />} onClick={() => void navigate('/shop/product/create')} disabled={disabled}>
                 새 객체 추가
               </Button>
               <Button variant="outlined" color="error" startIcon={<Delete />} onClick={onDelete} disabled={disabled}>

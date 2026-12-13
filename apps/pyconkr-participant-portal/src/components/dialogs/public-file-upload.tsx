@@ -107,7 +107,7 @@ export const PublicFileUploadDialog: FC<PublicFileUploadDialogProps> = ({ open, 
         </DialogContent>
         <DialogActions>
           <Button variant="contained" loading={loading} children={cancelStr} color="error" onClick={onClose} />
-          <Button variant="contained" loading={loading} children={uploadStr} disabled={!dialogState.selectedFile} onClick={uploadFile} />
+          <Button variant="contained" loading={loading} children={uploadStr} disabled={!dialogState.selectedFile} onClick={() => void uploadFile()} />
         </DialogActions>
       </Dialog>
     </>

@@ -21,7 +21,7 @@ declare global {
   interface Window {
     IMP?: {
       init: (accountId: string) => void
-      request_pay: (params: RequestPayParams, callback?: (response: RequestPayResponse) => void) => void
+      request_pay: (params: RequestPayParams, callback?: (response: RequestPayResponse) => void | Promise<void>) => void
     }
   }
 }

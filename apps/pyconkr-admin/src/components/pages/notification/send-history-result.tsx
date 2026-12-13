@@ -181,8 +181,8 @@ const InnerAdminNotificationHistoryEditor: FC<AdminNotificationHistoryEditorProp
     if (!retrievedData) return null
 
     const selectedItem = retrievedData.sent_to_list.find((s) => s.id === selectedSentToId) ?? null
-    const onClose = () => navigate(`/${app}/${historyResource}`)
-    const goToCreateNew = () => navigate(`/${app}/${historyResource}/create`)
+    const onClose = () => void navigate(`/${app}/${historyResource}`)
+    const goToCreateNew = () => void navigate(`/${app}/${historyResource}/create`)
     const failedCount = retrievedData.sent_to_status_summary.failed
     const handleRetryAllFailed = () => {
       if (retryHistoryMutation.isPending || failedCount === 0) return

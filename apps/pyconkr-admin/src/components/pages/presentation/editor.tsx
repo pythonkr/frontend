@@ -386,7 +386,7 @@ export const AdminPresentationEditor: FC = ErrorBoundary.with(
     const onPresentationSubmit = () => {
       if (!id) return
       addSnackbar('발표 정보를 저장하는 중입니다...', 'info')
-      return Promise.all([onSpeakerSubmit(), onScheduleSubmit()]).then(() => addSnackbar('발표 정보가 저장되었습니다.', 'success'))
+      void Promise.all([onSpeakerSubmit(), onScheduleSubmit()]).then(() => addSnackbar('발표 정보가 저장되었습니다.', 'success'))
     }
 
     return (

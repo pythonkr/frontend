@@ -33,7 +33,7 @@ export const SocialSignInPanel: FC<SocialSignInPanelProps> = ({ dev, maxWidth = 
       variant: 'success',
       anchorOrigin: { vertical: 'bottom', horizontal: 'center' },
     })
-    navigate('/')
+    void navigate('/')
   }, [session, language, navigate])
 
   useEffect(() => {

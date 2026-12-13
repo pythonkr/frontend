@@ -106,7 +106,7 @@ const FileField: Field = (p) => (
     required={p.required}
     disabled={p.disabled}
     defaultValue={p.defaultValue}
-    onChange={(event) => processFile(event).then((value) => p.onChange(value, p.fieldPathId.path))}
+    onChange={(event) => void processFile(event).then((value) => p.onChange(value, p.fieldPathId.path))}
   />
 )
 
@@ -203,7 +203,7 @@ const ReadOnlyValueField: FC<{
   })
 
   useEffect(() => {
-    ;(async () => {
+    void (async () => {
       // ui:field 가 없는 필드도 있다 (`uiSchema[name]` 자체가 undefined) — 옵셔널 체이닝을 빼면 여기서 던지고
       // loading 이 true 로 남아 스피너만 계속 돈다. fetch 실패도 마찬가지라 try/finally 로 반드시 내린다.
       try {
@@ -341,7 +341,7 @@ const InnerAdminEditor: FC<AppResourceIdType & AdminEditorPropsType> = ErrorBoun
       )
 
       useEffect(() => {
-        ;(async () => {
+        void (async () => {
           if (!id) {
             setFormData(initialFieldValues)
             return
@@ -368,7 +368,7 @@ const InnerAdminEditor: FC<AppResourceIdType & AdminEditorPropsType> = ErrorBoun
             } else {
               addSnackbar(id ? '저장했습니다.' : '페이지를 생성했습니다.', 'success')
               afterSubmit?.(newFormData, event)
-              if (!id && newFormData.id) navigate(`/${app}/${resource}/${newFormData.id}`)
+              if (!id && newFormData.id) void navigate(`/${app}/${resource}/${newFormData.id}`)
             }
           },
           onError: addErrorSnackbar,
@@ -380,14 +380,14 @@ const InnerAdminEditor: FC<AppResourceIdType & AdminEditorPropsType> = ErrorBoun
           deleteMutation.mutate(undefined, {
             onSuccess: () => {
               addSnackbar('삭제했습니다.', 'success')
-              navigate(`/${app}/${resource}`)
+              void navigate(`/${app}/${resource}`)
             },
             onError: addErrorSnackbar,
           })
         }
       }
 
-      const goToCreateNew = () => navigate(`/${app}/${resource}/create`)
+      const goToCreateNew = () => void navigate(`/${app}/${resource}/create`)
 
       if (hiddenFields.size && isObjectType(schemaInfo.schema.properties)) {
         schemaInfo.schema.properties = Object.entries(schemaInfo.schema.properties || {})

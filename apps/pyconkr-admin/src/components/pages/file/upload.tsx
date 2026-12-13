@@ -192,7 +192,7 @@ const InnerPublicFileUploadPage: FC = () => {
     uploadPublicFileMutation.mutate(fileInputRef.current.files[0], {
       onSuccess: (data) => {
         addSnackbar('파일 업로드 성공', 'success')
-        navigate(`/file/publicfile/${data.id}`)
+        void navigate(`/file/publicfile/${data.id}`)
       },
       onError: (error) => addErrorSnackbar(error),
     })

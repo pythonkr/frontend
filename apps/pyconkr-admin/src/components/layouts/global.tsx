@@ -122,7 +122,7 @@ export const Layout: FC<{ routes: RouteDef[] }> = ({ routes }) => {
               }}
               onClick={() => {
                 if (!confirmLeaveIfUnsaved()) return
-                navigate(routeInfo.type === 'autoAdminRouteDefinition' ? `/${routeInfo.app}/${routeInfo.resource}` : routeInfo.route)
+                void navigate(routeInfo.type === 'autoAdminRouteDefinition' ? `/${routeInfo.app}/${routeInfo.resource}` : routeInfo.route)
               }}>
               <ListItemIcon
                 sx={{

@@ -44,11 +44,11 @@ export const TimetableProvider: FC<{ eventId: string; children: ReactNode }> = (
   const reloadBoard = () => queryClient.invalidateQueries({ queryKey: adminTimetableQueryKey(eventId) })
   const reload = () => {
     discard() // 로컬 편집 파기 후 재조회 — 재조회가 끝나면 sync 이펙트가 최신으로 재시드.
-    reloadBoard()
+    void reloadBoard()
   }
   // 편집 중이 아닐 때 서버가 바뀌면 배너 없이 조용히 최신화(board 재조회 → 드래프트 재시드).
   useEffect(() => {
-    if (serverChanged && !dirty) reloadBoard()
+    if (serverChanged && !dirty) void reloadBoard()
   }, [serverChanged, dirty]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const orderedRooms = useMemo(() => [...rooms].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)), [rooms])

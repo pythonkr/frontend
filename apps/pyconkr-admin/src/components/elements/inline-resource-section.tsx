@@ -438,12 +438,12 @@ export const InlineResourceSection: FC<InlineResourceSectionProps> = ErrorBounda
                 <TableCell align="center" sx={{ whiteSpace: 'nowrap' }}>
                   {orderField && (
                     <>
-                      <IconButton size="small" onClick={() => handleReorder(idx, 'up')} disabled={reordering || idx === 0} aria-label="위로">
+                      <IconButton size="small" onClick={() => void handleReorder(idx, 'up')} disabled={reordering || idx === 0} aria-label="위로">
                         <ArrowUpward fontSize="small" />
                       </IconButton>
                       <IconButton
                         size="small"
-                        onClick={() => handleReorder(idx, 'down')}
+                        onClick={() => void handleReorder(idx, 'down')}
                         disabled={reordering || idx === items.length - 1}
                         aria-label="아래로">
                         <ArrowDownward fontSize="small" />

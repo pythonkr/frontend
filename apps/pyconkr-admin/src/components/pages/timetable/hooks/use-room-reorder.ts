@@ -17,7 +17,7 @@ export const useRoomReorder = ({ rooms, onReorderRooms }: UseRoomReorderParams) 
     if (!roomDrag) return
     setRoomDrag(null)
     if (roomDrag.fromIndex === toIndex) return
-    onReorderRooms(
+    void onReorderRooms(
       moveItem(
         rooms.map((r) => r.id),
         roomDrag.fromIndex,

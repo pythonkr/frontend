@@ -239,7 +239,7 @@ const NotificationDialogBody: FC<NotificationDialogBodyProps> = ({ scope, onClos
         onSuccess: (result) => {
           addSnackbar(`${recipientCount}건의 발송을 요청했습니다.`, 'success')
           onClose()
-          navigate(`/${channel.app}/${channel.historyResource}/${result.id}`)
+          void navigate(`/${channel.app}/${channel.historyResource}/${result.id}`)
         },
         onError: addErrorSnackbar,
       }

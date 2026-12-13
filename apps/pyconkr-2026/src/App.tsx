@@ -19,7 +19,7 @@ export const App: FC = () => {
   const { setAppContext, language } = useAppContext()
 
   useEffect(() => {
-    ;(async () => {
+    void (async () => {
       const currentRouteCodes = ['', ...location.pathname.split('/').filter((code) => !isEmpty(code))]
       const currentSiteMapDepth: (NestedSiteMapSchema | undefined)[] = [siteMapNode]
 

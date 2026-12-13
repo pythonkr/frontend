@@ -108,7 +108,7 @@ const InnerProductList: FC = ErrorBoundary.with(
             alignItems: 'center',
           }}>
           <Typography variant="h5">SHOP &gt; PRODUCTS &gt; 목록</Typography>
-          <Button variant="contained" startIcon={<Add />} onClick={() => navigate('/shop/product/create')}>
+          <Button variant="contained" startIcon={<Add />} onClick={() => void navigate('/shop/product/create')}>
             새 상품 추가
           </Button>
         </Stack>
@@ -210,7 +210,7 @@ const InnerProductList: FC = ErrorBoundary.with(
                     <Chip label={status.label} size="small" color={status.color} />
                   </TableCell>
                   <TableCell>
-                    <IconButton size="small" onClick={() => navigate(`/shop/product/${product.id}`)} aria-label="수정">
+                    <IconButton size="small" onClick={() => void navigate(`/shop/product/${product.id}`)} aria-label="수정">
                       <Edit fontSize="small" />
                     </IconButton>
                     <IconButton

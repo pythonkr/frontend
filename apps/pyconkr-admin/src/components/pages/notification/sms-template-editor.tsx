@@ -83,7 +83,7 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
     const renderMutation = useRenderTemplateMutation(backendAdminClient, APP, RESOURCE)
 
     const setField = <K extends keyof SMSTemplateFormData>(key: K, value: SMSTemplateFormData[K]) => setFormData((p) => ({ ...p, [key]: value }))
-    const onClose = () => navigate(`/${APP}/${RESOURCE}`)
+    const onClose = () => void navigate(`/${APP}/${RESOURCE}`)
 
     const isPending = createMutation.isPending || updateMutation.isPending
     const jsonValid = isValidJson(contextJson)
@@ -105,7 +105,7 @@ const InnerAdminSMSTemplateEditor: FC = ErrorBoundary.with(
           onSuccess: (data) => {
             addSnackbar('생성했습니다.', 'success')
             const newId = (data as SMSTemplateFormData & { id?: string }).id
-            if (newId) navigate(`/${APP}/${RESOURCE}/${newId}`)
+            if (newId) void navigate(`/${APP}/${RESOURCE}/${newId}`)
           },
           onError: addErrorSnackbar,
         })

@@ -31,15 +31,15 @@ const queryClient = new QueryClient({
   },
   mutationCache: new MutationCache({
     onMutate: (_variables, mutation) => {
-      queryClient.resetQueries({
+      void queryClient.resetQueries({
         predicate: (query) => mutation.meta?.invalidates?.some((queryKey) => matchQuery({ queryKey }, query)) ?? true,
       })
-      queryClient.cancelQueries({
+      void queryClient.cancelQueries({
         predicate: (query) => mutation.meta?.invalidates?.some((queryKey) => matchQuery({ queryKey }, query)) ?? true,
       })
     },
     onSuccess: (_data, _variables, _context, mutation) => {
-      queryClient.resetQueries({
+      void queryClient.resetQueries({
         predicate: (query) => mutation.meta?.invalidates?.some((queryKey) => matchQuery({ queryKey }, query)) ?? true,
       })
     },

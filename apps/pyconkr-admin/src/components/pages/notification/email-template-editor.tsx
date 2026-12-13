@@ -109,7 +109,7 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
 
     const setField = <K extends keyof EmailTemplateMetaFormData>(key: K, value: EmailTemplateMetaFormData[K]) =>
       setMeta((p) => ({ ...p, [key]: value }))
-    const onClose = () => navigate(`/${APP}/${RESOURCE}`)
+    const onClose = () => void navigate(`/${APP}/${RESOURCE}`)
 
     const isPending = createMutation.isPending || updateMutation.isPending
     const jsonValid = isValidJson(contextJson)
@@ -157,7 +157,7 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
           onSuccess: (created) => {
             addSnackbar('생성했습니다.', 'success')
             const newId = (created as EmailTemplatePayload & { id?: string }).id
-            if (newId) navigate(`/${APP}/${RESOURCE}/${newId}`)
+            if (newId) void navigate(`/${APP}/${RESOURCE}/${newId}`)
           },
           onError: addErrorSnackbar,
         })

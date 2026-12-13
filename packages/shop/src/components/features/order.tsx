@@ -321,7 +321,7 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
         ) : (
           <TicketInfoDisplay language={language} ticketInfo={prodRel.ticket_info} />
         ))}
-      <form onSubmit={handleSubmit(() => {})}>
+      <form onSubmit={(e) => void handleSubmit(() => {})(e)}>
         <Stack spacing={2} sx={{ width: '100%' }}>
           {prodRel.options.map((optionRel) => (
             <OrderProductRelationOptionInput

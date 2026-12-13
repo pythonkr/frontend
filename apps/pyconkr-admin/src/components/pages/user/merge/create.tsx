@@ -56,7 +56,7 @@ const InnerAdminUserMergePage: FC = () => {
       onSuccess: (data) => {
         addSnackbar('계정 병합이 완료되었습니다.', 'success')
         setConfirmOpen(false)
-        navigate(`/user/usermergehistory/${(data as unknown as UserMergeHistoryDetailSchema).id}`)
+        void navigate(`/user/usermergehistory/${(data as unknown as UserMergeHistoryDetailSchema).id}`)
       },
       onError: (error) => {
         addErrorSnackbar(error)

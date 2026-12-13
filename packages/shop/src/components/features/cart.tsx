@@ -138,9 +138,9 @@ export const CartStatus: FC = Suspense.with({ fallback: <CircularProgress /> }, 
           shopImpAccountId,
           order,
           () => {
-            queryClient.invalidateQueries()
-            queryClient.resetQueries()
-            navigate('/store/thank-you-for-your-purchase')
+            void queryClient.invalidateQueries()
+            void queryClient.resetQueries()
+            void navigate('/store/thank-you-for-your-purchase')
           },
           (response) => alert(failedToOrderStr + response.error_msg),
           closeBackdrop

@@ -143,7 +143,7 @@ export const MDXRenderer: FC<MDXRendererPropType> = ({ text, resetKey, format, b
   const setRandomResetKey = () => setState((prev) => ({ ...prev, resetKey: Math.random() }))
 
   useEffect(() => {
-    ;(async () => {
+    void (async () => {
       try {
         // 원래 MDX는 각 줄의 마지막에 공백 2개가 있어야 줄바꿈이 되고, 또 연속 줄바꿈은 무시되지만,
         // 편의성을 위해 렌더러 단에서 공백 2개를 추가하고 연속 줄바꿈을 <br />로 변환합니다.

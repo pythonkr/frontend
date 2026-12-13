@@ -416,7 +416,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
             <Button
               variant="outlined"
               color="primary"
-              onClick={() => navigate('/store/cart')}
+              onClick={() => void navigate('/store/cart')}
               children={gotoCartPageStr}
               sx={{ backgroundColor: 'white' }}
               fullWidth
@@ -457,7 +457,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, language
       {isNullish(notPurchasableReason) ? (
         <>
           <br />
-          <form onSubmit={handleSubmit(() => {})}>
+          <form onSubmit={(e) => void handleSubmit(() => {})(e)}>
             <Stack spacing={2}>
               {product.donation_allowed && (
                 <>
@@ -778,9 +778,9 @@ export const ProductList: FC<ProductListProps> = (qs) => {
               shopImpAccountId,
               order,
               () => {
-                queryClient.invalidateQueries()
-                queryClient.resetQueries()
-                navigate('/store/thank-you-for-your-purchase')
+                void queryClient.invalidateQueries()
+                void queryClient.resetQueries()
+                void navigate('/store/thank-you-for-your-purchase')
               },
               (response) => alert(failedToOrderStr + response.error_msg),
               closeBackdrop
@@ -895,9 +895,9 @@ export const ProductImageCardList: FC<ProductListProps> = (qs) => {
               shopImpAccountId,
               order,
               () => {
-                queryClient.invalidateQueries()
-                queryClient.resetQueries()
-                navigate('/store/thank-you-for-your-purchase')
+                void queryClient.invalidateQueries()
+                void queryClient.resetQueries()
+                void navigate('/store/thank-you-for-your-purchase')
               },
               (response) => alert(failedToOrderStr + response.error_msg),
               closeBackdrop
