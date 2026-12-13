@@ -87,7 +87,6 @@ export const ko = {
   auditCancelDialog: {
     title: '수정 요청 철회 확인',
     content: '제출하신 수정 요청을 철회하시겠습니까?<br/>철회 후에는 다시 수정 요청을 하셔야 합니다.<br/>계속하시려면 <chip/> 버튼을 클릭해 주세요.',
-    chipLabel: '철회',
     withdraw: '철회',
     succeeded: '수정 요청이 철회되었습니다.',
   },

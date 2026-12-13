@@ -35,15 +35,13 @@ type SimplifiedOption = Pick<Option, 'id' | 'name' | 'additional_price' | 'lefto
 const isFilledString = (str: unknown): str is string => isString(str) && !isEmpty(str)
 
 const SelectableOptionGroupInput: FC<{
-  language: 'ko' | 'en'
   optionGroup: SelectableOptionGroupType
   options: SimplifiedOption[]
   defaultValue?: string
   disabled?: boolean
   disabledReason?: string
   control: Control<FieldValues, unknown, FieldValues>
-}> = ({ language, optionGroup, options, defaultValue, disabled, disabledReason, control }) => {
-  // 기존 동작 유지: 표시 언어가 아니라 language prop(미지정 시 'ko')으로 표시한다.
+}> = ({ optionGroup, options, defaultValue, disabled, disabledReason, control }) => {
   const { t } = useShopTranslation()
   const required = optionGroup.placeholder_mode !== 'optional'
   const optionElements = options.map((option) => {
@@ -58,14 +56,14 @@ const SelectableOptionGroupInput: FC<{
             [ +<PriceDisplay price={option.additional_price} /> ]
           </>
         )}
-        {isOptionOutOfStock && <> ({t('optionGroup.outOfStock', { lng: language })})</>}
+        {isOptionOutOfStock && <> ({t('optionGroup.outOfStock')})</>}
       </MenuItem>
     )
   })
   if (optionGroup.placeholder_mode !== 'hidden') {
     optionElements.unshift(
       <MenuItem key="__placeholder" value="">
-        <em>{t('optionGroup.pleaseSelect', { lng: language })}</em>
+        <em>{t('optionGroup.pleaseSelect')}</em>
       </MenuItem>
     )
   }
@@ -110,7 +108,6 @@ const CustomResponseOptionGroupInput: FC<{
 }
 
 export const OptionGroupInput: FC<{
-  language?: 'ko' | 'en'
   optionGroup: OptionGroupType
   options: SimplifiedOption[]
 
@@ -119,7 +116,7 @@ export const OptionGroupInput: FC<{
   disabledReason?: string
 
   control: Control<FieldValues, unknown, FieldValues>
-}> = ({ language, optionGroup, options, defaultValue, disabled, disabledReason, control }) =>
+}> = ({ optionGroup, options, defaultValue, disabled, disabledReason, control }) =>
   optionGroup.is_custom_response ? (
     <CustomResponseOptionGroupInput
       optionGroup={optionGroup}
@@ -130,7 +127,6 @@ export const OptionGroupInput: FC<{
     />
   ) : (
     <SelectableOptionGroupInput
-      language={language || 'ko'}
       optionGroup={optionGroup}
       options={options}
       defaultValue={defaultValue}

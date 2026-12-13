@@ -60,7 +60,7 @@ export const ModificationAuditCancelConfirmDialog: FC<ModificationAuditCancelCon
           <Trans
             t={t}
             i18nKey="auditCancelDialog.content"
-            components={{ chip: <Chip label={t('auditCancelDialog.chipLabel')} color="error" size="small" /> }}
+            components={{ chip: <Chip label={t('auditCancelDialog.withdraw')} color="error" size="small" /> }}
           />
         </Typography>
         {/* <br />

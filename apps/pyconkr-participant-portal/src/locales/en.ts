@@ -92,7 +92,6 @@ export const en: LocaleShape<typeof ko> = {
     title: 'Confirm Withdrawal of Modification Request',
     content:
       'Are you sure you want to withdraw your modification request?<br/>After withdrawal, you will need to submit a new modification request.<br/>To continue, please click the <chip/> button below.',
-    chipLabel: 'Cancel',
     withdraw: 'Withdraw Request',
     succeeded: 'Modification request has been canceled.',
   },
