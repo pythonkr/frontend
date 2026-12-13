@@ -26,7 +26,7 @@
     "dev:@apps/pyconkr-participant-portal": "vite ./apps/pyconkr-participant-portal",
     "build:@apps/pyconkr-participant-portal": "tsc -b ./apps/pyconkr-participant-portal && vite build ./apps/pyconkr-participant-portal",
     "preview:@apps/pyconkr-participant-portal": "vite preview ./apps/pyconkr-participant-portal",
-    "typecheck": "pnpm -r --no-bail exec tsc",
+    "typecheck": "pnpm -r -F \"./apps/*\" -F \"./packages/*\" --no-bail exec tsc",
     "lint": "oxlint && oxfmt --check",
     "format": "oxlint --fix && oxfmt"
   },
@@ -79,7 +79,7 @@
     "@types/kakaomaps": "^1.1.5",
     "@types/luxon": "^3.6.2",
     "@types/mdx": "^2.0.13",
-    "@types/node": "^22.15.18",
+    "@types/node": "^26.6.12",
     "@types/papaparse": "^5.5.2",
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.5",
@@ -90,8 +90,7 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "react-docgen-typescript": "^2.4.0",
-    "typescript": "~5.7.3",
+    "typescript": "~7.0.2",
     "vite": "^8.4.2",
     "vite-plugin-mkcert": "^2.1.0",
     "vite-plugin-svgr": "^5.2.0"

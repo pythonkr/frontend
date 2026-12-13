@@ -76,4 +76,6 @@ pnpm format         # oxlint 자동 수정 + oxfmt
 ## 자주 마주치는 이슈
 
 - **TS 에러가 IDE에 떠 있는데 빌드/dev는 잘 됨**: 패키지 버전 변경 후 `node_modules/.pnpm/`에 orphan이 남아 IDE TS 서비스가 헷갈리는 경우입니다. `rm -rf node_modules && pnpm install` 후 VS Code의 TypeScript 서버를 재시작하세요.
+- **VS Code에서 TypeScript 언어 기능이 동작하지 않음**: TypeScript 7(네이티브 구현)에는 기존 `tsserver`가 없습니다. 권장 확장 TypeScript Native Preview를 설치하고 설정에서 `"js/ts.experimental.useTsgo": true`를 켜세요.
+- **`scripts/`에만 TypeScript 6이 있는 이유**: MDX 매니페스트 생성기(`react-docgen-typescript`)가 TS 7에 없는 기존 컴파일러 API를 쓰기 때문입니다.
 - **mkcert 인증서 오류**: `mkcert -install`을 한 번 직접 실행해보세요.

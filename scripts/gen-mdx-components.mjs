@@ -11,6 +11,7 @@ import { createRequire } from 'node:module'
 import { basename, dirname, resolve } from 'node:path'
 
 import docgen from 'react-docgen-typescript'
+import { defaultOptions } from 'react-docgen-typescript/lib/parser.js'
 
 const require = createRequire(import.meta.url)
 const repoRoot = process.cwd()
@@ -62,18 +63,22 @@ const entries = [...registry.matchAll(/^\s*([A-Z][A-Za-z0-9_]*__[A-Za-z0-9_]+)\s
 
 const isInNodeModules = (fileName) => /node_modules/.test(fileName)
 
-const parser = docgen.withDefaultConfig({
-  shouldExtractLiteralValuesFromEnum: true,
-  shouldRemoveUndefinedFromOptional: true,
-  savePropValueAsString: true,
-  // MUI/React/HTML 등 외부에서 상속된 props 제외. parent 가 비어도(누수 케이스) declarations 로 걸러낸다.
-  propFilter: (prop) => {
-    const decls = prop.declarations ?? []
-    if (decls.length > 0 && decls.every((d) => isInNodeModules(d.fileName))) return false
-    if (prop.parent && isInNodeModules(prop.parent.fileName)) return false
-    return true
-  },
-})
+// TS 6부터 strict 기본값이 true라 선택 prop 타입에 `| undefined`가 붙으므로 이전 기본값 유지
+const parser = docgen.withCompilerOptions(
+  { ...defaultOptions, strict: false },
+  {
+    shouldExtractLiteralValuesFromEnum: true,
+    shouldRemoveUndefinedFromOptional: true,
+    savePropValueAsString: true,
+    // MUI/React/HTML 등 외부에서 상속된 props 제외. parent 가 비어도(누수 케이스) declarations 로 걸러낸다.
+    propFilter: (prop) => {
+      const decls = prop.declarations ?? []
+      if (decls.length > 0 && decls.every((d) => isInNodeModules(d.fileName))) return false
+      if (prop.parent && isInNodeModules(prop.parent.fileName)) return false
+      return true
+    },
+  }
+)
 
 const docByExport = new Map()
 for (const file of CUSTOM_SOURCES) {
