@@ -106,7 +106,7 @@ const FileField: Field = (p) => (
     required={p.required}
     disabled={p.disabled}
     defaultValue={p.defaultValue}
-    onChange={(event) => processFile(event).then(p.onChange)}
+    onChange={(event) => processFile(event).then((value) => p.onChange(value, p.fieldPathId.path))}
   />
 )
 
@@ -120,13 +120,13 @@ const M2MSelect: Field = ErrorBoundary.with(
     return (
       <ChoicePicker
         multiple
-        id={props.idSchema?.$id}
+        id={props.fieldPathId.$id}
         label={props.name}
         source={source}
         value={value}
         required={props.required}
         disabled={props.disabled || props.readonly}
-        onChange={(newValue) => props.onChange(newValue, undefined, props.name)}
+        onChange={(newValue) => props.onChange(newValue, props.fieldPathId.path)}
       />
     )
   })
@@ -152,12 +152,12 @@ const MDRendererContainer = styled(Box)(({ theme }) => ({
   },
 }))
 
-const MDEditorField: Field = ErrorBoundary.with({ fallback: ErrorFallback }, ({ disabled, formData, name, onChange: rawOnChange }) => {
+const MDEditorField: Field = ErrorBoundary.with({ fallback: ErrorFallback }, ({ disabled, formData, name, fieldPathId, onChange: rawOnChange }) => {
   const { baseUrl, mdxComponents } = useCommonContext()
   const [valueState, setValueState] = useState<string | undefined>(formData?.toString() || '')
   const onChange = (value?: string) => {
     setValueState(value)
-    rawOnChange(value, undefined, name)
+    rawOnChange(value, fieldPathId.path)
   }
   return (
     <MUIStyledFieldset>
@@ -486,7 +486,7 @@ const InnerAdminEditor: FC<AppResourceIdType & AdminEditorPropsType> = ErrorBoun
                 }}
                 validator={customizeValidator({ AjvClass: AjvDraft04 })}
                 formData={languageFilteredFormData}
-                liveValidate
+                liveValidate="onChange"
                 focusOnFirstError
                 formContext={{ readonlyAsDisabled: true, fieldProps }}
                 onChange={({ formData }) => appendFormDataState(formData)}
