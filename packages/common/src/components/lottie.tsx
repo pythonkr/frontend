@@ -1,77 +1,41 @@
-import { Pause, PlayArrow, Stop } from "@mui/icons-material";
-import { Box, CircularProgress, FormControlLabel, IconButton, Stack, Switch } from "@mui/material";
-import { ErrorBoundary } from "@suspensive/react";
-import { CSSProperties, FC, useEffect, useState } from "react";
-import Lottie, { Options } from "react-lottie";
+import { Pause, PlayArrow, Stop } from '@mui/icons-material'
+import { Box, CircularProgress, FormControlLabel, IconButton, Stack, Switch } from '@mui/material'
+import { ErrorBoundary } from '@suspensive/react'
+import lottie, { type AnimationItem, type SVGRendererConfig } from 'lottie-web'
+import { type CSSProperties, type FC, useEffect, useRef, useState } from 'react'
 
-import { isValidHttpUrl } from "@frontend/common/utils/string";
+import { isValidHttpUrl } from '@frontend/common/utils/string'
 
-import { ErrorFallback } from "./error_handler";
+import { ErrorFallback } from './error-handler'
 
-type PlayState = "playing" | "paused" | "stopped";
+type PlayState = 'playing' | 'paused' | 'stopped'
 
 type LottiePlayerProps = {
   /** Lottie 애니메이션 JSON 데이터 (lottie-web 의 animationData). */
-  data: unknown;
+  data: unknown
   /** 재생 상태. `playing`=재생, `paused`=일시정지, `stopped`=정지. */
-  playState?: PlayState;
+  playState?: PlayState
   /** `true`면 한 번만 재생하고 반복하지 않는다. */
-  disableLoop?: boolean;
+  disableLoop?: boolean
   /** lottie-web 렌더러 설정 (preserveAspectRatio 등). */
-  renderSettings?: Options["rendererSettings"];
+  renderSettings?: { preserveAspectRatio?: string; progressiveLoad?: boolean; hideOnTransparent?: boolean; className?: string }
   /** 플레이어 컨테이너에 적용할 CSS 스타일. */
-  style?: CSSProperties;
-};
+  style?: CSSProperties
+}
 
 type LottiePlayerStateType = {
-  playState: PlayState;
-};
+  playState: PlayState
+}
 
 type LottieDebugPanelStateType = LottiePlayerStateType & {
-  loop: boolean;
-};
+  loop: boolean
+}
 
-const playStateToLottiePlayerState = (playState: PlayState): { isStopped: boolean; isPaused: boolean } => {
-  if (playState === "playing") return { isStopped: false, isPaused: false };
-  if (playState === "paused") return { isStopped: false, isPaused: true };
-  return { isStopped: true, isPaused: true };
-};
-
-export const LottieDebugPanel: FC<LottiePlayerProps> = ({ data, playState = "playing", disableLoop = false, renderSettings = {}, style }) => {
-  const [playerState, setPlayerState] = useState<LottieDebugPanelStateType>({
-    playState,
-    loop: !disableLoop,
-  });
-  const isPlaying = playerState.playState === "playing";
-
-  const toggleLoop = () => setPlayerState((ps) => ({ ...ps, loop: !ps.loop }));
-  const setPlayState = (playState: PlayState) => setPlayerState((ps) => ({ ...ps, playState }));
-
-  const stop = () => setPlayState("stopped");
-  const togglePause = () => setPlayState(!isPlaying ? "playing" : "paused");
-
-  return (
-    <Stack direction="column">
-      <Box>
-        <Lottie
-          {...playStateToLottiePlayerState(playerState.playState)}
-          options={{
-            animationData: data,
-            loop: playerState.loop,
-            autoplay: true,
-            rendererSettings: { preserveAspectRatio: "xMidYMid slice", ...renderSettings },
-          }}
-          style={style}
-        />
-      </Box>
-      <Stack direction="row" spacing={2}>
-        <IconButton onClick={togglePause} children={!isPlaying ? <PlayArrow /> : <Pause />} />
-        <IconButton onClick={stop} children={<Stop />} />
-        <FormControlLabel control={<Switch checked={playerState.loop} onChange={toggleLoop} />} label="반복 재생" />
-      </Stack>
-    </Stack>
-  );
-};
+const applyPlayState = (anim: AnimationItem, playState: PlayState) => {
+  if (playState === 'playing') anim.play()
+  else if (playState === 'paused') anim.pause()
+  else anim.stop()
+}
 
 /**
  * Lottie 애니메이션 JSON 데이터를 받아 재생하는 플레이어.
@@ -79,29 +43,77 @@ export const LottieDebugPanel: FC<LottiePlayerProps> = ({ data, playState = "pla
  * 원격 URL 에서 불러오려면 NetworkLottie 컴포넌트를 사용한다.
  * @example <Common__Components__Lottie data={animationData} style={{ width: 240 }} />
  */
-export const LottiePlayer: FC<LottiePlayerProps> = ({ data, playState = "playing", disableLoop = false, renderSettings = {}, style }) => (
-  <Lottie
-    {...playStateToLottiePlayerState(playState)}
-    options={{
-      animationData: data,
-      loop: !disableLoop,
-      autoplay: playState === "playing",
-      rendererSettings: { preserveAspectRatio: "xMidYMid slice", ...renderSettings },
-    }}
-    style={style}
-  />
-);
+export const LottiePlayer: FC<LottiePlayerProps> = ({ data, playState = 'playing', disableLoop = false, renderSettings, style }) => {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const animRef = useRef<AnimationItem | null>(null)
+  // 렌더마다 새로 만들어지는 설정 객체 때문에 애니메이션을 다시 불러오지 않도록 내용으로 비교
+  const settingsKey = JSON.stringify(renderSettings ?? {})
 
-type NetworkLottiePlayerProps = Omit<LottiePlayerProps, "data"> & {
+  useEffect(() => {
+    if (!containerRef.current) return
+    const anim = lottie.loadAnimation({
+      container: containerRef.current,
+      renderer: 'svg',
+      autoplay: false,
+      animationData: data,
+      rendererSettings: { preserveAspectRatio: 'xMidYMid slice', ...(JSON.parse(settingsKey) as SVGRendererConfig) },
+    })
+    animRef.current = anim
+    return () => {
+      anim.destroy()
+      animRef.current = null
+    }
+  }, [data, settingsKey])
+
+  // 애니메이션을 다시 불러온 경우(data, settingsKey 변경)에도 반복·재생 상태를 다시 적용
+  useEffect(() => {
+    animRef.current?.setLoop(!disableLoop)
+  }, [disableLoop, data, settingsKey])
+
+  useEffect(() => {
+    if (animRef.current) applyPlayState(animRef.current, playState)
+  }, [playState, data, settingsKey])
+
+  return <div ref={containerRef} style={{ width: '100%', height: '100%', overflow: 'hidden', margin: '0 auto', outline: 'none', ...style }} />
+}
+
+export const LottieDebugPanel: FC<LottiePlayerProps> = ({ data, playState = 'playing', disableLoop = false, renderSettings, style }) => {
+  const [playerState, setPlayerState] = useState<LottieDebugPanelStateType>({
+    playState,
+    loop: !disableLoop,
+  })
+  const isPlaying = playerState.playState === 'playing'
+
+  const toggleLoop = () => setPlayerState((ps) => ({ ...ps, loop: !ps.loop }))
+  const setPlayState = (playState: PlayState) => setPlayerState((ps) => ({ ...ps, playState }))
+
+  const stop = () => setPlayState('stopped')
+  const togglePause = () => setPlayState(!isPlaying ? 'playing' : 'paused')
+
+  return (
+    <Stack direction="column">
+      <Box>
+        <LottiePlayer data={data} playState={playerState.playState} disableLoop={!playerState.loop} renderSettings={renderSettings} style={style} />
+      </Box>
+      <Stack direction="row" spacing={2}>
+        <IconButton onClick={togglePause} children={!isPlaying ? <PlayArrow /> : <Pause />} />
+        <IconButton onClick={stop} children={<Stop />} />
+        <FormControlLabel control={<Switch checked={playerState.loop} onChange={toggleLoop} />} label="반복 재생" />
+      </Stack>
+    </Stack>
+  )
+}
+
+type NetworkLottiePlayerProps = Omit<LottiePlayerProps, 'data'> & {
   /** Lottie 애니메이션 JSON 을 받아올 HTTP(S) URL. */
-  url: string;
+  url: string
   /** fetch 요청에 전달할 옵션 (headers, credentials 등). */
-  fetchOptions?: RequestInit;
-};
+  fetchOptions?: RequestInit
+}
 
 type NetworkLottiePlayerStateType = {
-  data?: unknown | null;
-};
+  data?: unknown
+}
 
 /**
  * 원격 URL 에서 Lottie 애니메이션 JSON 을 fetch 해 재생하는 플레이어.
@@ -109,16 +121,16 @@ type NetworkLottiePlayerStateType = {
  * @example <Common__Components__NetworkLottie url="https://example.com/animation.json" />
  */
 export const NetworkLottiePlayer: FC<NetworkLottiePlayerProps> = ErrorBoundary.with({ fallback: ErrorFallback }, (props) => {
-  const [playerState, setPlayerState] = useState<NetworkLottiePlayerStateType>({});
+  const [playerState, setPlayerState] = useState<NetworkLottiePlayerStateType>({})
 
   useEffect(() => {
-    (async () => {
-      if (!isValidHttpUrl(props.url)) throw new Error("Invalid URL for NetworkLottiePlayer: " + props.url);
+    void (async () => {
+      if (!isValidHttpUrl(props.url)) throw new Error('Invalid URL for NetworkLottiePlayer: ' + props.url)
 
-      const data = JSON.parse(await (await fetch(props.url, props.fetchOptions)).text());
-      setPlayerState((ps) => ({ ...ps, data }));
-    })();
-  }, [props.url, props.fetchOptions]);
+      const data: unknown = JSON.parse(await (await fetch(props.url, props.fetchOptions)).text())
+      setPlayerState((ps) => ({ ...ps, data }))
+    })()
+  }, [props.url, props.fetchOptions])
 
-  return playerState.data === undefined ? <CircularProgress /> : <LottiePlayer {...props} data={playerState.data} />;
-});
+  return playerState.data === undefined ? <CircularProgress /> : <LottiePlayer {...props} data={playerState.data} />
+})

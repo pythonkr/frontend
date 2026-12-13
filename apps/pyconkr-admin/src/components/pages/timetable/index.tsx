@@ -1,5 +1,4 @@
-import { dayTabLabel } from "@frontend/common/utils";
-import { Add, Save } from "@mui/icons-material";
+import { Add, Save } from '@mui/icons-material'
 import {
   Alert,
   Box,
@@ -15,23 +14,24 @@ import {
   Tab,
   Tabs,
   Typography,
-} from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC } from "react";
-import { Link as RouterLink } from "react-router-dom";
+} from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import type { FC } from 'react'
+import { Link as RouterLink } from 'react-router'
 
-import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
-import { ChoicePicker } from "@apps/pyconkr-admin/components/elements/choice_picker";
-import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { useAppContext } from "@apps/pyconkr-admin/contexts/app_context";
-import { resourceLabel } from "@apps/pyconkr-admin/utils/label";
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
+import { ChoicePicker } from '@apps/pyconkr-admin/components/elements/choice-picker'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { useAppContext } from '@apps/pyconkr-admin/contexts/app-context'
+import { resourceLabel } from '@apps/pyconkr-admin/utils/label'
+import { dayTabLabel } from '@frontend/common/utils'
 
-import { TimetablePalette } from "./components/palette";
-import { RoomDialog } from "./components/room_dialog";
-import { TimetableGrid } from "./components/timetable_grid";
-import { TimetableProvider } from "./contexts/timetable_provider";
-import { useSelectedEvent } from "./contexts/use_selected_event";
-import { useTimetable } from "./contexts/use_timetable";
+import { TimetablePalette } from './components/palette'
+import { RoomDialog } from './components/room-dialog'
+import { TimetableGrid } from './components/timetable-grid'
+import { TimetableProvider } from './contexts/timetable-provider'
+import { useSelectedEvent } from './contexts/use-selected-event'
+import { useTimetable } from './contexts/use-timetable'
 
 const TimetableBoardShell: FC = () => {
   const {
@@ -50,18 +50,23 @@ const TimetableBoardShell: FC = () => {
     presentationTypes,
     highlightTypeId,
     setHighlightTypeId,
-  } = useTimetable();
+  } = useTimetable()
 
   return (
     <Stack spacing={1.5} sx={{ flex: 1, minHeight: 0 }}>
-      <Stack direction="row" alignItems="center" spacing={1} sx={{ flexShrink: 0 }}>
+      <Stack
+        direction="row"
+        spacing={1}
+        sx={{
+          alignItems: 'center',
+          flexShrink: 0,
+        }}>
         <Tabs
           value={selectedDate}
-          onChange={(_, value) => setSelectedDate(value)}
+          onChange={(_, value: string) => setSelectedDate(value)}
           variant="scrollable"
           scrollButtons="auto"
-          sx={{ flexShrink: 1, minWidth: 0 }}
-        >
+          sx={{ flexShrink: 1, minWidth: 0 }}>
           {days.map((day, index) => (
             <Tab key={day} value={day} label={dayTabLabel(day, index)} />
           ))}
@@ -81,7 +86,7 @@ const TimetableBoardShell: FC = () => {
           variant="outlined"
           startIcon={<Add />}
           onClick={() => setRoomDialogRoom(null)}
-          sx={{ flexShrink: 0, whiteSpace: "nowrap" }}
+          sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
           children="장소 추가"
         />
         {dirty && <Chip size="small" color="warning" variant="outlined" label="저장 안 됨" sx={{ flexShrink: 0 }} />}
@@ -90,9 +95,9 @@ const TimetableBoardShell: FC = () => {
           size="small"
           variant="contained"
           startIcon={saving ? <CircularProgress size={14} color="inherit" /> : <Save />}
-          onClick={save}
+          onClick={() => void save()}
           disabled={!dirty || saving}
-          sx={{ flexShrink: 0, whiteSpace: "nowrap" }}
+          sx={{ flexShrink: 0, whiteSpace: 'nowrap' }}
           children="저장"
         />
       </Stack>
@@ -101,9 +106,8 @@ const TimetableBoardShell: FC = () => {
         <Alert
           severity="warning"
           variant="outlined"
-          sx={{ flexShrink: 0, py: 0, alignItems: "center" }}
-          action={<Button color="inherit" size="small" onClick={reload} children="새로고침" />}
-        >
+          sx={{ flexShrink: 0, py: 0, alignItems: 'center' }}
+          action={<Button color="inherit" size="small" onClick={reload} children="새로고침" />}>
           다른 사람이 시간표를 변경했습니다. 저장하면 최신 내용으로 병합이 필요합니다.
         </Alert>
       )}
@@ -112,8 +116,18 @@ const TimetableBoardShell: FC = () => {
         <Box sx={{ width: 300, flexShrink: 0, minHeight: 0 }} children={<TimetablePalette />} />
         <Box sx={{ flex: 1, minWidth: 0, minHeight: 0 }}>
           {orderedRooms.length === 0 ? (
-            <Stack spacing={1} sx={{ p: 3 }} alignItems="flex-start">
-              <Typography color="text.secondary" children="이 이벤트에 등록된 장소(Room)가 없습니다." />
+            <Stack
+              spacing={1}
+              sx={{
+                alignItems: 'flex-start',
+                p: 3,
+              }}>
+              <Typography
+                children="이 이벤트에 등록된 장소(Room)가 없습니다."
+                sx={{
+                  color: 'text.secondary',
+                }}
+              />
               <Link component={RouterLink} to={`/event/event/${eventId}`} children="이벤트 설정 → 발표 설정 → 장소에서 장소를 추가하세요." />
             </Stack>
           ) : (
@@ -124,24 +138,30 @@ const TimetableBoardShell: FC = () => {
 
       <RoomDialog />
     </Stack>
-  );
-};
+  )
+}
 
 const SessionTimetableInner: FC = () => {
-  const { eventId, setEventId } = useSelectedEvent();
-  const { confirmLeaveIfUnsaved } = useAppContext();
+  const { eventId, setEventId } = useSelectedEvent()
+  const { confirmLeaveIfUnsaved } = useAppContext()
   const changeEvent = (value: string | number | null | undefined) => {
-    if (confirmLeaveIfUnsaved()) setEventId(value);
-  };
+    if (confirmLeaveIfUnsaved()) setEventId(value)
+  }
 
   return (
-    <Stack spacing={2} sx={{ height: "calc(100vh - 132px)" }}>
-      <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
+    <Stack spacing={2} sx={{ height: 'calc(100vh - 132px)' }}>
+      <Stack
+        direction="row"
+        spacing={2}
+        sx={{
+          alignItems: 'center',
+          flexWrap: 'wrap',
+        }}>
         <Typography variant="h5" sx={{ flexShrink: 0 }} children="시간표 편집" />
         <Box sx={{ minWidth: 320 }}>
           <ErrorBoundary fallback={ErrorFallback}>
             <Suspense fallback={<CircularProgress size={20} />}>
-              <ChoicePicker source={{ app: "event", resource: "event" }} value={eventId} onChange={changeEvent} />
+              <ChoicePicker source={{ app: 'event', resource: 'event' }} value={eventId} onChange={changeEvent} />
             </Suspense>
           </ErrorBoundary>
         </Box>
@@ -156,14 +176,19 @@ const SessionTimetableInner: FC = () => {
           </Suspense>
         </ErrorBoundary>
       ) : (
-        <Typography color="text.secondary">상단에서 이벤트를 선택하세요.</Typography>
+        <Typography
+          sx={{
+            color: 'text.secondary',
+          }}>
+          상단에서 이벤트를 선택하세요.
+        </Typography>
       )}
     </Stack>
-  );
-};
+  )
+}
 
 export const SessionTimetablePage: FC = () => (
   <BackendAdminSignInGuard>
     <SessionTimetableInner />
   </BackendAdminSignInGuard>
-);
+)

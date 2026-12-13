@@ -1,86 +1,94 @@
-import { PythonKorea } from "@frontend/common/components";
-import { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
-import { ArrowForwardIos } from "@mui/icons-material";
-import { Box, Button, CircularProgress, Divider, Stack, styled, SxProps, Theme, Typography, useMediaQuery, useTheme } from "@mui/material";
-import { MUIStyledCommonProps } from "@mui/system";
-import { CSSProperties, Fragment, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { isEmpty, isNonNullish, isString } from "remeda";
+import { ArrowForwardIos } from '@mui/icons-material'
+import { Box, Button, CircularProgress, Divider, Stack, styled, type SxProps, type Theme, Typography, useMediaQuery, useTheme } from '@mui/material'
+import type { MUIStyledCommonProps } from '@mui/system'
+import { type CSSProperties, Fragment, useEffect, useState } from 'react'
+import { Link } from 'react-router'
+import { isEmpty, isNonNullish, isString } from 'remeda'
 
-import { CartBadgeButton } from "@apps/pyconkr-2025/components/layout/CartBadgeButton";
-import LanguageSelector from "@apps/pyconkr-2025/components/layout/LanguageSelector";
-import { SignInButton } from "@apps/pyconkr-2025/components/layout/SignInButton";
-import { useAppContext } from "@apps/pyconkr-2025/contexts/app_context";
+import { CartBadgeButton } from '@apps/pyconkr-2025/components/layout/CartBadgeButton'
+import LanguageSelector from '@apps/pyconkr-2025/components/layout/LanguageSelector'
+import { SignInButton } from '@apps/pyconkr-2025/components/layout/SignInButton'
+import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
+import { PythonKorea } from '@frontend/common/components'
+import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
 
-import { MobileHeader } from "./Mobile/MobileHeader";
+import { MobileHeader } from './Mobile/MobileHeader'
 
-type MenuType = NestedSiteMapSchema;
-type MenuOrUndefinedType = MenuType | undefined;
+type MenuType = NestedSiteMapSchema
+type MenuOrUndefinedType = MenuType | undefined
 
 type NavigationStateType = {
-  depth1?: MenuType;
-  depth2?: MenuType;
-  depth3?: MenuType;
-};
+  depth1?: MenuType
+  depth2?: MenuType
+  depth3?: MenuType
+}
 
-const HeaderHeight: CSSProperties["height"] = "3.625rem";
-const BreadCrumbHeight: CSSProperties["height"] = "4.5rem";
+const HeaderHeight: CSSProperties['height'] = '3.625rem'
+const BreadCrumbHeight: CSSProperties['height'] = '4.5rem'
 
 export default function Header() {
-  const { title, language, siteMapNode, currentSiteMapDepth, shouldShowTitleBanner } = useAppContext();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
-  const [navState, setNavState] = useState<NavigationStateType>({});
+  const { title, language, siteMapNode, currentSiteMapDepth, shouldShowTitleBanner } = useAppContext()
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
+  const [navState, setNavState] = useState<NavigationStateType>({})
 
-  const resetDepths = () => setNavState({});
-  const setDepth1 = (depth1: MenuOrUndefinedType) => setNavState({ depth1 });
-  const setDepth2 = (depth2: MenuOrUndefinedType) => setNavState((ps) => ({ ...ps, depth2, depth3: undefined }));
-  const setDepth3 = (depth3: MenuOrUndefinedType) => setNavState((ps) => ({ ...ps, depth3 }));
+  const resetDepths = () => setNavState({})
+  const setDepth1 = (depth1: MenuOrUndefinedType) => setNavState({ depth1 })
+  const setDepth2 = (depth2: MenuOrUndefinedType) => setNavState((ps) => ({ ...ps, depth2, depth3: undefined }))
+  const setDepth3 = (depth3: MenuOrUndefinedType) => setNavState((ps) => ({ ...ps, depth3 }))
 
-  const getDepth2Route = (nextRoute?: string) => (navState.depth1?.route_code || "") + `/${nextRoute || ""}`;
-  const getDepth3Route = (nextRoute?: string) => getDepth2Route(navState.depth2?.route_code) + `/${nextRoute || ""}`;
+  const getDepth2Route = (nextRoute?: string) => (navState.depth1?.route_code || '') + `/${nextRoute || ''}`
+  const getDepth3Route = (nextRoute?: string) => getDepth2Route(navState.depth2?.route_code) + `/${nextRoute || ''}`
 
-  useEffect(resetDepths, [language]);
+  useEffect(resetDepths, [language])
 
   if (isMobile) {
-    return <MobileHeader />;
+    return <MobileHeader />
   }
 
-  let breadCrumbRoute = "";
-  let breadCrumbArray = currentSiteMapDepth.slice(1, -1);
-  if (isEmpty(breadCrumbArray)) breadCrumbArray = currentSiteMapDepth.slice(0, -1);
+  let breadCrumbArray = currentSiteMapDepth.slice(1, -1)
+  if (isEmpty(breadCrumbArray)) breadCrumbArray = currentSiteMapDepth.slice(0, -1)
 
   const headerContainerStyle: SxProps<Theme> = shouldShowTitleBanner
     ? {}
     : {
-        backgroundColor: "transparent",
-        [":hover"]: { backgroundColor: (theme) => theme.palette.primary.light },
-      };
+        backgroundColor: 'transparent',
+        [':hover']: { backgroundColor: (theme) => theme.palette.primary.light },
+      }
 
   return (
-    <Box sx={{ position: "relative" }} onMouseLeave={resetDepths}>
+    <Box sx={{ position: 'relative' }} onMouseLeave={resetDepths}>
       <HeaderContainer sx={headerContainerStyle}>
         <NavSideElementContainer>
-          <Link to="/" onClick={resetDepths} style={{ marginRight: "auto" }}>
-            <Stack justifyContent="center" alignItems="center">
+          <Link to="/" onClick={resetDepths} style={{ marginRight: 'auto' }}>
+            <Stack
+              sx={{
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
               <PythonKorea style={{ width: 40, height: 40 }} />
             </Stack>
           </Link>
         </NavSideElementContainer>
         {siteMapNode ? (
           <>
-            <Stack direction="row" alignItems="center" justifyContent="center" spacing={2}>
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}>
               {Object.values(siteMapNode.children)
                 .filter((s) => !s.hide)
                 .map((r) => (
                   <Link
                     key={r.id}
                     onClick={resetDepths}
-                    target={isString(r.external_link) ? "_blank" : undefined}
-                    rel={isString(r.external_link) ? "noopener noreferrer" : undefined}
-                    to={r.external_link || r.route_code}
-                  >
-                    <Button key={r.id} onMouseEnter={() => setDepth1(r)} sx={{ minWidth: 0, textTransform: "none" }}>
+                    target={isString(r.external_link) ? '_blank' : undefined}
+                    rel={isString(r.external_link) ? 'noopener noreferrer' : undefined}
+                    to={r.external_link || r.route_code}>
+                    <Button key={r.id} onMouseEnter={() => setDepth1(r)} sx={{ minWidth: 0, textTransform: 'none' }}>
                       {r.name}
                     </Button>
                   </Link>
@@ -90,7 +98,7 @@ export default function Header() {
             {navState.depth1 && (
               <NavOuterContainer>
                 <NavInnerContainer>
-                  <Typography variant="h1" sx={{ fontSize: "1.75rem", fontWeight: 700 }}>
+                  <Typography variant="h1" sx={{ fontSize: '1.75rem', fontWeight: 700 }}>
                     {navState.depth1.name}
                   </Typography>
                   <Depth1to2Divider flexItem />
@@ -101,13 +109,13 @@ export default function Header() {
                         .map((r) => (
                           <Depth2Item
                             children={r.name}
-                            className={r.id === navState.depth2?.id ? "active" : ""}
+                            className={r.id === navState.depth2?.id ? 'active' : ''}
                             key={r.id}
                             onClick={resetDepths}
                             onMouseEnter={() => setDepth2(r)}
                             onMouseLeave={() => isEmpty(navState.depth2?.children ?? {}) && setDepth2(undefined)}
-                            target={isString(r.external_link) ? "_blank" : undefined}
-                            rel={isString(r.external_link) ? "noopener noreferrer" : undefined}
+                            target={isString(r.external_link) ? '_blank' : undefined}
+                            rel={isString(r.external_link) ? 'noopener noreferrer' : undefined}
                             to={r.external_link || getDepth2Route(r.route_code)}
                           />
                         ))}
@@ -123,13 +131,13 @@ export default function Header() {
                             .map((r) => (
                               <Depth3Item
                                 children={r.name}
-                                className={r.id === navState.depth3?.id ? "active" : ""}
+                                className={r.id === navState.depth3?.id ? 'active' : ''}
                                 key={r.id}
                                 onClick={resetDepths}
                                 onMouseEnter={() => setDepth3(r)}
                                 onMouseLeave={() => setDepth3(undefined)}
-                                target={isString(r.external_link) ? "_blank" : undefined}
-                                rel={isString(r.external_link) ? "noopener noreferrer" : undefined}
+                                target={isString(r.external_link) ? '_blank' : undefined}
+                                rel={isString(r.external_link) ? 'noopener noreferrer' : undefined}
                                 to={r.external_link || getDepth3Route(r?.route_code)}
                               />
                             ))}
@@ -145,7 +153,13 @@ export default function Header() {
           <CircularProgress />
         )}
         <NavSideElementContainer>
-          <Stack direction="row" alignItems="center" gap={1} sx={{ marginLeft: "auto" }}>
+          <Stack
+            direction="row"
+            sx={{
+              alignItems: 'center',
+              gap: 1,
+              marginLeft: 'auto',
+            }}>
             <LanguageSelector />
             <CartBadgeButton />
             <SignInButton />
@@ -155,20 +169,29 @@ export default function Header() {
       {shouldShowTitleBanner && (
         <>
           <BreadCrumbContainer>
-            <Stack direction="row" alignItems="center" spacing={0.5}>
+            <Stack
+              direction="row"
+              spacing={0.5}
+              sx={{
+                alignItems: 'center',
+              }}>
               {breadCrumbArray
                 .filter((routeInfo) => isNonNullish(routeInfo))
-                .map(({ route_code, name }, index) => {
-                  breadCrumbRoute += `${route_code}/`;
+                .map(({ name }, index, crumbs) => {
+                  // 앞선 항목들의 route_code를 이어 붙인 상대 경로
+                  const breadCrumbRoute = crumbs
+                    .slice(0, index + 1)
+                    .map((crumb) => `${crumb.route_code}/`)
+                    .join('')
                   return (
                     <Fragment key={index}>
-                      {index > 0 && <ArrowForwardIos sx={{ fontSize: "0.75rem" }} />}
+                      {index > 0 && <ArrowForwardIos sx={{ fontSize: '0.75rem' }} />}
                       <Link to={breadCrumbRoute} children={name} />
                     </Fragment>
-                  );
+                  )
                 })}
             </Stack>
-            <Typography variant="h1" sx={{ fontSize: "1.625rem", fontWeight: 700 }}>
+            <Typography variant="h1" sx={{ fontSize: '1.625rem', fontWeight: 700 }}>
               {title}
             </Typography>
           </BreadCrumbContainer>
@@ -177,34 +200,34 @@ export default function Header() {
         </>
       )}
     </Box>
-  );
+  )
 }
 
 const ResponsivePaddingDefinition = ({ theme }: MUIStyledCommonProps) => ({
   paddingRight: theme!.spacing(16),
   paddingLeft: theme!.spacing(16),
 
-  [theme!.breakpoints.down("lg")]: {
+  [theme!.breakpoints.down('lg')]: {
     paddingRight: theme!.spacing(4),
     paddingLeft: theme!.spacing(4),
   },
-  [theme!.breakpoints.down("sm")]: {
+  [theme!.breakpoints.down('sm')]: {
     paddingRight: theme!.spacing(2),
     paddingLeft: theme!.spacing(2),
   },
-});
+})
 
-const HeaderContainer = styled("header")(({ theme }) => ({
-  position: "fixed",
+const HeaderContainer = styled('header')(({ theme }) => ({
+  position: 'fixed',
 
-  display: "flex",
-  flexDirection: "row",
-  justifyContent: "space-between",
-  alignItems: "center",
+  display: 'flex',
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
 
-  width: "100%",
-  minWidth: "100%",
-  maxWidth: "100%",
+  width: '100%',
+  minWidth: '100%',
+  maxWidth: '100%',
   height: HeaderHeight,
 
   backgroundColor: theme.palette.primary.light,
@@ -213,98 +236,98 @@ const HeaderContainer = styled("header")(({ theme }) => ({
   fontWeight: 500,
 
   zIndex: theme.zIndex.appBar,
-  transition: "background-color 0.3s ease-in-out",
+  transition: 'background-color 0.3s ease-in-out',
 
   ...ResponsivePaddingDefinition({ theme }),
-}));
+}))
 
 const NavOuterContainer = styled(Stack)(({ theme }) => ({
-  width: "100vw",
+  width: '100vw',
 
-  position: "fixed",
+  position: 'fixed',
   left: 0,
   top: HeaderHeight,
 
   zIndex: theme.zIndex.appBar + 1,
 
-  backgroundColor: "rgba(255, 255, 255, 0.7)",
-  boxShadow: "0 5px 5px 0px rgba(0, 0, 0, 0.1)",
-  backdropFilter: "blur(10px)",
+  backgroundColor: 'rgba(255, 255, 255, 0.7)',
+  boxShadow: '0 5px 5px 0px rgba(0, 0, 0, 0.1)',
+  backdropFilter: 'blur(10px)',
 
-  fontSize: "0.875rem",
+  fontSize: '0.875rem',
   color: theme.palette.primary.dark,
-}));
+}))
 
 const NavInnerContainer = styled(Stack)(({ theme }) => ({
-  width: "100%",
-  minHeight: "10rem",
-  overflowY: "auto",
-  gap: "1rem",
+  width: '100%',
+  minHeight: '10rem',
+  overflowY: 'auto',
+  gap: '1rem',
 
-  backgroundColor: "rgba(182, 216, 215, 0.05)",
+  backgroundColor: 'rgba(182, 216, 215, 0.05)',
 
-  paddingTop: "1.5rem",
-  paddingBottom: "2rem",
+  paddingTop: '1.5rem',
+  paddingBottom: '2rem',
 
   ...ResponsivePaddingDefinition({ theme }),
-}));
+}))
 
 const NavSideElementContainer = styled(Stack)({
   flexGrow: 1,
   flexBasis: 0,
-});
+})
 
 const Depth1to2Divider = styled(Divider)(({ theme }) => ({
-  width: "3.375rem",
+  width: '3.375rem',
   borderBottom: `4px solid ${theme.palette.highlight.main}`,
-}));
+}))
 
 const Depth2Item = styled(Link)(({ theme }) => ({
   fontWeight: 300,
-  textDecoration: "none",
-  width: "fit-content",
-  borderBottom: "2px solid transparent",
+  textDecoration: 'none',
+  width: 'fit-content',
+  borderBottom: '2px solid transparent',
 
-  "&.active": {
+  '&.active': {
     fontWeight: 700,
     borderBottom: `2px solid ${theme.palette.primary.dark}`,
   },
-}));
+}))
 
-const Depth2to3Divider = styled(Divider)(({ theme }) => ({ borderColor: theme.palette.primary.light }));
+const Depth2to3Divider = styled(Divider)(({ theme }) => ({ borderColor: theme.palette.primary.light }))
 
-const Depth3Item = styled(Depth2Item)({ fontSize: "0.75rem" });
+const Depth3Item = styled(Depth2Item)({ fontSize: '0.75rem' })
 
 const BreadCrumbContainer = styled(Stack)(({ theme }) => ({
-  position: "fixed",
+  position: 'fixed',
 
   top: HeaderHeight,
-  width: "100%",
+  width: '100%',
   height: BreadCrumbHeight,
-  background: "linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45))",
-  boxShadow: "0 1px 10px rgba(0, 0, 0, 0.1)",
-  backdropFilter: "blur(10px)",
+  background: 'linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45))',
+  boxShadow: '0 1px 10px rgba(0, 0, 0, 0.1)',
+  backdropFilter: 'blur(10px)',
 
-  gap: "0.25rem",
-  justifyContent: "center",
-  alignItems: "flex-start",
+  gap: '0.25rem',
+  justifyContent: 'center',
+  alignItems: 'flex-start',
 
   zIndex: theme.zIndex.appBar - 1,
 
   ...ResponsivePaddingDefinition({ theme }),
 
-  "& a": {
-    color: "#000000",
+  '& a': {
+    color: '#000000',
     fontWeight: 300,
-    fontSize: "0.75rem",
-    textDecoration: "none",
+    fontSize: '0.75rem',
+    textDecoration: 'none',
 
-    "&:hover": {
-      textDecoration: "underline",
+    '&:hover': {
+      textDecoration: 'underline',
     },
   },
-  "& svg": {
-    color: "rgba(0, 0, 0, 0.5)",
-    fontSize: "0.75rem",
+  '& svg': {
+    color: 'rgba(0, 0, 0, 0.5)',
+    fontSize: '0.75rem',
   },
-}));
+}))

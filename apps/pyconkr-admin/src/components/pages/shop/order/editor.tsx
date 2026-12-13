@@ -1,6 +1,4 @@
-import { useBackendAdminClient, useRetrieveQuery, useUpdateMutation } from "@frontend/common/hooks/useAdminAPI";
-import { canRefundOrder, canRefundProduct } from "@frontend/shop/utils";
-import { CurrencyExchange, NotificationsActive, Save } from "@mui/icons-material";
+import { CurrencyExchange, NotificationsActive, Save } from '@mui/icons-material'
 import {
   Alert,
   Box,
@@ -18,51 +16,56 @@ import {
   Tabs,
   TextField,
   Typography,
-} from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, FormEvent, useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+} from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { type FC, type FormEvent, useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
 
-import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
-import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { ORDER_PRODUCT_STATUS_LABEL, PAYMENT_STATUS_LABEL } from "@apps/pyconkr-admin/components/pages/shop/_common/status_labels";
-import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { ORDER_PRODUCT_STATUS_LABEL, PAYMENT_STATUS_LABEL } from '@apps/pyconkr-admin/components/pages/shop/_common/status-labels'
+import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
+import { useBackendAdminClient, useRetrieveQuery, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
+import { canRefundOrder, canRefundProduct } from '@frontend/shop/utils'
 
-import { OrderNotificationDialog } from "./notification_dialog";
-import { OrderProductTags } from "./product_tags";
-import { RefundDialog } from "./refund_dialog";
-import { OrderAdmin, SimpleCustomerInfo, SimpleOrderProductRelation } from "./types";
+import { OrderNotificationDialog } from './notification-dialog'
+import { OrderProductTags } from './product-tags'
+import { RefundDialog } from './refund-dialog'
+import type { OrderAdmin, SimpleCustomerInfo, SimpleOrderProductRelation } from './types'
 
-const formatPrice = (price: number) => `₩${price.toLocaleString()}`;
+const formatPrice = (price: number) => `₩${price.toLocaleString()}`
 
 // ----------------- Customer Info Tab (editable) -----------------
 const CustomerInfoTab: FC<{ order: OrderAdmin }> = ({ order }) => {
-  const client = useBackendAdminClient();
-  const updateMutation = useUpdateMutation<{ customer_info: SimpleCustomerInfo }>(client, "shop", "order", order.id);
+  const client = useBackendAdminClient()
+  const updateMutation = useUpdateMutation<{ customer_info: SimpleCustomerInfo }>(client, 'shop', 'order', order.id)
 
-  const [name, setName] = useState(order.customer_info?.name ?? "");
-  const [phone, setPhone] = useState(order.customer_info?.phone ?? "");
-  const [email, setEmail] = useState(order.customer_info?.email ?? "");
-  const [organization, setOrganization] = useState(order.customer_info?.organization ?? "");
+  const [name, setName] = useState(order.customer_info?.name ?? '')
+  const [phone, setPhone] = useState(order.customer_info?.phone ?? '')
+  const [email, setEmail] = useState(order.customer_info?.email ?? '')
+  const [organization, setOrganization] = useState(order.customer_info?.organization ?? '')
 
   useEffect(() => {
-    setName(order.customer_info?.name ?? "");
-    setPhone(order.customer_info?.phone ?? "");
-    setEmail(order.customer_info?.email ?? "");
-    setOrganization(order.customer_info?.organization ?? "");
-  }, [order.customer_info]);
+    setName(order.customer_info?.name ?? '')
+    setPhone(order.customer_info?.phone ?? '')
+    setEmail(order.customer_info?.email ?? '')
+    setOrganization(order.customer_info?.organization ?? '')
+  }, [order.customer_info])
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+    e.preventDefault()
     if (!name.trim() || !phone.trim() || !email.trim()) {
-      addSnackbar("이름, 연락처, 이메일은 필수입니다.", "error");
-      return;
+      addSnackbar('이름, 연락처, 이메일은 필수입니다.', 'error')
+      return
     }
-    updateMutation.mutate({ customer_info: { name, phone, email, organization: organization || null } } as { customer_info: SimpleCustomerInfo }, {
-      onSuccess: () => addSnackbar("고객 정보를 수정했습니다.", "success"),
-      onError: addErrorSnackbar,
-    });
-  };
+    updateMutation.mutate(
+      { customer_info: { name, phone, email, organization: organization || null } },
+      {
+        onSuccess: () => addSnackbar('고객 정보를 수정했습니다.', 'success'),
+        onError: addErrorSnackbar,
+      }
+    )
+  }
 
   return (
     <form onSubmit={onSubmit}>
@@ -83,21 +86,25 @@ const CustomerInfoTab: FC<{ order: OrderAdmin }> = ({ order }) => {
         />
         <TextField label="이메일" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} fullWidth />
         <TextField label="소속" value={organization} onChange={(e) => setOrganization(e.target.value)} fullWidth />
-        <Stack direction="row" justifyContent="flex-end">
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'flex-end',
+          }}>
           <Button type="submit" variant="contained" startIcon={<Save />} disabled={updateMutation.isPending}>
             고객 정보 저장
           </Button>
         </Stack>
       </Stack>
     </form>
-  );
-};
+  )
+}
 
 const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelation }> = ({ order, relation }) => {
-  const status = ORDER_PRODUCT_STATUS_LABEL[relation.status];
-  const [refundOpen, setRefundOpen] = useState(false);
-  const [notifyOpen, setNotifyOpen] = useState(false);
-  const canRefund = canRefundProduct(relation);
+  const status = ORDER_PRODUCT_STATUS_LABEL[relation.status]
+  const [refundOpen, setRefundOpen] = useState(false)
+  const [notifyOpen, setNotifyOpen] = useState(false)
+  const canRefund = canRefundProduct(relation)
   return (
     <>
       <TableRow hover>
@@ -109,9 +116,14 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
           <Chip label={status.label} size="small" color={status.color} />
         </TableCell>
         <TableCell align="right">{formatPrice(relation.price)}</TableCell>
-        <TableCell align="right">{relation.donation_price > 0 ? formatPrice(relation.donation_price) : "—"}</TableCell>
+        <TableCell align="right">{relation.donation_price > 0 ? formatPrice(relation.donation_price) : '—'}</TableCell>
         <TableCell align="right">
-          <Stack direction="row" spacing={1} justifyContent="flex-end">
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{
+              justifyContent: 'flex-end',
+            }}>
             <Button size="small" variant="outlined" startIcon={<NotificationsActive />} onClick={() => setNotifyOpen(true)}>
               알림
             </Button>
@@ -121,23 +133,22 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
               color="error"
               startIcon={<CurrencyExchange />}
               onClick={() => setRefundOpen(true)}
-              disabled={!canRefund}
-            >
+              disabled={!canRefund}>
               환불
             </Button>
           </Stack>
         </TableCell>
       </TableRow>
       <TableRow>
-        <TableCell colSpan={6} sx={{ bgcolor: "action.hover", py: 1, pl: 4 }}>
+        <TableCell colSpan={6} sx={{ bgcolor: 'action.hover', py: 1, pl: 4 }}>
           <Stack spacing={2}>
             <Typography variant="subtitle2">태그</Typography>
             <OrderProductTags relation={relation} />
             {relation.ticket_info && (
               <>
                 <Typography variant="subtitle2">참가자 정보</Typography>
-                <Table size="small" sx={{ width: "auto" }}>
-                  <TableHead sx={{ backgroundColor: "rgba(0, 0, 0, 0.1)" }}>
+                <Table size="small" sx={{ width: 'auto' }}>
+                  <TableHead sx={{ backgroundColor: 'rgba(0, 0, 0, 0.1)' }}>
                     <TableRow>
                       <TableCell sx={{ minWidth: 40 }}>정보</TableCell>
                       <TableCell sx={{ minWidth: 240 }}>값</TableCell>
@@ -150,7 +161,7 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
                     </TableRow>
                     <TableRow>
                       <TableCell>소속</TableCell>
-                      <TableCell>{relation.ticket_info.organization || "—"}</TableCell>
+                      <TableCell>{relation.ticket_info.organization || '—'}</TableCell>
                     </TableRow>
                     <TableRow>
                       <TableCell>이메일</TableCell>
@@ -163,7 +174,7 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
                     {relation.ticket_info.contribution_message && (
                       <TableRow>
                         <TableCell>후원자 한마디</TableCell>
-                        <TableCell sx={{ whiteSpace: "pre-line" }}>{relation.ticket_info.contribution_message}</TableCell>
+                        <TableCell sx={{ whiteSpace: 'pre-line' }}>{relation.ticket_info.contribution_message}</TableCell>
                       </TableRow>
                     )}
                   </TableBody>
@@ -171,14 +182,18 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
               </>
             )}
             {relation.options.length === 0 ? (
-              <Typography variant="body2" color="text.secondary">
+              <Typography
+                variant="body2"
+                sx={{
+                  color: 'text.secondary',
+                }}>
                 옵션 없음
               </Typography>
             ) : (
               <>
                 <Typography variant="subtitle2">옵션</Typography>
-                <Table size="small" sx={{ width: "auto" }}>
-                  <TableHead sx={{ backgroundColor: "rgba(0, 0, 0, 0.1)" }}>
+                <Table size="small" sx={{ width: 'auto' }}>
+                  <TableHead sx={{ backgroundColor: 'rgba(0, 0, 0, 0.1)' }}>
                     <TableRow>
                       <TableCell sx={{ minWidth: 40 }}>옵션 그룹</TableCell>
                       <TableCell sx={{ minWidth: 240 }}>옵션 / 입력</TableCell>
@@ -192,8 +207,13 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
                           {opt.option_name_ko || opt.option_name_en ? (
                             opt.option_name_ko || opt.option_name_en
                           ) : (
-                            <Typography component="span" variant="body2" color="text.secondary">
-                              사용자 입력: {opt.custom_response || "(없음)"}
+                            <Typography
+                              component="span"
+                              variant="body2"
+                              sx={{
+                                color: 'text.secondary',
+                              }}>
+                              사용자 입력: {opt.custom_response || '(없음)'}
                             </Typography>
                           )}
                         </TableCell>
@@ -207,10 +227,10 @@ const OrderProductRow: FC<{ order: OrderAdmin; relation: SimpleOrderProductRelat
         </TableCell>
       </TableRow>
       <RefundDialog open={refundOpen} onClose={() => setRefundOpen(false)} order={order} kind="product" relation={relation} />
-      {notifyOpen && <OrderNotificationDialog scope={{ kind: "orderProduct", orderProductId: relation.id }} onClose={() => setNotifyOpen(false)} />}
+      {notifyOpen && <OrderNotificationDialog scope={{ kind: 'orderProduct', orderProductId: relation.id }} onClose={() => setNotifyOpen(false)} />}
     </>
-  );
-};
+  )
+}
 
 const OrderProductsTab: FC<{ order: OrderAdmin }> = ({ order }) => (
   <Table>
@@ -227,7 +247,7 @@ const OrderProductsTab: FC<{ order: OrderAdmin }> = ({ order }) => (
     <TableBody>
       {order.products.length === 0 && (
         <TableRow>
-          <TableCell colSpan={6} align="center" sx={{ color: "text.secondary" }}>
+          <TableCell colSpan={6} align="center" sx={{ color: 'text.secondary' }}>
             주문 상품이 없습니다.
           </TableCell>
         </TableRow>
@@ -237,16 +257,25 @@ const OrderProductsTab: FC<{ order: OrderAdmin }> = ({ order }) => (
       ))}
     </TableBody>
   </Table>
-);
+)
 
 const PaymentHistoryTab: FC<{ order: OrderAdmin; onRefund: () => void }> = ({ order, onRefund }) => {
-  const histories = [...order.payment_histories].sort((a, b) => (a.created_at < b.created_at ? -1 : 1));
-  const canRefund = canRefundOrder(order);
+  const histories = [...order.payment_histories].sort((a, b) => (a.created_at < b.created_at ? -1 : 1))
+  const canRefund = canRefundOrder(order)
 
   return (
     <Stack spacing={2}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
-        <Typography variant="body2" color="text.secondary">
+      <Stack
+        direction="row"
+        sx={{
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+        <Typography
+          variant="body2"
+          sx={{
+            color: 'text.secondary',
+          }}>
           PortOne imp_id 기준 결제 이력입니다.
         </Typography>
         <Button variant="outlined" color="error" startIcon={<CurrencyExchange />} onClick={onRefund} disabled={!canRefund}>
@@ -265,16 +294,16 @@ const PaymentHistoryTab: FC<{ order: OrderAdmin; onRefund: () => void }> = ({ or
         <TableBody>
           {histories.length === 0 && (
             <TableRow>
-              <TableCell colSpan={4} align="center" sx={{ color: "text.secondary" }}>
+              <TableCell colSpan={4} align="center" sx={{ color: 'text.secondary' }}>
                 결제 이력이 없습니다.
               </TableCell>
             </TableRow>
           )}
           {histories.map((h, idx) => {
-            const status = PAYMENT_STATUS_LABEL[h.status] ?? { label: h.status, color: "default" as const };
-            const isLatest = idx === histories.length - 1;
+            const status = PAYMENT_STATUS_LABEL[h.status] ?? { label: h.status, color: 'default' as const }
+            const isLatest = idx === histories.length - 1
             return (
-              <TableRow key={h.id} hover sx={isLatest ? { "& td": { fontWeight: 600 } } : undefined}>
+              <TableRow key={h.id} hover sx={isLatest ? { '& td': { fontWeight: 600 } } : undefined}>
                 <TableCell>{new Date(h.created_at).toLocaleString()}</TableCell>
                 <TableCell>
                   <code>{h.imp_id}</code>
@@ -284,61 +313,83 @@ const PaymentHistoryTab: FC<{ order: OrderAdmin; onRefund: () => void }> = ({ or
                 </TableCell>
                 <TableCell align="right">{formatPrice(h.price)}</TableCell>
               </TableRow>
-            );
+            )
           })}
         </TableBody>
       </Table>
     </Stack>
-  );
-};
+  )
+}
 
 const InnerOrderEditor: FC = ErrorBoundary.with(
   { fallback: ErrorFallback },
   Suspense.with({ fallback: <CircularProgress /> }, () => {
-    const { id } = useParams<{ id?: string }>();
-    const navigate = useNavigate();
-    const client = useBackendAdminClient();
-    const [tab, setTab] = useState(0);
-    const [refundOpen, setRefundOpen] = useState(false);
-    const [notifyOpen, setNotifyOpen] = useState(false);
+    const { id } = useParams<{ id?: string }>()
+    const navigate = useNavigate()
+    const client = useBackendAdminClient()
+    const [tab, setTab] = useState(0)
+    const [refundOpen, setRefundOpen] = useState(false)
+    const [notifyOpen, setNotifyOpen] = useState(false)
 
-    const orderQuery = useRetrieveQuery<OrderAdmin>(client, "shop", "order", id ?? "");
-    const order = orderQuery.data;
+    const orderQuery = useRetrieveQuery<OrderAdmin>(client, 'shop', 'order', id ?? '')
+    const order = orderQuery.data
 
     if (!order) {
       return (
-        <Stack sx={{ flexGrow: 1, width: "100%" }} spacing={2}>
+        <Stack sx={{ flexGrow: 1, width: '100%' }} spacing={2}>
           <Typography variant="h5">SHOP &gt; ORDERS</Typography>
           <Alert severity="error">해당 ID의 주문을 찾을 수 없습니다.</Alert>
-          <Button variant="outlined" onClick={() => navigate("/shop/order")} sx={{ alignSelf: "flex-start" }}>
+          <Button variant="outlined" onClick={() => void navigate('/shop/order')} sx={{ alignSelf: 'flex-start' }}>
             목록으로
           </Button>
         </Stack>
-      );
+      )
     }
 
-    const status = PAYMENT_STATUS_LABEL[order.current_status] ?? { label: order.current_status, color: "default" as const };
-    const canRefund = canRefundOrder(order);
+    const status = PAYMENT_STATUS_LABEL[order.current_status] ?? { label: order.current_status, color: 'default' as const }
+    const canRefund = canRefundOrder(order)
 
     return (
-      <Stack sx={{ flexGrow: 1, width: "100%", minHeight: "100%" }} spacing={3}>
-        <Stack direction="row" justifyContent="space-between" alignItems="flex-start" flexWrap="wrap" gap={2}>
+      <Stack sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }} spacing={3}>
+        <Stack
+          direction="row"
+          sx={{
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+            gap: 2,
+          }}>
           <Stack spacing={1}>
             <Typography variant="h5">
               SHOP &gt; ORDERS &gt; 상세: <code>{order.id.slice(0, 8)}</code>
             </Typography>
-            <Stack direction="row" spacing={1} alignItems="center">
+            <Stack
+              direction="row"
+              spacing={1}
+              sx={{
+                alignItems: 'center',
+              }}>
               <Chip label={status.label} color={status.color} />
               <Typography variant="body1">
                 <strong>{formatPrice(order.current_paid_price)}</strong>
                 {order.first_paid_price !== order.current_paid_price && (
-                  <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 1 }}>
+                  <Typography
+                    component="span"
+                    variant="caption"
+                    sx={{
+                      color: 'text.secondary',
+                      ml: 1,
+                    }}>
                     (최초 결제: {formatPrice(order.first_paid_price)})
                   </Typography>
                 )}
               </Typography>
               {order.user && (
-                <Typography variant="body2" color="text.secondary">
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: 'text.secondary',
+                  }}>
                   · {order.user.email}
                 </Typography>
               )}
@@ -358,7 +409,7 @@ const InnerOrderEditor: FC = ErrorBoundary.with(
         <Table size="small">
           <TableHead>
             <TableRow>
-              <TableCell sx={{ width: "30%" }}>필드</TableCell>
+              <TableCell sx={{ width: '30%' }}>필드</TableCell>
               <TableCell>값</TableCell>
             </TableRow>
           </TableHead>
@@ -375,12 +426,12 @@ const InnerOrderEditor: FC = ErrorBoundary.with(
             </TableRow>
             <TableRow>
               <TableCell>최초 결제일</TableCell>
-              <TableCell>{order.first_paid_at ? new Date(order.first_paid_at).toLocaleString() : "—"}</TableCell>
+              <TableCell>{order.first_paid_at ? new Date(order.first_paid_at).toLocaleString() : '—'}</TableCell>
             </TableRow>
             <TableRow>
               <TableCell>최근 imp_id</TableCell>
               <TableCell>
-                <code>{order.latest_imp_id || "—"}</code>
+                <code>{order.latest_imp_id || '—'}</code>
               </TableCell>
             </TableRow>
             <TableRow>
@@ -392,7 +443,7 @@ const InnerOrderEditor: FC = ErrorBoundary.with(
 
         <Divider />
 
-        <Tabs value={tab} onChange={(_, v) => setTab(v)}>
+        <Tabs value={tab} onChange={(_, v: number) => setTab(v)}>
           <Tab label="고객 정보" />
           <Tab label="상품" />
           <Tab label="결제 이력" />
@@ -405,14 +456,14 @@ const InnerOrderEditor: FC = ErrorBoundary.with(
         </Box>
 
         <RefundDialog open={refundOpen} onClose={() => setRefundOpen(false)} order={order} kind="order" />
-        {notifyOpen && <OrderNotificationDialog scope={{ kind: "order", orderId: order.id }} onClose={() => setNotifyOpen(false)} />}
+        {notifyOpen && <OrderNotificationDialog scope={{ kind: 'order', orderId: order.id }} onClose={() => setNotifyOpen(false)} />}
       </Stack>
-    );
+    )
   })
-);
+)
 
 export const ShopOrderEditorPage: FC = () => (
   <BackendAdminSignInGuard>
     <InnerOrderEditor />
   </BackendAdminSignInGuard>
-);
+)

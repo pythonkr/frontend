@@ -1,51 +1,51 @@
-import { useBackendAdminClient, useResetUserPasswordMutation } from "@frontend/common/hooks/useAdminAPI";
-import { KeyOff } from "@mui/icons-material";
-import { Button, ButtonProps, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { KeyOff } from '@mui/icons-material'
+import { Button, type ButtonProps, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { type FC, useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
 
-import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { AdminEditor } from "@apps/pyconkr-admin/components/layouts/admin_editor";
-import { addErrorSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
+import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin-editor'
+import { addErrorSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
+import { useBackendAdminClient, useResetUserPasswordMutation } from '@frontend/common/hooks/useAdminAPI'
 
-import { EmailAddressSection } from "./email_address_section";
-import { McpTokenSection } from "./mcp_token_section";
-import { PasswordResultDialog } from "./password_result_dialog";
-import { ShopOrderSection } from "./shop_order_section";
-import { SocialAccountSection } from "./social_account_section";
+import { EmailAddressSection } from './email-address-section'
+import { McpTokenSection } from './mcp-token-section'
+import { PasswordResultDialog } from './password-result-dialog'
+import { ShopOrderSection } from './shop-order-section'
+import { SocialAccountSection } from './social-account-section'
 
 type PageStateType = {
-  isConfirmDialogOpen: boolean;
-  isResultDialogOpen: boolean;
-  newPassword: string | null;
-  createdUserId: string | null;
-};
+  isConfirmDialogOpen: boolean
+  isResultDialogOpen: boolean
+  newPassword: string | null
+  createdUserId: string | null
+}
 
 export const AdminUserExtEditor: FC = ErrorBoundary.with(
   { fallback: ErrorFallback },
   Suspense.with({ fallback: <CircularProgress /> }, () => {
-    const { id } = useParams<{ id?: string }>();
-    const navigate = useNavigate();
+    const { id } = useParams<{ id?: string }>()
+    const navigate = useNavigate()
     const [pageState, setPageState] = useState<PageStateType>({
       isConfirmDialogOpen: false,
       isResultDialogOpen: false,
       newPassword: null,
       createdUserId: null,
-    });
-    const openConfirmDialog = () => setPageState((ps) => ({ ...ps, isConfirmDialogOpen: true }));
-    const closeConfirmDialog = () => setPageState((ps) => ({ ...ps, isConfirmDialogOpen: false }));
+    })
+    const openConfirmDialog = () => setPageState((ps) => ({ ...ps, isConfirmDialogOpen: true }))
+    const closeConfirmDialog = () => setPageState((ps) => ({ ...ps, isConfirmDialogOpen: false }))
     const closeResultDialog = () => {
-      const userId = pageState.createdUserId;
-      setPageState((ps) => ({ ...ps, isResultDialogOpen: false, newPassword: null, createdUserId: null }));
-      if (userId) navigate(`/user/userext/${userId}`);
-    };
+      const userId = pageState.createdUserId
+      setPageState((ps) => ({ ...ps, isResultDialogOpen: false, newPassword: null, createdUserId: null }))
+      if (userId) void navigate(`/user/userext/${userId}`)
+    }
 
-    const backendAdminClient = useBackendAdminClient();
-    const useResetPasswordMutation = useResetUserPasswordMutation(backendAdminClient, id || "");
+    const backendAdminClient = useBackendAdminClient()
+    const useResetPasswordMutation = useResetUserPasswordMutation(backendAdminClient, id || '')
 
     const resetUserPassword = () => {
-      closeConfirmDialog();
+      closeConfirmDialog()
       if (id) {
         useResetPasswordMutation.mutate(undefined, {
           onSuccess: (data) => {
@@ -53,12 +53,12 @@ export const AdminUserExtEditor: FC = ErrorBoundary.with(
               ...ps,
               isResultDialogOpen: true,
               newPassword: data.password,
-            }));
+            }))
           },
           onError: addErrorSnackbar,
-        });
+        })
       }
-    };
+    }
 
     const onCreated = (data: Record<string, string>) => {
       setPageState((ps) => ({
@@ -66,22 +66,22 @@ export const AdminUserExtEditor: FC = ErrorBoundary.with(
         isResultDialogOpen: true,
         newPassword: data.password,
         createdUserId: data.id,
-      }));
-    };
+      }))
+    }
 
     const resetUserPasswordButton: ButtonProps = {
-      variant: "outlined",
-      color: "error",
-      size: "small",
+      variant: 'outlined',
+      color: 'error',
+      size: 'small',
       startIcon: <KeyOff />,
-      children: "비밀번호 초기화",
+      children: '비밀번호 초기화',
       onClick: () => id && openConfirmDialog(),
-    };
+    }
 
     const stripNestedFromSubmit = (data: Record<string, string>) => {
-      delete data.email_addresses;
-      delete data.social_accounts;
-    };
+      delete data.email_addresses
+      delete data.social_accounts
+    }
 
     return (
       <>
@@ -107,8 +107,7 @@ export const AdminUserExtEditor: FC = ErrorBoundary.with(
           fieldProps={{ email_addresses: { hidden: true }, social_accounts: { hidden: true } }}
           extraActions={[resetUserPasswordButton]}
           onCreated={onCreated}
-          beforeSubmit={stripNestedFromSubmit}
-        >
+          beforeSubmit={stripNestedFromSubmit}>
           {id && (
             <>
               <McpTokenSection userId={id} />
@@ -120,6 +119,6 @@ export const AdminUserExtEditor: FC = ErrorBoundary.with(
           <br />
         </AdminEditor>
       </>
-    );
+    )
   })
-);
+)

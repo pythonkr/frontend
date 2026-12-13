@@ -1,86 +1,86 @@
-import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
-import { UserSignInAccount, UserSignInMethod } from "@frontend/shop/components/common";
-import { useShopClient, useSignOutMutation, useUserStatus } from "@frontend/shop/hooks";
-import { UserSignedInStatus } from "@frontend/shop/schemas";
-import { AccountCircle, CalendarMonth, Login, Logout, ManageAccounts, Receipt } from "@mui/icons-material";
-import { Button, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, styled, Typography } from "@mui/material";
-import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, MouseEvent, useState } from "react";
-import { Link as RouterLink } from "react-router-dom";
+import { AccountCircle, CalendarMonth, Login, Logout, ManageAccounts, Receipt } from '@mui/icons-material'
+import { Button, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, styled, Typography } from '@mui/material'
+import { ErrorBoundary, Suspense } from '@suspensive/react'
+import { type FC, type MouseEvent, useState } from 'react'
+import { Link as RouterLink } from 'react-router'
 
-import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
+import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
+import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
+import { UserSignInAccount, UserSignInMethod } from '@frontend/shop/components/common'
+import { useShopClient, useSignOutMutation, useUserStatus } from '@frontend/shop/hooks'
+import type { UserSignedInStatus } from '@frontend/shop/schemas'
 
 const ColoredIconButton = styled(IconButton)(({ theme }) => ({
   color: theme.palette.primary.nonFocus,
-  "&:hover": { color: theme.palette.primary.dark },
-  "&:active": { color: theme.palette.primary.main },
-  transition: "color 0.4s ease, background-color 0.4s ease",
-}));
+  '&:hover': { color: theme.palette.primary.dark },
+  '&:active': { color: theme.palette.primary.main },
+  transition: 'color 0.4s ease, background-color 0.4s ease',
+}))
 
 const ColoredTextButton = styled(Button)(({ theme }) => ({
   color: theme.palette.primary.nonFocus,
-  textTransform: "none",
+  textTransform: 'none',
   fontWeight: 500,
-  maxWidth: "12rem",
-  "& .MuiButton-startIcon": { marginRight: theme.spacing(0.75) },
-  "&:hover": { color: theme.palette.primary.dark, backgroundColor: "transparent" },
-  "&:active": { color: theme.palette.primary.main },
-  transition: "color 0.4s ease, background-color 0.4s ease",
-}));
+  maxWidth: '12rem',
+  '& .MuiButton-startIcon': { marginRight: theme.spacing(0.75) },
+  '&:hover': { color: theme.palette.primary.dark, backgroundColor: 'transparent' },
+  '&:active': { color: theme.palette.primary.main },
+  transition: 'color 0.4s ease, background-color 0.4s ease',
+}))
 
-const LabelText = styled("span")({
-  overflow: "hidden",
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-});
+const LabelText = styled('span')({
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+})
 
-type UserMenuButtonProps = { onClose?: () => void; showLabel?: boolean };
+type UserMenuButtonProps = { onClose?: () => void; showLabel?: boolean }
 
 type InnerUserMenuButtonPropType = UserMenuButtonProps & {
-  loading?: boolean;
-  user?: UserSignedInStatus["data"]["user"];
-  onSignOut?: () => void;
-};
+  loading?: boolean
+  user?: UserSignedInStatus['data']['user']
+  onSignOut?: () => void
+}
 
 const InnerUserMenuButton: FC<InnerUserMenuButtonPropType> = ({ loading, user, onSignOut, onClose, showLabel }) => {
-  const { language } = useAppContext();
-  const { accountsDomain } = useCommonContext();
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-  const open = Boolean(anchorEl);
+  const { language } = useAppContext()
+  const { accountsDomain } = useCommonContext()
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
+  const open = Boolean(anchorEl)
 
-  const handleOpen = (event: MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget);
-  const handleMenuClose = () => setAnchorEl(null);
+  const handleOpen = (event: MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget)
+  const handleMenuClose = () => setAnchorEl(null)
 
-  const signInLabel = language === "ko" ? "로그인" : "Sign In";
-  const myTimetableLabel = language === "ko" ? "나의 세션 시간표 보기" : "View My Session Schedule";
-  const orderHistoryLabel = language === "ko" ? "결제 내역" : "Order History";
-  const manageAccountLabel = language === "ko" ? "계정 관리" : "Manage Account";
-  const signOutLabel = language === "ko" ? "로그아웃" : "Sign Out";
+  const signInLabel = language === 'ko' ? '로그인' : 'Sign In'
+  const myTimetableLabel = language === 'ko' ? '나의 세션 시간표 보기' : 'View My Session Schedule'
+  const orderHistoryLabel = language === 'ko' ? '결제 내역' : 'Order History'
+  const manageAccountLabel = language === 'ko' ? '계정 관리' : 'Manage Account'
+  const signOutLabel = language === 'ko' ? '로그아웃' : 'Sign Out'
 
   const closeAll = () => {
-    handleMenuClose();
-    onClose?.();
-  };
+    handleMenuClose()
+    onClose?.()
+  }
 
   const goToAccounts = () => {
-    handleMenuClose();
-    onClose?.();
-    window.open(accountsDomain, "_blank", "noopener,noreferrer");
-  };
+    handleMenuClose()
+    onClose?.()
+    window.open(accountsDomain, '_blank', 'noopener,noreferrer')
+  }
 
   const handleSignOut = () => {
-    handleMenuClose();
-    onClose?.();
-    onSignOut?.();
-  };
+    handleMenuClose()
+    onClose?.()
+    onSignOut?.()
+  }
 
-  const triggerIcon = user ? <AccountCircle /> : <Login />;
-  const triggerLabel = user ? user.display || user.email : signInLabel;
+  const triggerIcon = user ? <AccountCircle /> : <Login />
+  const triggerLabel = user ? user.display || user.email : signInLabel
   const ariaProps = {
-    "aria-controls": open ? "user-menu" : undefined,
-    "aria-haspopup": "true" as const,
-    "aria-expanded": open ? ("true" as const) : undefined,
-  };
+    'aria-controls': open ? 'user-menu' : undefined,
+    'aria-haspopup': 'true' as const,
+    'aria-expanded': open ? ('true' as const) : undefined,
+  }
 
   return (
     <>
@@ -98,10 +98,9 @@ const InnerUserMenuButton: FC<InnerUserMenuButtonPropType> = ({ loading, user, o
         anchorEl={anchorEl}
         open={open}
         onClose={handleMenuClose}
-        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-        transformOrigin={{ vertical: "top", horizontal: "right" }}
-        slotProps={{ paper: { sx: { minWidth: 180, mt: 0.5 } } }}
-      >
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+        slotProps={{ paper: { sx: { minWidth: 180, mt: 0.5 } } }}>
         {user ? (
           [
             <UserNameItem key="username" disabled>
@@ -145,16 +144,16 @@ const InnerUserMenuButton: FC<InnerUserMenuButtonPropType> = ({ loading, user, o
         )}
       </Menu>
     </>
-  );
-};
+  )
+}
 
 const UserMenuButtonContent: FC<UserMenuButtonProps> = ({ onClose, showLabel }) => {
-  const shopAPIClient = useShopClient();
-  const signOutMutation = useSignOutMutation(shopAPIClient);
-  const { data } = useUserStatus(shopAPIClient);
+  const shopAPIClient = useShopClient()
+  const signOutMutation = useSignOutMutation(shopAPIClient)
+  const { data } = useUserStatus(shopAPIClient)
 
-  return <InnerUserMenuButton user={data?.data.user} onSignOut={signOutMutation.mutate} onClose={onClose} showLabel={showLabel} />;
-};
+  return <InnerUserMenuButton user={data?.data.user} onSignOut={signOutMutation.mutate} onClose={onClose} showLabel={showLabel} />
+}
 
 export const UserMenuButton: FC<UserMenuButtonProps> = ({ onClose, showLabel }) => (
   <ErrorBoundary fallback={<InnerUserMenuButton onClose={onClose} showLabel={showLabel} />}>
@@ -162,12 +161,12 @@ export const UserMenuButton: FC<UserMenuButtonProps> = ({ onClose, showLabel }) 
       <UserMenuButtonContent onClose={onClose} showLabel={showLabel} />
     </Suspense>
   </ErrorBoundary>
-);
+)
 
 const UserNameItem = styled(MenuItem)(({ theme }) => ({
   opacity: 1,
-  "&.Mui-disabled": { opacity: 1 },
-  pointerEvents: "none",
+  '&.Mui-disabled': { opacity: 1 },
+  pointerEvents: 'none',
   paddingTop: theme.spacing(1),
   paddingBottom: theme.spacing(1),
-}));
+}))

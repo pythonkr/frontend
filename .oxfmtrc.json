@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "bracketSameLine": true,
+  "printWidth": 150,
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "sortPackageJson": false,
+  "sortImports": {
+    "internalPattern": ["@frontend/", "@apps/"]
+  },
+  "ignorePatterns": ["pnpm-lock.yaml", ".claude"]
+}

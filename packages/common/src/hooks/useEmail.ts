@@ -1,11 +1,8 @@
-export const useEmail: () => { sendEmail: () => void } = () => {
-  const sendEmail = () => {
-    const email = "pyconkr@pycon.kr";
-    const subject = "파이콘 한국 문의";
-    const body = "";
+const MAILTO_HREF = `mailto:pyconkr@pycon.kr?subject=${encodeURIComponent('파이콘 한국 문의')}&body=`
 
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  return { sendEmail };
-};
+export const useEmail: () => { mailtoHref: string; sendEmail: () => void } = () => ({
+  mailtoHref: MAILTO_HREF,
+  sendEmail: () => {
+    window.location.href = MAILTO_HREF
+  },
+})

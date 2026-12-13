@@ -1,64 +1,68 @@
-import { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
-import { Stack, styled } from "@mui/material";
-import { FC } from "react";
-import { Link } from "react-router-dom";
-import { isNonNullish } from "remeda";
+import { Stack, styled } from '@mui/material'
+import type { FC } from 'react'
+import { Link } from 'react-router'
+import { isNonNullish } from 'remeda'
+
+import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
 type BreadCrumbPropType = {
-  title: string;
-  parentSiteMaps: (NestedSiteMapSchema | undefined)[];
-};
+  title: string
+  parentSiteMaps: (NestedSiteMapSchema | undefined)[]
+}
 
 export const BreadCrumb: FC<BreadCrumbPropType> = ({ title, parentSiteMaps }) => {
-  let route = "/";
   return (
     <BreadCrumbContainer>
-      <BreadcrumbPathContainer direction="row" alignItems="center">
+      <BreadcrumbPathContainer direction="row" sx={{ alignItems: 'center' }}>
         {parentSiteMaps
           .slice(1, -1)
           .filter((routeInfo) => isNonNullish(routeInfo))
-          .map(({ route_code, name }, index) => {
-            route += `${route_code}/`;
+          .map(({ name }, index, crumbs) => {
+            // 앞선 항목들의 route_code를 이어 붙인 절대 경로
+            const route = `/${crumbs
+              .slice(0, index + 1)
+              .map((crumb) => `${crumb.route_code}/`)
+              .join('')}`
             return (
               <span key={index}>
                 {index > 0 && <span className="separator">&gt;</span>}
                 <Link to={route} children={name} />
               </span>
-            );
+            )
           })}
       </BreadcrumbPathContainer>
       <PageTitle>{title}</PageTitle>
     </BreadCrumbContainer>
-  );
-};
+  )
+}
 
 const BreadCrumbContainer = styled(Stack)(({ theme }) => ({
-  position: "fixed",
+  position: 'fixed',
 
-  top: "3.625rem",
-  width: "100%",
-  height: "4.5rem",
-  background: "linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45))",
-  boxShadow: "0 1px 10px rgba(0, 0, 0, 0.1)",
-  backdropFilter: "blur(10px)",
+  top: '3.625rem',
+  width: '100%',
+  height: '4.5rem',
+  background: 'linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.45))',
+  boxShadow: '0 1px 10px rgba(0, 0, 0, 0.1)',
+  backdropFilter: 'blur(10px)',
 
-  gap: "0.25rem",
-  justifyContent: "center",
-  alignItems: "flex-start",
+  gap: '0.25rem',
+  justifyContent: 'center',
+  alignItems: 'flex-start',
 
   zIndex: theme.zIndex.appBar - 1,
 
-  paddingRight: "8rem",
-  paddingLeft: "8rem",
+  paddingRight: '8rem',
+  paddingLeft: '8rem',
 
-  [theme.breakpoints.down("lg")]: {
-    paddingRight: "2rem",
-    paddingLeft: "2rem",
+  [theme.breakpoints.down('lg')]: {
+    paddingRight: '2rem',
+    paddingLeft: '2rem',
   },
-  [theme.breakpoints.down("sm")]: {
-    paddingRight: "1rem",
-    paddingLeft: "1rem",
+  [theme.breakpoints.down('sm')]: {
+    paddingRight: '1rem',
+    paddingLeft: '1rem',
   },
-}));
+}))
 
 const BreadcrumbPathContainer = styled(Stack)`
   font-size: 9.75px;
@@ -78,11 +82,11 @@ const BreadcrumbPathContainer = styled(Stack)`
     color: #4e869d;
     margin: 0 5px;
   }
-`;
+`
 
-const PageTitle = styled("h1")`
+const PageTitle = styled('h1')`
   font-size: 27px;
   font-weight: 600;
   color: #000000;
   margin: 0;
-`;
+`

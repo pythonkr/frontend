@@ -1,53 +1,53 @@
-import { ButtonBase, styled } from "@mui/material";
-import { FC } from "react";
+import { ButtonBase, styled } from '@mui/material'
+import type { FC } from 'react'
 
-import { LOCAL_STORAGE_LANGUAGE_KEY } from "@apps/pyconkr-2025/consts/local_stroage";
-import { useAppContext } from "@apps/pyconkr-2025/contexts/app_context";
+import { LOCAL_STORAGE_LANGUAGE_KEY } from '@apps/pyconkr-2025/consts/local-storage'
+import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
 
 interface MobileLanguageToggleProps {
-  isMainPath?: boolean;
+  isMainPath?: boolean
 }
 
 export const MobileLanguageToggle: FC<MobileLanguageToggleProps> = ({ isMainPath = true }) => {
-  const { language, setAppContext } = useAppContext();
+  const { language, setAppContext } = useAppContext()
 
   const toggleLanguage = () => {
-    const newLanguage = language === "ko" ? "en" : "ko";
-    localStorage.setItem(LOCAL_STORAGE_LANGUAGE_KEY, newLanguage);
-    setAppContext((ps) => ({ ...ps, language: newLanguage }));
-  };
+    const newLanguage = language === 'ko' ? 'en' : 'ko'
+    localStorage.setItem(LOCAL_STORAGE_LANGUAGE_KEY, newLanguage)
+    setAppContext((ps) => ({ ...ps, language: newLanguage }))
+  }
 
   return (
     <ToggleContainer isMainPath={isMainPath} onClick={toggleLanguage}>
-      <LanguageButton isActive={language === "ko"} isMainPath={isMainPath} children="KO" />
-      <LanguageButton isActive={language === "en"} isMainPath={isMainPath} children="EN" />
+      <LanguageButton isActive={language === 'ko'} isMainPath={isMainPath} children="KO" />
+      <LanguageButton isActive={language === 'en'} isMainPath={isMainPath} children="EN" />
     </ToggleContainer>
-  );
-};
+  )
+}
 
-const ToggleContainer = styled("div")<{ isMainPath: boolean }>(({ theme, isMainPath }) => ({
-  display: "flex",
-  width: "4rem",
-  height: "1.5rem",
-  border: "1px solid white",
+const ToggleContainer = styled('div')<{ isMainPath: boolean }>(({ theme, isMainPath }) => ({
+  display: 'flex',
+  width: '4rem',
+  height: '1.5rem',
+  border: '1px solid white',
   borderRadius: 15,
   padding: 2,
   gap: 2,
   backgroundColor: isMainPath
     ? theme.palette.mobileNavigation.main.languageToggle.background
     : theme.palette.mobileNavigation.sub.languageToggle.background,
-}));
+}))
 
 const LanguageButton = styled(ButtonBase)<{ isActive: boolean; isMainPath: boolean }>(({ theme, isActive, isMainPath }) => ({
   flex: 1,
-  height: "100%",
+  height: '100%',
   borderRadius: 13,
   fontSize: 12,
   fontWeight: 400,
-  transition: "all 0.2s ease",
+  transition: 'all 0.2s ease',
 
   color: isMainPath ? theme.palette.mobileHeader.main.text : theme.palette.mobileHeader.sub.text,
-  backgroundColor: "transparent",
+  backgroundColor: 'transparent',
 
   ...(isActive && {
     backgroundColor: isMainPath
@@ -57,7 +57,7 @@ const LanguageButton = styled(ButtonBase)<{ isActive: boolean; isMainPath: boole
     fontWeight: 600,
   }),
 
-  "&:hover": {
+  '&:hover': {
     backgroundColor: isActive
       ? isMainPath
         ? theme.palette.mobileNavigation.main.languageToggle.active.hover
@@ -67,8 +67,8 @@ const LanguageButton = styled(ButtonBase)<{ isActive: boolean; isMainPath: boole
         : theme.palette.mobileNavigation.sub.languageToggle.inactive.hover,
   },
 
-  WebkitFontSmoothing: "antialiased",
-  MozOsxFontSmoothing: "grayscale",
-  textRendering: "optimizeLegibility",
-  WebkitTextStroke: "0.5px transparent",
-}));
+  WebkitFontSmoothing: 'antialiased',
+  MozOsxFontSmoothing: 'grayscale',
+  textRendering: 'optimizeLegibility',
+  WebkitTextStroke: '0.5px transparent',
+}))
