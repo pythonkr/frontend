@@ -1,7 +1,12 @@
-onlyBuiltDependencies:
-  - core-js
-  - esbuild
-  - unrs-resolver
 packages:
   - apps/*
   - packages/*
+
+resolvePeersFromWorkspaceRoot: true
+
+minimumReleaseAge: 1440
+
+allowBuilds:
+  core-js: false
+  esbuild: false
+  unrs-resolver: false

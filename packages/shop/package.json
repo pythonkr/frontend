@@ -1,11 +1,8 @@
 {
   "name": "@frontend/shop",
   "type": "module",
-  "main": "./src/index.tsx",
-  "scripts": {
-    "build": "rollup -c"
-  },
+  "private": true,
   "dependencies": {
-    "@frontend/common": "workspace:^"
+    "@frontend/common": "workspace:*"
   }
 }

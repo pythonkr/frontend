@@ -13,8 +13,8 @@
 
 ## 요구 사항
 
-- Node.js 22+
-- pnpm (`package.json`의 `packageManager` 필드 버전. `corepack enable`로 자동 설치 가능)
+- pnpm 10 이상. 실행하면 `package.json`의 `packageManager`에 지정된 pnpm 12로 자동 전환됩니다.
+- Node.js는 따로 맞추지 않아도 됩니다. pnpm이 `devEngines.runtime`에 지정된 Node 26을 내려받아 스크립트를 실행합니다.
 - 첫 실행 시 mkcert가 로컬 CA를 시스템 신뢰 저장소에 자동 설치합니다 (관리자 비밀번호 요구될 수 있음)
 
 ## 설치

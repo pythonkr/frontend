@@ -1,36 +1,35 @@
 {
   "name": "frontend",
+  "type": "module",
+  "private": true,
   "version": "0.1.0",
+  "packageManager": "pnpm@12.26.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.13.1",
+      "onFail": "download"
+    }
+  },
   "scripts": {
-    "@frontend/common": "pnpm -F @frontend/common",
-    "@frontend/shop": "pnpm -F @frontend/shop",
-    "build:@frontend": "pnpm -r run build",
-    "@apps/pyconkr-2025": "pnpm -F ./apps/pyconkr-2025",
     "dev:@apps/pyconkr-2025": "pnpm vite ./apps/pyconkr-2025",
     "gen:mdx:@apps/pyconkr-2025": "node scripts/gen-mdx-components.mjs apps/pyconkr-2025 2025.pycon.kr",
     "build:@apps/pyconkr-2025": "pnpm gen:mdx:@apps/pyconkr-2025 && tsc -b && pnpm vite build ./apps/pyconkr-2025",
     "preview:@apps/pyconkr-2025": "pnpm vite preview ./apps/pyconkr-2025",
-    "@apps/pyconkr-2026": "pnpm -F ./apps/pyconkr-2026",
     "dev:@apps/pyconkr-2026": "pnpm vite ./apps/pyconkr-2026",
     "gen:mdx:@apps/pyconkr-2026": "node scripts/gen-mdx-components.mjs apps/pyconkr-2026 2026.pycon.kr",
     "build:@apps/pyconkr-2026": "pnpm gen:mdx:@apps/pyconkr-2026 && tsc -b && pnpm vite build ./apps/pyconkr-2026",
     "preview:@apps/pyconkr-2026": "pnpm vite preview ./apps/pyconkr-2026",
     "dev:@apps/pyconkr-admin": "pnpm vite ./apps/pyconkr-admin",
     "build:@apps/pyconkr-admin": "tsc -b && pnpm vite build ./apps/pyconkr-admin",
-    "preview:@apps/pyconkr-admin": "pnpm vite preview ./apps/pyconkr-participant-portal",
+    "preview:@apps/pyconkr-admin": "pnpm vite preview ./apps/pyconkr-admin",
     "dev:@apps/pyconkr-participant-portal": "pnpm vite ./apps/pyconkr-participant-portal",
     "build:@apps/pyconkr-participant-portal": "tsc -b && pnpm vite build ./apps/pyconkr-participant-portal",
-    "preview:@apps/pyconkr-participant-portal": "pnpm vite preview ./apps/pyconkr-admin",
+    "preview:@apps/pyconkr-participant-portal": "pnpm vite preview ./apps/pyconkr-participant-portal",
     "lint": "eslint .",
     "format": "prettier --write \"{apps,packages}/**/*.{js,jsx,ts,tsx}\"",
-    "format:check": "prettier --check \"{apps,packages}/**/*.{js,jsx,ts,tsx}\"",
-    "predeploy": "pnpm build:@apps/pyconkr-2025",
-    "deploy": "gh-pages -d dist"
+    "format:check": "prettier --check \"{apps,packages}/**/*.{js,jsx,ts,tsx}\""
   },
-  "workspaces": [
-    "packages/*",
-    "apps/*"
-  ],
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
@@ -52,11 +51,9 @@
     "@tanstack/react-query": "^5.76.1",
     "@uiw/react-md-editor": "^4.0.7",
     "ajv-draft-04": "^1.0.0",
-    "astring": "^1.9.0",
     "axios": "^1.9.0",
     "crypto-js": "^4.2.0",
     "d3-format": "^3",
-    "globals": "^15.15.0",
     "json-schema": "^0.4.0",
     "luxon": "^3.7.1",
     "mui-mdx-components": "^0.5.0",
@@ -64,7 +61,6 @@
     "papaparse": "^5.5.4",
     "react": "^19.1.0",
     "react-confetti": "^6.4.0",
-    "react-docgen-typescript": "^2.4.0",
     "react-dom": "^19.1.0",
     "react-fast-marquee": "^1.6.5",
     "react-hook-form": "^7.58.0",
@@ -78,10 +74,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.26.0",
-    "@rollup/plugin-commonjs": "^28.0.3",
-    "@rollup/plugin-json": "^6.1.0",
-    "@rollup/plugin-node-resolve": "^16.0.1",
-    "@rollup/plugin-replace": "^6.0.2",
     "@tanstack/react-query-devtools": "^5.76.1",
     "@types/crypto-js": "^4.2.2",
     "@types/d3-format": "^3",
@@ -106,18 +98,14 @@
     "eslint-plugin-prettier": "^5.4.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
-    "gh-pages": "^6.3.0",
+    "globals": "^15.15.0",
     "iamport-typings": "^1.4.0",
     "prettier": "^3.5.3",
-    "rollup": "^4.40.2",
-    "rollup-plugin-import-css": "^3.5.8",
-    "rollup-plugin-typescript2": "^0.36.0",
+    "react-docgen-typescript": "^2.4.0",
     "typescript": "~5.7.3",
     "typescript-eslint": "^8.32.1",
     "vite": "^6.3.5",
-    "vite-plugin-mdx": "^3.6.1",
     "vite-plugin-mkcert": "^1.17.8",
     "vite-plugin-svgr": "^4.3.0"
-  },
-  "packageManager": "pnpm@10.7.1+sha512.2d92c86b7928dc8284f53494fb4201f983da65f0fb4f0d40baafa5cf628fa31dae3e5968f12466f17df7e97310e30f343a648baea1b9b350685dafafffdf5808"
+  }
 }
