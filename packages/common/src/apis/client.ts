@@ -138,13 +138,6 @@ export const formatBackendErrorMessage = (error: unknown, fallback: string): str
 
 type supportedLanguages = 'ko' | 'en'
 
-type AxiosRequestWithoutPayload = <T = unknown, Resp = AxiosResponse<T>, D = unknown>(url: string, config?: AxiosRequestConfig<D>) => Promise<Resp>
-type AxiosRequestWithPayload = <T = unknown, Resp = AxiosResponse<T>, D = unknown>(
-  url: string,
-  data?: D,
-  config?: AxiosRequestConfig<D>
-) => Promise<Resp>
-
 export class BackendAPIClient {
   readonly language: supportedLanguages
   readonly baseURL: string
@@ -194,32 +187,18 @@ export class BackendAPIClient {
     return getCookie(this.sessionCookieName)
   }
 
-  _safe_request_without_payload(requestFunc: AxiosRequestWithoutPayload): AxiosRequestWithoutPayload {
-    return async <T = unknown, Resp = AxiosResponse<T>, D = unknown>(url: string, config?: AxiosRequestConfig<D>) => {
-      try {
-        return await requestFunc<T, Resp, D>(url, config)
-      } catch (error) {
-        const clientError = new BackendAPIClientError(error)
-        reportServerError(clientError)
-        throw clientError
-      }
-    }
-  }
-
-  _safe_request_with_payload(requestFunc: AxiosRequestWithPayload): AxiosRequestWithPayload {
-    return async <T = unknown, Resp = AxiosResponse<T>, D = unknown>(url: string, data: D, config?: AxiosRequestConfig<D>) => {
-      try {
-        return await requestFunc<T, Resp, D>(url, data, config)
-      } catch (error) {
-        const clientError = new BackendAPIClientError(error)
-        reportServerError(clientError)
-        throw clientError
-      }
+  async _safe<R>(request: () => Promise<R>): Promise<R> {
+    try {
+      return await request()
+    } catch (error) {
+      const clientError = new BackendAPIClientError(error)
+      reportServerError(clientError)
+      throw clientError
     }
   }
 
   async get<T, D = unknown>(url: string, config?: AxiosRequestConfig<D>): Promise<T> {
-    return (await this._safe_request_without_payload(this.backendAPI.get)<T, AxiosResponse<T>, D>(url, config)).data
+    return (await this._safe(() => this.backendAPI.get<T, AxiosResponse<T>, D>(url, config))).data
   }
   // 배열을 반환하는 목록 API 전용. 형태를 검증해 소비 지점의 `.map is not a function` 대신 원인을 알 수 있는 에러로 끊는다.
   async getList<T, D = unknown>(url: string, config?: AxiosRequestConfig<D>): Promise<T[]> {
@@ -228,25 +207,25 @@ export class BackendAPIClient {
     throw new BackendAPIResponseShapeError(`${url} 응답이 배열이 아닙니다: ${describeResponseShape(data)}`)
   }
   async post<T, D>(url: string, data: D, config?: AxiosRequestConfig<D>): Promise<T> {
-    return (await this._safe_request_with_payload(this.backendAPI.post)<T, AxiosResponse<T>, D>(url, data, config)).data
+    return (await this._safe(() => this.backendAPI.post<T, AxiosResponse<T>, D>(url, data, config))).data
   }
   async put<T, D>(url: string, data: D, config?: AxiosRequestConfig<D>): Promise<T> {
-    return (await this._safe_request_with_payload(this.backendAPI.put)<T, AxiosResponse<T>, D>(url, data, config)).data
+    return (await this._safe(() => this.backendAPI.put<T, AxiosResponse<T>, D>(url, data, config))).data
   }
   async patch<T, D>(url: string, data: D, config?: AxiosRequestConfig<D>): Promise<T> {
-    return (await this._safe_request_with_payload(this.backendAPI.patch)<T, AxiosResponse<T>, D>(url, data, config)).data
+    return (await this._safe(() => this.backendAPI.patch<T, AxiosResponse<T>, D>(url, data, config))).data
   }
   async delete<T, D = unknown>(url: string, config?: AxiosRequestConfig<D>): Promise<T> {
-    return (await this._safe_request_without_payload(this.backendAPI.delete)<T, AxiosResponse<T>, D>(url, config)).data
+    return (await this._safe(() => this.backendAPI.delete<T, AxiosResponse<T>, D>(url, config))).data
   }
   // get/put 과 달리 전체 AxiosResponse(헤더·status) 를 반환.
   async getResponse<T, D = unknown>(url: string, config?: AxiosRequestConfig<D>): Promise<AxiosResponse<T>> {
-    return this._safe_request_without_payload(this.backendAPI.get)<T, AxiosResponse<T>, D>(url, config)
+    return this._safe(() => this.backendAPI.get<T, AxiosResponse<T>, D>(url, config))
   }
   async putResponse<T, D = unknown>(url: string, data: D, config?: AxiosRequestConfig<D>): Promise<AxiosResponse<T>> {
-    return this._safe_request_with_payload(this.backendAPI.put)<T, AxiosResponse<T>, D>(url, data, config)
+    return this._safe(() => this.backendAPI.put<T, AxiosResponse<T>, D>(url, data, config))
   }
   async headResponse<D = unknown>(url: string, config?: AxiosRequestConfig<D>): Promise<AxiosResponse<void>> {
-    return this._safe_request_without_payload(this.backendAPI.head)<void, AxiosResponse<void>, D>(url, config)
+    return this._safe(() => this.backendAPI.head<void, AxiosResponse<void>, D>(url, config))
   }
 }

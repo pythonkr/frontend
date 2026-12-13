@@ -31,8 +31,8 @@ export const dayBoundsMs = (
   spans: readonly { start_at: string; end_at: string }[]
 ): { dayStartMs: number; dayEndMs: number } => {
   const base = DateTime.fromISO(isoDate)
-  let start = base.set({ hour: startHour, minute: 0, second: 0, millisecond: 0 })
-  let end = base.set({ hour: endHour, minute: 0, second: 0, millisecond: 0 })
+  let start: DateTime = base.set({ hour: startHour, minute: 0, second: 0, millisecond: 0 })
+  let end: DateTime = base.set({ hour: endHour, minute: 0, second: 0, millisecond: 0 })
   for (const s of spans) {
     const spanStart = DateTime.fromISO(s.start_at).startOf('hour')
     const spanEnd = ceilToHour(DateTime.fromISO(s.end_at))
