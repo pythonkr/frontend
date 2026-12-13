@@ -20,6 +20,7 @@ import { isEmpty, isNullish } from 'remeda'
 
 import { OneDetailsOpener, PrimaryStyledDetails } from '@frontend/common/components/mdx-components'
 import { useBackendContext } from '@frontend/common/hooks/useAPI'
+import { isKeyOf } from '@frontend/common/i18n'
 import { formatBackendErrorMessage } from '@frontend/shop/apis'
 import { OrderProductRelationOptionInput, PriceDisplay, SignInGuard, TicketInfoDisplay } from '@frontend/shop/components/common'
 import { InfoRow, InfoTitleRow } from '@frontend/shop/components/common/info-table'
@@ -32,6 +33,7 @@ import {
   useShopClient,
 } from '@frontend/shop/hooks'
 import { useShopTranslation } from '@frontend/shop/locales'
+import { ko } from '@frontend/shop/locales/ko'
 import type { Order, OrderProductItem, TicketInfoRequest } from '@frontend/shop/schemas'
 import { isOrderProductOptionModifiable, isTicketFormFieldKey, PHONE_REGEX, TICKET_FORM_FIELD } from '@frontend/shop/utils'
 
@@ -348,7 +350,14 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
         <TableBody>
           <InfoTitleRow title={t('order.orderInfo')} />
           <InfoRow label={t('order.orderedPrice')} value={<PriceDisplay price={order.first_paid_price} />} />
-          <InfoRow label={t('order.status')} value={t(`order.paymentStatus.${order.current_status}`)} />
+          <InfoRow
+            label={t('order.status')}
+            value={
+              isKeyOf(ko.order.paymentStatus, order.current_status)
+                ? t(`order.paymentStatus.${order.current_status}`)
+                : t('order.unknownPaymentStatus', { status: order.current_status })
+            }
+          />
           {order.customer_info && (
             <>
               <InfoTitleRow title={t('order.customerInfo')} />

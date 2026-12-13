@@ -22,6 +22,7 @@ import { LoadingPage } from '@apps/pyconkr-participant-portal/components/element
 import { SignInGuard } from '@apps/pyconkr-participant-portal/components/elements/signin-guard'
 import { Page } from '@apps/pyconkr-participant-portal/components/page'
 import { useAppTranslation } from '@apps/pyconkr-participant-portal/locales'
+import { ko } from '@apps/pyconkr-participant-portal/locales/ko'
 import { FallbackImage, Fieldset } from '@frontend/common/components'
 import {
   useListPresentationsQuery,
@@ -29,6 +30,7 @@ import {
   useParticipantPortalClient,
   useSignedInUserQuery,
 } from '@frontend/common/hooks/useParticipantPortalAPI'
+import { isKeyOf } from '@frontend/common/i18n'
 
 const ProfileImageSize: CSSProperties['width' | 'height'] = '8rem'
 
@@ -178,7 +180,16 @@ const InnerLandingPage: FC = () => {
                       <ListItemButton
                         component={RouterLink}
                         to={navigateTo}
-                        children={<ListItemText primary={audit.str_repr} secondary={t(`home.auditStatus.${audit.status}`)} />}
+                        children={
+                          <ListItemText
+                            primary={audit.str_repr}
+                            secondary={
+                              isKeyOf(ko.home.auditStatus, audit.status)
+                                ? t(`home.auditStatus.${audit.status}`)
+                                : t('home.unknownAuditStatus', { status: audit.status })
+                            }
+                          />
+                        }
                       />
                     </ListItem>
                   )

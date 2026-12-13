@@ -3,12 +3,12 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import type { FC } from 'react'
 import { isArray, isEmpty } from 'remeda'
 
+import { isKeyOf } from '@frontend/common/i18n'
 import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
 import { useShopTranslation } from '@frontend/shop/locales'
 import { ko } from '@frontend/shop/locales/ko'
 
 // 번역이 있는 소셜 로그인 제공자. 그 외 제공자는 이름을 그대로 보여준다.
-const isTranslatedProvider = (provider: string): provider is keyof typeof ko.userIdent.providers => Object.hasOwn(ko.userIdent.providers, provider)
 
 const ErrorBoundariedText: FC<{ i18nKey: 'userIdent.guest' | 'userIdent.signedOut' }> = ({ i18nKey }) => {
   const { t } = useShopTranslation()
@@ -32,7 +32,7 @@ export const UserSignInMethod: FC = ErrorBoundary.with(
 
     const signInMethod = data.data.methods[0]
     if (signInMethod.method !== 'socialaccount') return signInMethod.method
-    return isTranslatedProvider(signInMethod.provider) ? t(`userIdent.providers.${signInMethod.provider}`) : signInMethod.provider
+    return isKeyOf(ko.userIdent.providers, signInMethod.provider) ? t(`userIdent.providers.${signInMethod.provider}`) : signInMethod.provider
   })
 )
 

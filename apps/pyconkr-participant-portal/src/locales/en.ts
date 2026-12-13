@@ -44,6 +44,7 @@ export const en: LocaleShape<typeof ko> = {
       rejected: 'Rejected',
       cancelled: 'Cancelled',
     },
+    unknownAuditStatus: 'Unknown status ({{status}})',
   },
   profileEditor: {
     title: 'Edit Profile Information',
@@ -82,6 +83,7 @@ export const en: LocaleShape<typeof ko> = {
     rejected: 'Your modification request has been rejected. ',
     rejectReason: 'The reason for rejection is as follows: ',
     cancelled: 'This is a modification request that you have cancelled.',
+    unknown: 'Unknown status.',
   },
   auditInProgress: {
     notice:

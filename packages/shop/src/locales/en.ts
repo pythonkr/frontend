@@ -76,6 +76,7 @@ export const en: LocaleShape<typeof ko> = {
       partial_refunded: 'Partially refunded',
       refunded: 'Refunded',
     },
+    unknownPaymentStatus: 'Unknown status ({{status}})',
     phoneInvalid: 'Invalid phone number format. e.g., 010-1234-5678',
     refundOneItem: 'Refund one item',
     itemRefunded: 'Refunded',

@@ -30,6 +30,9 @@ export const getI18nInstance = (language: Language): i18n => {
   return instance
 }
 
+/** 백엔드 enum 같은 런타임 값이 리소스 묶음의 키인지 확인한다. 모르는 값이면 키 경로가 보이지 않게 대체 문구를 쓴다. */
+export const isKeyOf = <T extends object>(resource: T, key: string): key is Extract<keyof T, string> => Object.hasOwn(resource, key)
+
 /** 패키지 네임스페이스의 ko·en 리소스를 등록하고, 그 네임스페이스의 번역 훅을 돌려준다. */
 export const defineLocale = <const NS extends keyof ResourceNamespaceMap>(
   ns: NS,

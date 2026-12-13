@@ -76,7 +76,7 @@ const AuditNoticeHeader: FC<AuditNoticeHeaderProps> = ({ audit }) => {
     case 'cancelled':
       return <StyledNoticeHeader pName="warning" text={t('auditPreview.cancelled')} />
     default:
-      return <StyledAlertCard children={<CardContent children="알 수 없는 상태입니다." />} />
+      return <StyledAlertCard children={<CardContent children={t('auditPreview.unknown')} />} />
   }
 }
 

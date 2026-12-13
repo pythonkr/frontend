@@ -40,6 +40,7 @@ export const ko = {
       rejected: '거절됨',
       cancelled: '취소됨',
     },
+    unknownAuditStatus: '알 수 없는 상태 ({{status}})',
   },
   profileEditor: {
     title: '프로필 정보 수정',
@@ -78,6 +79,7 @@ export const ko = {
     rejected: '수정 요청이 반려되었습니다. ',
     rejectReason: '반려 사유는 다음과 같습니다: ',
     cancelled: '취소한 수정 요청입니다.',
+    unknown: '알 수 없는 상태입니다.',
   },
   auditInProgress: {
     notice:

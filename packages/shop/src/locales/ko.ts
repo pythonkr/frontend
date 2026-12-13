@@ -72,6 +72,7 @@ export const ko = {
       partial_refunded: '부분 환불됨',
       refunded: '환불됨',
     },
+    unknownPaymentStatus: '알 수 없는 상태 ({{status}})',
     phoneInvalid: '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678',
     refundOneItem: '단일 상품 환불',
     itemRefunded: '환불됨',
