@@ -2,9 +2,14 @@ import styled from '@emotion/styled'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { AccordionDetails, AccordionSummary, Accordion as MuiAccordion, Stack, Typography } from '@mui/material'
 import { type FC, useMemo, useState } from 'react'
-import Marquee from 'react-fast-marquee'
+import MarqueeModule from 'react-fast-marquee'
 
 import { Common } from '@frontend/common/hooks'
+
+// Vite 8은 "type": "module" 패키지에서 __esModule CJS의 default import로 module.exports 객체를 준다
+const Marquee: typeof MarqueeModule =
+  'default' in MarqueeModule ? (MarqueeModule as unknown as { default: typeof MarqueeModule }).default : MarqueeModule
+
 const MarqueeAccordion: FC<{ marqueeText: string; marqueeLogoSrc: string }> = ({ marqueeText, marqueeLogoSrc }) => {
   const marqueeWidth = window.innerWidth * 0.9
   const marqueeGradientWidth = window.innerWidth * 0.1

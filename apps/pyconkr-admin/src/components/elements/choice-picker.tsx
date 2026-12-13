@@ -347,7 +347,7 @@ const ChoicePickerImpl: FC<ImplProps> = ({
           </Typography>
         )
       ) : (
-        <Typography variant="body2" color={selectedSingleLabel ? 'text.primary' : 'text.secondary'}>
+        <Typography variant="body2" sx={{ color: selectedSingleLabel ? 'text.primary' : 'text.secondary' }}>
           {selectedSingleLabel ?? '선택 안 함'}
         </Typography>
       )}
