@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
     errorElement: <RootErrorPage />,
     children: [
       {
-        element: <MainLayout header={<Header />} footer={<Footer />} sponsor={<SponsorBanner tintedTiles coloredTags hideWhenEmpty />} />,
+        element: <MainLayout header={<Header />} footer={<Footer />} sponsor={<SponsorBanner />} />,
         children: [
           { path: '/preview', element: <MDXPreviewPage /> },
           { path: '/account/sign-in', element: <ShopSignInPage /> },
@@ -32,8 +32,8 @@ export const router = createBrowserRouter([
           { path: '/store/cart', element: <StoreCartPage /> },
           { path: '/store/order-histories', element: <StoreOrderHistoriesPage /> },
           { path: '/store/thank-you-for-your-purchase', element: <StoreThankYouPage /> },
-          { path: '/sponsors/:id', element: <SponsorDetailPage framedLogo coloredTags /> },
-          { path: '/presentations/:id', element: <PresentationDetailPage showTitleBanner={false} fixKoreaTimeZone wrapSpeakerOnMobile /> },
+          { path: '/sponsors/:id', element: <SponsorDetailPage /> },
+          { path: '/presentations/:id', element: <PresentationDetailPage /> },
           { path: '/pages/:id', element: <PageIdParamRenderer /> },
           { path: '*', element: <RouteRenderer /> },
         ],

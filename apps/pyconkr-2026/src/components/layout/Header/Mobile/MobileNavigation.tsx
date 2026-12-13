@@ -138,7 +138,7 @@ export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, s
             sx={{
               alignItems: 'center',
             }}>
-            <CartBadgeButton hideWhenEmpty onClose={handleClose} />
+            <CartBadgeButton onClose={handleClose} />
             <UserMenuButton onClose={handleClose} showLabel />
           </Stack>
         </Stack>

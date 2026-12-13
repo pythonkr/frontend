@@ -58,16 +58,9 @@ const LogoImage = styled('img')(({ theme }) => ({
   },
 }))
 
-type SponsorDetailPageProps = {
-  /** 로고를 배경색 있는 상자에 담아 보여준다. */
-  framedLogo: boolean
-  /** 태그에 지정된 색을 칩에 입힌다. */
-  coloredTags: boolean
-}
-
-export const SponsorDetailPage: FC<SponsorDetailPageProps> = ErrorBoundary.with(
+export const SponsorDetailPage: FC = ErrorBoundary.with(
   { fallback: ErrorFallback },
-  Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ framedLogo, coloredTags }: SponsorDetailPageProps) => {
+  Suspense.with({ fallback: <CenteredLoadingPage /> }, () => {
     const { id } = useParams()
     const { language, sponsorTiers } = useAppContext()
     const { baseUrl, mdxComponents } = useCommonContext()
@@ -84,13 +77,9 @@ export const SponsorDetailPage: FC<SponsorDetailPageProps> = ErrorBoundary.with(
 
     return (
       <PageLayout sx={{ maxWidth: '960px' }}>
-        {framedLogo ? (
-          <LogoImageContainer>
-            <LogoImage src={sponsor.logo} alt={sponsor.name} loading="lazy" />
-          </LogoImageContainer>
-        ) : (
-          <LogoImage src={sponsor.logo} alt={sponsor.name} loading="lazy" sx={{ mb: 4 }} />
-        )}
+        <LogoImageContainer>
+          <LogoImage src={sponsor.logo} alt={sponsor.name} loading="lazy" />
+        </LogoImageContainer>
         <Divider flexItem />
         <Typography
           variant="h4"
@@ -110,7 +99,7 @@ export const SponsorDetailPage: FC<SponsorDetailPageProps> = ErrorBoundary.with(
                   variant="outlined"
                   color="primary"
                   label={tag.name}
-                  sx={coloredTags && isHexColor(tag.color) ? { color: tag.color, borderColor: tag.color } : undefined}
+                  sx={isHexColor(tag.color) ? { color: tag.color, borderColor: tag.color } : undefined}
                 />
               ))}
             </Stack>

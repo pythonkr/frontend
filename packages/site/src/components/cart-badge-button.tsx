@@ -7,11 +7,7 @@ import { Link as RouterLink } from 'react-router'
 import { useCart, useShopClient } from '@frontend/shop/hooks'
 import { ColoredIconButton } from '@frontend/site/components/colored-icon-button'
 
-type CartBadgeButtonProps = {
-  onClose?: () => void
-  /** 담긴 상품이 없거나 불러오지 못하면 버튼을 숨긴다. */
-  hideWhenEmpty?: boolean
-}
+type CartBadgeButtonProps = { onClose?: () => void }
 
 type InnerCartBadgeButtonPropType = CartBadgeButtonProps & {
   loading?: boolean
@@ -20,8 +16,8 @@ type InnerCartBadgeButtonPropType = CartBadgeButtonProps & {
 
 const InnerCartBadge = styled(Badge)({ [`& .${badgeClasses.badge}`]: { top: '-12px', right: '-3px' } })
 
-const InnerCartBadgeButton: FC<InnerCartBadgeButtonPropType> = ({ loading, count, onClose, hideWhenEmpty }) => {
-  if (hideWhenEmpty && !loading && (count === undefined || count <= 0)) return null
+const InnerCartBadgeButton: FC<InnerCartBadgeButtonPropType> = ({ loading, count, onClose }) => {
+  if (!loading && (count === undefined || count <= 0)) return null
 
   return (
     <ColoredIconButton loading={loading} component={RouterLink} to="/store/cart" onClick={() => onClose?.()}>

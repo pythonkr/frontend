@@ -82,7 +82,7 @@ export default function Header() {
 
           <NavSideElementContainer sx={{ justifyContent: 'flex-end', gap: 0.5 }}>
             <LanguageSelector compact />
-            <CartBadgeButton hideWhenEmpty />
+            <CartBadgeButton />
             <UserMenuButton />
           </NavSideElementContainer>
         </HeaderInner>

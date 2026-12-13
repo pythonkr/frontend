@@ -20,19 +20,13 @@ export const router = createBrowserRouter([
     element: <App eventName={EVENT_NAME} />,
     children: [
       {
-        element: (
-          <MainLayout
-            header={<Header />}
-            footer={<Footer />}
-            sponsor={<SponsorBanner tintedTiles={false} coloredTags={false} hideWhenEmpty={false} />}
-          />
-        ),
+        element: <MainLayout header={<Header />} footer={<Footer />} sponsor={<SponsorBanner />} />,
         children: [
           ...(IS_DEBUG_ENV ? [{ path: '/debug', element: <Test /> }] : []),
           { path: '/preview', element: <MDXPreviewPage /> },
           { path: '/account/sign-in', element: <ShopSignInPage /> },
-          { path: '/sponsors/:id', element: <SponsorDetailPage framedLogo={false} coloredTags={false} /> },
-          { path: '/presentations/:id', element: <PresentationDetailPage showTitleBanner fixKoreaTimeZone={false} wrapSpeakerOnMobile={false} /> },
+          { path: '/sponsors/:id', element: <SponsorDetailPage /> },
+          { path: '/presentations/:id', element: <PresentationDetailPage /> },
           { path: '/pages/:id', element: <PageIdParamRenderer /> },
           { path: '*', element: <RouteRenderer /> },
         ],
