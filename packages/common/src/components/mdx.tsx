@@ -18,7 +18,7 @@ import {
 } from '@mui/material'
 import { ErrorBoundary } from '@suspensive/react'
 import type { MDXComponents } from 'mdx/types'
-import { type FC, type ReactNode, useEffect, useState } from 'react'
+import { type ComponentProps, type FC, type ReactNode, useEffect, useState } from 'react'
 import * as runtime from 'react/jsx-runtime'
 import remarkGfm from 'remark-gfm'
 import { isEmpty } from 'remeda'
@@ -72,37 +72,21 @@ const MDXWrapper = styled('div')(({ theme }) => ({
   },
 }))
 
+const HEADING_TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as const
+
+const NoMarginHeadings: MDXComponents = Object.fromEntries(
+  HEADING_TAGS.map((Tag) => [
+    Tag,
+    ({ children, ...props }: ComponentProps<typeof Tag>) => (
+      <Tag style={{ margin: 0 }} {...props}>
+        {children}
+      </Tag>
+    ),
+  ])
+)
+
 const CustomMDXComponents: MDXComponents = {
-  h1: ({ children, ...props }) => (
-    <h1 style={{ margin: 0 }} {...props}>
-      {children}
-    </h1>
-  ),
-  h2: ({ children, ...props }) => (
-    <h2 style={{ margin: 0 }} {...props}>
-      {children}
-    </h2>
-  ),
-  h3: ({ children, ...props }) => (
-    <h3 style={{ margin: 0 }} {...props}>
-      {children}
-    </h3>
-  ),
-  h4: ({ children, ...props }) => (
-    <h4 style={{ margin: 0 }} {...props}>
-      {children}
-    </h4>
-  ),
-  h5: ({ children, ...props }) => (
-    <h5 style={{ margin: 0 }} {...props}>
-      {children}
-    </h5>
-  ),
-  h6: ({ children, ...props }) => (
-    <h6 style={{ margin: 0 }} {...props}>
-      {children}
-    </h6>
-  ),
+  ...NoMarginHeadings,
   a: (props) => <MDXLink {...props} />,
   hr: (props) => <StyledDivider {...props} />,
   img: (props) => <img style={{ maxWidth: '100%' }} alt="" {...props} />,
