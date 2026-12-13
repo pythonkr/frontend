@@ -1,35 +1,16 @@
 import { type EmailDocument, MailEditor, type MailEditorHandle, parseEmailDocument } from '@mu-software/mail-editor'
-import { Add, Close, Save, UploadFile, Visibility } from '@mui/icons-material'
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  CircularProgress,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
-  IconButton,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material'
+import { Add, Save, UploadFile } from '@mui/icons-material'
+import { Alert, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { NotificationPageHeader, TemplatePreview, TemplateVariables } from '@apps/pyconkr-admin/components/pages/notification/_common/components'
 import { DEFAULT_INITIAL_DOCUMENT } from '@apps/pyconkr-admin/components/pages/notification/email-template-default-document'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
-import {
-  useBackendAdminClient,
-  useCreateMutation,
-  useRenderTemplateMutation,
-  useRetrieveQuery,
-  useUpdateMutation,
-} from '@frontend/common/hooks/useAdminAPI'
+import { useBackendAdminClient, useCreateMutation, useRetrieveQuery, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
 
 const APP = 'notification'
 const RESOURCE = 'emailnotificationtemplate'
@@ -60,16 +41,6 @@ type EmailTemplateSchema = EmailTemplatePayload & {
   template_variables: string[]
 }
 
-const isValidJson = (s: string): boolean => {
-  if (!s.trim()) return true
-  try {
-    JSON.parse(s)
-    return true
-  } catch {
-    return false
-  }
-}
-
 const toInitialDocument = (source: EmailTemplateSchema['editor_source'] | undefined): EmailDocument => {
   if (!source) return DEFAULT_INITIAL_DOCUMENT
   try {
@@ -93,7 +64,6 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
       description: retrievedData?.description ?? '',
       sent_from: retrievedData?.sent_from ?? '',
     }))
-    const [contextJson, setContextJson] = useState('{}')
     const [importDialogOpen, setImportDialogOpen] = useState(false)
     const [importJson, setImportJson] = useState('')
     const [overwriteDialogOpen, setOverwriteDialogOpen] = useState(false)
@@ -105,14 +75,12 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
 
     const createMutation = useCreateMutation<EmailTemplatePayload>(backendAdminClient, APP, RESOURCE)
     const updateMutation = useUpdateMutation<EmailTemplatePayload>(backendAdminClient, APP, RESOURCE, id || '')
-    const renderMutation = useRenderTemplateMutation(backendAdminClient, APP, RESOURCE)
 
     const setField = <K extends keyof EmailTemplateMetaFormData>(key: K, value: EmailTemplateMetaFormData[K]) =>
       setMeta((p) => ({ ...p, [key]: value }))
     const onClose = () => void navigate(`/${APP}/${RESOURCE}`)
 
     const isPending = createMutation.isPending || updateMutation.isPending
-    const jsonValid = isValidJson(contextJson)
     // editor_source 없이 data만 있는 템플릿(마이그레이션 seed 등)은 에디터가 기본 문서를 띄우므로,
     // 그대로 저장하면 기존 본문 HTML이 기본 문서로 덮어씌워집니다.
     const isEditorSourceMissing = !!id && !retrievedData?.editor_source?.trim() && !!retrievedData?.data?.trim()
@@ -185,24 +153,11 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
       }
     }
 
-    const handlePreview = () => {
-      if (!id || renderMutation.isPending || !jsonValid) return
-      const context = contextJson.trim() ? (JSON.parse(contextJson) as Record<string, unknown>) : {}
-      renderMutation.mutate({ id, context })
-    }
-
     const title = `${APP.toUpperCase()} > ${RESOURCE.toUpperCase()} > ${id ? '편집: ' + id : '새 객체 추가'}`
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <Stack
-          direction="row"
-          sx={{
-            justifyContent: 'space-between',
-          }}>
-          <Typography variant="h5">{title}</Typography>
-          <IconButton onClick={onClose} children={<Close />} />
-        </Stack>
+        <NotificationPageHeader title={title} onClose={onClose} />
         <Stack spacing={2} sx={{ my: 2 }}>
           <TextField label="code" value={meta.code} onChange={(e) => setField('code', e.target.value)} fullWidth />
           <TextField label="title" value={meta.title} onChange={(e) => setField('title', e.target.value)} fullWidth />
@@ -252,65 +207,17 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
             </Box>
           </Box>
 
-          {retrievedData && retrievedData.template_variables.length > 0 && (
-            <Box>
-              <Typography variant="subtitle2" sx={{ mb: 1 }}>
-                템플릿 변수
-              </Typography>
-              <Stack
-                direction="row"
-                spacing={1}
-                useFlexGap
-                sx={{
-                  flexWrap: 'wrap',
-                }}>
-                {retrievedData.template_variables.map((v) => (
-                  <Chip key={v} label={v} size="small" />
-                ))}
-              </Stack>
-            </Box>
-          )}
+          <TemplateVariables variables={retrievedData?.template_variables} />
 
           {id && (
-            <Box>
-              <Typography variant="subtitle1" sx={{ mb: 1 }}>
-                미리보기
-              </Typography>
-              <Stack spacing={2}>
-                <TextField
-                  label="context (JSON)"
-                  value={contextJson}
-                  onChange={(e) => setContextJson(e.target.value)}
-                  error={!jsonValid}
-                  helperText={jsonValid ? '예: {"name": "홍길동"}' : '유효한 JSON이 아닙니다.'}
-                  multiline
-                  minRows={3}
-                  fullWidth
-                />
-                <Button variant="outlined" startIcon={<Visibility />} onClick={handlePreview} disabled={renderMutation.isPending || !jsonValid}>
-                  미리보기 갱신
-                </Button>
-                {renderMutation.isPending ? (
-                  <CircularProgress size={20} />
-                ) : renderMutation.error ? (
-                  <Typography color="error">미리보기를 불러오지 못했습니다.</Typography>
-                ) : renderMutation.data ? (
-                  <iframe
-                    srcDoc={renderMutation.data}
-                    style={{ width: '100%', height: 500, border: '1px solid #ccc', borderRadius: 4 }}
-                    title="이메일 템플릿 미리보기"
-                  />
-                ) : (
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      color: 'text.secondary',
-                    }}>
-                    미리보기 갱신 버튼을 눌러주세요. 최신 본문을 미리보려면 먼저 저장해주세요.
-                  </Typography>
-                )}
-              </Stack>
-            </Box>
+            <TemplatePreview
+              app={APP}
+              resource={RESOURCE}
+              id={id}
+              frameTitle="이메일 템플릿 미리보기"
+              frameHeight={500}
+              idleHint="미리보기 갱신 버튼을 눌러주세요. 최신 본문을 미리보려면 먼저 저장해주세요."
+            />
           )}
         </Stack>
         <Stack direction="row" spacing={2} sx={{ justifyContent: 'flex-end' }}>

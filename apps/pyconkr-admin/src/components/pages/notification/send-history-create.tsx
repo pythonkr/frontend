@@ -1,4 +1,4 @@
-import { Add, Close, Delete, Send, Visibility } from '@mui/icons-material'
+import { Add, Delete, Send, Visibility } from '@mui/icons-material'
 import {
   Box,
   Button,
@@ -8,7 +8,6 @@ import {
   Divider,
   FormControl,
   FormControlLabel,
-  IconButton,
   InputLabel,
   MenuItem,
   Select,
@@ -24,6 +23,7 @@ import { useNavigate } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { NotificationPageHeader } from '@apps/pyconkr-admin/components/pages/notification/_common/components'
 import type { NotificationChannel, NotificationChannelKind } from '@apps/pyconkr-admin/components/pages/notification/channels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { Fieldset } from '@frontend/common/components'
@@ -301,14 +301,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <Stack
-          direction="row"
-          sx={{
-            justifyContent: 'space-between',
-          }}>
-          <Typography variant="h5">{title}</Typography>
-          <IconButton onClick={onClose} children={<Close />} />
-        </Stack>
+        <NotificationPageHeader title={title} onClose={onClose} />
         <Stack spacing={2} sx={{ my: 2 }}>
           <Stack direction="row" spacing={2}>
             <Stack spacing={2} sx={{ flex: 1, minWidth: 0 }}>
