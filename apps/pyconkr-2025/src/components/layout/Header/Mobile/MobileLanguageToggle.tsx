@@ -10,12 +10,11 @@ interface MobileLanguageToggleProps {
 export const MobileLanguageToggle: FC<MobileLanguageToggleProps> = ({ isMainPath = true }) => {
   const { language } = useAppContext()
   const setLanguage = useSetLanguage()
-  const toggleLanguage = () => setLanguage(language === 'ko' ? 'en' : 'ko')
 
   return (
-    <ToggleContainer isMainPath={isMainPath} onClick={toggleLanguage}>
-      <LanguageButton isActive={language === 'ko'} isMainPath={isMainPath} children="KO" />
-      <LanguageButton isActive={language === 'en'} isMainPath={isMainPath} children="EN" />
+    <ToggleContainer isMainPath={isMainPath}>
+      <LanguageButton isActive={language === 'ko'} isMainPath={isMainPath} onClick={() => setLanguage('ko')} children="KO" />
+      <LanguageButton isActive={language === 'en'} isMainPath={isMainPath} onClick={() => setLanguage('en')} children="EN" />
     </ToggleContainer>
   )
 }

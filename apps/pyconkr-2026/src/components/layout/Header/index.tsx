@@ -5,10 +5,10 @@ import { type CSSProperties, Fragment } from 'react'
 import { Link } from 'react-router'
 import { isEmpty, isString } from 'remeda'
 
-import LanguageSelector from '@apps/pyconkr-2026/components/layout/LanguageSelector'
 import { UserMenuButton } from '@apps/pyconkr-2026/components/layout/UserMenuButton'
 import { PyConLogo } from '@apps/pyconkr-2026/components/pycon-logo'
 import { CartBadgeButton } from '@frontend/site/components/cart-badge-button'
+import { LanguageSelector } from '@frontend/site/components/language-selector'
 import { getBreadCrumbs, useDesktopNavigation, visibleChildren } from '@frontend/site/components/navigation'
 import { useAppContext } from '@frontend/site/contexts/app-context'
 
@@ -81,7 +81,7 @@ export default function Header() {
           )}
 
           <NavSideElementContainer sx={{ justifyContent: 'flex-end', gap: 0.5 }}>
-            <LanguageSelector />
+            <LanguageSelector compact />
             <CartBadgeButton hideWhenEmpty />
             <UserMenuButton />
           </NavSideElementContainer>

@@ -3,10 +3,10 @@ import { Box, Button, Chip, Drawer, IconButton, Stack, styled } from '@mui/mater
 import type { FC } from 'react'
 import { Link } from 'react-router'
 
-import LanguageSelector from '@apps/pyconkr-2026/components/layout/LanguageSelector'
 import { UserMenuButton } from '@apps/pyconkr-2026/components/layout/UserMenuButton'
 import { PyConLogo } from '@apps/pyconkr-2026/components/pycon-logo'
 import { CartBadgeButton } from '@frontend/site/components/cart-badge-button'
+import { LanguageSelector } from '@frontend/site/components/language-selector'
 import { hasVisibleChildren, type SiteMapMenu, useMobileNavigation, visibleChildren } from '@frontend/site/components/navigation'
 
 import { HamburgerButton } from './HamburgerButton'
@@ -132,7 +132,7 @@ export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, s
             py: 3,
             flexGrow: 0,
           }}>
-          <LanguageSelector />
+          <LanguageSelector compact />
           <Stack
             direction="row"
             sx={{

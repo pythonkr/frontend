@@ -5,10 +5,10 @@ import { type CSSProperties, Fragment } from 'react'
 import { Link } from 'react-router'
 import { isEmpty, isString } from 'remeda'
 
-import LanguageSelector from '@apps/pyconkr-2025/components/layout/LanguageSelector'
 import { SignInButton } from '@apps/pyconkr-2025/components/layout/SignInButton'
 import { PythonKorea } from '@frontend/common/components'
 import { CartBadgeButton } from '@frontend/site/components/cart-badge-button'
+import { LanguageSelector } from '@frontend/site/components/language-selector'
 import { getBreadCrumbs, useDesktopNavigation, visibleChildren } from '@frontend/site/components/navigation'
 import { useAppContext } from '@frontend/site/contexts/app-context'
 
