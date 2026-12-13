@@ -5,7 +5,6 @@
   "dependencies": {
     "@frontend/common": "workspace:*",
     "@frontend/shop": "workspace:*",
-    "@frontend/site": "workspace:*",
     "@mu-software/mail-editor": "^0.4.0"
   }
 }
