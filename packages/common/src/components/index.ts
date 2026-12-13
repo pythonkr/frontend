@@ -1,5 +1,5 @@
 export { AutoTextLinking } from './auto-text-linking'
-export { CenteredPage } from './centered-page'
+export { CenteredLoadingPage, CenteredPage } from './centered-page'
 export { CommonContextProvider } from './common-context'
 export { DevSetCookieButton } from './dev-set-cookie-button'
 export { DndFileInput } from './dnd-file-input'

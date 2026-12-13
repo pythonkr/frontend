@@ -4,10 +4,10 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type MouseEventHandler, useState } from 'react'
 import { Link, Outlet } from 'react-router'
 
-import { LOCAL_STORAGE_LANGUAGE_KEY } from '@apps/pyconkr-participant-portal/consts/local-storage'
 import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { useParticipantPortalClient, useSignOutMutation, useSignedInUserQuery } from '@frontend/common/hooks/useParticipantPortalAPI'
+import { LOCAL_STORAGE_LANGUAGE_KEY } from '@frontend/common/utils'
 
 const FullPage = styled(Stack)({
   minHeight: '100vh',
