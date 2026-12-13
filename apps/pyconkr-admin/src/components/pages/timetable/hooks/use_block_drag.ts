@@ -1,9 +1,9 @@
-import { TimetableScheduleSchema, TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
-import { PointerEvent as ReactPointerEvent, RefObject, useEffect, useRef, useState } from "react";
+import type { TimetableScheduleSchema, TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
+import { type PointerEvent as ReactPointerEvent, type RefObject, useEffect, useRef, useState } from "react";
 
 import { addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
 
-import { Block, DragMode, DragState, GridBounds, ScheduleOp } from "../types";
+import type { Block, DragMode, DragState, GridBounds, ScheduleOp } from "../types";
 import { computeDragPreview, geomChanged, geomOf, isOverPalette } from "../utils/grid";
 import { opsForBlockDelete, opsForBlockTransform, overlaps } from "../utils/schedule";
 

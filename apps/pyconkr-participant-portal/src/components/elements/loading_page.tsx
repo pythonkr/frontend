@@ -1,5 +1,5 @@
 import { CircularProgress, Stack, Typography } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { Page } from "@apps/pyconkr-participant-portal/components/page";
 import { useAppContext } from "@apps/pyconkr-participant-portal/contexts/app_context";

@@ -1,4 +1,4 @@
-import { TimetableScheduleSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { TimetableScheduleSchema } from "@frontend/common/schemas/backendAdminAPI";
 
 export type RoomInput = { name_ko: string; name_en: string };
 

@@ -1,6 +1,6 @@
 import { CircularProgress } from "@mui/material";
 import { Suspense } from "@suspensive/react";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { useShopContext } from "@frontend/shop/hooks";
 

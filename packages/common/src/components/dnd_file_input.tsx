@@ -1,14 +1,14 @@
 import { Cancel, PermMedia } from "@mui/icons-material";
 import { Box, Button, Input, Stack, styled } from "@mui/material";
-import { enqueueSnackbar, OptionsObject } from "notistack";
+import { enqueueSnackbar, type OptionsObject } from "notistack";
 import {
-  BaseSyntheticEvent,
-  ChangeEvent,
-  DragEvent,
-  DragEventHandler,
-  FC,
-  MouseEventHandler,
-  ReactNode,
+  type BaseSyntheticEvent,
+  type ChangeEvent,
+  type DragEvent,
+  type DragEventHandler,
+  type FC,
+  type MouseEventHandler,
+  type ReactNode,
   useCallback,
   useEffect,
   useReducer,

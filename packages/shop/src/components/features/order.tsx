@@ -1,7 +1,7 @@
 import { OneDetailsOpener, PrimaryStyledDetails } from "@frontend/common/components/mdx_components";
 import { useBackendContext } from "@frontend/common/hooks/useAPI";
 import {
-  AccordionProps,
+  type AccordionProps,
   Button,
   CircularProgress,
   Divider,
@@ -15,9 +15,9 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { enqueueSnackbar, OptionsObject } from "notistack";
-import { FC, ReactNode } from "react";
-import { useForm, UseFormRegister } from "react-hook-form";
+import { enqueueSnackbar, type OptionsObject } from "notistack";
+import type { FC, ReactNode } from "react";
+import { useForm, type UseFormRegister } from "react-hook-form";
 import { isEmpty, isNullish } from "remeda";
 
 import { formatBackendErrorMessage } from "@frontend/shop/apis";

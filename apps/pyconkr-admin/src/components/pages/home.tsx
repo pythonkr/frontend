@@ -1,4 +1,4 @@
-import { FC } from "react";
+import type { FC } from "react";
 export const LandingPage: FC = () => (
   <div>
     <h1>PyCon Korea Admin</h1>

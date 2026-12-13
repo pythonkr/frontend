@@ -1,4 +1,4 @@
-import { CSSProperties, FC } from "react";
+import type { CSSProperties, FC } from "react";
 
 export const PyConLogo: FC<{ style: CSSProperties }> = (props) => (
   <svg

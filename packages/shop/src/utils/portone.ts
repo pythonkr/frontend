@@ -1,7 +1,33 @@
-import { RequestPayResponse } from "iamport-typings/src";
 import { isEmpty, isString } from "remeda";
 
 import type { Cart } from "@frontend/shop/schemas";
+
+// PortOne(아임포트) v1 SDK 중 사용하는 부분만 선언
+type RequestPayParams = {
+  pg: string;
+  pay_method: string;
+  merchant_uid: string;
+  name: string;
+  amount: number;
+  buyer_tel: string;
+};
+
+type RequestPayResponse = {
+  success?: boolean;
+  error_code?: string;
+  error_msg?: string;
+  imp_uid: string | null;
+  merchant_uid: string;
+};
+
+declare global {
+  interface Window {
+    IMP?: {
+      init: (accountId: string) => void;
+      request_pay: (params: RequestPayParams, callback?: (response: RequestPayResponse) => void) => void;
+    };
+  }
+}
 
 // 결제 직전(미결제) 상태를 받으므로 Cart. Order는 Cart에 할당 가능해 둘 다 허용된다.
 export const startPortOnePurchase = (

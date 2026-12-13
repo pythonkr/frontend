@@ -32,7 +32,7 @@ import {
 
 import { AdminEditorCreateRoutePage, AdminEditorModifyRoutePage } from "./components/layouts/admin_editor";
 import { AdminList } from "./components/layouts/admin_list";
-import { RouteDef } from "./components/layouts/global";
+import type { RouteDef } from "./components/layouts/global";
 import { AccountRedirectPage } from "./components/pages/account/account";
 import { SignInPage } from "./components/pages/account/sign_in";
 import { DashboardPage } from "./components/pages/dashboard";

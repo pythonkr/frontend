@@ -1,5 +1,5 @@
 import { Box, Stack, styled, Typography } from "@mui/material";
-import { FC, useState } from "react";
+import { type FC, useState } from "react";
 import { Link } from "react-router-dom";
 
 import LanguageSelector from "@apps/pyconkr-2026/components/layout/LanguageSelector";

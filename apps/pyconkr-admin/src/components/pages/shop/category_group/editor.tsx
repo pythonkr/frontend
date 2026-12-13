@@ -26,7 +26,7 @@ import {
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { useMutation } from "@tanstack/react-query";
-import { FC, useEffect, useState } from "react";
+import { type FC, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import { AdminEditor } from "@apps/pyconkr-admin/components/layouts/admin_editor";

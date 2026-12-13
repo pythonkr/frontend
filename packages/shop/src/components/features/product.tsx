@@ -3,10 +3,10 @@ import { OneDetailsOpener, PrimaryStyledDetails } from "@frontend/common/compone
 import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
 import { Add, Close } from "@mui/icons-material";
 import {
-  AccordionProps,
+  type AccordionProps,
   Box,
   Button,
-  ButtonProps,
+  type ButtonProps,
   Card,
   CardActions,
   CardContent,
@@ -14,7 +14,7 @@ import {
   CircularProgress,
   Dialog,
   DialogContent,
-  DialogProps,
+  type DialogProps,
   DialogTitle,
   Divider,
   Grid,
@@ -27,9 +27,9 @@ import {
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { enqueueSnackbar, OptionsObject } from "notistack";
-import { FC, FocusEventHandler, PropsWithChildren, ReactNode, useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { FieldErrors, useForm, UseFormRegister } from "react-hook-form";
+import { enqueueSnackbar, type OptionsObject } from "notistack";
+import { type FC, type FocusEventHandler, type PropsWithChildren, type ReactNode, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { type FieldErrors, useForm, type UseFormRegister } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { isEmpty, isNullish, isNumber, isString } from "remeda";
 

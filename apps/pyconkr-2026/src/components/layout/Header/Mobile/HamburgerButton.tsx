@@ -1,5 +1,5 @@
 import { IconButton, styled } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 interface HamburgerButtonProps {
   isOpen: boolean;
   onClick: () => void;

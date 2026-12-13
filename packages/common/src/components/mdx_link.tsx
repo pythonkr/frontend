@@ -1,6 +1,6 @@
 import { OpenInNew } from "@mui/icons-material";
-import { styled, Theme } from "@mui/material";
-import { FC, PropsWithChildren } from "react";
+import { styled, type Theme } from "@mui/material";
+import type { FC, PropsWithChildren } from "react";
 import { Link } from "react-router-dom";
 
 const EXTERNAL_PROTOCOLS = ["http://", "https://", "mailto:", "tel:"];

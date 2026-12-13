@@ -1,4 +1,4 @@
-import { EventSchema, TimetableScheduleSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { EventSchema, TimetableScheduleSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { eachDayISO, isoDateOf } from "@frontend/common/utils";
 import { DateTime } from "luxon";
 

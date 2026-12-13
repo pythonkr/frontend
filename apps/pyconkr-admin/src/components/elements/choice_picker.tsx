@@ -5,7 +5,7 @@ import {
   useSignedInUserQuery,
   useUploadPublicFileMutation,
 } from "@frontend/common/hooks/useAdminAPI";
-import { ChoiceItem, ChoiceMetaFieldDef, ChoiceMetaSchema, ChoiceMetaValue } from "@frontend/common/schemas/backendAdminAPI";
+import type { ChoiceItem, ChoiceMetaFieldDef, ChoiceMetaSchema, ChoiceMetaValue } from "@frontend/common/schemas/backendAdminAPI";
 import { CloudUpload, PermMedia } from "@mui/icons-material";
 import {
   Box,
@@ -36,9 +36,9 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { DragEvent, FC, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { type DragEvent, type FC, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
-import { DEFAULT_UPLOAD_PROFILE, UPLOAD_PROFILES, UploadProfileName } from "@apps/pyconkr-admin/consts/file_extensions";
+import { DEFAULT_UPLOAD_PROFILE, UPLOAD_PROFILES, type UploadProfileName } from "@apps/pyconkr-admin/consts/file_extensions";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
 
 export type ChoicePickerOption = {

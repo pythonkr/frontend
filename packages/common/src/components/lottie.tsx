@@ -1,8 +1,8 @@
 import { Pause, PlayArrow, Stop } from "@mui/icons-material";
 import { Box, CircularProgress, FormControlLabel, IconButton, Stack, Switch } from "@mui/material";
 import { ErrorBoundary } from "@suspensive/react";
-import { CSSProperties, FC, useEffect, useState } from "react";
-import Lottie, { Options } from "react-lottie";
+import { type CSSProperties, type FC, useEffect, useState } from "react";
+import Lottie, { type Options } from "react-lottie";
 
 import { isValidHttpUrl } from "@frontend/common/utils/string";
 

@@ -63,9 +63,10 @@ pnpm preview:@apps/pyconkr-2025
 
 다른 앱도 동일한 패턴 (`build:@apps/<app>`, `preview:@apps/<app>`).
 
-## 린트 / 포맷
+## 타입체크 / 린트 / 포맷
 
 ```bash
+pnpm typecheck      # 모든 앱과 패키지
 pnpm lint
 pnpm format         # 자동 수정
 pnpm format:check   # 검사만

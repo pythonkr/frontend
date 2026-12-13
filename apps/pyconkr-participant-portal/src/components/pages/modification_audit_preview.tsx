@@ -1,7 +1,7 @@
 import { useModificationAuditPreviewQuery, useParticipantPortalClient } from "@frontend/common/hooks/useParticipantPortalAPI";
-import { Card, CardContent, Palette, PaletteColor, styled, Typography } from "@mui/material";
+import { Card, CardContent, type Palette, type PaletteColor, styled, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { isArray, isEmpty } from "remeda";
 
@@ -11,8 +11,8 @@ import { SignInGuard } from "@apps/pyconkr-participant-portal/components/element
 import { Page } from "@apps/pyconkr-participant-portal/components/page";
 import { useAppContext } from "@apps/pyconkr-participant-portal/contexts/app_context";
 
-import { ProfileEditorForm, ProfileSchema } from "./profile_editor";
-import { SessionEditorForm, SessionSchema } from "./session_editor";
+import { ProfileEditorForm, type ProfileSchema } from "./profile_editor";
+import { SessionEditorForm, type SessionSchema } from "./session_editor";
 
 const StyledAlertCard = styled(Card)(({ theme }) => ({
   width: "100%",

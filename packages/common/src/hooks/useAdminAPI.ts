@@ -1,4 +1,4 @@
-import { MutationMeta, useMutation, useQuery, useSuspenseQueries, useSuspenseQuery } from "@tanstack/react-query";
+import { type MutationMeta, useMutation, useQuery, useSuspenseQueries, useSuspenseQuery } from "@tanstack/react-query";
 
 import {
   approveModificationAudit,
@@ -41,7 +41,7 @@ import {
   uploadPublicFile,
 } from "@frontend/common/apis/admin_api";
 import { BackendAPIClient } from "@frontend/common/apis/client";
-import { ChoicesResponse, DashboardChartDefinition, OrderNotificationTarget, PublicFileSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { ChoicesResponse, DashboardChartDefinition, OrderNotificationTarget, PublicFileSchema } from "@frontend/common/schemas/backendAdminAPI";
 
 import { useBackendContext } from "./useAPI";
 

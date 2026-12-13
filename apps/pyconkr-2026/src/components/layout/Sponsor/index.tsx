@@ -1,5 +1,5 @@
 import { isHexColor } from "@frontend/common/utils";
-import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, TypographyProps, alpha, darken, styled } from "@mui/material";
+import { Badge, CircularProgress, Divider, Stack, Tooltip, Typography, type TypographyProps, alpha, darken, styled } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { Link } from "react-router-dom";
 

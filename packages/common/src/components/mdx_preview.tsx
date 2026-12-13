@@ -1,6 +1,6 @@
-import { FC, useEffect, useRef, useState } from "react";
+import { type FC, useEffect, useRef, useState } from "react";
 
-import { MDXSection, MDXSections } from "./mdx_sections";
+import { type MDXSection, MDXSections } from "./mdx_sections";
 
 const PREVIEW_MESSAGE_TYPE = "pyconkr:mdx-preview";
 

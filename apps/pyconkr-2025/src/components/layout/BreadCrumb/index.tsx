@@ -1,6 +1,6 @@
-import { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
+import type { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
 import { Stack, styled } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 import { Link } from "react-router-dom";
 import { isNonNullish } from "remeda";
 type BreadCrumbPropType = {

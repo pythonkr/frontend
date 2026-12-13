@@ -6,7 +6,7 @@ import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { matchQuery, MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { SnackbarProvider } from "notistack";
-import { FC, StrictMode, useState } from "react";
+import { type FC, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
@@ -14,7 +14,7 @@ import { App } from "./App.tsx";
 import { ErrorPage } from "./components/elements/error_page.tsx";
 import { IS_DEBUG_ENV } from "./consts/index.ts";
 import { LOCAL_STORAGE_LANGUAGE_KEY } from "./consts/local_stroage.ts";
-import { AppContext, AppContextType } from "./contexts/app_context.tsx";
+import { AppContext, type AppContextType } from "./contexts/app_context.tsx";
 
 const queryClient = new QueryClient({
   defaultOptions: {

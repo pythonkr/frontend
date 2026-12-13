@@ -1,4 +1,4 @@
-import { FC } from "react";
+import type { FC } from "react";
 import ReactConfetti from "react-confetti";
 import { useWindowSize } from "react-use";
 

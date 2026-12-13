@@ -1,5 +1,5 @@
 import { ButtonBase, styled } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { LOCAL_STORAGE_LANGUAGE_KEY } from "@apps/pyconkr-2025/consts/local_stroage";
 import { useAppContext } from "@apps/pyconkr-2025/contexts/app_context";

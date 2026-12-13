@@ -1,4 +1,4 @@
-import {
+import type {
   ModificationAuditCancelRequestSchema,
   ModificationAuditPreviewSchema,
   ModificationAuditSchema,
@@ -9,7 +9,7 @@ import {
   UserUpdateSchema,
 } from "@frontend/common/schemas/backendParticipantPortalAPI";
 
-import { BackendAPIClient } from "./client";
+import type { BackendAPIClient } from "./client";
 
 export const me = (client: BackendAPIClient) => async () => {
   try {

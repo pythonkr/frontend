@@ -1,7 +1,7 @@
-import { TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { DragIndicator, Edit, UnfoldLess } from "@mui/icons-material";
 import { Box, IconButton, Stack, Typography } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { TIMETABLE_MIN_COL } from "../const";
 

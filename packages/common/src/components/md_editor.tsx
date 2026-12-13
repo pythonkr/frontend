@@ -1,6 +1,6 @@
 import { Stack } from "@mui/material";
-import MDEditor, { ICommand, commands } from "@uiw/react-md-editor";
-import { CSSProperties, FC } from "react";
+import MDEditor, { type ICommand, commands } from "@uiw/react-md-editor";
+import type { CSSProperties, FC } from "react";
 type MDEditorProps = {
   disabled?: boolean;
   name?: string;

@@ -1,5 +1,5 @@
 import { Stack } from "@mui/material";
-import { enqueueSnackbar, OptionsObject, VariantType } from "notistack";
+import { enqueueSnackbar, type OptionsObject, type VariantType } from "notistack";
 
 export const getDefaultSnackOption: (v: VariantType) => OptionsObject = (v) => ({
   variant: v,

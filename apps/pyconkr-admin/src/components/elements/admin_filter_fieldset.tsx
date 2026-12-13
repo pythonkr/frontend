@@ -1,5 +1,5 @@
 import { Stack, styled } from "@mui/material";
-import { FC, ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 const StyledFieldset = styled("fieldset")(({ theme }) => ({
   margin: 0,
   padding: theme.spacing(1, 2, 2),

@@ -1,6 +1,6 @@
 import { ContentCopy } from "@mui/icons-material";
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton, InputAdornment, TextField } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
 

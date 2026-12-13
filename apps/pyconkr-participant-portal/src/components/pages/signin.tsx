@@ -1,7 +1,7 @@
 import { SocialSignInPanel } from "@frontend/common/components";
 import { useEmail } from "@frontend/common/hooks/useEmail";
 import { Stack, Typography } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { Page } from "@apps/pyconkr-participant-portal/components/page";
 import { useAppContext } from "@apps/pyconkr-participant-portal/contexts/app_context";

@@ -1,4 +1,4 @@
-import { ProductAdmin } from "./types";
+import type { ProductAdmin } from "./types";
 
 export type ProductFormValues = {
   name_ko: string;

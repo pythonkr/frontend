@@ -1,8 +1,8 @@
 import { useBackendAdminClient, useResetUserPasswordMutation } from "@frontend/common/hooks/useAdminAPI";
 import { KeyOff } from "@mui/icons-material";
-import { Button, ButtonProps, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
+import { Button, type ButtonProps, CircularProgress, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, useState } from "react";
+import { type FC, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";

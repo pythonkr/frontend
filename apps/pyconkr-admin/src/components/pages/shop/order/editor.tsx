@@ -20,7 +20,7 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, FormEvent, useEffect, useState } from "react";
+import { type FC, type FormEvent, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
@@ -31,7 +31,7 @@ import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackba
 import { OrderNotificationDialog } from "./notification_dialog";
 import { OrderProductTags } from "./product_tags";
 import { RefundDialog } from "./refund_dialog";
-import { OrderAdmin, SimpleCustomerInfo, SimpleOrderProductRelation } from "./types";
+import type { OrderAdmin, SimpleCustomerInfo, SimpleOrderProductRelation } from "./types";
 
 const formatPrice = (price: number) => `₩${price.toLocaleString()}`;
 

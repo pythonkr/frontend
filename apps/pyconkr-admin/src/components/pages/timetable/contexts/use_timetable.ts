@@ -1,7 +1,12 @@
-import { PresentationSchema, PresentationTypeSchema, TimetableRoomSchema, TimetableScheduleSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type {
+  PresentationSchema,
+  PresentationTypeSchema,
+  TimetableRoomSchema,
+  TimetableScheduleSchema,
+} from "@frontend/common/schemas/backendAdminAPI";
 import { createContext, useContext } from "react";
 
-import { RoomInput, ScheduleOp } from "../types";
+import type { RoomInput, ScheduleOp } from "../types";
 
 export type TimetableContextValue = {
   eventId: string;

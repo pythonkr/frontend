@@ -12,13 +12,13 @@ import {
   ListItemText,
   Stack,
   styled,
-  SvgIcon,
-  Theme,
+  type SvgIcon,
+  type Theme,
   Toolbar,
   Tooltip,
   Typography,
 } from "@mui/material";
-import { CSSProperties, FC, useState } from "react";
+import { type CSSProperties, type FC, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 
 import { AppBarAccountMenu } from "@apps/pyconkr-admin/components/elements/app_bar_account_menu";

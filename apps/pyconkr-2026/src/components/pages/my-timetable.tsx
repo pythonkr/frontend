@@ -3,13 +3,13 @@ import { getSessionDetailUrl, KOREA_TIME_ZONE } from "@frontend/common/utils";
 import { useShopClient, useUserStatus } from "@frontend/shop/hooks";
 import { Button, CircularProgress, Stack, Typography } from "@mui/material";
 import { DateTime } from "luxon";
-import { FC, useEffect, useMemo } from "react";
+import { type FC, useEffect, useMemo } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
 import { PageLayout } from "@apps/pyconkr-2026/components/layout/PageLayout";
 import { EVENT_NAME } from "@apps/pyconkr-2026/consts";
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
-import { MyTimetableGrid, TimetablePlacement, TRACKS } from "@apps/pyconkr-2026/features/schedule/my_timetable_grid";
+import { MyTimetableGrid, type TimetablePlacement, TRACKS } from "@apps/pyconkr-2026/features/schedule/my_timetable_grid";
 import { useMyScheduleQuery } from "@apps/pyconkr-2026/features/schedule/use_my_schedule";
 
 export const MyTimetablePage: FC = () => {

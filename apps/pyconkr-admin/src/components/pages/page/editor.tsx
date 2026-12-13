@@ -1,12 +1,12 @@
 import { MDXEditor, MDXRenderer } from "@frontend/common/components";
 import { useBackendAdminClient, useBulkUpdatePageSectionsMutation, useListPageSectionsQuery } from "@frontend/common/hooks/useAdminAPI";
 import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
-import { PageSectionSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { PageSectionSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { Add, Delete, OpenInNew } from "@mui/icons-material";
-import { Box, Button, ButtonProps, CircularProgress, Divider, Stack, Tab, Tabs, ThemeProvider } from "@mui/material";
+import { Box, Button, type ButtonProps, CircularProgress, Divider, Stack, Tab, Tabs, ThemeProvider } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { commands } from "@uiw/react-md-editor";
-import { FC, SyntheticEvent, useState } from "react";
+import { type FC, type SyntheticEvent, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";

@@ -1,7 +1,7 @@
 import { DateTime } from "luxon";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { SessionSchema } from "@frontend/common/schemas/backendAPI";
+import type { SessionSchema } from "@frontend/common/schemas/backendAPI";
 import { KOREA_TIME_ZONE } from "@frontend/common/utils";
 
 // 세로형 SessionTimeTable / 가로형 SessionTimeTableTransposed 가 공유하는 데이터 헬퍼·훅.

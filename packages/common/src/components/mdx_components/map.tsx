@@ -1,5 +1,5 @@
 import { Box, Button, CircularProgress, Stack, Tab, Tabs, Typography } from "@mui/material";
-import { CSSProperties, FC, SyntheticEvent, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type FC, type SyntheticEvent, useEffect, useRef, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { useCommonContext } from "@frontend/common/hooks/useCommonContext";

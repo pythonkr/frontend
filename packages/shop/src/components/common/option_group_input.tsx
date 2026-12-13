@@ -1,7 +1,7 @@
 import { CircularProgress, FormControl, FormHelperText, InputLabel, MenuItem, Select, TextField } from "@mui/material";
 import { Suspense } from "@suspensive/react";
-import { FC } from "react";
-import { Control, Controller, FieldValues } from "react-hook-form";
+import type { FC } from "react";
+import { type Control, Controller, type FieldValues } from "react-hook-form";
 import { isEmpty, isNonNull, isString } from "remeda";
 
 import { useShopContext } from "@frontend/shop/hooks";

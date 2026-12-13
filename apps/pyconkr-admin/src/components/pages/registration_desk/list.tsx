@@ -1,6 +1,6 @@
-import { FC } from "react";
+import type { FC } from "react";
 
-import { AdminList, AdminListColumn } from "@apps/pyconkr-admin/components/layouts/admin_list";
+import { AdminList, type AdminListColumn } from "@apps/pyconkr-admin/components/layouts/admin_list";
 
 // 백엔드 RegistrationDeskConfig 의 기본값(무제한) 센티널. 그대로 노출하면 오해를 부른다.
 const OPEN_START = "0001-01-01";

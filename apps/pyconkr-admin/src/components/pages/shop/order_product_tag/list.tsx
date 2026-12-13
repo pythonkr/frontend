@@ -1,6 +1,6 @@
-import { FC } from "react";
+import type { FC } from "react";
 
-import { AdminList, AdminListColumn } from "@apps/pyconkr-admin/components/layouts/admin_list";
+import { AdminList, type AdminListColumn } from "@apps/pyconkr-admin/components/layouts/admin_list";
 
 const columns: AdminListColumn[] = [
   { field: "code", header: "코드", width: "25%" },

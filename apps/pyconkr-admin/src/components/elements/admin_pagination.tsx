@@ -1,5 +1,5 @@
 import { FormControl, InputLabel, MenuItem, Pagination, Select, Stack, Typography } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 type Props = {
   count: number;
   page: number;

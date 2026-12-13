@@ -30,12 +30,12 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, MouseEvent, useState } from "react";
+import { type FC, type MouseEvent, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { NotificationChannel } from "@apps/pyconkr-admin/components/pages/notification/channels";
+import type { NotificationChannel } from "@apps/pyconkr-admin/components/pages/notification/channels";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
 
 type AdminNotificationHistoryEditorProps = {

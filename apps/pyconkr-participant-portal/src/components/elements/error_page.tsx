@@ -1,6 +1,6 @@
 import { ErrorFallback } from "@frontend/common/components";
 import { Stack } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { Page } from "@apps/pyconkr-participant-portal/components/page";
 

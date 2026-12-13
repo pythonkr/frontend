@@ -1,4 +1,4 @@
-import { FC, PropsWithChildren } from "react";
+import type { FC, PropsWithChildren } from "react";
 import { Link } from "react-router-dom";
 
 const EXTERNAL_PROTOCOLS = ["http://", "https://", "mailto:", "tel:"];

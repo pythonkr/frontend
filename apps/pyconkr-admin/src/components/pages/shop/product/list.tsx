@@ -18,7 +18,7 @@ import {
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { useMutation } from "@tanstack/react-query";
-import { FC, useMemo } from "react";
+import { type FC, useMemo } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
@@ -28,7 +28,7 @@ import { usePaginationParams } from "@apps/pyconkr-admin/components/elements/pag
 import { PRODUCT_STATUS_LABEL } from "@apps/pyconkr-admin/components/pages/shop/_common/status_labels";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
 
-import { CategoryGroupAdminWithCategories, ProductCurrentStatus, ProductListAdmin } from "./types";
+import type { CategoryGroupAdminWithCategories, ProductCurrentStatus, ProductListAdmin } from "./types";
 
 const formatPrice = (price: number) => `₩${price.toLocaleString()}`;
 const formatLeftoverStock = (leftover: number | null | undefined) => {

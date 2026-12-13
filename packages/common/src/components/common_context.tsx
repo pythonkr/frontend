@@ -1,6 +1,6 @@
-import { FC, ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 
-import { context, ContextOptions } from "@frontend/common/contexts";
+import { context, type ContextOptions } from "@frontend/common/contexts";
 
 type CommonContextProps = {
   options: ContextOptions;

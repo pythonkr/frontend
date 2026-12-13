@@ -1,5 +1,5 @@
-import { WidgetProps } from "@rjsf/utils";
-import { FC } from "react";
+import type { WidgetProps } from "@rjsf/utils";
+import type { FC } from "react";
 
 import { ColorInput } from "@apps/pyconkr-admin/components/elements/color_input";
 

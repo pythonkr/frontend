@@ -147,7 +147,7 @@ import {
   Zoom,
 } from "@mui/material";
 import type { MDXComponents } from "mdx/types.js";
-import { ComponentProps, FC, createElement } from "react";
+import { type ComponentProps, type FC, createElement } from "react";
 
 import { SessionScheduleToggleButton } from "@apps/pyconkr-2026/features/schedule/toggle_schedule_button";
 const MUIMDXComponents: MDXComponents = {

@@ -1,4 +1,4 @@
-import {
+import type {
   EventSchema,
   FlattenedSiteMapSchema,
   PageSchema,
@@ -10,7 +10,7 @@ import {
   SponsorTierSchema,
 } from "@frontend/common/schemas/backendAPI";
 
-import { BackendAPIClient, BackendAPIClientError as _BackendAPIClientError } from "./client";
+import { type BackendAPIClient, BackendAPIClientError as _BackendAPIClientError } from "./client";
 
 export const BackendAPIClientError = _BackendAPIClientError;
 

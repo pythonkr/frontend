@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { Accordion as MuiAccordion, AccordionDetails, AccordionSummary } from "@mui/material";
-import { FC, Fragment } from "react";
+import { type FC, Fragment } from "react";
 export interface FAQItem {
   /** 항목 고유 식별자이자 헤더 왼쪽에 표시되는 번호. */
   id: string;

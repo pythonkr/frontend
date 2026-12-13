@@ -29,9 +29,9 @@ import {
   Typography,
 } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import { FC, useEffect, useState } from "react";
+import { type FC, useEffect, useState } from "react";
 
-import { OptionAdmin, OptionGroupAdmin, OptionGroupPlaceholderMode } from "@apps/pyconkr-admin/components/pages/shop/product/types";
+import type { OptionAdmin, OptionGroupAdmin, OptionGroupPlaceholderMode } from "@apps/pyconkr-admin/components/pages/shop/product/types";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
 
 // 백엔드 OptionGroup.PlaceholderMode 와 동일한 라벨.

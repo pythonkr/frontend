@@ -3,13 +3,13 @@ import { CenteredPage, CommonContextProvider, ErrorFallback } from "@frontend/co
 import type { ContextOptions } from "@frontend/common/contexts";
 import { captureSessionTokenFromURL, initFaro, registerChunkLoadErrorReloadHandler } from "@frontend/common/utils";
 import { ShopContextProvider } from "@frontend/shop/components/common";
-import { ContextOptions as ShopContextOptions } from "@frontend/shop/contexts";
+import type { ContextOptions as ShopContextOptions } from "@frontend/shop/contexts";
 import { CircularProgress, CssBaseline, ThemeProvider } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { matchQuery, MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { SnackbarProvider } from "notistack";
-import { FC, StrictMode, useState } from "react";
+import { type FC, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
 import "./main.css";
@@ -17,7 +17,7 @@ import "./main.css";
 import { IS_DEBUG_ENV } from "./consts";
 import { LOCAL_STORAGE_LANGUAGE_KEY } from "./consts/local_stroage.ts";
 import { PyConKRMDXComponents } from "./consts/mdx_components.ts";
-import { AppContext, AppContextType } from "./contexts/app_context.tsx";
+import { AppContext, type AppContextType } from "./contexts/app_context.tsx";
 import { router } from "./router.tsx";
 import { globalStyles, muiTheme } from "./styles/globalStyles.ts";
 

@@ -1,13 +1,13 @@
 import { Box, Button, Chip, CircularProgress, Stack, styled, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { CSSProperties, FC, ReactNode, useMemo, useState } from "react";
+import { type CSSProperties, type FC, type ReactNode, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { isString } from "remeda";
 
 import { ErrorFallback } from "@frontend/common/components/error_handler";
 import { FallbackImage } from "@frontend/common/components/fallback_image";
 import { BackendAPI, Common } from "@frontend/common/hooks";
-import { SessionSchema } from "@frontend/common/schemas/backendAPI";
+import type { SessionSchema } from "@frontend/common/schemas/backendAPI";
 import { getSessionDetailUrl } from "@frontend/common/utils";
 
 import { StyledDivider } from "./styled_divider";

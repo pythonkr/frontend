@@ -1,5 +1,5 @@
-import { AccordionProps } from "@mui/material";
-import { Children, FC, ReactElement, SyntheticEvent, cloneElement, useEffect, useState } from "react";
+import type { AccordionProps } from "@mui/material";
+import { Children, type FC, type ReactElement, type SyntheticEvent, cloneElement, useEffect, useState } from "react";
 type PHOpenOneFoldMgrPropType = {
   children: ReactElement<AccordionProps>[];
   resetKey?: string;

@@ -1,6 +1,6 @@
-import { extractOrderImportRowErrors, OrderImportRowError } from "@frontend/common/apis/admin_api";
+import { extractOrderImportRowErrors, type OrderImportRowError } from "@frontend/common/apis/admin_api";
 import { useBackendAdminClient, useImportOrdersMutation, useOrderImportTemplateMutation } from "@frontend/common/hooks/useAdminAPI";
-import { parseCsvFile, ParsedCsv, triggerBlobDownload } from "@frontend/common/utils";
+import { parseCsvFile, type ParsedCsv, triggerBlobDownload } from "@frontend/common/utils";
 import { Description, FileDownload, FileUpload } from "@mui/icons-material";
 import {
   Alert,
@@ -23,7 +23,7 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { DragEvent, FC, useMemo, useRef, useState } from "react";
+import { type DragEvent, type FC, useMemo, useRef, useState } from "react";
 
 import { ChoicePicker } from "@apps/pyconkr-admin/components/elements/choice_picker";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";

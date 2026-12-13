@@ -20,7 +20,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { CSSProperties, FC, useState } from "react";
+import { type CSSProperties, type FC, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { isEmpty } from "remeda";
 

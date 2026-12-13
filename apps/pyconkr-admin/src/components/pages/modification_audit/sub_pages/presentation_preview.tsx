@@ -3,7 +3,7 @@ import { Card, Divider, TextField, Typography } from "@mui/material";
 
 import { PreviewImageField, PreviewMarkdownField, PreviewTextField } from "@apps/pyconkr-admin/components/pages/modification_audit/components";
 
-import { PresentationPreviewSchema, SubModificationAuditPageType } from "./types";
+import type { PresentationPreviewSchema, SubModificationAuditPageType } from "./types";
 
 type PresentationSpeakerPreviewItemProps = {
   originalSpeaker: PresentationPreviewSchema["speakers"][number];

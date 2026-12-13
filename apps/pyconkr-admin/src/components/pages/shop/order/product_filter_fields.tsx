@@ -13,12 +13,12 @@ import {
   Typography,
 } from "@mui/material";
 import { Suspense } from "@suspensive/react";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { ChoicePicker } from "@apps/pyconkr-admin/components/elements/choice_picker";
 import { ORDER_PRODUCT_STATUS_LABEL } from "@apps/pyconkr-admin/components/pages/shop/_common/status_labels";
-import { ProductFilterState, SELECTABLE_OPR_STATUSES } from "@apps/pyconkr-admin/components/pages/shop/order/order_product_filters";
-import { OrderProductStatus } from "@apps/pyconkr-admin/components/pages/shop/order/types";
+import { type ProductFilterState, SELECTABLE_OPR_STATUSES } from "@apps/pyconkr-admin/components/pages/shop/order/order_product_filters";
+import type { OrderProductStatus } from "@apps/pyconkr-admin/components/pages/shop/order/types";
 
 // ChoicePicker 는 caption 라벨을 컨트롤 위에 그리고 Select 는 라벨을 테두리에 얹기 때문에 두 컨트롤의 높이가 다르다.
 // 아래쪽 기준(flex-end)으로 맞추고 체크박스도 컨트롤 높이(small = 40px)에 고정해 세 필드의 밑선을 일치시킨다.

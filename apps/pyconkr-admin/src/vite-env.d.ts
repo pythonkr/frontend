@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { FC, SVGProps } from "react";
+import type { FC, SVGProps } from "react";
 declare module "*.svg?react" {
   const component: FC<SVGProps<SVGSVGElement>>;
   export default component;

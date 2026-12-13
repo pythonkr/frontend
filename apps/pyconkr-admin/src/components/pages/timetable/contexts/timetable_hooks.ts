@@ -7,7 +7,7 @@ import {
   useRetrieveQuery,
   useTimetableQuery,
 } from "@frontend/common/hooks/useAdminAPI";
-import {
+import type {
   EventSchema,
   PresentationSchema,
   PresentationTypeSchema,
@@ -20,7 +20,7 @@ import { useEffect, useState } from "react";
 import { addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
 
 import { APP } from "../const";
-import { RoomInput, ScheduleOp } from "../types";
+import type { RoomInput, ScheduleOp } from "../types";
 import { computeTimetableOps } from "../utils/diff";
 import { applyOps, makeTempId } from "../utils/schedule";
 

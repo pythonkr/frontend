@@ -1,4 +1,4 @@
-import { type EmailDocument } from "@mu-software/mail-editor";
+import type { EmailDocument } from "@mu-software/mail-editor";
 
 export const DEFAULT_INITIAL_DOCUMENT: EmailDocument = {
   version: 1,

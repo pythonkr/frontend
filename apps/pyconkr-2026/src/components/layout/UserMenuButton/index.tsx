@@ -1,11 +1,11 @@
 import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
 import { UserSignInAccount, UserSignInMethod } from "@frontend/shop/components/common";
 import { useShopClient, useSignOutMutation, useUserStatus } from "@frontend/shop/hooks";
-import { UserSignedInStatus } from "@frontend/shop/schemas";
+import type { UserSignedInStatus } from "@frontend/shop/schemas";
 import { AccountCircle, CalendarMonth, Login, Logout, ManageAccounts, Receipt } from "@mui/icons-material";
 import { Button, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, styled, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, MouseEvent, useState } from "react";
+import { type FC, type MouseEvent, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";

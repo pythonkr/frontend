@@ -1,4 +1,4 @@
-import { ComponentProps, FC, ReactNode, useState } from "react";
+import { type ComponentProps, type FC, type ReactNode, useState } from "react";
 type FallbackImageProps = ComponentProps<"img"> & {
   errorFallback: ReactNode;
 };

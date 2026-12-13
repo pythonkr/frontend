@@ -1,9 +1,9 @@
 import { CenteredPage, ErrorFallback, MDXRenderer } from "@frontend/common/components";
 import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
-import { SponsorTierSchema } from "@frontend/common/schemas/backendAPI";
+import type { SponsorTierSchema } from "@frontend/common/schemas/backendAPI";
 import { Box, Chip, CircularProgress, Divider, Stack, styled, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, useEffect } from "react";
+import { type FC, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { isNonNullish } from "remeda";
 

@@ -1,5 +1,5 @@
-import { Theme } from "@mui/material";
-import { CSSProperties } from "react";
+import type { Theme } from "@mui/material";
+import type { CSSProperties } from "react";
 import { isEmpty } from "remeda";
 
 // CMS 페이지/섹션 렌더링의 공통 레이아웃 스타일. dynamic_route(실제 페이지)와 mdx_preview(미리보기)가 공유한다.

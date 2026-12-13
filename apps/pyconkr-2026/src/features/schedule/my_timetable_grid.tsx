@@ -2,7 +2,7 @@ import { KOREA_TIME_ZONE } from "@frontend/common/utils";
 import NorthEastRoundedIcon from "@mui/icons-material/NorthEastRounded";
 import { Box, Button, Stack, Typography } from "@mui/material";
 import { DateTime } from "luxon";
-import { FC, Fragment, useMemo } from "react";
+import { type FC, Fragment, useMemo } from "react";
 import { Link as RouterLink, useSearchParams } from "react-router-dom";
 
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";

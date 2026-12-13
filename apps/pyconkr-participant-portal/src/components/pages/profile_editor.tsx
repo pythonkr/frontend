@@ -2,10 +2,10 @@ import { BackendAPIClientError } from "@frontend/common/apis";
 import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
 import { useParticipantPortalClient, useSignedInUserQuery, useUpdateMeMutation } from "@frontend/common/hooks/useParticipantPortalAPI";
 import { SendAndArchive } from "@mui/icons-material";
-import { Alert, Button, Link as MuiLink, SelectChangeEvent, Stack } from "@mui/material";
+import { Alert, Button, Link as MuiLink, type SelectChangeEvent, Stack } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { enqueueSnackbar, OptionsObject } from "notistack";
-import { FC, ReactNode, useState } from "react";
+import { enqueueSnackbar, type OptionsObject } from "notistack";
+import { type FC, type ReactNode, useState } from "react";
 
 import { SubmitConfirmDialog } from "@apps/pyconkr-participant-portal/components/dialogs/submit_confirm";
 import { ErrorPage } from "@apps/pyconkr-participant-portal/components/elements/error_page";

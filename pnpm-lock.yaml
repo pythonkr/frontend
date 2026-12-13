@@ -381,9 +381,6 @@ importers:
       globals:
         specifier: ^15.15.0
         version: 15.15.0
-      iamport-typings:
-        specifier: ^1.4.0
-        version: 1.4.0
       node:
         specifier: runtime:^26.13.1
         version: runtime:26.15.0
@@ -2875,9 +2872,6 @@ packages:
 
   hyphenate-style-name@1.1.0:
     resolution: {integrity: sha512-WDC/ui2VVRrz3jOVi+XtjqkDjiVjTtFaAGiW37k6b+ohyQ5wYDOGkvCZa8+H0nx3gyvv0+BST9xuOgIyGQ00gw==}
-
-  iamport-typings@1.4.0:
-    resolution: {integrity: sha512-7V+/qtyPb+JS7fxcZpWaLHGXqJA5rrmAqAjx+CaoveYntU4VIG4yW5X3Cmw69uByDahOQv6jzv2qYbi6gJKlwg==}
 
   iconv-lite@0.6.3:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
@@ -7473,8 +7467,6 @@ snapshots:
       toidentifier: 1.0.1
 
   hyphenate-style-name@1.1.0: {}
-
-  iamport-typings@1.4.0: {}
 
   iconv-lite@0.6.3:
     dependencies:

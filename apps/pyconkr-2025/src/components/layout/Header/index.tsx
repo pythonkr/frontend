@@ -1,9 +1,9 @@
 import { PythonKorea } from "@frontend/common/components";
-import { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
+import type { NestedSiteMapSchema } from "@frontend/common/schemas/backendAPI";
 import { ArrowForwardIos } from "@mui/icons-material";
-import { Box, Button, CircularProgress, Divider, Stack, styled, SxProps, Theme, Typography, useMediaQuery, useTheme } from "@mui/material";
-import { MUIStyledCommonProps } from "@mui/system";
-import { CSSProperties, Fragment, useEffect, useState } from "react";
+import { Box, Button, CircularProgress, Divider, Stack, styled, type SxProps, type Theme, Typography, useMediaQuery, useTheme } from "@mui/material";
+import type { MUIStyledCommonProps } from "@mui/system";
+import { type CSSProperties, Fragment, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { isEmpty, isNonNullish, isString } from "remeda";
 

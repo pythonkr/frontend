@@ -1,6 +1,6 @@
 import { SocialSignInPanel } from "@frontend/common/components";
 import { Typography } from "@mui/material";
-import { FC, useEffect } from "react";
+import { type FC, useEffect } from "react";
 
 import { PageLayout } from "@apps/pyconkr-2026/components/layout/PageLayout";
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";

@@ -1,7 +1,7 @@
 import { getFormValue, isFormValid } from "@frontend/common/utils";
 import { Button, CircularProgress, Stack, TextField, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, FormEvent, useRef } from "react";
+import { type FC, type FormEvent, useRef } from "react";
 
 import { useShopClient, useSignInWithEmailMutation, useSignInWithSNSMutation, useSignOutMutation, useUserStatus } from "@frontend/shop/hooks";
 

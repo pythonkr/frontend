@@ -1,6 +1,6 @@
-import { FC, ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { type FC, type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 
-import { AppContext, AppContextValue } from "./app_context";
+import { AppContext, type AppContextValue } from "./app_context";
 
 export const AppContextProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [hasUnsavedChanges, setUnsavedChanges] = useState(false);

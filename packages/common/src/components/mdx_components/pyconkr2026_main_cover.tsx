@@ -1,4 +1,4 @@
-import { FC, createElement } from "react";
+import { type FC, createElement } from "react";
 
 import { MainCoverParallax, type ParallaxLayer } from "./main_cover_parallax";
 

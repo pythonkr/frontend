@@ -1,4 +1,4 @@
-import { FC } from "react";
+import type { FC } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { Layout } from "./components/layout.tsx";

@@ -1,12 +1,12 @@
 import { useBackendAdminClient, useListPaginatedQuery } from "@frontend/common/hooks/useAdminAPI";
 import { Alert, Chip, CircularProgress, Divider, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC } from "react";
+import type { FC } from "react";
 import { Link } from "react-router-dom";
 
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import { PAYMENT_STATUS_LABEL } from "@apps/pyconkr-admin/components/pages/shop/_common/status_labels";
-import { PaymentStatus } from "@apps/pyconkr-admin/components/pages/shop/order/types";
+import type { PaymentStatus } from "@apps/pyconkr-admin/components/pages/shop/order/types";
 
 type OrderListRow = {
   id: string;

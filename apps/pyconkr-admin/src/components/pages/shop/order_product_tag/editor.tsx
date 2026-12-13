@@ -1,5 +1,5 @@
 import { Alert } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 import { useParams } from "react-router-dom";
 
 import { AdminEditor } from "@apps/pyconkr-admin/components/layouts/admin_editor";

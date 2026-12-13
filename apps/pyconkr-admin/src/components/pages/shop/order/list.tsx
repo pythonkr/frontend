@@ -16,7 +16,7 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, useEffect, useMemo, useState } from "react";
+import { type FC, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { AdminFilterFieldset } from "@apps/pyconkr-admin/components/elements/admin_filter_fieldset";
@@ -28,9 +28,9 @@ import { OrderExportDialog } from "@apps/pyconkr-admin/components/pages/shop/ord
 import { OrderImportDialog } from "@apps/pyconkr-admin/components/pages/shop/order/import_dialog";
 import { OrderNotificationDialog } from "@apps/pyconkr-admin/components/pages/shop/order/notification_dialog";
 import { OrderProductTagDialog } from "@apps/pyconkr-admin/components/pages/shop/order/tag_dialog";
-import { CategoryGroupAdminWithCategories } from "@apps/pyconkr-admin/components/pages/shop/product/types";
+import type { CategoryGroupAdminWithCategories } from "@apps/pyconkr-admin/components/pages/shop/product/types";
 
-import { OrderListAdmin, PaymentStatus } from "./types";
+import type { OrderListAdmin, PaymentStatus } from "./types";
 
 const formatPrice = (price: number) => `₩${price.toLocaleString()}`;
 

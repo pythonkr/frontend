@@ -1,5 +1,5 @@
-import { NestedSiteMapSchema, SponsorTierSchema } from "@frontend/common/schemas/backendAPI";
-import { Dispatch, SetStateAction, createContext, useContext } from "react";
+import type { NestedSiteMapSchema, SponsorTierSchema } from "@frontend/common/schemas/backendAPI";
+import { type Dispatch, type SetStateAction, createContext, useContext } from "react";
 type LanguageType = "ko" | "en";
 
 export type AppContextType = {

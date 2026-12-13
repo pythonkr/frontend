@@ -1,4 +1,4 @@
-import {
+import type {
   DashboardChartDefinition,
   MetricChartDataResponse,
   SeriesChartDataPoint,
@@ -9,7 +9,7 @@ import { Stack, Typography } from "@mui/material";
 import { BarChart } from "@mui/x-charts/BarChart";
 import { LineChart } from "@mui/x-charts/LineChart";
 import { PieChart } from "@mui/x-charts/PieChart";
-import { FC, memo } from "react";
+import { type FC, memo } from "react";
 
 import { formatWithUnit, numberFormatter } from "./params";
 

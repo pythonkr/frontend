@@ -1,10 +1,10 @@
-import { DashboardChartParam, DashboardDateRangeValue } from "@frontend/common/schemas/backendAdminAPI";
+import type { DashboardChartParam, DashboardDateRangeValue } from "@frontend/common/schemas/backendAdminAPI";
 import { RestartAlt } from "@mui/icons-material";
 import { Button, Paper, Stack } from "@mui/material";
-import { FC, useState } from "react";
+import { type FC, useState } from "react";
 
 import { ParamControl } from "./param_control";
-import { initialValues, ParamValue, ParamValues } from "./params";
+import { initialValues, type ParamValue, type ParamValues } from "./params";
 
 // event_id 변경 시: 종속 티켓 선택을 비우고, 그 이벤트의 통계 기간으로 date_range 를 자동 채운다(조정 가능).
 const applyEventChange = (changedKey: string, params: DashboardChartParam[], values: ParamValues): ParamValues => {

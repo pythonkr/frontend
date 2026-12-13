@@ -27,7 +27,7 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, FormEvent, ReactNode, useEffect, useMemo, useState } from "react";
+import { type FC, type FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
 
 import { ColorInput } from "@apps/pyconkr-admin/components/elements/color_input";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";

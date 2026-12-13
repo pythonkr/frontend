@@ -1,8 +1,8 @@
-import { EnumOptionsType, WidgetProps } from "@rjsf/utils";
-import { FC, useMemo } from "react";
+import type { EnumOptionsType, WidgetProps } from "@rjsf/utils";
+import { type FC, useMemo } from "react";
 
-import { ChoicePicker, ChoicePickerOption } from "@apps/pyconkr-admin/components/elements/choice_picker";
-import { UploadProfileName } from "@apps/pyconkr-admin/consts/file_extensions";
+import { ChoicePicker, type ChoicePickerOption } from "@apps/pyconkr-admin/components/elements/choice_picker";
+import type { UploadProfileName } from "@apps/pyconkr-admin/consts/file_extensions";
 
 export const ChoicePickerWidget: FC<WidgetProps> = (props) => {
   const { id, name, value, label, schema, required, disabled, readonly, options, formContext, onChange } = props;

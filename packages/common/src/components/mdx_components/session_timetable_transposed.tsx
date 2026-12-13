@@ -2,17 +2,17 @@ import { KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
 import { Button, Chip, CircularProgress, Stack, styled, Table, TableBody, TableCell, TableHead, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { DateTime } from "luxon";
-import { FC, useState } from "react";
+import { type FC, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { isArray, isEmpty, isString } from "remeda";
 
 import { CenteredPage } from "@frontend/common/components/centered_page";
 import { ErrorFallback } from "@frontend/common/components/error_handler";
 import { BackendAPI, Common } from "@frontend/common/hooks";
-import { SessionSchema } from "@frontend/common/schemas/backendAPI";
+import type { SessionSchema } from "@frontend/common/schemas/backendAPI";
 import { getSessionDetailUrl, KOREA_TIME_ZONE } from "@frontend/common/utils";
 
-import { getRoomOrders, getRooms, getTimeTableData, TimeTableData, useHorizontalOverflow } from "./session_timetable_data";
+import { getRoomOrders, getRooms, getTimeTableData, type TimeTableData, useHorizontalOverflow } from "./session_timetable_data";
 import {
   BreakTime,
   HorizontalScrollNotice,

@@ -1,4 +1,4 @@
-import { TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { useState } from "react";
 
 import { moveItem } from "../utils/grid";

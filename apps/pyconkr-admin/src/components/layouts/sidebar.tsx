@@ -1,4 +1,4 @@
-import { AppBar, AppBarProps, CSSObject, Drawer, Theme, styled } from "@mui/material";
+import { AppBar, type AppBarProps, type CSSObject, Drawer, type Theme, styled } from "@mui/material";
 
 const drawerWidth = 240;
 

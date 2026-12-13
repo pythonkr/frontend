@@ -1,7 +1,7 @@
-import { TimetableScheduleSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { TimetableScheduleSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { floorToMinute, toMs, toNaiveISO } from "@frontend/common/utils";
 
-import { Block, ScheduleOp } from "../types";
+import type { Block, ScheduleOp } from "../types";
 
 // ── 자동저장 연산(op) ───────────────────────────────────────────────────────
 

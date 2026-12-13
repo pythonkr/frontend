@@ -5,7 +5,7 @@ import { KOREA_TIME_ZONE } from "@frontend/common/utils";
 import { Box, Chip, CircularProgress, Divider, Stack, styled, Table, TableBody, TableCell, TableRow, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { DateTime } from "luxon";
-import { CSSProperties, FC, ReactNode, useEffect } from "react";
+import { type CSSProperties, type FC, type ReactNode, useEffect } from "react";
 import { Navigate, useParams } from "react-router-dom";
 import { isString } from "remeda";
 

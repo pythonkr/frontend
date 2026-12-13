@@ -1,5 +1,5 @@
 import { Button, Stack } from "@mui/material";
-import { FC, ReactNode, useState } from "react";
+import { type FC, type ReactNode, useState } from "react";
 
 import { ComponentTestPage } from "@apps/pyconkr-2025/debug/page/component_test";
 import { MapTestPage } from "@apps/pyconkr-2025/debug/page/map_test";

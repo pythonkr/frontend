@@ -144,7 +144,7 @@ import {
   Zoom,
 } from "@mui/material";
 import type { MDXComponents } from "mdx/types.js";
-import { FC, createElement } from "react";
+import { type FC, createElement } from "react";
 
 const MUIMDXComponents: MDXComponents = {
   Mui__material__Accordion: Accordion,

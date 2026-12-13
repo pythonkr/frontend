@@ -1,8 +1,8 @@
 import { BackendAPIClientError } from "@frontend/common/apis";
 import { useCancelModificationAuditMutation, useParticipantPortalClient } from "@frontend/common/hooks/useParticipantPortalAPI";
 import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from "@mui/material";
-import { enqueueSnackbar, OptionsObject } from "notistack";
-import { FC, ReactNode, useRef } from "react";
+import { enqueueSnackbar, type OptionsObject } from "notistack";
+import { type FC, type ReactNode, useRef } from "react";
 
 import { useAppContext } from "@apps/pyconkr-participant-portal/contexts/app_context";
 

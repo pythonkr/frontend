@@ -1,14 +1,14 @@
 import { adminTimetableQueryKey, useBackendAdminClient, useTimetableVersionQuery } from "@frontend/common/hooks/useAdminAPI";
-import { TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { TimetableRoomSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { isoDateOf } from "@frontend/common/utils";
 import { useQueryClient } from "@tanstack/react-query";
-import { FC, ReactNode, useEffect, useMemo, useState } from "react";
+import { type FC, type ReactNode, useEffect, useMemo, useState } from "react";
 
 import { useAppContext } from "@apps/pyconkr-admin/contexts/app_context";
 
-import { RoomInput } from "../types";
+import type { RoomInput } from "../types";
 import { useTimetableDraft, useTimetableReferenceData } from "./timetable_hooks";
-import { TimetableContext, TimetableContextValue } from "./use_timetable";
+import { TimetableContext, type TimetableContextValue } from "./use_timetable";
 import { computeDays } from "../utils/days";
 
 export const TimetableProvider: FC<{ eventId: string; children: ReactNode }> = ({ eventId, children }) => {

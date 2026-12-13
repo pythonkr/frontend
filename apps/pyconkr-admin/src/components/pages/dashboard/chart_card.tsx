@@ -1,12 +1,12 @@
 import { formatBackendErrorMessage } from "@frontend/common/apis/client";
 import { useBackendAdminClient, useDashboardChartDataQuery } from "@frontend/common/hooks/useAdminAPI";
-import { DashboardChartDefinition, isMetricChartData } from "@frontend/common/schemas/backendAdminAPI";
+import { type DashboardChartDefinition, isMetricChartData } from "@frontend/common/schemas/backendAdminAPI";
 import { Alert, Box, Checkbox, Chip, CircularProgress, FormControlLabel, Paper, Stack, Typography } from "@mui/material";
-import { FC, useMemo, useState } from "react";
+import { type FC, useMemo, useState } from "react";
 
 import { MetricView, SeriesChartView } from "./chart_views";
 import { ParamControl } from "./param_control";
-import { buildPayload, canFetch, effectiveValues, initialCardValues, isCardControlled, ParamValue, ParamValues } from "./params";
+import { buildPayload, canFetch, effectiveValues, initialCardValues, isCardControlled, type ParamValue, type ParamValues } from "./params";
 
 type CardProps = {
   chart: DashboardChartDefinition;

@@ -1,10 +1,10 @@
 import { evaluate } from "@mdx-js/mdx";
 import * as provider from "@mdx-js/react";
-import { CircularProgress, styled, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TableRow, Theme } from "@mui/material";
+import { CircularProgress, styled, Table, TableBody, TableCell, TableContainer, TableFooter, TableHead, TableRow, type Theme } from "@mui/material";
 import { ErrorBoundary } from "@suspensive/react";
 import type { MDXComponents } from "mdx/types";
 import muiComponents from "mui-mdx-components";
-import { FC, ReactNode, useEffect, useState } from "react";
+import { type FC, type ReactNode, useEffect, useState } from "react";
 import * as runtime from "react/jsx-runtime";
 import remarkGfm from "remark-gfm";
 import { isEmpty } from "remeda";

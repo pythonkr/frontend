@@ -1,11 +1,11 @@
 import { useBackendAdminClient } from "@frontend/common/hooks/useAdminAPI";
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import { FC, ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
 
-import { OrderAdmin, SimpleOrderProductRelation } from "./types";
+import type { OrderAdmin, SimpleOrderProductRelation } from "./types";
 
 const formatPrice = (price: number) => `₩${price.toLocaleString()}`;
 

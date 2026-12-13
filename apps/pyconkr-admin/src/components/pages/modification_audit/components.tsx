@@ -14,10 +14,10 @@ import {
   TableHead,
   TableRow,
   TextField,
-  TextFieldProps,
+  type TextFieldProps,
   Typography,
 } from "@mui/material";
-import { FC, ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 import { isArray, isEmpty } from "remeda";
 type SharedPreviewFieldProps = {
   originalDataset: Record<string, unknown>;

@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { AccordionDetails, AccordionSummary, Accordion as MuiAccordion, Stack, Typography } from "@mui/material";
-import { FC, useMemo, useState } from "react";
+import { type FC, useMemo, useState } from "react";
 import Marquee from "react-fast-marquee";
 
 import { Common } from "@frontend/common/hooks";

@@ -2,9 +2,9 @@ import { AddPhotoAlternate, Apps } from "@mui/icons-material";
 import { Button, CircularProgress, MenuItem, Select, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
 import { Grid } from "@mui/system";
 import { Suspense } from "@suspensive/react";
-import MDEditor, { GroupOptions, ICommand, commands } from "@uiw/react-md-editor";
+import MDEditor, { type GroupOptions, type ICommand, commands } from "@uiw/react-md-editor";
 import type { MDXComponents } from "mdx/types";
-import { CSSProperties, FC, SyntheticEvent, useRef, useState } from "react";
+import { type CSSProperties, type FC, type SyntheticEvent, useRef, useState } from "react";
 import { isString } from "remeda";
 // import * as CryptoJS from "crypto-js";
 

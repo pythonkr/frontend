@@ -1,9 +1,9 @@
 import { OneDetailsOpener, PrimaryStyledDetails } from "@frontend/common/components/mdx_components";
-import { AccordionProps, Backdrop, Button, CircularProgress, Divider, Stack, Typography } from "@mui/material";
+import { type AccordionProps, Backdrop, Button, CircularProgress, Divider, Stack, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { enqueueSnackbar, OptionsObject } from "notistack";
-import { FC, ReactNode, useState } from "react";
+import { enqueueSnackbar, type OptionsObject } from "notistack";
+import { type FC, type ReactNode, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { isArray } from "remeda";

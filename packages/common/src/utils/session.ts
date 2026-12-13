@@ -1,4 +1,4 @@
-import { SessionSchema } from "@frontend/common/schemas/backendAPI";
+import type { SessionSchema } from "@frontend/common/schemas/backendAPI";
 
 export const getSessionDetailUrl = (session: SessionSchema): string => {
   const urlSafeTitle = session.title

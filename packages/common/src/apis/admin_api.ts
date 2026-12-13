@@ -1,4 +1,4 @@
-import {
+import type {
   AdminSchemaDefinition,
   DashboardChartDataResponse,
   DashboardChartDefinition,
@@ -27,7 +27,7 @@ import {
   UserSchema,
 } from "@frontend/common/schemas/backendAdminAPI";
 
-import { BackendAPIClient, BackendAPIClientError } from "./client";
+import { type BackendAPIClient, BackendAPIClientError } from "./client";
 
 export const me = (client: BackendAPIClient) => async () => {
   try {

@@ -1,5 +1,5 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField } from "@mui/material";
-import { FC, FormEvent, useEffect, useState } from "react";
+import { type FC, type FormEvent, useEffect, useState } from "react";
 
 import { useTimetable } from "../contexts/use_timetable";
 

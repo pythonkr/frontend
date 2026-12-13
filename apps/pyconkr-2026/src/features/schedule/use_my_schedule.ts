@@ -1,4 +1,4 @@
-import { BackendAPIClient } from "@frontend/common/apis/client";
+import type { BackendAPIClient } from "@frontend/common/apis/client";
 import { useShopClient, useUserStatus } from "@frontend/shop/hooks";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 

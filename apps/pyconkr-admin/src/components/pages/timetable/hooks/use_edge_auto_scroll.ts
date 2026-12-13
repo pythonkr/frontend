@@ -1,4 +1,4 @@
-import { DragEvent, useEffect, useRef } from "react";
+import { type DragEvent, useEffect, useRef } from "react";
 
 import { TIMETABLE_SCROLL_EDGE_THRESHOLD, TIMETABLE_SCROLL_MAX_SPEED } from "../const";
 

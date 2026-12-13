@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { CSSProperties, FC, useEffect, useRef } from "react";
+import { type CSSProperties, type FC, useEffect, useRef } from "react";
 
 export type ParallaxLayer = {
   src: string;

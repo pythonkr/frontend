@@ -1,7 +1,7 @@
-import { UserMergeObjectSchema, UserMergeUserSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { UserMergeObjectSchema, UserMergeUserSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { ArrowRightAlt } from "@mui/icons-material";
 import { Box, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
 import { adminDetailPathFor } from "@apps/pyconkr-admin/routes";

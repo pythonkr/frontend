@@ -3,7 +3,7 @@ import { Typography } from "@mui/material";
 
 import { PreviewImageField, PreviewTextField } from "@apps/pyconkr-admin/components/pages/modification_audit/components";
 
-import { SubModificationAuditPageType, UserPreviewSchema } from "./types";
+import type { SubModificationAuditPageType, UserPreviewSchema } from "./types";
 
 export const UserExtPreviewSubPage: SubModificationAuditPageType<UserPreviewSchema> = ({ original, modified }) => {
   return (

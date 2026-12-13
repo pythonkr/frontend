@@ -1,6 +1,6 @@
 import { SwapHoriz } from "@mui/icons-material";
 import { keyframes, Stack, styled, TableRow, Typography } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { TIME_COL_WIDTH } from "./session_timetable_data";
 

@@ -1,6 +1,6 @@
 import { CircularProgress, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, ReactNode } from "react";
+import type { FC, ReactNode } from "react";
 
 import { useShopClient, useShopContext, useUserStatus } from "@frontend/shop/hooks";
 

@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableRow } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
 import type { TicketInfo } from "@frontend/shop/schemas";
 

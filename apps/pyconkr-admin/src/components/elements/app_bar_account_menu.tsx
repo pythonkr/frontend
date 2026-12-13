@@ -3,7 +3,7 @@ import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
 import { AccountCircle, Login, Logout, OpenInNew } from "@mui/icons-material";
 import { CircularProgress, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, Tooltip } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, MouseEvent, useState } from "react";
+import { type FC, type MouseEvent, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";

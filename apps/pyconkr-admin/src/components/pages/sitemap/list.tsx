@@ -5,7 +5,7 @@ import {
   useRemovePreparedMutation,
   useUpdatePreparedMutation,
 } from "@frontend/common/hooks/useAdminAPI";
-import { FlattenedSiteMapSchema, NestedSiteMapSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { FlattenedSiteMapSchema, NestedSiteMapSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { buildFlatSiteMap, buildNestedSiteMap } from "@frontend/common/utils";
 import { Add, Delete, Edit, Save } from "@mui/icons-material";
 import {
@@ -18,7 +18,7 @@ import {
   DialogTitle,
   FormControl,
   IconButton,
-  IconButtonProps,
+  type IconButtonProps,
   InputLabel,
   MenuItem,
   Select,
@@ -28,9 +28,9 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { enqueueSnackbar, OptionsObject } from "notistack";
-import { CSSProperties, FC, ReactElement, ReactNode, cloneElement, useEffect, useState } from "react";
-import { GroupOptions, ReactSortable, SortableEvent, SortableOptions } from "react-sortablejs";
+import { enqueueSnackbar, type OptionsObject } from "notistack";
+import { type CSSProperties, type FC, type ReactElement, type ReactNode, cloneElement, useEffect, useState } from "react";
+import { type GroupOptions, ReactSortable, type SortableEvent, type SortableOptions } from "react-sortablejs";
 
 import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";

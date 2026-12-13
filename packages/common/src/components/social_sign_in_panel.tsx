@@ -1,12 +1,12 @@
 import { AccountCircleOutlined, Google } from "@mui/icons-material";
-import { Alert, alpha, Backdrop, Button, ButtonProps, Link, Stack } from "@mui/material";
+import { Alert, alpha, Backdrop, Button, type ButtonProps, Link, Stack } from "@mui/material";
 import { enqueueSnackbar } from "notistack";
-import { FC, useEffect, useState } from "react";
+import { type FC, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useBackendClient, useSignInWithSNSMutation, useSocialSessionQuery } from "@frontend/common/hooks/useAPI";
 import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
-import { SocialSignInProvider } from "@frontend/common/schemas/backendAPI";
+import type { SocialSignInProvider } from "@frontend/common/schemas/backendAPI";
 
 import { DevSetCookieButton } from "./dev_set_cookie_button";
 

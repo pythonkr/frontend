@@ -3,15 +3,15 @@ import {
   Accordion,
   AccordionActions,
   AccordionDetails,
-  AccordionProps,
+  type AccordionProps,
   AccordionSummary,
-  PaletteColor,
-  SxProps,
-  Theme,
+  type PaletteColor,
+  type SxProps,
+  type Theme,
   Typography,
   useTheme,
 } from "@mui/material";
-import { FC, PropsWithChildren, ReactNode } from "react";
+import type { FC, PropsWithChildren, ReactNode } from "react";
 type StyledDetailsProps = PropsWithChildren<
   AccordionProps & {
     /** 펼침/접힘 토글 아이콘. 미지정 시 기본 화살표(▼) 아이콘을 사용한다. */

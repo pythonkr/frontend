@@ -1,5 +1,5 @@
 import { Button } from "@mui/material";
-import { FC, PropsWithChildren } from "react";
+import type { FC, PropsWithChildren } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 

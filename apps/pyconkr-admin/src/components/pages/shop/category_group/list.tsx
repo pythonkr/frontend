@@ -1,7 +1,7 @@
-import { FC } from "react";
+import type { FC } from "react";
 import { Link } from "react-router-dom";
 
-import { AdminList, AdminListColumn } from "@apps/pyconkr-admin/components/layouts/admin_list";
+import { AdminList, type AdminListColumn } from "@apps/pyconkr-admin/components/layouts/admin_list";
 
 const columns: AdminListColumn[] = [
   {

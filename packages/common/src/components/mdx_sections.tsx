@@ -1,5 +1,5 @@
-import { Stack, StackProps } from "@mui/material";
-import { FC } from "react";
+import { Stack, type StackProps } from "@mui/material";
+import type { FC } from "react";
 
 import { useCommonContext } from "@frontend/common/hooks/useCommonContext";
 import { parseCss } from "@frontend/common/utils";

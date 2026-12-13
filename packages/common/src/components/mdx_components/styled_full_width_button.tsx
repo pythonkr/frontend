@@ -1,5 +1,5 @@
-import { Button, ButtonProps, Typography } from "@mui/material";
-import { FC, isValidElement } from "react";
+import { Button, type ButtonProps, Typography } from "@mui/material";
+import { type FC, isValidElement } from "react";
 import { isString } from "remeda";
 
 import { LinkHandler } from "@frontend/common/components/link_handler";

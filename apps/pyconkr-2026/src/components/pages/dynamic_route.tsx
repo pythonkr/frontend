@@ -4,8 +4,8 @@ import { useBackendClient, usePageQuery } from "@frontend/common/hooks/useAPI";
 import { CircularProgress } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { AxiosError, AxiosResponse } from "axios";
-import { FC, useEffect, useState } from "react";
+import { AxiosError, type AxiosResponse } from "axios";
+import { type FC, useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { isEmpty, isString } from "remeda";
 

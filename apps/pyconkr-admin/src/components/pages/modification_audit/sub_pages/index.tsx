@@ -1,5 +1,5 @@
 import { PresentationPreviewSubPage } from "./presentation_preview";
-import { ModificationAuditPreviewSchema, PresentationPreviewSchema, SubModificationAuditPageType, UserPreviewSchema } from "./types";
+import type { ModificationAuditPreviewSchema, PresentationPreviewSchema, SubModificationAuditPageType, UserPreviewSchema } from "./types";
 import { UserExtPreviewSubPage } from "./userext_preview";
 
 export const SubModificationAuditPage: SubModificationAuditPageType<unknown> = (data) => {

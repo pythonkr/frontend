@@ -1,6 +1,6 @@
 import { Button, CircularProgress, Stack, Typography } from "@mui/material";
 import { Suspense } from "@suspensive/react";
-import { FC, useEffect, useState } from "react";
+import { type FC, useEffect, useState } from "react";
 
 import { isChunkLoadError, reloadForChunkLoadError } from "@frontend/common/utils/chunk_load_error";
 

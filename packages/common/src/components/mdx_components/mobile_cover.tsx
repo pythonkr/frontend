@@ -1,6 +1,6 @@
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { ButtonBase, Stack, Typography } from "@mui/material";
-import { CSSProperties, FC } from "react";
+import type { CSSProperties, FC } from "react";
 
 import { Common } from "@frontend/common/hooks";
 type MobileCoverProps = {

@@ -1,7 +1,7 @@
 import { Checkbox, Divider, FormControlLabel, Stack, TextField } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
-import { ProductFormValues, SetField } from "@apps/pyconkr-admin/components/pages/shop/product/form";
+import type { ProductFormValues, SetField } from "@apps/pyconkr-admin/components/pages/shop/product/form";
 
 type Props = {
   values: ProductFormValues;

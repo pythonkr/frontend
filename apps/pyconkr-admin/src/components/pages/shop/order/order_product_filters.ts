@@ -1,4 +1,4 @@
-import { OrderProductStatus } from "@apps/pyconkr-admin/components/pages/shop/order/types";
+import type { OrderProductStatus } from "@apps/pyconkr-admin/components/pages/shop/order/types";
 
 // 주문 목록 필터(OrderAdminFilterSet)를 상품 단위 filterset(OrderProductRelationAdminFilterSet) 키로 옮기는 표.
 // `status` 는 양쪽에 다 있지만 의미가 다르다 — 주문에선 결제 상태, 상품에선 상품 상태(pending/paid/used/refunded).

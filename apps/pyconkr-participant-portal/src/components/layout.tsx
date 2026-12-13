@@ -3,7 +3,7 @@ import { useParticipantPortalClient, useSignOutMutation, useSignedInUserQuery } 
 import { AccountCircle } from "@mui/icons-material";
 import { AppBar, ButtonBase, CircularProgress, IconButton, Menu, MenuItem, Stack, styled, Toolbar, Tooltip, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, MouseEventHandler, useState } from "react";
+import { type FC, type MouseEventHandler, useState } from "react";
 import { Link, Outlet } from "react-router-dom";
 
 import { LOCAL_STORAGE_LANGUAGE_KEY } from "@apps/pyconkr-participant-portal/consts/local_stroage";

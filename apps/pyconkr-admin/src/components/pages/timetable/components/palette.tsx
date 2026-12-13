@@ -1,8 +1,8 @@
 import { useBackendAdminClient, useListAllQuery } from "@frontend/common/hooks/useAdminAPI";
-import { PresentationSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { PresentationSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { DragIndicator } from "@mui/icons-material";
 import { Box, Checkbox, Chip, FormControl, FormControlLabel, InputLabel, MenuItem, Paper, Select, Stack, TextField, Typography } from "@mui/material";
-import { DragEvent, FC, useMemo, useState } from "react";
+import { type DragEvent, type FC, useMemo, useState } from "react";
 
 import { resourceLabel } from "@apps/pyconkr-admin/utils/label";
 

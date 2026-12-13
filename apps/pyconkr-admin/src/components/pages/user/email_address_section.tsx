@@ -19,7 +19,7 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, FormEvent, useState } from "react";
+import { type FC, type FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";

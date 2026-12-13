@@ -1,5 +1,5 @@
 import { useAssignOrderProductTagMutation, useBackendAdminClient, useListAllQuery } from "@frontend/common/hooks/useAdminAPI";
-import { OrderProductTagAssignAction, OrderProductTagSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { OrderProductTagAssignAction, OrderProductTagSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { LocalOffer } from "@mui/icons-material";
 import {
   Alert,
@@ -23,12 +23,12 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, useState } from "react";
+import { type FC, useState } from "react";
 
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
 import {
   EMPTY_PRODUCT_FILTER,
-  ProductFilterState,
+  type ProductFilterState,
   productFilterParams,
   toOrderProductParams,
 } from "@apps/pyconkr-admin/components/pages/shop/order/order_product_filters";

@@ -1,7 +1,7 @@
 import { useBackendAdminClient, useSignedInUserQuery } from "@frontend/common/hooks/useAdminAPI";
 import { CircularProgress } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC } from "react";
+import type { FC } from "react";
 import { Navigate } from "react-router-dom";
 
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";

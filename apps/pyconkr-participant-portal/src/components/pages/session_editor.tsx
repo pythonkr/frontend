@@ -6,10 +6,10 @@ import {
   useUpdatePresentationMutation,
 } from "@frontend/common/hooks/useParticipantPortalAPI";
 import { SendAndArchive } from "@mui/icons-material";
-import { Box, Button, Divider, SelectChangeEvent, Stack, TextField, Typography } from "@mui/material";
+import { Box, Button, Divider, type SelectChangeEvent, Stack, TextField, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { enqueueSnackbar, OptionsObject } from "notistack";
-import { FC, ReactNode, useState } from "react";
+import { enqueueSnackbar, type OptionsObject } from "notistack";
+import { type FC, type ReactNode, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 
 import { SubmitConfirmDialog } from "@apps/pyconkr-participant-portal/components/dialogs/submit_confirm";

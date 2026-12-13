@@ -1,7 +1,7 @@
 import { dayBoundsMs, formatMs, stepsBetween } from "@frontend/common/utils";
 import { UnfoldMore } from "@mui/icons-material";
 import { Box, Chip, Paper, Stack, Typography } from "@mui/material";
-import { FC, useMemo, useRef } from "react";
+import { type FC, useMemo, useRef } from "react";
 
 import {
   TIMETABLE_DEFAULT_DAY_END_HOUR,
@@ -21,7 +21,7 @@ import { useBlockDrag } from "../hooks/use_block_drag";
 import { useEdgeAutoScroll } from "../hooks/use_edge_auto_scroll";
 import { usePaletteDrop } from "../hooks/use_palette_drop";
 import { useRoomReorder } from "../hooks/use_room_reorder";
-import { GridBounds } from "../types";
+import type { GridBounds } from "../types";
 import { geomOf } from "../utils/grid";
 import { groupSchedulesToBlocks, opsForBlockDelete } from "../utils/schedule";
 

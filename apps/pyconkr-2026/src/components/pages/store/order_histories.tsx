@@ -1,7 +1,7 @@
 import { UserSignInAccount, UserSignInMethod } from "@frontend/shop/components/common";
 import { OrderList } from "@frontend/shop/components/features";
 import { Box, Divider, Stack, Typography, useMediaQuery, useTheme } from "@mui/material";
-import { FC, useEffect } from "react";
+import { type FC, useEffect } from "react";
 
 import { PageLayout } from "@apps/pyconkr-2026/components/layout/PageLayout";
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";

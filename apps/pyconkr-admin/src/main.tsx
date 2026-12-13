@@ -2,7 +2,7 @@ import { CenteredPage, CommonContextProvider } from "@frontend/common/components
 import type { ContextOptions } from "@frontend/common/contexts";
 import { initFaro, registerChunkLoadErrorReloadHandler } from "@frontend/common/utils";
 import { ShopContextProvider } from "@frontend/shop/components/common";
-import { ContextOptions as ShopContextOptions } from "@frontend/shop/contexts";
+import type { ContextOptions as ShopContextOptions } from "@frontend/shop/contexts";
 import { CircularProgress } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import { matchQuery, MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";

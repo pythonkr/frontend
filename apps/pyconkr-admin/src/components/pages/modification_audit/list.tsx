@@ -1,8 +1,8 @@
 import { Typography } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 import { Link } from "react-router-dom";
 
-import { AdminList, AdminListColumn } from "@apps/pyconkr-admin/components/layouts/admin_list";
+import { AdminList, type AdminListColumn } from "@apps/pyconkr-admin/components/layouts/admin_list";
 
 const detailPath = (id: string) => `/participant_portal_api/modificationaudit/${id}`;
 

@@ -1,5 +1,5 @@
 import { Button, Card, CardContent, Stack, styled, Typography } from "@mui/material";
-import { FC, useState } from "react";
+import { type FC, useState } from "react";
 
 import { ModificationAuditCancelConfirmDialog } from "@apps/pyconkr-participant-portal/components/dialogs/modification_audit_cancel_confirm";
 

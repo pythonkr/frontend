@@ -1,6 +1,6 @@
 import { FormControl, InputLabel, Select, Stack, Tab, Tabs, TextField, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { ErrorPage } from "@apps/pyconkr-participant-portal/components/elements/error_page";
 import { LoadingPage } from "@apps/pyconkr-participant-portal/components/elements/loading_page";

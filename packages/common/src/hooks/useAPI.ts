@@ -13,7 +13,7 @@ import {
 } from "@frontend/common/apis";
 import { BackendAPIClient } from "@frontend/common/apis/client";
 import { context as backendContext } from "@frontend/common/contexts";
-import { SessionQueryParameterSchema, SponsorQueryParameterSchema } from "@frontend/common/schemas/backendAPI";
+import type { SessionQueryParameterSchema, SponsorQueryParameterSchema } from "@frontend/common/schemas/backendAPI";
 const QUERY_KEYS = {
   SITEMAP_LIST: ["query", "sitemap", "list"],
   PAGE: ["query", "page"],

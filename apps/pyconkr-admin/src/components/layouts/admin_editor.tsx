@@ -11,7 +11,7 @@ import { Add, Close, Delete, Edit } from "@mui/icons-material";
 import {
   Box,
   Button,
-  ButtonProps,
+  type ButtonProps,
   CircularProgress,
   IconButton,
   Stack,
@@ -25,20 +25,21 @@ import {
   Tabs,
   Typography,
 } from "@mui/material";
-import Form, { IChangeEvent } from "@rjsf/core";
+import type { IChangeEvent } from "@rjsf/core";
+import type Form from "@rjsf/core";
 import MuiForm from "@rjsf/mui";
-import { Field, RJSFSchema, UiSchema } from "@rjsf/utils";
+import type { Field, RJSFSchema, UiSchema } from "@rjsf/utils";
 import { customizeValidator } from "@rjsf/validator-ajv8";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
 import AjvDraft04 from "ajv-draft-04";
 import {
-  ChangeEvent,
-  FC,
-  FormEvent,
-  MouseEventHandler,
-  PropsWithChildren,
-  ReactNode,
-  SyntheticEvent,
+  type ChangeEvent,
+  type FC,
+  type FormEvent,
+  type MouseEventHandler,
+  type PropsWithChildren,
+  type ReactNode,
+  type SyntheticEvent,
   useEffect,
   useMemo,
   useRef,
@@ -52,7 +53,7 @@ import { ChoicePicker } from "@apps/pyconkr-admin/components/elements/choice_pic
 import { ChoicePickerWidget } from "@apps/pyconkr-admin/components/elements/choice_picker_widget";
 import { ColorPickerWidget } from "@apps/pyconkr-admin/components/elements/color_picker_widget";
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { IMAGE_FILE_EXTENSIONS, UploadProfileName } from "@apps/pyconkr-admin/consts/file_extensions";
+import { IMAGE_FILE_EXTENSIONS, type UploadProfileName } from "@apps/pyconkr-admin/consts/file_extensions";
 import { addErrorSnackbar, addSnackbar } from "@apps/pyconkr-admin/utils/snackbar";
 
 type EditorFormDataEventType = IChangeEvent<Record<string, string>, RJSFSchema, { [k in string]: unknown }>;

@@ -1,6 +1,6 @@
 import { useParticipantPortalClient, useSignedInUserQuery } from "@frontend/common/hooks/useParticipantPortalAPI";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, PropsWithChildren } from "react";
+import type { FC, PropsWithChildren } from "react";
 import { Navigate } from "react-router-dom";
 
 import { ErrorPage } from "./error_page";

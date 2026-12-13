@@ -1,6 +1,6 @@
 import { Confetti, StyledFullWidthButton } from "@frontend/common/components/mdx_components";
 import { Stack, Typography } from "@mui/material";
-import { FC, useEffect } from "react";
+import { type FC, useEffect } from "react";
 
 import { useAppContext } from "@apps/pyconkr-2026/contexts/app_context";
 

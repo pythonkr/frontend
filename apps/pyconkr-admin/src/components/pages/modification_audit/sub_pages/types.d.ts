@@ -1,4 +1,4 @@
-import BackendAdminAPISchemas from "@frontend/common/schemas/backendAdminAPI";
+import type BackendAdminAPISchemas from "@frontend/common/schemas/backendAdminAPI";
 
 export type ModificationAuditPreviewSchema<T> = BackendAdminAPISchemas.ModificationAuditPreviewSchema<T>;
 

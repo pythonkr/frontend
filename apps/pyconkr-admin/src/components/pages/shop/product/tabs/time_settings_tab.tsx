@@ -1,7 +1,7 @@
 import { Stack, TextField, Typography } from "@mui/material";
-import { ChangeEvent, FC } from "react";
+import type { ChangeEvent, FC } from "react";
 
-import { ProductFormValues, SetField } from "@apps/pyconkr-admin/components/pages/shop/product/form";
+import type { ProductFormValues, SetField } from "@apps/pyconkr-admin/components/pages/shop/product/form";
 
 type Props = {
   values: ProductFormValues;

@@ -5,7 +5,7 @@ import {
   useRenderOrderNotificationMutation,
   useSendOrderNotificationMutation,
 } from "@frontend/common/hooks/useAdminAPI";
-import {
+import type {
   NotificationChannelValue,
   NotificationTemplateSchema,
   OrderNotificationRequestSchema,
@@ -41,14 +41,14 @@ import {
   Typography,
 } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, useMemo, useState } from "react";
+import { type FC, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { ErrorFallback } from "@apps/pyconkr-admin/components/elements/error_fallback";
-import { CHANNEL_BY_VALUE, NOTIFICATION_CHANNELS, NotificationChannel } from "@apps/pyconkr-admin/components/pages/notification/channels";
+import { CHANNEL_BY_VALUE, NOTIFICATION_CHANNELS, type NotificationChannel } from "@apps/pyconkr-admin/components/pages/notification/channels";
 import {
   EMPTY_PRODUCT_FILTER,
-  ProductFilterState,
+  type ProductFilterState,
   productFilterParams,
   toOrderProductParams,
 } from "@apps/pyconkr-admin/components/pages/shop/order/order_product_filters";

@@ -1,5 +1,5 @@
 import { styled } from "@mui/material";
-import { FC, HTMLAttributes } from "react";
+import type { FC, HTMLAttributes } from "react";
 type FieldsetProps = HTMLAttributes<HTMLFieldSetElement> & {
   legend: string;
 };

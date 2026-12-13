@@ -1,8 +1,8 @@
 import { useBackendAdminClient, useCreateMutation, usePreviewUserMergeMutation } from "@frontend/common/hooks/useAdminAPI";
-import { UserMergeHistoryDetailSchema, UserMergeRequestSchema } from "@frontend/common/schemas/backendAdminAPI";
+import type { UserMergeHistoryDetailSchema, UserMergeRequestSchema } from "@frontend/common/schemas/backendAdminAPI";
 import { Alert, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Stack, Typography } from "@mui/material";
 import { ErrorBoundary, Suspense } from "@suspensive/react";
-import { FC, useState } from "react";
+import { type FC, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { BackendAdminSignInGuard } from "@apps/pyconkr-admin/components/elements/admin_signin_guard";

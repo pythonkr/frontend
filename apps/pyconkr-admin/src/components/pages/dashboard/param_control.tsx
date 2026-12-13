@@ -1,4 +1,4 @@
-import { DashboardChartParam, DashboardDateRangeValue, DashboardParamOption } from "@frontend/common/schemas/backendAdminAPI";
+import type { DashboardChartParam, DashboardDateRangeValue, DashboardParamOption } from "@frontend/common/schemas/backendAdminAPI";
 import {
   Box,
   Checkbox,
@@ -14,9 +14,9 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
-import { ParamValue, ParamValues } from "./params";
+import type { ParamValue, ParamValues } from "./params";
 
 // 이벤트→티켓 종속 필터: 옵션이 event_id 를 들고 있으면, 선택된 이벤트의 것만 노출.
 const visibleOptions = (param: DashboardChartParam, values: ParamValues): DashboardParamOption[] => {

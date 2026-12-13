@@ -1,4 +1,4 @@
-import { MDXComponents } from "mdx/types";
+import type { MDXComponents } from "mdx/types";
 import { createContext } from "react";
 
 export type AppType = "main" | "admin" | "participant_portal";

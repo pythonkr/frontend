@@ -1,6 +1,6 @@
 import { Add, Delete } from "@mui/icons-material";
 import { Autocomplete, Box, Button, IconButton, Stack, TextField, Typography } from "@mui/material";
-import { ChangeEvent, CSSProperties, FC, KeyboardEvent, ReactNode, useMemo } from "react";
+import { type ChangeEvent, type CSSProperties, type FC, type KeyboardEvent, type ReactNode, useMemo } from "react";
 
 // 이 필드는 일반 CSS가 아니라 dynamic_route에서 parseCss(JSON.parse)로 파싱되어 MUI sx로 적용되는
 // "React 스타일 객체(JSON 문자열)"임. 따라서 키는 camelCase CSS 프로퍼티(또는 중첩 셀렉터/@media)여야 함.

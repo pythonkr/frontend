@@ -1,5 +1,5 @@
 import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from "@mui/material";
-import { FC } from "react";
+import type { FC } from "react";
 
 import { useAppContext } from "@apps/pyconkr-participant-portal/contexts/app_context";
 

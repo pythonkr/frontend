@@ -1,6 +1,6 @@
-import { SessionSchema } from "@frontend/common/schemas/backendSessionAPI";
+import type { SessionSchema } from "@frontend/common/schemas/backendSessionAPI";
 
-import { BackendAPIClient } from "./client";
+import type { BackendAPIClient } from "./client";
 
 export const sessionList = (client: BackendAPIClient) => async () => {
   return await client.getList<SessionSchema>("v1/event/presentation/");
