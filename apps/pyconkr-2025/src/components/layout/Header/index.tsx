@@ -1,53 +1,31 @@
 import { ArrowForwardIos } from '@mui/icons-material'
 import { Box, Button, CircularProgress, Divider, Stack, styled, type SxProps, type Theme, Typography, useMediaQuery, useTheme } from '@mui/material'
 import type { MUIStyledCommonProps } from '@mui/system'
-import { type CSSProperties, Fragment, useEffect, useState } from 'react'
+import { type CSSProperties, Fragment } from 'react'
 import { Link } from 'react-router'
-import { isEmpty, isNonNullish, isString } from 'remeda'
+import { isEmpty, isString } from 'remeda'
 
-import { CartBadgeButton } from '@apps/pyconkr-2025/components/layout/CartBadgeButton'
 import LanguageSelector from '@apps/pyconkr-2025/components/layout/LanguageSelector'
 import { SignInButton } from '@apps/pyconkr-2025/components/layout/SignInButton'
 import { PythonKorea } from '@frontend/common/components'
-import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
+import { CartBadgeButton } from '@frontend/site/components/cart-badge-button'
+import { getBreadCrumbs, useDesktopNavigation, visibleChildren } from '@frontend/site/components/navigation'
 import { useAppContext } from '@frontend/site/contexts/app-context'
 
 import { MobileHeader } from './Mobile/MobileHeader'
-
-type MenuType = NestedSiteMapSchema
-type MenuOrUndefinedType = MenuType | undefined
-
-type NavigationStateType = {
-  depth1?: MenuType
-  depth2?: MenuType
-  depth3?: MenuType
-}
 
 const HeaderHeight: CSSProperties['height'] = '3.625rem'
 const BreadCrumbHeight: CSSProperties['height'] = '4.5rem'
 
 export default function Header() {
-  const { title, language, siteMapNode, currentSiteMapDepth, shouldShowTitleBanner } = useAppContext()
+  const { title, siteMapNode, currentSiteMapDepth, shouldShowTitleBanner } = useAppContext()
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('md'))
-  const [navState, setNavState] = useState<NavigationStateType>({})
-
-  const resetDepths = () => setNavState({})
-  const setDepth1 = (depth1: MenuOrUndefinedType) => setNavState({ depth1 })
-  const setDepth2 = (depth2: MenuOrUndefinedType) => setNavState((ps) => ({ ...ps, depth2, depth3: undefined }))
-  const setDepth3 = (depth3: MenuOrUndefinedType) => setNavState((ps) => ({ ...ps, depth3 }))
-
-  const getDepth2Route = (nextRoute?: string) => (navState.depth1?.route_code || '') + `/${nextRoute || ''}`
-  const getDepth3Route = (nextRoute?: string) => getDepth2Route(navState.depth2?.route_code) + `/${nextRoute || ''}`
-
-  useEffect(resetDepths, [language])
+  const { navState, resetDepths, setDepth1, setDepth2, setDepth3, getDepth2Route, getDepth3Route } = useDesktopNavigation()
 
   if (isMobile) {
     return <MobileHeader />
   }
-
-  let breadCrumbArray = currentSiteMapDepth.slice(1, -1)
-  if (isEmpty(breadCrumbArray)) breadCrumbArray = currentSiteMapDepth.slice(0, -1)
 
   const headerContainerStyle: SxProps<Theme> = shouldShowTitleBanner
     ? {}
@@ -79,20 +57,18 @@ export default function Header() {
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
-              {Object.values(siteMapNode.children)
-                .filter((s) => !s.hide)
-                .map((r) => (
-                  <Link
-                    key={r.id}
-                    onClick={resetDepths}
-                    target={isString(r.external_link) ? '_blank' : undefined}
-                    rel={isString(r.external_link) ? 'noopener noreferrer' : undefined}
-                    to={r.external_link || r.route_code}>
-                    <Button key={r.id} onMouseEnter={() => setDepth1(r)} sx={{ minWidth: 0, textTransform: 'none' }}>
-                      {r.name}
-                    </Button>
-                  </Link>
-                ))}
+              {visibleChildren(siteMapNode).map((r) => (
+                <Link
+                  key={r.id}
+                  onClick={resetDepths}
+                  target={isString(r.external_link) ? '_blank' : undefined}
+                  rel={isString(r.external_link) ? 'noopener noreferrer' : undefined}
+                  to={r.external_link || r.route_code}>
+                  <Button key={r.id} onMouseEnter={() => setDepth1(r)} sx={{ minWidth: 0, textTransform: 'none' }}>
+                    {r.name}
+                  </Button>
+                </Link>
+              ))}
             </Stack>
 
             {navState.depth1 && (
@@ -104,21 +80,19 @@ export default function Header() {
                   <Depth1to2Divider flexItem />
                   <Stack direction="row" spacing={4}>
                     <Stack spacing={1.25}>
-                      {Object.values(navState.depth1.children)
-                        .filter((s) => !s.hide)
-                        .map((r) => (
-                          <Depth2Item
-                            children={r.name}
-                            className={r.id === navState.depth2?.id ? 'active' : ''}
-                            key={r.id}
-                            onClick={resetDepths}
-                            onMouseEnter={() => setDepth2(r)}
-                            onMouseLeave={() => isEmpty(navState.depth2?.children ?? {}) && setDepth2(undefined)}
-                            target={isString(r.external_link) ? '_blank' : undefined}
-                            rel={isString(r.external_link) ? 'noopener noreferrer' : undefined}
-                            to={r.external_link || getDepth2Route(r.route_code)}
-                          />
-                        ))}
+                      {visibleChildren(navState.depth1).map((r) => (
+                        <Depth2Item
+                          children={r.name}
+                          className={r.id === navState.depth2?.id ? 'active' : ''}
+                          key={r.id}
+                          onClick={resetDepths}
+                          onMouseEnter={() => setDepth2(r)}
+                          onMouseLeave={() => isEmpty(navState.depth2?.children ?? {}) && setDepth2(undefined)}
+                          target={isString(r.external_link) ? '_blank' : undefined}
+                          rel={isString(r.external_link) ? 'noopener noreferrer' : undefined}
+                          to={r.external_link || getDepth2Route(r.route_code)}
+                        />
+                      ))}
                     </Stack>
 
                     {navState.depth2 && !isEmpty(navState.depth2.children) && (
@@ -126,21 +100,19 @@ export default function Header() {
                         {!isEmpty(navState.depth2.children) && <Depth2to3Divider orientation="vertical" flexItem />}
 
                         <Stack spacing={1.5}>
-                          {Object.values(navState.depth2.children)
-                            .filter((s) => !s.hide)
-                            .map((r) => (
-                              <Depth3Item
-                                children={r.name}
-                                className={r.id === navState.depth3?.id ? 'active' : ''}
-                                key={r.id}
-                                onClick={resetDepths}
-                                onMouseEnter={() => setDepth3(r)}
-                                onMouseLeave={() => setDepth3(undefined)}
-                                target={isString(r.external_link) ? '_blank' : undefined}
-                                rel={isString(r.external_link) ? 'noopener noreferrer' : undefined}
-                                to={r.external_link || getDepth3Route(r?.route_code)}
-                              />
-                            ))}
+                          {visibleChildren(navState.depth2).map((r) => (
+                            <Depth3Item
+                              children={r.name}
+                              className={r.id === navState.depth3?.id ? 'active' : ''}
+                              key={r.id}
+                              onClick={resetDepths}
+                              onMouseEnter={() => setDepth3(r)}
+                              onMouseLeave={() => setDepth3(undefined)}
+                              target={isString(r.external_link) ? '_blank' : undefined}
+                              rel={isString(r.external_link) ? 'noopener noreferrer' : undefined}
+                              to={r.external_link || getDepth3Route(r?.route_code)}
+                            />
+                          ))}
                         </Stack>
                       </>
                     )}
@@ -175,21 +147,12 @@ export default function Header() {
               sx={{
                 alignItems: 'center',
               }}>
-              {breadCrumbArray
-                .filter((routeInfo) => isNonNullish(routeInfo))
-                .map(({ name }, index, crumbs) => {
-                  // 앞선 항목들의 route_code를 이어 붙인 상대 경로
-                  const breadCrumbRoute = crumbs
-                    .slice(0, index + 1)
-                    .map((crumb) => `${crumb.route_code}/`)
-                    .join('')
-                  return (
-                    <Fragment key={index}>
-                      {index > 0 && <ArrowForwardIos sx={{ fontSize: '0.75rem' }} />}
-                      <Link to={breadCrumbRoute} children={name} />
-                    </Fragment>
-                  )
-                })}
+              {getBreadCrumbs(currentSiteMapDepth).map(({ name, route }, index) => (
+                <Fragment key={index}>
+                  {index > 0 && <ArrowForwardIos sx={{ fontSize: '0.75rem' }} />}
+                  <Link to={route} children={name} />
+                </Fragment>
+              ))}
             </Stack>
             <Typography variant="h1" sx={{ fontSize: '1.625rem', fontWeight: 700 }}>
               {title}
