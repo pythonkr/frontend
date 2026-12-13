@@ -7,7 +7,7 @@ type PHOpenOneFoldMgrPropType = {
 
 export const OneDetailsOpener: FC<PHOpenOneFoldMgrPropType> = (props) => {
   const childrenCount = Children.count(props.children)
-  const initialFoldState = new Array(childrenCount).fill(false)
+  const initialFoldState = Array.from({ length: childrenCount }, () => false)
   const [oneFoldOpener, setOneFoldOpener] = useState(initialFoldState)
   const foldAll = () => setOneFoldOpener([...initialFoldState])
 

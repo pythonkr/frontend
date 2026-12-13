@@ -8,6 +8,6 @@ export const AutoTextLinking: FC<{ children: string }> = ({ children }) => {
   const convertedChildren = children
     .split(urlRegex)
     .filter((text) => text !== undefined)
-    .map((text) => (text.match(urlRegex) ? <LinkHandler href={text} children={text} /> : text))
+    .map((text, index) => (text.match(urlRegex) ? <LinkHandler key={index} href={text} children={text} /> : text))
   return <span children={convertedChildren} />
 }

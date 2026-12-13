@@ -42,6 +42,7 @@ const CartItem: FC<
       summary={cartProdRel.product.name}
       actions={[
         <Button
+          key="remove"
           variant="contained"
           color="secondary"
           onClick={() => removeItemFromCartFunc(cartProdRel.id)}

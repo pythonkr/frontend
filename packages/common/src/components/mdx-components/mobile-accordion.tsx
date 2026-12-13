@@ -14,8 +14,8 @@ const MarqueeAccordion: FC<{ marqueeText: string; marqueeLogoSrc: string }> = ({
   const marqueeWidth = window.innerWidth * 0.9
   const marqueeGradientWidth = window.innerWidth * 0.1
   const items = useMemo(() => {
-    return Array.from({ length: 100 }, () => (
-      <Stack direction="row" sx={{ gap: 0 }}>
+    return Array.from({ length: 100 }, (_, index) => (
+      <Stack key={index} direction="row" sx={{ gap: 0 }}>
         <StyledTypography>{marqueeText}</StyledTypography>
         <img alt="logo" src={marqueeLogoSrc} />
       </Stack>

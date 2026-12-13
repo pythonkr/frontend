@@ -153,6 +153,7 @@ const ImageSelector: GroupOptions['children'] = Suspense.with({ fallback: <Circu
                 const selected = widgetState.selectedImageUrl === item.file
                 return (
                   <Button
+                    key={item.id}
                     variant="outlined"
                     size="small"
                     onClick={() => setImageUrl(item.file)}

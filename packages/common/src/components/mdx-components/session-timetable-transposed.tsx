@@ -73,7 +73,7 @@ const buildTransposedModel = (selectedTableData: TimeTableData[string], sortedRo
   const allTimes = Object.keys(selectedTableData)
 
   // 각 10분 슬롯이 (시작이든 진행중이든) 세션에 점유되는지 표시한다.
-  const active = new Array<boolean>(allTimes.length).fill(false)
+  const active = Array.from({ length: allTimes.length }, () => false)
   allTimes.forEach((time, i) => {
     Object.values(selectedTableData[time]).forEach((datum) => {
       if (!datum) return
@@ -91,7 +91,7 @@ const buildTransposedModel = (selectedTableData: TimeTableData[string], sortedRo
 
   // 열 모델: 활성 슬롯은 시간 열 1개씩, 연속된 빈 구간은 휴식 열 1개로 접는다.
   const columns: TransposedColumn[] = []
-  const slotToCol = new Array<number>(times.length).fill(-1)
+  const slotToCol = Array.from({ length: times.length }, () => -1)
   for (let i = 0; i < times.length;) {
     if (isActive[i]) {
       slotToCol[i] = columns.length
@@ -225,8 +225,10 @@ export const SessionTimeTableTransposed: FC<SessionTimeTableTransposedPropType> 
       const { columns, placements, roomCount } = buildTransposedModel(selectedTableData, sortedRoomList)
 
       // rowSpan/colSpan 으로 덮이는 셀은 렌더 시 건너뛰기 위한 점유표와, 각 셀의 시작 배치 조회표.
-      const occupied = Array.from({ length: roomCount }, () => new Array<boolean>(columns.length).fill(false))
-      const originAt = Array.from({ length: roomCount }, () => new Array<TransposedPlacement | undefined>(columns.length).fill(undefined))
+      const occupied = Array.from({ length: roomCount }, () => Array.from({ length: columns.length }, () => false))
+      const originAt = Array.from({ length: roomCount }, () =>
+        Array.from({ length: columns.length }, (): TransposedPlacement | undefined => undefined)
+      )
       placements.forEach((p) => {
         originAt[p.rowStart][p.colStart] = p
         for (let r = p.rowStart; r < p.rowStart + p.rowSpan; r++) {

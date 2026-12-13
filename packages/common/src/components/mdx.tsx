@@ -73,12 +73,36 @@ const MDXWrapper = styled('div')(({ theme }) => ({
 }))
 
 const CustomMDXComponents: MDXComponents = {
-  h1: (props) => <h1 style={{ margin: 0 }} {...props} />,
-  h2: (props) => <h2 style={{ margin: 0 }} {...props} />,
-  h3: (props) => <h3 style={{ margin: 0 }} {...props} />,
-  h4: (props) => <h4 style={{ margin: 0 }} {...props} />,
-  h5: (props) => <h5 style={{ margin: 0 }} {...props} />,
-  h6: (props) => <h6 style={{ margin: 0 }} {...props} />,
+  h1: ({ children, ...props }) => (
+    <h1 style={{ margin: 0 }} {...props}>
+      {children}
+    </h1>
+  ),
+  h2: ({ children, ...props }) => (
+    <h2 style={{ margin: 0 }} {...props}>
+      {children}
+    </h2>
+  ),
+  h3: ({ children, ...props }) => (
+    <h3 style={{ margin: 0 }} {...props}>
+      {children}
+    </h3>
+  ),
+  h4: ({ children, ...props }) => (
+    <h4 style={{ margin: 0 }} {...props}>
+      {children}
+    </h4>
+  ),
+  h5: ({ children, ...props }) => (
+    <h5 style={{ margin: 0 }} {...props}>
+      {children}
+    </h5>
+  ),
+  h6: ({ children, ...props }) => (
+    <h6 style={{ margin: 0 }} {...props}>
+      {children}
+    </h6>
+  ),
   a: (props) => <MDXLink {...props} />,
   hr: (props) => <StyledDivider {...props} />,
   img: (props) => <img style={{ maxWidth: '100%' }} alt="" {...props} />,
@@ -134,10 +158,10 @@ export const MDXRenderer: FC<MDXRendererPropType> = ({ text, resetKey, format, b
   const [state, setState] = useState<{
     component: ReactNode
     resetKey: number
-  }>({
+  }>(() => ({
     component: <CircularProgress />,
     resetKey: Math.random(),
-  })
+  }))
 
   const setRenderResult = (component: ReactNode) => setState((prev) => ({ ...prev, component: component }))
   const setRandomResetKey = () => setState((prev) => ({ ...prev, resetKey: Math.random() }))

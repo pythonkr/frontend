@@ -46,7 +46,6 @@ export default function Header() {
     return <MobileHeader />
   }
 
-  let breadCrumbRoute = ''
   let breadCrumbArray = currentSiteMapDepth.slice(1, -1)
   if (isEmpty(breadCrumbArray)) breadCrumbArray = currentSiteMapDepth.slice(0, -1)
 
@@ -178,8 +177,12 @@ export default function Header() {
               }}>
               {breadCrumbArray
                 .filter((routeInfo) => isNonNullish(routeInfo))
-                .map(({ route_code, name }, index) => {
-                  breadCrumbRoute += `${route_code}/`
+                .map(({ name }, index, crumbs) => {
+                  // 앞선 항목들의 route_code를 이어 붙인 상대 경로
+                  const breadCrumbRoute = crumbs
+                    .slice(0, index + 1)
+                    .map((crumb) => `${crumb.route_code}/`)
+                    .join('')
                   return (
                     <Fragment key={index}>
                       {index > 0 && <ArrowForwardIos sx={{ fontSize: '0.75rem' }} />}

@@ -741,11 +741,11 @@ export const ProductList: FC<ProductListProps> = (qs) => {
     const oneItemOrderStartMutation = usePrepareOneItemOrderMutation(shopAPIClient)
     const { data } = useProducts(shopAPIClient, qs)
 
-    const [state, setState] = useState<ProductListStateType>({
+    const [state, setState] = useState<ProductListStateType>(() => ({
       openDialog: false,
       openBackdrop: false,
       resetKey: Math.random().toString(36).substring(2),
-    })
+    }))
 
     const foldAll = () => setState((ps) => ({ ...ps, resetKey: Math.random().toString(36).substring(2) }))
     const openDialog = () => setState((ps) => ({ ...ps, openDialog: true }))

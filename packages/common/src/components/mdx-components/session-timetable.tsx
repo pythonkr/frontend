@@ -216,7 +216,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                     if (!hasSession) {
                       if (breakCount > 1) {
                         breakCount--
-                        return <SessionTableRow />
+                        return <SessionTableRow key={time} />
                       } else {
                         // 지금부터 다음 세션이 존재하기 전까지의 휴식 시간을 계산합니다.
                         breakCount = 1
@@ -230,7 +230,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                         const isLast = i === a.length - 1
                         const duration = breakCount * 10 // 10 minutes per row
                         return (
-                          <SessionTableRow>
+                          <SessionTableRow key={time}>
                             <SessionTableCell rowSpan={breakCount} sx={{ height: `${height}rem !important`, border: 'unset' }} align="center">
                               <TimeLabel>{time}</TimeLabel>
                             </SessionTableCell>
@@ -263,7 +263,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                     if (sessionIds.size === 1 && firstSessionInfo !== undefined && Object.keys(roomData).length === roomCount) {
                       Object.keys(rooms).forEach((room) => (rooms[room] = firstSessionInfo.rowSpan - 1))
                       return (
-                        <SessionTableRow>
+                        <SessionTableRow key={time}>
                           <SessionTableCell align="center">
                             <TimeLabel>{time}</TimeLabel>
                           </SessionTableCell>
@@ -279,13 +279,13 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                     }
 
                     return (
-                      <SessionTableRow>
+                      <SessionTableRow key={time}>
                         <SessionTableCell align="center" children={time} />
                         {sortedRoomList.map((room) => {
                           const roomDatum = roomData[room]
                           if (roomDatum === undefined) {
                             // 진행 중인 세션이 없는 경우, 해당 줄에서는 해당 room의 빈 column을 생성합니다.
-                            if (rooms[room] <= 0) return <SessionTableCell />
+                            if (rooms[room] <= 0) return <SessionTableCell key={room} />
                             // 진행 중인 세션이 있는 경우, 이번 줄에서는 해당 세션들만큼 column을 생성하지 않습니다.
                             rooms[room] -= 1
                             return null

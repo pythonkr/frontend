@@ -10,15 +10,18 @@ type BreadCrumbPropType = {
 }
 
 export const BreadCrumb: FC<BreadCrumbPropType> = ({ title, parentSiteMaps }) => {
-  let route = '/'
   return (
     <BreadCrumbContainer>
       <BreadcrumbPathContainer direction="row" sx={{ alignItems: 'center' }}>
         {parentSiteMaps
           .slice(1, -1)
           .filter((routeInfo) => isNonNullish(routeInfo))
-          .map(({ route_code, name }, index) => {
-            route += `${route_code}/`
+          .map(({ name }, index, crumbs) => {
+            // 앞선 항목들의 route_code를 이어 붙인 절대 경로
+            const route = `/${crumbs
+              .slice(0, index + 1)
+              .map((crumb) => `${crumb.route_code}/`)
+              .join('')}`
             return (
               <span key={index}>
                 {index > 0 && <span className="separator">&gt;</span>}
