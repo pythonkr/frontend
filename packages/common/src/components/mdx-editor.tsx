@@ -4,11 +4,14 @@ import { Grid } from '@mui/system'
 import { Suspense } from '@suspensive/react'
 import MDEditor, { type GroupOptions, type ICommand, commands } from '@uiw/react-md-editor'
 import type { MDXComponents } from 'mdx/types'
-import { type CSSProperties, type FC, type SyntheticEvent, useRef, useState } from 'react'
+import { type FC, type SyntheticEvent, useRef, useState } from 'react'
 import { isString } from 'remeda'
 // import * as CryptoJS from "crypto-js";
 
 import { BackendAdminAPI, Common } from '@frontend/common/hooks'
+
+import { BASIC_COMMANDS, LIST_COMMANDS, TEXT_EDITOR_STYLE } from './md-editor-commands'
+
 type CustomComponentInfoType = {
   k: string // key
   n: string // name
@@ -20,18 +23,6 @@ type MDXEditorProps = {
   defaultValue?: string
   onChange?: (value?: string) => void
   extraCommands?: ICommand[]
-}
-
-const TextEditorStyle: CSSProperties = {
-  flexGrow: 1,
-  width: '100%',
-  maxWidth: '100%',
-
-  wordBreak: 'break-word',
-  whiteSpace: 'pre-wrap',
-  overflowWrap: 'break-word',
-
-  fieldSizing: 'content',
 }
 
 // const calculateMD5FromFileBase64 = (fileBase64: string): string => CryptoJS.MD5(CryptoJS.enc.Base64.parse(fileBase64)).toString();
@@ -258,26 +249,8 @@ export const MDXEditor: FC<MDXEditorProps> = ({ disabled, defaultValue, onChange
         value={defaultValue}
         onChange={onChange}
         commands={[
-          commands.group([commands.title1, commands.title2, commands.title3, commands.title4, commands.title5, commands.title6], {
-            name: 'title',
-            groupName: 'title',
-            buttonProps: { 'aria-label': 'Insert title' },
-          }),
-          commands.bold,
-          commands.italic,
-          commands.strikethrough,
-          commands.code,
-          commands.link,
-          commands.divider,
-          commands.quote,
-          commands.codeBlock,
-          commands.table,
-          commands.hr,
-          commands.divider,
-          commands.unorderedListCommand,
-          commands.orderedListCommand,
-          commands.checkedListCommand,
-          commands.divider,
+          ...BASIC_COMMANDS,
+          ...LIST_COMMANDS,
           commands.group([], {
             name: 'custom components',
             groupName: 'custom components',
@@ -296,7 +269,7 @@ export const MDXEditor: FC<MDXEditorProps> = ({ disabled, defaultValue, onChange
           commands.help,
         ]}
         extraCommands={extraCommands}
-        style={TextEditorStyle}
+        style={TEXT_EDITOR_STYLE}
       />
     </Stack>
   )

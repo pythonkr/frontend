@@ -2,12 +2,11 @@ import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack
 import { useMutation } from '@tanstack/react-query'
 import type { FC, ReactNode } from 'react'
 
+import { formatPrice } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient } from '@frontend/common/hooks/useAdminAPI'
 
 import type { OrderAdmin, SimpleOrderProductRelation } from './types'
-
-const formatPrice = (price: number) => `₩${price.toLocaleString()}`
 
 type RefundDialogProps = {
   open: boolean

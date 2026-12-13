@@ -1,4 +1,4 @@
-import { Add, Delete } from '@mui/icons-material'
+import { Add } from '@mui/icons-material'
 import {
   Box,
   Button,
@@ -7,7 +7,6 @@ import {
   CircularProgress,
   Divider,
   FormControlLabel,
-  IconButton,
   Stack,
   Table,
   TableBody,
@@ -22,6 +21,7 @@ import { type FC, type FormEvent, useState } from 'react'
 import { Link } from 'react-router'
 
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { DeleteIconButton, EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useCreateMutation, useListPaginatedQuery, useRemovePreparedMutation } from '@frontend/common/hooks/useAdminAPI'
 
@@ -102,13 +102,7 @@ const InnerEmailAddressSection: FC<{ userId: string }> = ErrorBoundary.with(
             </TableRow>
           </TableHead>
           <TableBody>
-            {items.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={4} align="center" sx={{ color: 'text.secondary' }}>
-                  등록된 이메일 주소가 없습니다.
-                </TableCell>
-              </TableRow>
-            )}
+            {items.length === 0 && <EmptyTableRow colSpan={4}>등록된 이메일 주소가 없습니다.</EmptyTableRow>}
             {items.map((ea) => (
               <TableRow key={ea.id} hover>
                 <TableCell>
@@ -117,14 +111,7 @@ const InnerEmailAddressSection: FC<{ userId: string }> = ErrorBoundary.with(
                 <TableCell align="center">{ea.verified ? <Chip label="verified" size="small" color="success" /> : '—'}</TableCell>
                 <TableCell align="center">{ea.primary ? <Chip label="primary" size="small" color="primary" /> : '—'}</TableCell>
                 <TableCell align="right">
-                  <IconButton
-                    size="small"
-                    color="error"
-                    onClick={() => handleDelete(ea.id, ea.email)}
-                    disabled={removeMutation.isPending}
-                    aria-label="삭제">
-                    <Delete fontSize="small" />
-                  </IconButton>
+                  <DeleteIconButton onClick={() => handleDelete(ea.id, ea.email)} disabled={removeMutation.isPending} />
                 </TableCell>
               </TableRow>
             ))}

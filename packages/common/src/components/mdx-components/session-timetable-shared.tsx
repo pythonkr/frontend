@@ -1,8 +1,13 @@
-import { SwapHoriz } from '@mui/icons-material'
-import { keyframes, Stack, styled, TableRow, Typography } from '@mui/material'
+import { KeyboardArrowLeft, KeyboardArrowRight, SwapHoriz } from '@mui/icons-material'
+import { Button, Chip, keyframes, Stack, styled, type SxProps, TableRow, type Theme, Typography } from '@mui/material'
+import { DateTime } from 'luxon'
 import type { FC } from 'react'
 
+import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
+import { KOREA_TIME_ZONE } from '@frontend/common/utils'
+
 import { TIME_COL_WIDTH } from './session-timetable-data'
+import { StyledDivider } from './styled-divider'
 
 // 세로형 SessionTimeTable / 가로형 SessionTimeTableTransposed 가 공유하는 표시용(styled·컴포넌트) 조각.
 // 순수 데이터 헬퍼는 ./session_timetable_data 로 분리되어 있다.
@@ -22,7 +27,7 @@ export const BreakTime: FC<{ language: 'ko' | 'en'; duration: number }> = ({ lan
 
 // 표가 화면 폭을 넘겨 좌우 스크롤이 가능할 때만 상단에 노출하는 작은 안내 문구.
 // visible 이 false 여도 자리를 유지해 나타날 때 레이아웃이 흔들리지 않도록 opacity 로만 감춘다.
-export const HorizontalScrollNotice: FC<{ visible: boolean; language: 'ko' | 'en' }> = ({ visible, language }) => (
+const HorizontalScrollNotice: FC<{ visible: boolean; language: 'ko' | 'en' }> = ({ visible, language }) => (
   <Stack
     direction="row"
     aria-hidden={!visible}
@@ -43,7 +48,7 @@ export const HorizontalScrollNotice: FC<{ visible: boolean; language: 'ko' | 'en
   </Stack>
 )
 
-export const TimetableNotices: FC<{ language: 'ko' | 'en' }> = ({ language }) => (
+const TimetableNotices: FC<{ language: 'ko' | 'en' }> = ({ language }) => (
   <Stack
     sx={{
       alignItems: 'flex-end',
@@ -65,13 +70,13 @@ export const TimetableNotices: FC<{ language: 'ko' | 'en' }> = ({ language }) =>
   </Stack>
 )
 
-export const SessionDateItemContainer = styled(Stack)({
+const SessionDateItemContainer = styled(Stack)({
   alignItems: 'center',
   justifyContent: 'center',
   padding: '1rem 3rem',
 })
 
-export const SessionDateTitle = styled(Typography)<{ isSelected: boolean }>(({ theme, isSelected }) => ({
+const SessionDateTitle = styled(Typography)<{ isSelected: boolean }>(({ theme, isSelected }) => ({
   fontSize: '2.25em',
   fontWeight: 600,
   lineHeight: 1.25,
@@ -80,7 +85,7 @@ export const SessionDateTitle = styled(Typography)<{ isSelected: boolean }>(({ t
   color: isSelected ? theme.palette.primary.main : theme.palette.primary.light,
 }))
 
-export const SessionDateSubTitle = styled(Typography)<{ isSelected: boolean }>(({ theme, isSelected }) => ({
+const SessionDateSubTitle = styled(Typography)<{ isSelected: boolean }>(({ theme, isSelected }) => ({
   fontSize: '1em',
   fontWeight: 600,
   lineHeight: 1.25,
@@ -122,7 +127,7 @@ export const SessionTableScrollWrapper = styled('div')({
 
 // 표가 화면 폭을 넘칠 때 해당 방향으로 더 스크롤할 수 있음을 알리는 페이드+화살표.
 // data-visible 이 있을 때만 나타나고 클릭 가능해지며, 이때 눌러 한 화면씩 스크롤할 수 있다.
-export const ScrollHintEdge = styled('button')(({ theme }) => ({
+const ScrollHintEdge = styled('button')(({ theme }) => ({
   position: 'absolute',
   top: 0,
   bottom: 0,
@@ -242,3 +247,107 @@ export const SessionTableContainer = styled(Stack)({
   gap: '1rem',
   flex: 1,
 })
+
+export const TimetableHeader: FC<{ language: 'ko' | 'en'; scrollable: boolean }> = ({ language, scrollable }) => (
+  <>
+    <Stack
+      direction="row"
+      sx={{
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        width: '100%',
+        my: 0.5,
+        gap: 1,
+      }}>
+      <HorizontalScrollNotice visible={scrollable} language={language} />
+      <TimetableNotices language={language} />
+    </Stack>
+    <StyledDivider />
+  </>
+)
+
+type SessionDateSelectorProps = {
+  language: 'ko' | 'en'
+  dates: string[]
+  selectedDate: string
+  onSelect: (date: string) => void
+}
+
+export const SessionDateSelector: FC<SessionDateSelectorProps> = ({ language, dates, selectedDate, onSelect }) =>
+  dates.length > 1 ? (
+    <>
+      <Stack
+        spacing={2}
+        direction="row"
+        sx={{
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+        {dates.map((date, i) => {
+          const dateStr = DateTime.fromISO(date, { zone: KOREA_TIME_ZONE })
+            .setLocale(language)
+            .toLocaleString({ weekday: 'long', month: 'long', day: 'numeric' })
+          return (
+            <Button variant="text" key={date} onClick={() => onSelect(date)} className={selectedDate === date ? 'selected' : ''}>
+              <SessionDateItemContainer direction="column">
+                <SessionDateTitle children={'Day ' + (i + 1)} isSelected={selectedDate === date} />
+                <SessionDateSubTitle children={dateStr} isSelected={selectedDate === date} />
+              </SessionDateItemContainer>
+            </Button>
+          )
+        })}
+      </Stack>
+      <StyledDivider />
+    </>
+  ) : null
+
+export const SessionSpeakerChips: FC<{ speakers: SessionSchema['speakers'] }> = ({ speakers }) => (
+  <Stack
+    direction="row"
+    sx={{
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: '100%',
+      flexWrap: 'wrap',
+      gap: 0.5,
+    }}>
+    {speakers.map((speaker) => (
+      <Chip key={speaker.id} size="small" label={speaker.nickname} />
+    ))}
+  </Stack>
+)
+
+type ScrollHintEdgesProps = {
+  language: 'ko' | 'en'
+  canScrollLeft: boolean
+  canScrollRight: boolean
+  onScroll: (direction: 'left' | 'right') => void
+  leftSx?: SxProps<Theme>
+  rightSx?: SxProps<Theme>
+}
+
+/** 표가 화면보다 넓을 때만 좌우 스크롤 가능 방향을 페이드+화살표로 안내하고, 누르면 한 화면씩 스크롤한다. */
+export const ScrollHintEdges: FC<ScrollHintEdgesProps> = ({ language, canScrollLeft, canScrollRight, onScroll, leftSx, rightSx }) => (
+  <>
+    <ScrollHintEdge
+      type="button"
+      className="left"
+      data-visible={canScrollLeft || undefined}
+      disabled={!canScrollLeft}
+      onClick={() => onScroll('left')}
+      aria-label={language === 'ko' ? '이전 화면으로 스크롤' : 'Scroll left'}
+      sx={leftSx}>
+      <KeyboardArrowLeft fontSize="small" />
+    </ScrollHintEdge>
+    <ScrollHintEdge
+      type="button"
+      className="right"
+      data-visible={canScrollRight || undefined}
+      disabled={!canScrollRight}
+      onClick={() => onScroll('right')}
+      aria-label={language === 'ko' ? '다음 화면으로 스크롤' : 'Scroll right'}
+      sx={rightSx}>
+      <KeyboardArrowRight fontSize="small" />
+    </ScrollHintEdge>
+  </>
+)

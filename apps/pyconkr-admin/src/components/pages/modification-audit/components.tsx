@@ -18,6 +18,7 @@ import type { FC, ReactNode } from 'react'
 import { isArray, isEmpty } from 'remeda'
 
 import { FallbackImage, Fieldset, MDXRenderer } from '@frontend/common/components'
+import { markdownBodyStyle } from '@frontend/common/components/markdown-body-style'
 import { useBackendAdminClient, usePublicFileQuery } from '@frontend/common/hooks/useAdminAPI'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 type SharedPreviewFieldProps = {
@@ -32,12 +33,32 @@ type PreviewFieldProps = Omit<TextFieldProps, 'value' | 'name' | 'label'> & Shar
 const MarkdownContainerBox = styled(Box)(({ theme }) => ({
   width: '100%',
   color: 'black',
-  '& .markdown-body': {
-    width: '100%',
-    p: { margin: theme.spacing(2, 0) },
-    a: { color: theme.palette.primary.main },
-  },
+  ...markdownBodyStyle(theme),
 }))
+
+const MODIFIED_BACKGROUND = 'rgba(255, 255, 0, 0.1)'
+const ORIGINAL_BACKGROUND = 'rgba(0, 64, 64, 0.1)'
+
+// 바뀐 값은 펼침 머리에, 기존 값은 펼쳤을 때 보여준다.
+const ModifiedValueAccordion: FC<{ modified: ReactNode; original: ReactNode; hint: string }> = ({ modified, original, hint }) => (
+  <Box sx={{ my: 1 }}>
+    <Accordion>
+      <AccordionSummary>
+        <Stack
+          direction="column"
+          sx={{
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            width: '100%',
+          }}>
+          {modified}
+          <Typography variant="caption">{hint}</Typography>
+        </Stack>
+      </AccordionSummary>
+      <AccordionDetails>{original}</AccordionDetails>
+    </Accordion>
+  </Box>
+)
 
 export const PreviewTextField: FC<PreviewFieldProps> = ({ originalDataset, previewDataset, name, ...props }) => {
   const textFieldSx: TextFieldProps['sx'] = {
@@ -55,71 +76,46 @@ export const PreviewTextField: FC<PreviewFieldProps> = ({ originalDataset, previ
     sx: textFieldSx,
     ...props,
   }
-  const modifiedTextFieldProps: TextFieldProps = { ...textFieldProps, sx: { ...textFieldSx, backgroundColor: 'rgba(255, 255, 0, 0.1)' } }
-  const originalTextFieldProps: TextFieldProps = { ...textFieldProps, sx: { ...textFieldSx, backgroundColor: 'rgba(0, 64, 64, 0.1)' } }
-  const isModified = originalDataset[name] !== previewDataset[name]
+  const modifiedTextFieldProps: TextFieldProps = { ...textFieldProps, sx: { ...textFieldSx, backgroundColor: MODIFIED_BACKGROUND } }
+  const originalTextFieldProps: TextFieldProps = { ...textFieldProps, sx: { ...textFieldSx, backgroundColor: ORIGINAL_BACKGROUND } }
 
   return originalDataset[name] === previewDataset[name] ? (
     <TextField {...textFieldProps} sx={{ ...textFieldSx, my: 1 }} />
   ) : (
-    <Box sx={{ my: 1 }}>
-      <Accordion>
-        <AccordionSummary>
-          <Stack
-            direction="column"
-            sx={{
-              alignItems: 'flex-start',
-              justifyContent: 'space-between',
-              width: '100%',
-            }}>
-            <TextField {...(isModified ? modifiedTextFieldProps : textFieldProps)} />
-            <Typography variant="caption">기존 값을 보려면 여기를 클릭해주세요.</Typography>
-          </Stack>
-        </AccordionSummary>
-        <AccordionDetails>
-          <TextField {...originalTextFieldProps} value={originalDataset[name] || '(값 없음)'} />
-        </AccordionDetails>
-      </Accordion>
-    </Box>
+    <ModifiedValueAccordion
+      modified={<TextField {...modifiedTextFieldProps} />}
+      original={<TextField {...originalTextFieldProps} value={originalDataset[name] || '(값 없음)'} />}
+      hint="기존 값을 보려면 여기를 클릭해주세요."
+    />
   )
 }
 
 export const PreviewMarkdownField: FC<SharedPreviewFieldProps> = ({ originalDataset, previewDataset, name, label }) => {
   const { baseUrl, mdxComponents } = useCommonContext()
+  const renderMarkdown = (dataset: Record<string, unknown>) => (
+    <MarkdownContainerBox>
+      <MDXRenderer format="md" text={(dataset[name] as string) || '(값 없음)'} baseUrl={baseUrl} mdxComponents={mdxComponents} />
+    </MarkdownContainerBox>
+  )
+
   return originalDataset[name] === previewDataset[name] ? (
     <Fieldset legend={label} style={{ width: '100%' }}>
-      <MarkdownContainerBox>
-        <MDXRenderer format="md" text={(previewDataset[name] as string) || '(값 없음)'} baseUrl={baseUrl} mdxComponents={mdxComponents} />
-      </MarkdownContainerBox>
+      {renderMarkdown(previewDataset)}
     </Fieldset>
   ) : (
-    <Box sx={{ my: 1 }}>
-      <Accordion>
-        <AccordionSummary>
-          <Stack
-            direction="column"
-            sx={{
-              alignItems: 'flex-start',
-              justifyContent: 'space-between',
-              width: '100%',
-            }}>
-            <Fieldset legend={label} style={{ width: '100%', backgroundColor: 'rgba(255, 255, 0, 0.1)' }}>
-              <MarkdownContainerBox>
-                <MDXRenderer format="md" text={(previewDataset[name] as string) || '(값 없음)'} baseUrl={baseUrl} mdxComponents={mdxComponents} />
-              </MarkdownContainerBox>
-            </Fieldset>
-            <Typography variant="caption">기존 값을 보려면 여기를 클릭해주세요.</Typography>
-          </Stack>
-        </AccordionSummary>
-        <AccordionDetails>
-          <Fieldset legend={label} style={{ backgroundColor: 'rgba(0, 64, 64, 0.1)' }}>
-            <MarkdownContainerBox>
-              <MDXRenderer format="md" text={(originalDataset[name] as string) || '(값 없음)'} baseUrl={baseUrl} mdxComponents={mdxComponents} />
-            </MarkdownContainerBox>
-          </Fieldset>
-        </AccordionDetails>
-      </Accordion>
-    </Box>
+    <ModifiedValueAccordion
+      modified={
+        <Fieldset legend={label} style={{ width: '100%', backgroundColor: MODIFIED_BACKGROUND }}>
+          {renderMarkdown(previewDataset)}
+        </Fieldset>
+      }
+      original={
+        <Fieldset legend={label} style={{ backgroundColor: ORIGINAL_BACKGROUND }}>
+          {renderMarkdown(originalDataset)}
+        </Fieldset>
+      }
+      hint="기존 값을 보려면 여기를 클릭해주세요."
+    />
   )
 }
 
@@ -142,64 +138,38 @@ export const PreviewImageField: FC<SharedPreviewFieldProps> = ({ originalDataset
   const { data: originalImage } = usePublicFileQuery(backendAdminClient, oldImgId)
   const { data: previewImage } = usePublicFileQuery(backendAdminClient, newImgId)
 
+  const renderImage = (file: string | undefined, emptyText: string) => (
+    <Stack
+      sx={{
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}>
+      {file ? (
+        <WidthSpecifiedFallbackImage src={file} alt={label} errorFallback={<ImageFallback />} />
+      ) : (
+        <Typography variant="caption" children={emptyText} />
+      )}
+    </Stack>
+  )
+
   return originalImage?.id === previewImage?.id ? (
     <Fieldset legend={label} style={{ width: '100%' }}>
-      <Stack
-        sx={{
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}>
-        {previewImage?.file ? (
-          <WidthSpecifiedFallbackImage src={previewImage?.file || ''} alt={label} errorFallback={<ImageFallback />} />
-        ) : (
-          <Typography variant="caption" children="이미지를 지정하지 않았습니다." />
-        )}
-      </Stack>
+      {renderImage(previewImage?.file, '이미지를 지정하지 않았습니다.')}
     </Fieldset>
   ) : (
-    <Box sx={{ my: 1 }}>
-      <Accordion>
-        <AccordionSummary>
-          <Stack
-            direction="column"
-            sx={{
-              alignItems: 'flex-start',
-              justifyContent: 'space-between',
-              width: '100%',
-            }}>
-            <Fieldset legend={label} style={{ width: '100%', backgroundColor: 'rgba(255, 255, 0, 0.1)' }}>
-              <Stack
-                sx={{
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}>
-                {previewImage?.file ? (
-                  <WidthSpecifiedFallbackImage src={previewImage?.file || ''} alt={label} errorFallback={<ImageFallback />} />
-                ) : (
-                  <Typography variant="caption" children="새 이미지를 지정하지 않았습니다." />
-                )}
-              </Stack>
-            </Fieldset>
-            <Typography variant="caption">기존 이미지를 보려면 여기를 클릭해주세요.</Typography>
-          </Stack>
-        </AccordionSummary>
-        <AccordionDetails>
-          <Fieldset legend={label} style={{ backgroundColor: 'rgba(0, 64, 64, 0.1)' }}>
-            <Stack
-              sx={{
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}>
-              {originalImage?.file ? (
-                <WidthSpecifiedFallbackImage src={originalImage?.file || ''} alt={label} errorFallback={<ImageFallback />} />
-              ) : (
-                <Typography variant="caption" children="기존 이미지를 지정하지 않았습니다." />
-              )}
-            </Stack>
-          </Fieldset>
-        </AccordionDetails>
-      </Accordion>
-    </Box>
+    <ModifiedValueAccordion
+      modified={
+        <Fieldset legend={label} style={{ width: '100%', backgroundColor: MODIFIED_BACKGROUND }}>
+          {renderImage(previewImage?.file, '새 이미지를 지정하지 않았습니다.')}
+        </Fieldset>
+      }
+      original={
+        <Fieldset legend={label} style={{ backgroundColor: ORIGINAL_BACKGROUND }}>
+          {renderImage(originalImage?.file, '기존 이미지를 지정하지 않았습니다.')}
+        </Fieldset>
+      }
+      hint="기존 이미지를 보려면 여기를 클릭해주세요."
+    />
   )
 }
 

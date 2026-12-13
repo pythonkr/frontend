@@ -1,10 +1,13 @@
 import { css } from '@emotion/react'
 import { createTheme } from '@mui/material/styles'
 
+import { SYSTEM_FONT_FAMILY } from '@frontend/common/styles/fonts'
+
+const FONT_FAMILY = `Galmuri11, exqtEnglish, exqtNumber, exqt, ${SYSTEM_FONT_FAMILY}`
+
 export const muiTheme = createTheme({
   typography: {
-    fontFamily:
-      'Galmuri11, exqtEnglish, exqtNumber, exqt, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif',
+    fontFamily: FONT_FAMILY,
   },
   palette: {
     mode: 'dark',
@@ -128,9 +131,7 @@ export const globalStyles = css`
 
   html,
   body {
-    font-family:
-      'Galmuri11', 'exqtEnglish', 'exqtNumber', 'exqt', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue',
-      'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+    font-family: ${FONT_FAMILY};
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-touch-callout: none;

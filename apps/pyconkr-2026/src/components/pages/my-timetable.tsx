@@ -1,19 +1,19 @@
 import { Button, CircularProgress, Stack, Typography } from '@mui/material'
 import { DateTime } from 'luxon'
-import { type FC, useEffect, useMemo } from 'react'
+import { type FC, useMemo } from 'react'
 import { Link as RouterLink } from 'react-router'
 
-import { PageLayout } from '@apps/pyconkr-2026/components/layout/PageLayout'
 import { EVENT_NAME } from '@apps/pyconkr-2026/consts'
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 import { MyTimetableGrid, type TimetablePlacement, TRACKS } from '@apps/pyconkr-2026/features/schedule/my-timetable-grid'
 import { useMyScheduleQuery } from '@apps/pyconkr-2026/features/schedule/use-my-schedule'
 import { useBackendClient, useSessionsQuery } from '@frontend/common/hooks/useAPI'
 import { getSessionDetailUrl, KOREA_TIME_ZONE } from '@frontend/common/utils'
 import { useShopClient, useUserStatus } from '@frontend/shop/hooks'
+import { PageLayout } from '@frontend/site/components/page-layout'
+import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
 
 export const MyTimetablePage: FC = () => {
-  const { language, setAppContext } = useAppContext()
+  const { language } = useAppContext()
   const isKo = language === 'ko'
   const backendClient = useBackendClient()
   const { data: user } = useUserStatus(useShopClient())
@@ -49,14 +49,7 @@ export const MyTimetablePage: FC = () => {
     )
   }, [bookmarks, sessions])
 
-  useEffect(() => {
-    setAppContext((prev) => ({
-      ...prev,
-      title: isKo ? '내 시간표' : 'My Schedule',
-      shouldShowTitleBanner: true,
-      shouldShowSponsorBanner: false,
-    }))
-  }, [isKo, setAppContext])
+  usePageMeta(isKo ? '내 시간표' : 'My Schedule', { titleBanner: true, sponsorBanner: false })
 
   if (!isAuthenticated) {
     return (

@@ -1,4 +1,4 @@
-import { Stack } from '@mui/material'
+import { CircularProgress, Stack } from '@mui/material'
 import type { FC, PropsWithChildren } from 'react'
 export const CenteredPage: FC<PropsWithChildren> = ({ children }) => (
   <Stack
@@ -10,4 +10,10 @@ export const CenteredPage: FC<PropsWithChildren> = ({ children }) => (
     }}>
     {children}
   </Stack>
+)
+
+export const CenteredLoadingPage: FC = () => (
+  <CenteredPage>
+    <CircularProgress />
+  </CenteredPage>
 )

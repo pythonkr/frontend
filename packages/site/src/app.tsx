@@ -1,0 +1,43 @@
+import { type FC, useEffect } from 'react'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import { isEmpty, isNullish } from 'remeda'
+
+import { useBackendClient, useFlattenSiteMapQuery, useSponsorQuery } from '@frontend/common/hooks/useAPI'
+import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
+import { buildNestedSiteMap } from '@frontend/common/utils'
+import { useAppContext } from '@frontend/site/contexts/app-context'
+
+export const App: FC<{ eventName: string }> = ({ eventName }) => {
+  const backendAPIClient = useBackendClient()
+  const { data: sponsorTiers } = useSponsorQuery(backendAPIClient, { event: eventName })
+  const { data: flatSiteMap } = useFlattenSiteMapQuery(backendAPIClient)
+  const siteMapNode = buildNestedSiteMap(flatSiteMap)?.['']
+
+  const location = useLocation()
+  const { setAppContext, language } = useAppContext()
+
+  useEffect(() => {
+    void (async () => {
+      const currentRouteCodes = ['', ...location.pathname.split('/').filter((code) => !isEmpty(code))]
+      const currentSiteMapDepth: (NestedSiteMapSchema | undefined)[] = [siteMapNode]
+
+      for (const routeCode of currentRouteCodes.splice(1)) {
+        const childrenMap = currentSiteMapDepth
+          .at(-1)
+          ?.children?.reduce((acc, child) => ({ ...acc, [child.route_code]: child }), {} as Record<string, NestedSiteMapSchema>)
+        currentSiteMapDepth.push(childrenMap?.[routeCode])
+        if (isNullish(currentSiteMapDepth.at(-1))) break
+      }
+
+      setAppContext((ps) => ({ ...ps, siteMapNode, sponsorTiers, currentSiteMapDepth }))
+    })()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location, language, flatSiteMap, sponsorTiers])
+
+  return (
+    <>
+      <ScrollRestoration />
+      <Outlet />
+    </>
+  )
+}

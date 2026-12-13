@@ -1,29 +1,14 @@
-import { Autocomplete, Box, Chip, Divider, MenuItem, Stack, styled, Tab, Tabs, TextField, Typography } from '@mui/material'
+import { Autocomplete, Box, Chip, Divider, Stack, styled, Tab, Tabs, TextField, Typography } from '@mui/material'
 import { type FC, useMemo, useState } from 'react'
 
 import { ChoicePicker, type ChoicePickerOption } from '@apps/pyconkr-admin/components/elements/choice-picker'
+import { MarkdownFieldset, MarkdownPreviewBox } from '@apps/pyconkr-admin/components/elements/markdown-fieldset'
+import { groupedCategoryMenuItems } from '@apps/pyconkr-admin/components/pages/shop/_common/category-menu-items'
 import type { ProductFormValues, SetField } from '@apps/pyconkr-admin/components/pages/shop/product/form'
 import type { CategoryGroupAdminWithCategories, TagAdmin } from '@apps/pyconkr-admin/components/pages/shop/product/types'
 import { IMAGE_FILE_EXTENSIONS } from '@apps/pyconkr-admin/consts/file-extensions'
 import { MarkdownEditor, MDXRenderer } from '@frontend/common/components'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
-
-const MUIStyledFieldset = styled('fieldset')(({ theme }) => ({
-  color: theme.palette.text.secondary,
-  margin: 0,
-  border: `1px solid ${theme.palette.divider}`,
-  borderRadius: theme.shape.borderRadius,
-}))
-
-const MDXRendererContainer = styled(Box)(({ theme }) => ({
-  width: '50%',
-  maxWidth: '50%',
-  '& .markdown-body': {
-    width: '100%',
-    p: { margin: theme.spacing(2, 0) },
-    a: { color: theme.palette.primary.main },
-  },
-}))
 
 type Props = {
   values: ProductFormValues
@@ -32,6 +17,8 @@ type Props = {
   groups: CategoryGroupAdminWithCategories[]
   tags: TagAdmin[]
 }
+
+const DividerFieldset = styled(MarkdownFieldset)(({ theme }) => ({ borderColor: theme.palette.divider }))
 
 export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, tags }) => {
   const [langTab, setLangTab] = useState<'ko' | 'en'>('ko')
@@ -54,16 +41,7 @@ export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, ta
       />
 
       <TextField select label="카테고리" required value={values.category} onChange={(e) => setField('category', e.target.value)} fullWidth>
-        {groups.flatMap((group) => [
-          <MenuItem key={`group-${group.id}`} disabled sx={{ fontWeight: 600, opacity: '0.8 !important' }}>
-            {group.name}
-          </MenuItem>,
-          ...(group.categories ?? []).map((c) => (
-            <MenuItem key={c.id} value={c.id} sx={{ pl: 4 }}>
-              {c.name}
-            </MenuItem>
-          )),
-        ])}
+        {groupedCategoryMenuItems(groups)}
       </TextField>
 
       <Autocomplete
@@ -103,7 +81,7 @@ export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, ta
             onChange={(e) => setField(nameKey, e.target.value)}
             fullWidth
           />
-          <MUIStyledFieldset>
+          <DividerFieldset>
             <Typography variant="subtitle2" component="legend">
               상품 설명 {isKo ? '(한국어)' : '(영어)'}
             </Typography>
@@ -111,11 +89,11 @@ export const BasicInfoTab: FC<Props> = ({ values, setField, disabled, groups, ta
               <Box sx={{ width: '50%', maxWidth: '50%' }}>
                 <MarkdownEditor disabled={disabled} name={descKey} value={values[descKey]} onChange={(value) => setField(descKey, value ?? '')} />
               </Box>
-              <MDXRendererContainer>
+              <MarkdownPreviewBox>
                 <MDXRenderer text={values[descKey]} format="mdx" baseUrl={baseUrl} mdxComponents={mdxComponents} />
-              </MDXRendererContainer>
+              </MarkdownPreviewBox>
             </Stack>
-          </MUIStyledFieldset>
+          </DividerFieldset>
         </Stack>
       </Stack>
     </Stack>

@@ -1,109 +1,51 @@
 import { ArrowBack, ArrowForward } from '@mui/icons-material'
 import { Box, Button, Chip, Drawer, IconButton, Stack, styled, Typography } from '@mui/material'
-import { type FC, useState } from 'react'
+import type { FC } from 'react'
 import { Link, useLocation } from 'react-router'
-import { isEmpty } from 'remeda'
 
 import { SignInButton } from '@apps/pyconkr-2025/components/layout/SignInButton'
 import { PythonKorea } from '@frontend/common/components'
 import type { NestedSiteMapSchema } from '@frontend/common/schemas/backendAPI'
+import { hasVisibleChildren, useMobileNavigation, visibleChildren } from '@frontend/site/components/navigation'
 
 import { HamburgerButton } from './HamburgerButton'
 import { MobileLanguageToggle } from './MobileLanguageToggle'
 
-type MenuType = NestedSiteMapSchema
-
 interface MobileNavigationProps {
   isOpen: boolean
   onClose: () => void
-  siteMapNode?: MenuType
-}
-
-type NavigationLevel = 'depth1' | 'depth2' | 'depth3'
-
-interface NavigationState {
-  level: NavigationLevel
-  depth1?: MenuType
-  depth2?: MenuType
-  breadcrumbs: { name: string; level: NavigationLevel }[]
+  siteMapNode?: NestedSiteMapSchema
 }
 
 export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, siteMapNode }) => {
   const location = useLocation()
-  const [navState, setNavState] = useState<NavigationState>({
-    level: 'depth1',
-    breadcrumbs: [],
-  })
+  const { navState, navigateToDepth2, navigateToDepth3, goBack, handleClose } = useMobileNavigation(onClose)
 
   const isMainPath = location.pathname === '/'
-
-  const resetNavigation = () => {
-    setNavState({
-      level: 'depth1',
-      breadcrumbs: [],
-    })
-  }
-
-  const navigateToDepth2 = (depth1: MenuType) => {
-    setNavState({
-      level: 'depth2',
-      depth1,
-      breadcrumbs: [{ name: depth1.name, level: 'depth1' }],
-    })
-  }
-
-  const navigateToDepth3 = (depth2: MenuType) => {
-    setNavState((prev) => ({
-      ...prev,
-      level: 'depth3',
-      depth2,
-      breadcrumbs: [...prev.breadcrumbs, { name: depth2.name, level: 'depth2' }],
-    }))
-  }
-
-  const goBack = () => {
-    if (navState.level === 'depth3') {
-      setNavState((prev) => ({
-        ...prev,
-        level: 'depth2',
-        depth2: undefined,
-        breadcrumbs: prev.breadcrumbs.slice(0, -1),
-      }))
-    } else if (navState.level === 'depth2') {
-      resetNavigation()
-    }
-  }
-
-  const handleClose = () => {
-    onClose()
-    resetNavigation()
-  }
 
   const renderDepth1Menu = () => {
     if (!siteMapNode) return null
 
     return (
       <MenuContainer>
-        {Object.values(siteMapNode.children)
-          .filter((s) => !s.hide)
-          .map((menu) => (
-            <MenuItem isMainPath={isMainPath} key={menu.id}>
-              {!isEmpty(menu.children) && Object.values(menu.children).some((child) => !child.hide) ? (
-                <MenuButton isMainPath={isMainPath} onClick={() => navigateToDepth2(menu)}>
-                  {menu.name}
-                </MenuButton>
-              ) : (
-                <MenuLink isMainPath={isMainPath} to={menu.route_code} onClick={handleClose}>
-                  {menu.name}
-                </MenuLink>
-              )}
-              {!isEmpty(menu.children) && Object.values(menu.children).some((child) => !child.hide) && (
-                <MenuArrowButton isMainPath={isMainPath} onClick={() => navigateToDepth2(menu)}>
-                  <ArrowForward fontSize="small" />
-                </MenuArrowButton>
-              )}
-            </MenuItem>
-          ))}
+        {visibleChildren(siteMapNode).map((menu) => (
+          <MenuItem isMainPath={isMainPath} key={menu.id}>
+            {hasVisibleChildren(menu) ? (
+              <MenuButton isMainPath={isMainPath} onClick={() => navigateToDepth2(menu)}>
+                {menu.name}
+              </MenuButton>
+            ) : (
+              <MenuLink isMainPath={isMainPath} to={menu.route_code} onClick={handleClose}>
+                {menu.name}
+              </MenuLink>
+            )}
+            {hasVisibleChildren(menu) && (
+              <MenuArrowButton isMainPath={isMainPath} onClick={() => navigateToDepth2(menu)}>
+                <ArrowForward fontSize="small" />
+              </MenuArrowButton>
+            )}
+          </MenuItem>
+        ))}
       </MenuContainer>
     )
   }
@@ -123,20 +65,18 @@ export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, s
         <Depth2Divider isMainPath={isMainPath} />
 
         <Depth2MenuList>
-          {Object.values(navState.depth1.children)
-            .filter((s) => !s.hide)
-            .map((menu) => (
-              <Depth2MenuItem key={menu.id}>
-                <Link to={`${navState.depth1!.route_code}/${menu.route_code}`} onClick={handleClose} style={{ textDecoration: 'none' }}>
-                  <MenuChip isMainPath={isMainPath} label={menu.name} clickable />
-                </Link>
-                {!isEmpty(menu.children) && Object.values(menu.children).some((child) => !child.hide) && (
-                  <MenuArrowButton isMainPath={isMainPath} onClick={() => navigateToDepth3(menu)}>
-                    <ArrowForward fontSize="small" />
-                  </MenuArrowButton>
-                )}
-              </Depth2MenuItem>
-            ))}
+          {visibleChildren(navState.depth1).map((menu) => (
+            <Depth2MenuItem key={menu.id}>
+              <Link to={`${navState.depth1!.route_code}/${menu.route_code}`} onClick={handleClose} style={{ textDecoration: 'none' }}>
+                <MenuChip isMainPath={isMainPath} label={menu.name} clickable />
+              </Link>
+              {hasVisibleChildren(menu) && (
+                <MenuArrowButton isMainPath={isMainPath} onClick={() => navigateToDepth3(menu)}>
+                  <ArrowForward fontSize="small" />
+                </MenuArrowButton>
+              )}
+            </Depth2MenuItem>
+          ))}
         </Depth2MenuList>
       </NavigationMenuSection>
     )
@@ -157,17 +97,15 @@ export const MobileNavigation: FC<MobileNavigationProps> = ({ isOpen, onClose, s
         <Depth2Divider isMainPath={isMainPath} />
 
         <Depth3MenuGrid>
-          {Object.values(navState.depth2.children)
-            .filter((s) => !s.hide)
-            .map((menu) => (
-              <Link
-                key={menu.id}
-                to={`${navState.depth1!.route_code}/${navState.depth2!.route_code}/${menu.route_code}`}
-                onClick={handleClose}
-                style={{ textDecoration: 'none' }}>
-                <MenuChip isMainPath={isMainPath} label={menu.name} clickable />
-              </Link>
-            ))}
+          {visibleChildren(navState.depth2).map((menu) => (
+            <Link
+              key={menu.id}
+              to={`${navState.depth1!.route_code}/${navState.depth2!.route_code}/${menu.route_code}`}
+              onClick={handleClose}
+              style={{ textDecoration: 'none' }}>
+              <MenuChip isMainPath={isMainPath} label={menu.name} clickable />
+            </Link>
+          ))}
         </Depth3MenuGrid>
       </NavigationMenuSection>
     )

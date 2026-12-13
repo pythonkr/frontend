@@ -2,8 +2,8 @@ import { Box, Stack, styled, Typography } from '@mui/material'
 import { type FC, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
 import { PythonKorea } from '@frontend/common/components'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 import { HamburgerButton } from './HamburgerButton'
 import { MobileLanguageToggle } from './MobileLanguageToggle'

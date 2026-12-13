@@ -28,13 +28,8 @@ export const signOut = (client: BackendAPIClient) => () => client.delete<void>('
 
 export const listPublicFiles = (client: BackendAPIClient) => () => client.getList<PublicFileSchema>('v1/participant-portal/public-file/')
 
-export const uploadPublicFile = (client: BackendAPIClient) => (file: File) => {
-  const formData = new FormData()
-  formData.append('file', file)
-  return client.post<PublicFileSchema, FormData>(`v1/participant-portal/public-file/upload/`, formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  })
-}
+export const uploadPublicFile = (client: BackendAPIClient) => (file: File) =>
+  client.postFile<PublicFileSchema>('v1/participant-portal/public-file/upload/', 'file', file)
 
 export const listPresentations = (client: BackendAPIClient) => () => client.getList<PresentationRetrieveSchema>('v1/participant-portal/presentation/')
 

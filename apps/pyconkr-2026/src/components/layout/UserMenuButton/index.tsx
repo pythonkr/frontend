@@ -1,21 +1,15 @@
 import { AccountCircle, CalendarMonth, Login, Logout, ManageAccounts, Receipt } from '@mui/icons-material'
-import { Button, Divider, IconButton, ListItemIcon, ListItemText, Menu, MenuItem, styled, Typography } from '@mui/material'
+import { Button, Divider, ListItemIcon, ListItemText, Menu, MenuItem, styled, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type MouseEvent, useState } from 'react'
 import { Link as RouterLink } from 'react-router'
 
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { UserSignInAccount, UserSignInMethod } from '@frontend/shop/components/common'
 import { useShopClient, useSignOutMutation, useUserStatus } from '@frontend/shop/hooks'
 import type { UserSignedInStatus } from '@frontend/shop/schemas'
-
-const ColoredIconButton = styled(IconButton)(({ theme }) => ({
-  color: theme.palette.primary.nonFocus,
-  '&:hover': { color: theme.palette.primary.dark },
-  '&:active': { color: theme.palette.primary.main },
-  transition: 'color 0.4s ease, background-color 0.4s ease',
-}))
+import { ColoredIconButton } from '@frontend/site/components/colored-icon-button'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 const ColoredTextButton = styled(Button)(({ theme }) => ({
   color: theme.palette.primary.nonFocus,

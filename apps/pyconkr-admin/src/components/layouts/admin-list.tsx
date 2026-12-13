@@ -1,4 +1,4 @@
-import { Add, Delete, Edit } from '@mui/icons-material'
+import { Add, Edit } from '@mui/icons-material'
 import { Box, Button, CircularProgress, IconButton, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type ReactNode, useMemo } from 'react'
@@ -9,6 +9,7 @@ import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
 import { ListPagination } from '@apps/pyconkr-admin/components/elements/list-pagination'
 import { PAGINATION_PARAM_KEYS, usePaginationParams } from '@apps/pyconkr-admin/components/elements/pagination'
+import { DeleteIconButton } from '@apps/pyconkr-admin/components/elements/table-parts'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import {
   useBackendAdminClient,
@@ -192,14 +193,7 @@ const InnerAdminList: FC<AdminListProps> = ErrorBoundary.with(
                       <IconButton size="small" onClick={() => void navigate(detailPath(item.id))} aria-label="수정">
                         <Edit fontSize="small" />
                       </IconButton>
-                      <IconButton
-                        size="small"
-                        color="error"
-                        onClick={() => handleDelete(item.id, labelForRow(item))}
-                        disabled={removeMutation.isPending}
-                        aria-label="삭제">
-                        <Delete fontSize="small" />
-                      </IconButton>
+                      <DeleteIconButton onClick={() => handleDelete(item.id, labelForRow(item))} disabled={removeMutation.isPending} />
                     </TableCell>
                   )}
                 </TableRow>

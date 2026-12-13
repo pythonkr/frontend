@@ -6,6 +6,7 @@ import { useNavigate, useParams } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { useCategoryGroups } from '@apps/pyconkr-admin/components/pages/shop/_common/category-groups'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import {
   useBackendAdminClient,
@@ -21,7 +22,7 @@ import { BasicInfoTab } from './tabs/basic-info-tab'
 import { OptionGroupsTab } from './tabs/option-groups-tab'
 import { PriceOptionsTab } from './tabs/price-options-tab'
 import { TimeSettingsTab } from './tabs/time-settings-tab'
-import type { CategoryGroupAdminWithCategories, ProductAdmin, TagAdmin } from './types'
+import type { ProductAdmin, TagAdmin } from './types'
 
 const formatLeftover = (v: number | null | undefined): ReactNode =>
   v === undefined ? (
@@ -62,11 +63,10 @@ const InnerProductEditor: FC = ErrorBoundary.with(
 
     const isCreate = !id
     const productQuery = useRetrieveQuery<ProductAdmin>(client, 'shop', 'product', id ?? '')
-    const groupsQuery = useListPaginatedQuery<CategoryGroupAdminWithCategories>(client, 'shop', 'categorygroup', { page_size: '200' })
+    const groups = useCategoryGroups(client)
     const tagsQuery = useListPaginatedQuery<TagAdmin>(client, 'shop', 'tag', { page_size: '200' })
 
     const existing = isCreate ? undefined : (productQuery.data ?? undefined)
-    const groups = groupsQuery.data.results
     const tags = tagsQuery.data.results
 
     const [tab, setTab] = useState(0)

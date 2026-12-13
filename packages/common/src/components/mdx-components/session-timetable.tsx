@@ -1,34 +1,28 @@
-import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material'
-import { Button, Chip, CircularProgress, Stack, styled, Table, TableBody, TableCell, TableHead, Typography } from '@mui/material'
+import { Stack, styled, Table, TableBody, TableCell, TableHead, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
-import { DateTime } from 'luxon'
-import { type FC, useState } from 'react'
-import { Link, useLocation } from 'react-router'
-import { isArray, isEmpty, isString } from 'remeda'
+import type { FC } from 'react'
+import { Link } from 'react-router'
+import { isArray, isEmpty } from 'remeda'
 
-import { CenteredPage } from '@frontend/common/components/centered-page'
+import { CenteredLoadingPage } from '@frontend/common/components/centered-page'
 import { ErrorFallback } from '@frontend/common/components/error-handler'
-import { BackendAPI, Common } from '@frontend/common/hooks'
 import type { SessionSchema } from '@frontend/common/schemas/backendAPI'
-import { getSessionDetailUrl, KOREA_TIME_ZONE } from '@frontend/common/utils'
+import { getSessionDetailUrl } from '@frontend/common/utils'
 
-import { getRoomOrders, getRooms, getTimeTableData, TIME_COL_WIDTH, useHorizontalOverflow } from './session-timetable-data'
+import { TIME_COL_WIDTH, useHorizontalOverflow, useTimetableSessions } from './session-timetable-data'
 import {
   BreakTime,
-  HorizontalScrollNotice,
-  ScrollHintEdge,
+  ScrollHintEdges,
   SessionBox,
-  SessionDateItemContainer,
-  SessionDateSubTitle,
-  SessionDateTitle,
+  SessionDateSelector,
   SessionTableContainer,
   SessionTableRow,
   SessionTableScroll,
+  SessionSpeakerChips,
   SessionTableScrollWrapper,
   SessionTitle,
-  TimetableNotices,
+  TimetableHeader,
 } from './session-timetable-shared'
-import { StyledDivider } from './styled-divider'
 
 const TD_HEIGHT = 4 // 10분 한 줄의 기본 높이(rem). rowHeight prop으로 재정의 가능하다.
 const TD_MIN_WIDTH = 11 // 각 발표 열의 최소 너비(rem). 이보다 좁아지면 좌우 스크롤로 전환된다.
@@ -45,47 +39,23 @@ const SessionColumn: FC<{
   // height 100% 로 rowSpan 셀의 실제 높이를 채우되(Chromium 기준), Firefox 는 rowSpan 셀에서 100% 를 지정 높이(--td-h) 기준으로 계산해 한 줄로 쪼그라들므로
   // minHeight 로 rowSpan×--td-h 하한을 준다. (세션 셀은 --td-h 이상 행만 span 하므로 안전한 하한)
   const sessionBoxMinHeight = `calc(var(--td-h, ${TD_HEIGHT}rem) * ${rowSpan})`
+  const content = (
+    <SessionBox className={clickable ? 'clickable' : undefined} sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
+      <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
+      <SessionSpeakerChips speakers={session.speakers} />
+    </SessionBox>
+  )
   return (
     <SessionTableCell rowSpan={rowSpan} colSpan={colSpan}>
       {clickable ? (
         <Link
           to={sessionUrl}
           style={{ textDecoration: 'none', display: 'block', height: '100%', minHeight: sessionBoxMinHeight }}
-          state={{ selectedDate: selectedDate }}>
-          <SessionBox className="clickable" sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
-            <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
-            <Stack
-              direction="row"
-              sx={{
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '100%',
-                flexWrap: 'wrap',
-                gap: 0.5,
-              }}>
-              {session.speakers.map((speaker) => (
-                <Chip key={speaker.id} size="small" label={speaker.nickname} />
-              ))}
-            </Stack>
-          </SessionBox>
-        </Link>
+          state={{ selectedDate: selectedDate }}
+          children={content}
+        />
       ) : (
-        <SessionBox sx={{ height: '100%', minHeight: sessionBoxMinHeight, gap: 0.75, padding: '0.5rem' }}>
-          <SessionTitle children={session.title.replace('\\n', '\n')} align="center" />
-          <Stack
-            direction="row"
-            sx={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              width: '100%',
-              flexWrap: 'wrap',
-              gap: 0.5,
-            }}>
-            {session.speakers.map((speaker) => (
-              <Chip key={speaker.id} size="small" label={speaker.nickname} />
-            ))}
-          </Stack>
-        </SessionBox>
+        content
       )}
     </SessionTableCell>
   )
@@ -107,80 +77,26 @@ type SessionTimeTablePropType = {
  */
 export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with(
   { fallback: ErrorFallback },
-  Suspense.with({ fallback: <CenteredPage children={<CircularProgress />} /> }, ({ event, types, rowHeight = TD_HEIGHT }) => {
-    // 라우터 state로 넘어온 선택 날짜가 있으면 우선한다
-    const stateSelectedDate = (useLocation().state as { selectedDate?: string } | null)?.selectedDate
+  Suspense.with({ fallback: <CenteredLoadingPage /> }, ({ event, types, rowHeight = TD_HEIGHT }) => {
     const tdHeight = Number(rowHeight) || TD_HEIGHT // MDX에서 문자열로 들어와도 안전하게 처리
     const { scrollRef, canScrollLeft, canScrollRight, scrollByViewport } = useHorizontalOverflow()
+    const { language, linkable, timeTableData, dates, sortedRooms, selectedDate, setSelectedDate } = useTimetableSessions({
+      event,
+      types,
+    })
 
-    const [confDate, setConfDate] = useState<string>(stateSelectedDate ?? '')
+    // 방별로 앞 줄에서 이어지는 세션이 남은 줄 수. 렌더하며 줄여 나간다.
+    const rooms: { [room: string]: number } = Object.fromEntries(sortedRooms.map((room) => [room, 0]))
+    const roomCount = sortedRooms.length
 
-    const { language, appType } = Common.useCommonContext()
-    const linkable = appType === 'main'
-    const backendAPIClient = BackendAPI.useBackendClient()
-    const params = { ...(event && { event }), ...(types && { types: isString(types) ? types : types.join(',') }) }
-    const { data: sessionList } = BackendAPI.useSessionsQuery(backendAPIClient, params)
-
-    const timeTableData = getTimeTableData(sessionList)
-    const dates = Object.keys(timeTableData).sort((a, b) => new Date(a).getTime() - new Date(b).getTime())
-    const rooms: { [room: string]: number } = getRooms(sessionList).reduce((acc, room) => ({ ...acc, [room]: 0 }), {})
-    const roomCount = Object.keys(rooms).length
-    const roomOrders = getRoomOrders(sessionList)
-    const sortedRoomList = Object.keys(rooms).sort((a, b) => roomOrders[a] - roomOrders[b] || a.localeCompare(b))
-
-    const [selectedDate, setSelectedDate] = useState<string>(stateSelectedDate ?? (confDate || dates[0]))
     const selectedTableData = timeTableData[selectedDate] ?? {}
 
     let breakCount = 0
 
     return (
       <Stack direction="column" sx={{ width: '100%' }}>
-        <Stack
-          direction="row"
-          sx={{
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            width: '100%',
-            my: 0.5,
-            gap: 1,
-          }}>
-          <HorizontalScrollNotice visible={canScrollLeft || canScrollRight} language={language} />
-          <TimetableNotices language={language} />
-        </Stack>
-        <StyledDivider />
-        {dates.length > 1 && (
-          <>
-            <Stack
-              spacing={2}
-              direction="row"
-              sx={{
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
-              {dates.map((date, i) => {
-                const dateStr = DateTime.fromISO(date, { zone: KOREA_TIME_ZONE })
-                  .setLocale(language)
-                  .toLocaleString({ weekday: 'long', month: 'long', day: 'numeric' })
-                return (
-                  <Button
-                    variant="text"
-                    key={date}
-                    onClick={() => {
-                      setConfDate(date)
-                      setSelectedDate(date)
-                    }}
-                    className={selectedDate === date ? 'selected' : ''}>
-                    <SessionDateItemContainer direction="column">
-                      <SessionDateTitle children={'Day ' + (i + 1)} isSelected={selectedDate === date} />
-                      <SessionDateSubTitle children={dateStr} isSelected={selectedDate === date} />
-                    </SessionDateItemContainer>
-                  </Button>
-                )
-              })}
-            </Stack>
-            <StyledDivider />
-          </>
-        )}
+        <TimetableHeader language={language} scrollable={canScrollLeft || canScrollRight} />
+        <SessionDateSelector language={language} dates={dates} selectedDate={selectedDate} onSelect={setSelectedDate} />
         <SessionTableContainer>
           <SessionTableScrollWrapper>
             <SessionTableScroll ref={scrollRef}>
@@ -192,13 +108,13 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                 {/* table-layout: fixed 의 열 너비 정의 (시간 열 고정, 나머지 균등 분배) */}
                 <colgroup>
                   <col style={{ width: TIME_COL_WIDTH }} />
-                  {sortedRoomList.map((room) => (
+                  {sortedRooms.map((room) => (
                     <col key={room} />
                   ))}
                 </colgroup>
                 <TableHead>
                   <SessionTableCell></SessionTableCell>
-                  {sortedRoomList.map((room) => (
+                  {sortedRooms.map((room) => (
                     <SessionTableCell key={room} sx={{ padding: '1rem' }}>
                       <Typography
                         variant="subtitle1"
@@ -281,7 +197,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                     return (
                       <SessionTableRow key={time}>
                         <SessionTableCell align="center" children={time} />
-                        {sortedRoomList.map((room) => {
+                        {sortedRooms.map((room) => {
                           const roomDatum = roomData[room]
                           if (roomDatum === undefined) {
                             // 진행 중인 세션이 없는 경우, 해당 줄에서는 해당 room의 빈 column을 생성합니다.
@@ -308,25 +224,7 @@ export const SessionTimeTable: FC<SessionTimeTablePropType> = ErrorBoundary.with
                 </SessionTableBody>
               </SessionTable>
             </SessionTableScroll>
-            {/* 표가 화면보다 넓을 때만 좌우 스크롤 가능 방향을 페이드+화살표로 안내하고, 누르면 한 화면씩 스크롤한다. */}
-            <ScrollHintEdge
-              type="button"
-              className="left"
-              data-visible={canScrollLeft || undefined}
-              disabled={!canScrollLeft}
-              onClick={() => scrollByViewport('left')}
-              aria-label={language === 'ko' ? '이전 화면으로 스크롤' : 'Scroll left'}>
-              <KeyboardArrowLeft fontSize="small" />
-            </ScrollHintEdge>
-            <ScrollHintEdge
-              type="button"
-              className="right"
-              data-visible={canScrollRight || undefined}
-              disabled={!canScrollRight}
-              onClick={() => scrollByViewport('right')}
-              aria-label={language === 'ko' ? '다음 화면으로 스크롤' : 'Scroll right'}>
-              <KeyboardArrowRight fontSize="small" />
-            </ScrollHintEdge>
+            <ScrollHintEdges language={language} canScrollLeft={canScrollLeft} canScrollRight={canScrollRight} onScroll={scrollByViewport} />
           </SessionTableScrollWrapper>
         </SessionTableContainer>
       </Stack>

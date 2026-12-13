@@ -206,6 +206,12 @@ export class BackendAPIClient {
   async post<T, D>(url: string, data: D, config?: AxiosRequestConfig<D>): Promise<T> {
     return (await this._safe(() => this.backendAPI.post<T, AxiosResponse<T>, D>(url, data, config))).data
   }
+  /** 파일 하나를 multipart/form-data의 fieldName 필드로 보낸다. */
+  async postFile<T>(url: string, fieldName: string, file: File): Promise<T> {
+    const formData = new FormData()
+    formData.append(fieldName, file)
+    return this.post<T, FormData>(url, formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+  }
   async put<T, D>(url: string, data: D, config?: AxiosRequestConfig<D>): Promise<T> {
     return (await this._safe(() => this.backendAPI.put<T, AxiosResponse<T>, D>(url, data, config))).data
   }

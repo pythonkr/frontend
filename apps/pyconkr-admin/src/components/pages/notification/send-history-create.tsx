@@ -1,4 +1,4 @@
-import { Add, Close, Delete, Send, Visibility } from '@mui/icons-material'
+import { Add, Delete, Send, Visibility } from '@mui/icons-material'
 import {
   Box,
   Button,
@@ -8,7 +8,6 @@ import {
   Divider,
   FormControl,
   FormControlLabel,
-  IconButton,
   InputLabel,
   MenuItem,
   Select,
@@ -24,6 +23,8 @@ import { useNavigate } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { PageHeader } from '@apps/pyconkr-admin/components/elements/page-header'
+import { TemplateRenderResult } from '@apps/pyconkr-admin/components/elements/template-render-result'
 import type { NotificationChannel, NotificationChannelKind } from '@apps/pyconkr-admin/components/pages/notification/channels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { Fieldset } from '@frontend/common/components'
@@ -301,14 +302,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <Stack
-          direction="row"
-          sx={{
-            justifyContent: 'space-between',
-          }}>
-          <Typography variant="h5">{title}</Typography>
-          <IconButton onClick={onClose} children={<Close />} />
-        </Stack>
+        <PageHeader title={title} onClose={onClose} />
         <Stack spacing={2} sx={{ my: 2 }}>
           <Stack direction="row" spacing={2}>
             <Stack spacing={2} sx={{ flex: 1, minWidth: 0 }}>
@@ -396,24 +390,13 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
                   }}>
                   템플릿을 선택해주세요.
                 </Typography>
-              ) : renderTemplateMutation.isPending ? (
-                <CircularProgress size={20} />
-              ) : renderTemplateMutation.error ? (
-                <Typography color="error">미리보기를 불러오지 못했습니다.</Typography>
-              ) : renderTemplateMutation.data ? (
-                <iframe
-                  srcDoc={renderTemplateMutation.data}
-                  style={{ width: '100%', minHeight: 500, maxHeight: '100%', height: '100%', border: '1px solid #ccc', borderRadius: 4 }}
-                  title="템플릿 미리보기"
-                />
               ) : (
-                <Typography
-                  variant="body2"
-                  sx={{
-                    color: 'text.secondary',
-                  }}>
-                  미리보기를 준비하는 중입니다.
-                </Typography>
+                <TemplateRenderResult
+                  render={renderTemplateMutation}
+                  frameTitle="템플릿 미리보기"
+                  frameStyle={{ minHeight: 500, maxHeight: '100%', height: '100%' }}
+                  idleHint="미리보기를 준비하는 중입니다."
+                />
               )}
               <Button variant="outlined" onClick={onRefreshPreview} disabled={!formData.template || renderTemplateMutation.isPending}>
                 미리보기 갱신

@@ -2,9 +2,9 @@ import { Box, Stack, styled, Typography } from '@mui/material'
 import { type FC, useState } from 'react'
 import { Link } from 'react-router'
 
-import LanguageSelector from '@apps/pyconkr-2026/components/layout/LanguageSelector'
 import { PyConLogo } from '@apps/pyconkr-2026/components/pycon-logo'
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
+import { LanguageSelector } from '@frontend/site/components/language-selector'
+import { useAppContext } from '@frontend/site/contexts/app-context'
 
 import { HamburgerButton } from './HamburgerButton'
 import { MobileNavigation } from './MobileNavigation'
@@ -34,7 +34,7 @@ export const MobileHeader: FC = () => {
             </Stack>
           </Link>
         </LeftContent>
-        <LanguageSelector />
+        <LanguageSelector compact />
       </MobileHeaderContainer>
 
       <MobileNavigation isOpen={isOpen} onClose={() => setIsOpen(false)} siteMapNode={siteMapNode} />

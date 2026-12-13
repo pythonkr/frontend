@@ -1,4 +1,4 @@
-import { ContentCopy, Delete, VpnKey } from '@mui/icons-material'
+import { ContentCopy, VpnKey } from '@mui/icons-material'
 import {
   Alert,
   Button,
@@ -27,6 +27,7 @@ import { useMutation } from '@tanstack/react-query'
 import { type FC, useState } from 'react'
 
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { DeleteIconButton, EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useListPaginatedQuery, useRemovePreparedMutation, useRetrieveQuery } from '@frontend/common/hooks/useAdminAPI'
 
@@ -139,13 +140,7 @@ const InnerMcpTokenSection: FC<{ userId: string }> = ErrorBoundary.with(
             </TableRow>
           </TableHead>
           <TableBody>
-            {items.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={5} align="center" sx={{ color: 'text.secondary' }}>
-                  발급된 MCP 토큰이 없습니다.
-                </TableCell>
-              </TableRow>
-            )}
+            {items.length === 0 && <EmptyTableRow colSpan={5}>발급된 MCP 토큰이 없습니다.</EmptyTableRow>}
             {items.map((token) => (
               <TableRow key={token.id} hover>
                 <TableCell>
@@ -163,9 +158,7 @@ const InnerMcpTokenSection: FC<{ userId: string }> = ErrorBoundary.with(
                   )}
                 </TableCell>
                 <TableCell align="right">
-                  <IconButton size="small" color="error" onClick={() => handleRevoke(token.id)} disabled={removeMutation.isPending} aria-label="폐기">
-                    <Delete fontSize="small" />
-                  </IconButton>
+                  <DeleteIconButton onClick={() => handleRevoke(token.id)} disabled={removeMutation.isPending} label="폐기" />
                 </TableCell>
               </TableRow>
             ))}

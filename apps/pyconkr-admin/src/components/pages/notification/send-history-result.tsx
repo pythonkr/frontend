@@ -1,4 +1,4 @@
-import { Add, Close, ExpandLess, ExpandMore, Replay } from '@mui/icons-material'
+import { Add, ExpandLess, ExpandMore, Replay } from '@mui/icons-material'
 import {
   alpha,
   Box,
@@ -28,6 +28,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { PageHeader } from '@apps/pyconkr-admin/components/elements/page-header'
 import type { NotificationChannel } from '@apps/pyconkr-admin/components/pages/notification/channels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import {
@@ -195,14 +196,7 @@ const InnerAdminNotificationHistoryEditor: FC<AdminNotificationHistoryEditorProp
 
     return (
       <Box sx={{ flexGrow: 1, width: '100%', minHeight: '100%' }}>
-        <Stack
-          direction="row"
-          sx={{
-            justifyContent: 'space-between',
-          }}>
-          <Typography variant="h5">{`${app.toUpperCase()} > ${historyResource.toUpperCase()} > 발송 이력`}</Typography>
-          <IconButton onClick={onClose} children={<Close />} />
-        </Stack>
+        <PageHeader title={`${app.toUpperCase()} > ${historyResource.toUpperCase()} > 발송 이력`} onClose={onClose} />
         {id && (
           <>
             <Table>

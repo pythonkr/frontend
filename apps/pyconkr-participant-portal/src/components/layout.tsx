@@ -4,10 +4,10 @@ import { ErrorBoundary, Suspense } from '@suspensive/react'
 import { type FC, type MouseEventHandler, useState } from 'react'
 import { Link, Outlet } from 'react-router'
 
-import { LOCAL_STORAGE_LANGUAGE_KEY } from '@apps/pyconkr-participant-portal/consts/local-storage'
 import { useAppContext } from '@apps/pyconkr-participant-portal/contexts/app-context'
 import { useCommonContext } from '@frontend/common/hooks/useCommonContext'
 import { useParticipantPortalClient, useSignOutMutation, useSignedInUserQuery } from '@frontend/common/hooks/useParticipantPortalAPI'
+import { storeLanguage } from '@frontend/common/utils'
 
 const FullPage = styled(Stack)({
   minHeight: '100vh',
@@ -115,7 +115,7 @@ export const Layout: FC = () => {
   const toggleLanguage = () =>
     setAppContext((ps) => {
       const language = ps.language === 'ko' ? 'en' : 'ko'
-      localStorage.setItem(LOCAL_STORAGE_LANGUAGE_KEY, language)
+      storeLanguage(language)
       return { ...ps, language }
     })
 

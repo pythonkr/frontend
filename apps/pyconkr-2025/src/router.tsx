@@ -1,21 +1,25 @@
 import { createBrowserRouter } from 'react-router'
 
-import { App } from './App.tsx'
-import MainLayout from './components/layout/index.tsx'
-import { PageIdParamRenderer, RouteRenderer } from './components/pages/dynamic-route.tsx'
-import { MDXPreviewPage } from './components/pages/mdx-preview.tsx'
-import { PresentationDetailPage } from './components/pages/presentation-detail.tsx'
-import { ShopSignInPage } from './components/pages/sign-in.tsx'
-import { SponsorDetailPage } from './components/pages/sponsor-detail.tsx'
+import { IS_DEBUG_ENV } from '@frontend/common/utils'
+import { App } from '@frontend/site/app'
+import { MainLayout } from '@frontend/site/components/main-layout'
+import { PageIdParamRenderer, RouteRenderer } from '@frontend/site/pages/dynamic-route'
+import { MDXPreviewPage } from '@frontend/site/pages/mdx-preview'
+import { PresentationDetailPage } from '@frontend/site/pages/presentation-detail'
+import { ShopSignInPage } from '@frontend/site/pages/sign-in'
+import { SponsorDetailPage } from '@frontend/site/pages/sponsor-detail'
+
+import Footer from './components/layout/Footer'
+import Header from './components/layout/Header'
 import { Test } from './components/pages/test.tsx'
-import { IS_DEBUG_ENV } from './consts'
+import { EVENT_NAME } from './consts'
 
 export const router = createBrowserRouter([
   {
-    element: <App />,
+    element: <App eventName={EVENT_NAME} />,
     children: [
       {
-        element: <MainLayout />,
+        element: <MainLayout header={<Header />} footer={<Footer />} />,
         children: [
           ...(IS_DEBUG_ENV ? [{ path: '/debug', element: <Test /> }] : []),
           { path: '/preview', element: <MDXPreviewPage /> },

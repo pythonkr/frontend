@@ -1,4 +1,4 @@
-import { Add, Delete, Edit } from '@mui/icons-material'
+import { Add, Edit } from '@mui/icons-material'
 import {
   Button,
   Checkbox,
@@ -28,7 +28,9 @@ import { useMutation } from '@tanstack/react-query'
 import { type FC, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 
+import { DeleteIconButton, EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
 import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin-editor'
+import { textFieldBinder } from '@apps/pyconkr-admin/utils/form'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useListPaginatedQuery, useRetrieveQuery } from '@frontend/common/hooks/useAdminAPI'
 
@@ -74,6 +76,7 @@ const CategoryDialog: FC<CategoryDialogProps> = ({ open, onClose, group, categor
     is_ticket: category?.is_ticket ?? false,
     event: category?.event ?? '',
   })
+  const bind = textFieldBinder(values, setValues)
 
   useEffect(() => {
     if (open) {
@@ -122,22 +125,8 @@ const CategoryDialog: FC<CategoryDialogProps> = ({ open, onClose, group, categor
       <DialogTitle>{category ? `카테고리 수정: ${category.name}` : '새 카테고리 추가'}</DialogTitle>
       <DialogContent>
         <Stack spacing={2} sx={{ mt: 1 }}>
-          <TextField
-            label="이름"
-            required
-            value={values.name}
-            onChange={(e) => setValues((p) => ({ ...p, name: e.target.value }))}
-            fullWidth
-            autoFocus
-          />
-          <TextField
-            label="우선순위"
-            type="number"
-            value={values.priority}
-            onChange={(e) => setValues((p) => ({ ...p, priority: e.target.value }))}
-            fullWidth
-            helperText="낮은 값이 먼저 표시됩니다."
-          />
+          <TextField label="이름" required {...bind('name')} fullWidth autoFocus />
+          <TextField label="우선순위" type="number" {...bind('priority')} fullWidth helperText="낮은 값이 먼저 표시됩니다." />
           <FormControlLabel
             control={<Checkbox checked={values.is_ticket} onChange={(e) => setValues((p) => ({ ...p, is_ticket: e.target.checked }))} />}
             label="티켓 카테고리 (구매 시 참가자 정보 필요 / 참가확인서 발급 대상)"
@@ -226,13 +215,7 @@ const InnerChildCategoryList: FC<{ groupId: string }> = ErrorBoundary.with(
             </TableRow>
           </TableHead>
           <TableBody>
-            {categories.length === 0 && (
-              <TableRow>
-                <TableCell colSpan={4} align="center" sx={{ color: 'text.secondary' }}>
-                  하위 카테고리가 없습니다.
-                </TableCell>
-              </TableRow>
-            )}
+            {categories.length === 0 && <EmptyTableRow colSpan={4}>하위 카테고리가 없습니다.</EmptyTableRow>}
             {categories.map((category) => (
               <TableRow key={category.id ?? category.name} hover>
                 <TableCell>{category.name}</TableCell>
@@ -242,9 +225,7 @@ const InnerChildCategoryList: FC<{ groupId: string }> = ErrorBoundary.with(
                   <IconButton size="small" onClick={() => setDialogState({ open: true, category })} aria-label="수정">
                     <Edit fontSize="small" />
                   </IconButton>
-                  <IconButton size="small" color="error" onClick={() => handleDelete(category)} aria-label="삭제" disabled={deleteMutation.isPending}>
-                    <Delete fontSize="small" />
-                  </IconButton>
+                  <DeleteIconButton onClick={() => handleDelete(category)} disabled={deleteMutation.isPending} />
                 </TableCell>
               </TableRow>
             ))}

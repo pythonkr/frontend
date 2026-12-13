@@ -1,35 +1,20 @@
-import { Box, Divider, Typography, useMediaQuery, useTheme } from '@mui/material'
-import { type FC, useEffect } from 'react'
+import { Box } from '@mui/material'
+import type { FC } from 'react'
 
-import { PageLayout } from '@apps/pyconkr-2026/components/layout/PageLayout'
-import { useAppContext } from '@apps/pyconkr-2026/contexts/app-context'
+import { MobilePageTitle } from '@apps/pyconkr-2026/components/layout/MobilePageTitle'
 import { CartStatus } from '@frontend/shop/components/features'
+import { PageLayout } from '@frontend/site/components/page-layout'
+import { useAppContext, usePageMeta } from '@frontend/site/contexts/app-context'
 
 export const StoreCartPage: FC = () => {
-  const { setAppContext, language } = useAppContext()
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
+  const { language } = useAppContext()
   const title = language === 'ko' ? '장바구니' : 'Cart'
 
-  useEffect(() => {
-    setAppContext((prev) => ({
-      ...prev,
-      title,
-      shouldShowTitleBanner: true,
-      shouldShowSponsorBanner: true,
-    }))
-  }, [setAppContext, title])
+  usePageMeta(title, { titleBanner: true, sponsorBanner: true })
 
   return (
     <PageLayout spacing={3}>
-      {isMobile && (
-        <>
-          <Typography variant="h4" sx={{ alignSelf: 'flex-start', fontWeight: 700 }}>
-            {title}
-          </Typography>
-          <Divider flexItem />
-        </>
-      )}
+      <MobilePageTitle title={title} />
       <Box sx={{ width: '100%' }}>
         <CartStatus />
       </Box>

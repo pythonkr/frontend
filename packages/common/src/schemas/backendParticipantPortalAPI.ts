@@ -1,16 +1,3 @@
-export type EmptyObject = Record<string, never>
-
-export type DetailedErrorSchema = {
-  code: string
-  detail: string
-  attr: string | null
-}
-
-export type ErrorResponseSchema = {
-  type: string
-  errors: DetailedErrorSchema[]
-}
-
 export type UserSchema = {
   id: number
   email: string

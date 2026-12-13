@@ -1,4 +1,4 @@
-import { Autocomplete, Box, Button, Card, CardContent, CircularProgress, Stack, styled, Tab, Tabs, TextField, Typography } from '@mui/material'
+import { Autocomplete, Box, Button, Card, CardContent, CircularProgress, Stack, Tab, Tabs, TextField, Typography } from '@mui/material'
 import { DateTimePicker, LocalizationProvider } from '@mui/x-date-pickers'
 import { AdapterLuxon } from '@mui/x-date-pickers/AdapterLuxon'
 import type { PickerValue } from '@mui/x-date-pickers/internals'
@@ -9,6 +9,7 @@ import { type FC, type ReactNode, type SyntheticEvent, useMemo, useState } from 
 import { useParams } from 'react-router'
 
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { MarkdownFieldset, MarkdownPreviewBox } from '@apps/pyconkr-admin/components/elements/markdown-fieldset'
 import { AdminEditor } from '@apps/pyconkr-admin/components/layouts/admin-editor'
 import { Fieldset, MDXRenderer, MarkdownEditor } from '@frontend/common/components'
 import {
@@ -58,25 +59,6 @@ type PresentationSpeaker = Omit<OnMemoryPresentationSpeaker, 'trackId'> & {
   id: string
   user: string
 }
-
-const MUIStyledFieldset = styled('fieldset')(({ theme }) => ({
-  color: theme.palette.text.secondary,
-  margin: 0,
-
-  border: `1px solid ${theme.palette.info.main}`,
-  borderRadius: theme.shape.borderRadius,
-}))
-
-const MDXRendererContainer = styled(Box)(({ theme }) => ({
-  width: '50%',
-  maxWidth: '50%',
-
-  '& .markdown-body': {
-    width: '100%',
-    p: { margin: theme.spacing(2, 0) },
-    a: { color: theme.palette.primary.main },
-  },
-}))
 
 type PresentationSpeakerFormPropType = {
   schema: SpeakerSchemaType
@@ -151,17 +133,17 @@ const PresentationSpeakerForm: FC<PresentationSpeakerFormPropType> = ({ disabled
               <Tab value="en" label="영어" />
             </Tabs>
             <Stack direction="column" spacing={2} sx={{ width: '100%', maxWidth: '100%' }}>
-              <MUIStyledFieldset>
+              <MarkdownFieldset>
                 <Typography variant="subtitle2" component="legend" children="발표자 소개" />
                 <Stack direction="row" spacing={2}>
                   <Box sx={{ width: '50%', maxWidth: '50%' }}>
                     <MarkdownEditor disabled={disabled} value={speaker[bioField]} name={bioField} onChange={onSpeakerBioChange} />
                   </Box>
-                  <MDXRendererContainer>
+                  <MarkdownPreviewBox>
                     <MDXRenderer text={speaker[bioField]} format="md" baseUrl={baseUrl} mdxComponents={mdxComponents} />
-                  </MDXRendererContainer>
+                  </MarkdownPreviewBox>
                 </Stack>
-              </MUIStyledFieldset>
+              </MarkdownFieldset>
             </Stack>
           </Stack>
           <Button variant="outlined" color="error" onClick={onSpeakerRemove} children="발표자 삭제" />

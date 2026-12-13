@@ -1,26 +1,20 @@
 import { ButtonBase, styled } from '@mui/material'
 import type { FC } from 'react'
 
-import { LOCAL_STORAGE_LANGUAGE_KEY } from '@apps/pyconkr-2025/consts/local-storage'
-import { useAppContext } from '@apps/pyconkr-2025/contexts/app-context'
+import { useAppContext, useSetLanguage } from '@frontend/site/contexts/app-context'
 
 interface MobileLanguageToggleProps {
   isMainPath?: boolean
 }
 
 export const MobileLanguageToggle: FC<MobileLanguageToggleProps> = ({ isMainPath = true }) => {
-  const { language, setAppContext } = useAppContext()
-
-  const toggleLanguage = () => {
-    const newLanguage = language === 'ko' ? 'en' : 'ko'
-    localStorage.setItem(LOCAL_STORAGE_LANGUAGE_KEY, newLanguage)
-    setAppContext((ps) => ({ ...ps, language: newLanguage }))
-  }
+  const { language } = useAppContext()
+  const setLanguage = useSetLanguage()
 
   return (
-    <ToggleContainer isMainPath={isMainPath} onClick={toggleLanguage}>
-      <LanguageButton isActive={language === 'ko'} isMainPath={isMainPath} children="KO" />
-      <LanguageButton isActive={language === 'en'} isMainPath={isMainPath} children="EN" />
+    <ToggleContainer isMainPath={isMainPath}>
+      <LanguageButton isActive={language === 'ko'} isMainPath={isMainPath} onClick={() => setLanguage('ko')} children="KO" />
+      <LanguageButton isActive={language === 'en'} isMainPath={isMainPath} onClick={() => setLanguage('en')} children="EN" />
     </ToggleContainer>
   )
 }

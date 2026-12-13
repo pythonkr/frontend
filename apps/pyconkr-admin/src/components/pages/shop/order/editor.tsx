@@ -23,6 +23,8 @@ import { useNavigate, useParams } from 'react-router'
 
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
+import { EmptyTableRow } from '@apps/pyconkr-admin/components/elements/table-parts'
+import { formatPrice } from '@apps/pyconkr-admin/components/pages/shop/_common/format'
 import { ORDER_PRODUCT_STATUS_LABEL, PAYMENT_STATUS_LABEL } from '@apps/pyconkr-admin/components/pages/shop/_common/status-labels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useRetrieveQuery, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
@@ -32,8 +34,6 @@ import { OrderNotificationDialog } from './notification-dialog'
 import { OrderProductTags } from './product-tags'
 import { RefundDialog } from './refund-dialog'
 import type { OrderAdmin, SimpleCustomerInfo, SimpleOrderProductRelation } from './types'
-
-const formatPrice = (price: number) => `₩${price.toLocaleString()}`
 
 // ----------------- Customer Info Tab (editable) -----------------
 const CustomerInfoTab: FC<{ order: OrderAdmin }> = ({ order }) => {
@@ -245,13 +245,7 @@ const OrderProductsTab: FC<{ order: OrderAdmin }> = ({ order }) => (
       </TableRow>
     </TableHead>
     <TableBody>
-      {order.products.length === 0 && (
-        <TableRow>
-          <TableCell colSpan={6} align="center" sx={{ color: 'text.secondary' }}>
-            주문 상품이 없습니다.
-          </TableCell>
-        </TableRow>
-      )}
+      {order.products.length === 0 && <EmptyTableRow colSpan={6}>주문 상품이 없습니다.</EmptyTableRow>}
       {order.products.map((p) => (
         <OrderProductRow key={p.id} order={order} relation={p} />
       ))}
@@ -292,13 +286,7 @@ const PaymentHistoryTab: FC<{ order: OrderAdmin; onRefund: () => void }> = ({ or
           </TableRow>
         </TableHead>
         <TableBody>
-          {histories.length === 0 && (
-            <TableRow>
-              <TableCell colSpan={4} align="center" sx={{ color: 'text.secondary' }}>
-                결제 이력이 없습니다.
-              </TableCell>
-            </TableRow>
-          )}
+          {histories.length === 0 && <EmptyTableRow colSpan={4}>결제 이력이 없습니다.</EmptyTableRow>}
           {histories.map((h, idx) => {
             const status = PAYMENT_STATUS_LABEL[h.status] ?? { label: h.status, color: 'default' as const }
             const isLatest = idx === histories.length - 1

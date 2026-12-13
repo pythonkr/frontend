@@ -378,6 +378,9 @@ importers:
       '@frontend/shop':
         specifier: workspace:*
         version: link:../../packages/shop
+      '@frontend/site':
+        specifier: workspace:*
+        version: link:../../packages/site
 
   apps/pyconkr-2026:
     dependencies:
@@ -387,6 +390,9 @@ importers:
       '@frontend/shop':
         specifier: workspace:*
         version: link:../../packages/shop
+      '@frontend/site':
+        specifier: workspace:*
+        version: link:../../packages/site
 
   apps/pyconkr-admin:
     dependencies:
@@ -416,6 +422,15 @@ importers:
       '@frontend/common':
         specifier: workspace:*
         version: link:../common
+
+  packages/site:
+    dependencies:
+      '@frontend/common':
+        specifier: workspace:*
+        version: link:../common
+      '@frontend/shop':
+        specifier: workspace:*
+        version: link:../shop
 
   scripts:
     devDependencies:
