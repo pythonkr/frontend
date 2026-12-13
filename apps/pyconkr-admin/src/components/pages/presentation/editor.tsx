@@ -44,7 +44,7 @@ type SpeakerSchemaType = {
   translation_fields?: string[]
 }
 
-type OnMemoeryPresentationSpeaker = {
+type OnMemoryPresentationSpeaker = {
   id?: string
   trackId: string
   presentation: string
@@ -54,7 +54,7 @@ type OnMemoeryPresentationSpeaker = {
   biography_en: string
 }
 
-type PresentationSpeaker = Omit<OnMemoeryPresentationSpeaker, 'trackId'> & {
+type PresentationSpeaker = Omit<OnMemoryPresentationSpeaker, 'trackId'> & {
   id: string
   user: string
 }
@@ -81,9 +81,9 @@ const MDXRendererContainer = styled(Box)(({ theme }) => ({
 type PresentationSpeakerFormPropType = {
   schema: SpeakerSchemaType
   disabled?: boolean
-  speaker: OnMemoeryPresentationSpeaker
-  onChange: (speaker: OnMemoeryPresentationSpeaker) => void
-  onRemove: (speaker: OnMemoeryPresentationSpeaker) => void
+  speaker: OnMemoryPresentationSpeaker
+  onChange: (speaker: OnMemoryPresentationSpeaker) => void
+  onRemove: (speaker: OnMemoryPresentationSpeaker) => void
 }
 
 type PresentationSpeakerFormStateType = {
@@ -270,7 +270,7 @@ const PresentationScheduleForm: FC<ScheduleFormPropType> = ({ schema, disabled, 
 }
 
 type PresentationEditorStateType = {
-  speakers: OnMemoeryPresentationSpeaker[]
+  speakers: OnMemoryPresentationSpeaker[]
   schedules: OnMemorySchedule[]
 }
 
@@ -285,7 +285,7 @@ export const AdminPresentationEditor: FC = ErrorBoundary.with(
     const backendAdminAPIClient = useBackendAdminClient()
     const speakerQueryParams = [backendAdminAPIClient, 'event', 'presentationspeaker'] as const
     const presentation = id || DUMMY_UUID
-    const speakerCreateMutation = useCreateMutation<OnMemoeryPresentationSpeaker>(...speakerQueryParams)
+    const speakerCreateMutation = useCreateMutation<OnMemoryPresentationSpeaker>(...speakerQueryParams)
     const speakerUpdateMutation = useUpdatePreparedMutation<PresentationSpeaker>(...speakerQueryParams)
     const speakerDeleteMutation = useRemovePreparedMutation(...speakerQueryParams)
     const { data: speakerJsonSchema } = useSchemaQuery(...speakerQueryParams)
@@ -322,7 +322,7 @@ export const AdminPresentationEditor: FC = ErrorBoundary.with(
       mergeChoices(scheduleJsonSchema as never, scheduleChoices)
     }, [speakerJsonSchema, speakerChoices, scheduleJsonSchema, scheduleChoices])
 
-    const createEmptySpeaker = (): OnMemoeryPresentationSpeaker => ({
+    const createEmptySpeaker = (): OnMemoryPresentationSpeaker => ({
       trackId: Math.random().toString(36).substring(2, 15),
       presentation,
       user: null,
@@ -341,9 +341,9 @@ export const AdminPresentationEditor: FC = ErrorBoundary.with(
 
     const [editorState, setEditorState] = useState<PresentationEditorStateType>({ speakers, schedules })
     const onSpeakerCreate = () => setEditorState((ps) => ({ ...ps, speakers: [...ps.speakers, createEmptySpeaker()] }))
-    const onSpeakerRemove = (oldSpeaker: OnMemoeryPresentationSpeaker) =>
+    const onSpeakerRemove = (oldSpeaker: OnMemoryPresentationSpeaker) =>
       setEditorState((ps) => ({ ...ps, speakers: ps.speakers.filter((s) => s.trackId !== oldSpeaker.trackId) }))
-    const onSpeakerChange = (newSpeaker: OnMemoeryPresentationSpeaker) =>
+    const onSpeakerChange = (newSpeaker: OnMemoryPresentationSpeaker) =>
       setEditorState((ps) => ({ ...ps, speakers: ps.speakers.map((s) => (s.trackId === newSpeaker.trackId ? newSpeaker : s)) }))
 
     const onScheduleCreate = () => setEditorState((ps) => ({ ...ps, schedules: [...ps.schedules, createEmptySchedule()] }))

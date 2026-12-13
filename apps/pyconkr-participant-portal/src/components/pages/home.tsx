@@ -124,7 +124,7 @@ const InnerLandingPage: FC = () => {
   const myInfoStr = language === 'ko' ? '내 정보' : 'My Information'
   const auditStr = language === 'ko' ? '수정 요청' : 'Modification Requests'
   const sessionsStr = language === 'ko' ? '발표 목록' : 'Sessions'
-  // const sponsorsStr = language === "ko" ? "후원사 정보" : "Sponsor informations";
+  // const sponsorsStr = language === "ko" ? "후원사 정보" : "Sponsor information";
   const userNameStr = language === 'ko' ? `계정명 : ${profile.username}` : `Username : ${profile.username}`
   const nickNameStr = language === 'ko' ? `별칭 : ${profile.nickname}` : `Nickname : ${profile.nickname}`
   const emailStr = language === 'ko' ? `이메일 : ${profile.email}` : `Email : ${profile.email}`

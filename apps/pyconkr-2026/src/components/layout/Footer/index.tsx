@@ -61,7 +61,7 @@ export default function Footer() {
   const corpPasamoStr = language === 'ko' ? '사단법인 파이썬사용자모임' : 'Python Korea'
   const corpAddressStr =
     language === 'ko' ? '서울특별시 강남구 강남대로84길 24-4' : '24-4, Gangnam-daero 84-gil, Gangnam-gu, Seoul, Republic of Korea'
-  const corpRepresentatorStr = language === 'ko' ? '대표자명 : 배권한' : 'Representator : Kwon-Han Bae'
+  const corpRepresentatorStr = language === 'ko' ? '대표자명 : 배권한' : 'Representative : Kwon-Han Bae'
   const corpPhoneStr =
     language === 'ko'
       ? '대표 전화 번호 : 031-261-2203, 010-5298-6622, 010-8259-3013 (문자)'

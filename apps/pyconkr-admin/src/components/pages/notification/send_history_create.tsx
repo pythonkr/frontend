@@ -59,7 +59,7 @@ const createEmptySentTo = (): OnMemorySentTo => ({
   context: {},
 })
 
-const NotAppliableToAllRecipientsFieldList = [
+const NotApplicableToAllRecipientsFieldList = [
   'name',
   'email',
   'phone_number',
@@ -203,7 +203,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
     const selectedTemplate = templateListQuery.data.results.find((t) => t.id === formData.template) ?? null
     const templateVariables = selectedTemplate?.template_variables ?? []
 
-    const isGlobalVar = (varName: string) => globalVarFlags[varName] ?? !NotAppliableToAllRecipientsFieldList.includes(varName)
+    const isGlobalVar = (varName: string) => globalVarFlags[varName] ?? !NotApplicableToAllRecipientsFieldList.includes(varName)
     const perRecipientVarNames = templateVariables.filter((v) => !isGlobalVar(v))
 
     const onClose = () => navigate(`/${app}/${historyResource}`)
@@ -342,7 +342,7 @@ const InnerAdminNotificationHistoryCreate: FC<AdminNotificationHistoryCreateProp
                     />
                     <Fieldset legend="템플릿 변수">
                       {templateVariables.map((varName) => {
-                        const isAllRecipientsForbidden = NotAppliableToAllRecipientsFieldList.includes(varName)
+                        const isAllRecipientsForbidden = NotApplicableToAllRecipientsFieldList.includes(varName)
                         const globalChecked = isGlobalVar(varName)
                         return (
                           <Fragment key={varName}>

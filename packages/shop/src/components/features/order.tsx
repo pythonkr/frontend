@@ -214,7 +214,7 @@ const OrderProductRelationItem: FC<OrderProductRelationItemProps> = ({
       : prodRel.not_refundable_reason
 
   const scanCodeDisabled = isPending || prodRel.status === 'refunded'
-  const scanCodeBtnText = language === 'ko' ? '등록 QR 코드' : 'Registeration QR Code'
+  const scanCodeBtnText = language === 'ko' ? '등록 QR 코드' : 'Registration QR Code'
 
   const certificateDownloadable = prodRel.certificate_status === 'issuable' || prodRel.certificate_status === 'issued'
   const certificateBtnText = language === 'ko' ? '참가확인서 다운로드' : 'Download Certificate'
@@ -369,7 +369,7 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
     orderProductPatchMutation.isPending ||
     issueCertificateMutation.isPending
   const refundBtnDisabled = isPending || !isNullish(order.not_fully_refundable_reason)
-  const receipyBtnDisabled = isPending || order.current_status === 'pending'
+  const receiptBtnDisabled = isPending || order.current_status === 'pending'
   const btnText = isNullish(order.not_fully_refundable_reason)
     ? refundFullOrderStr
     : order.current_status === 'refunded'
@@ -384,7 +384,7 @@ const OrderItem: FC<OrderItemProps> = ({ order, disabled, ...props }) => {
 
   const actionButtons = (
     <>
-      <Button variant="contained" fullWidth onClick={openReceipt} disabled={receipyBtnDisabled} children={receiptStr} />
+      <Button variant="contained" fullWidth onClick={openReceipt} disabled={receiptBtnDisabled} children={receiptStr} />
       <Button variant="contained" fullWidth onClick={refundOrder} disabled={refundBtnDisabled} children={btnText} />
     </>
   )
