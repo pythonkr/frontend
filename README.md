@@ -72,9 +72,9 @@ pnpm format         # oxlint 자동 수정 + oxfmt
 pnpm spellcheck     # cspell 철자 검사
 ```
 
-린트는 [oxlint](https://oxc.rs/docs/guide/usage/linter)(타입 기반 규칙은 oxlint-tsgolint), 포맷은 [oxfmt](https://oxc.rs/docs/guide/usage/formatter)를 씁니다. 설정은 `.oxlintrc.json`, `.oxfmtrc.json`에 있습니다. 앱끼리, 또는 패키지에서 앱을 import하면 `no-restricted-imports`가 막습니다.
+린트는 [oxlint](https://oxc.rs/docs/guide/usage/linter)(타입 기반 규칙은 oxlint-tsgolint), 포맷은 [oxfmt](https://oxc.rs/docs/guide/usage/formatter)를 씁니다. 설정은 `.oxlintrc.json`, `.oxfmtrc.json`에 있습니다. 앱끼리, 또는 패키지에서 앱을 import하면 `no-restricted-imports`가 막습니다. 상위 경로(`../`) import도 막으니 `@apps/<앱>/…`, `@frontend/common/…`, `@frontend/shop/…` 별칭을 쓰세요(같은 폴더 `./`는 허용).
 
-커밋할 때 husky pre-commit 훅이 `pnpm lint`를 실행합니다. 철자 검사에 걸리는 도메인 용어는 `cspell.json`의 `words`에 추가하세요.
+커밋할 때 husky pre-commit 훅이, PR과 main 푸시 때 GitHub Actions(`.github/workflows/lint.yml`)가 `pnpm lint`를 실행합니다. 경고 수가 `lint` 스크립트의 `--max-warnings` 상한을 넘으면 실패하므로, 경고를 줄였다면 같은 커밋에서 상한도 낮춰 주세요. 철자 검사에 걸리는 도메인 용어는 `cspell.json`의 `words`에 추가하세요.
 
 ## 자주 마주치는 이슈
 
