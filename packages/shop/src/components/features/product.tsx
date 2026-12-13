@@ -46,6 +46,7 @@ import {
   isOptionSoldOut,
   isTicketFormFieldKey,
   PHONE_REGEX,
+  startsAtFormatOptions,
   TICKET_FORM_FIELD,
 } from '@frontend/shop/utils'
 
@@ -201,7 +202,7 @@ const getProductNotPurchasableReason = (t: TFunction<'shop'>, product: Product):
   const now = new Date()
   const orderableStartsAt = new Date(product.orderable_starts_at)
   const orderableEndsAt = new Date(product.orderable_ends_at)
-  if (orderableStartsAt > now) return t('product.notPurchasable.notYet', { startsAt: orderableStartsAt.toLocaleString() })
+  if (orderableStartsAt > now) return t('product.notPurchasable.notYet', startsAtFormatOptions(orderableStartsAt))
   if (orderableEndsAt < now) return t('product.notPurchasable.ended')
 
   if (isNumber(product.leftover_stock) && product.leftover_stock <= 0) return t('product.notPurchasable.soldOut')
@@ -296,14 +297,8 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
     }
 
     const parsedValue = parseInt(value)
-    if (parsedValue < (product.donation_min_price || 0) || parsedValue > (product.donation_max_price || 0)) {
-      // i18next는 null을 ''로 넣으므로 기존처럼 'null'이 보이게 String()으로 넘긴다.
-      setHelperText(
-        t('product.donation.outOfRange', {
-          min: String(product.donation_min_price),
-          max: String(product.donation_max_price),
-        })
-      )
+    if (parsedValue < product.donation_min_price || parsedValue > product.donation_max_price) {
+      setHelperText(t('product.donation.outOfRange', { min: product.donation_min_price, max: product.donation_max_price }))
       return
     }
     setHelperText(undefined)
@@ -331,8 +326,8 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
   const { ref: donationPriceRef, ...donationPriceInputProps } = register('donation_price', {
     onBlur: validateDonationPrice,
     pattern: /^[0-9]+$/,
-    min: product.donation_min_price || 0,
-    max: product.donation_max_price || 0,
+    min: product.donation_min_price,
+    max: product.donation_max_price,
   })
 
   const addItemToCart = () => {
@@ -413,8 +408,8 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
                       t={t}
                       i18nKey="product.donation.possibleRange"
                       components={{
-                        min: <PriceDisplay price={product.donation_min_price || 0} />,
-                        max: <PriceDisplay price={product.donation_max_price || 0} />,
+                        min: <PriceDisplay price={product.donation_min_price} />,
+                        max: <PriceDisplay price={product.donation_max_price} />,
                       }}
                     />
                   </Typography>
@@ -422,7 +417,7 @@ const ProductItem: FC<ProductItemPropType> = ({ disabled: rootDisabled, product,
                     inputRef={donationPriceRef}
                     {...donationPriceInputProps}
                     label={t('product.donation.label')}
-                    defaultValue={product.donation_min_price || 0}
+                    defaultValue={product.donation_min_price}
                     fullWidth
                     type="number"
                     error={!!helperText}

@@ -44,7 +44,7 @@ export const en: LocaleShape<typeof ko> = {
       default: 'Cannot select more.',
     },
     notOrderable: {
-      notYet: 'This option is not yet available (starts at {{startsAt}}).',
+      notYet: 'This option is not yet available (starts at {{startsAt, datetime}}).',
       ended: 'This option is no longer available for purchase.',
     },
   },
@@ -113,7 +113,7 @@ export const en: LocaleShape<typeof ko> = {
       phoneRequired: 'Please enter the phone number.',
     },
     notPurchasable: {
-      notYet: 'You cannot purchase this product yet!\n(Starts at {{startsAt}})',
+      notYet: 'You cannot purchase this product yet!\n(Starts at {{startsAt, datetime}})',
       ended: 'This product is no longer available for purchase!',
       soldOut: 'This product is out of stock!',
       requiredOptionSoldOut: 'A required option group for this product is entirely out of stock!',

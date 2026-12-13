@@ -118,13 +118,13 @@ const InnerLandingPage: FC = () => {
   const filteredAudits = state.showAllAudits ? audits : ongoingAudits
   const toggleShowAllAudits = () => setState((ps) => ({ ...ps, showAllAudits: !ps.showAllAudits }))
 
-  // i18next는 null을 ''로 보간하므로, 기존 템플릿 문자열 표시('null')와 같게 String()으로 넘긴다
-  const nickname = String(profile.nickname)
+  // 표시 언어의 별칭이 없으면 다른 언어 별칭을, 그것도 없으면 인사말에는 계정명을 쓴다.
+  const nickname = profile.nickname || profile.nickname_ko || profile.nickname_en
   // const sponsorsStr = language === "ko" ? "후원사 정보" : "Sponsor information";
 
   return (
     <Page>
-      <Typography variant="h4" component="h1" gutterBottom children={t('home.greeting', { nickname })} />
+      <Typography variant="h4" component="h1" gutterBottom children={t('home.greeting', { nickname: nickname || profile.username })} />
       <Stack direction="column" sx={{ width: '100%', gap: '1rem' }}>
         <Fieldset legend={t('home.myInfo')} style={{ width: '100%' }}>
           <Stack
@@ -145,7 +145,7 @@ const InnerLandingPage: FC = () => {
                 <ProfileImage src={profile.profile_image || ''} alt="Profile Image" errorFallback={<ProfileImageFallback />} />
               </ProfileImageContainer>
               <Stack direction="column" sx={{ gap: '0.5rem', maxWidth: isMobile ? 'max-content' : '100%', flexGrow: isMobile ? 0 : 1 }}>
-                <Typography variant="h6" children={t('home.nickname', { nickname })} />
+                <Typography variant="h6" children={t('home.nickname', { nickname: nickname || t('home.nicknameNotSet') })} />
                 <Typography variant="body1" children={t('home.username', { username: profile.username })} />
                 <Typography variant="body1" children={t('home.email', { email: profile.email })} />
               </Stack>

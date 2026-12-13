@@ -31,6 +31,7 @@ export const en: LocaleShape<typeof ko> = {
     sessions: 'Sessions',
     username: 'Username : {{username}}',
     nickname: 'Nickname : {{nickname}}',
+    nicknameNotSet: 'Not set',
     email: 'Email : {{email}}',
     editProfile: 'Edit Profile',
     showOnlyOngoingAudits: 'Show only review ongoing modification requests',

@@ -79,6 +79,17 @@ export const getCannotAddMoreOptionGroupReason = (
   return t('optionGroup.cannotAddMore.default')
 }
 
+// toLocaleString()과 같은 필드(날짜·시각)를 브라우저 로케일이 아니라 표시 언어로 포맷한다.
+const DATETIME_FORMAT: Intl.DateTimeFormatOptions = {
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+}
+export const startsAtFormatOptions = (startsAt: Date) => ({ startsAt, formatParams: { startsAt: DATETIME_FORMAT } })
+
 // 그룹의 orderable_* 가 null 이면 product 의 동일 필드로 fallback — 백엔드 effective_orderable_period 와 동일.
 export const getOptionGroupNotOrderableReason = (
   t: TFunction<'shop'>,
@@ -90,7 +101,7 @@ export const getOptionGroupNotOrderableReason = (
   const endsAt = new Date(group.orderable_ends_at ?? product.orderable_ends_at)
 
   if (startsAt > now) {
-    return t('optionGroup.notOrderable.notYet', { startsAt: startsAt.toLocaleString() })
+    return t('optionGroup.notOrderable.notYet', startsAtFormatOptions(startsAt))
   }
   if (endsAt < now) {
     return t('optionGroup.notOrderable.ended')

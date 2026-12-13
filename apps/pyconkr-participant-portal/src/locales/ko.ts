@@ -27,6 +27,7 @@ export const ko = {
     sessions: '발표 목록',
     username: '계정명 : {{username}}',
     nickname: '별칭 : {{nickname}}',
+    nicknameNotSet: '설정되지 않음',
     email: '이메일 : {{email}}',
     editProfile: '프로필 수정',
     showOnlyOngoingAudits: '현재 심사가 진행 중인 수정 요청만 보기',

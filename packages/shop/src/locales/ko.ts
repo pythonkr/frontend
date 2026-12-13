@@ -40,7 +40,7 @@ export const ko = {
       default: '더 이상 선택할 수 없어요.',
     },
     notOrderable: {
-      notYet: '이 옵션은 아직 판매되지 않아요 ({{startsAt}}부터).',
+      notYet: '이 옵션은 아직 판매되지 않아요 ({{startsAt, datetime}}부터).',
       ended: '이 옵션은 판매가 종료됐어요.',
     },
   },
@@ -109,7 +109,7 @@ export const ko = {
       phoneRequired: '전화번호를 입력해주세요.',
     },
     notPurchasable: {
-      notYet: '아직 구매할 수 없어요!\n({{startsAt}}부터 구매하실 수 있어요.)',
+      notYet: '아직 구매할 수 없어요!\n({{startsAt, datetime}}부터 구매하실 수 있어요.)',
       ended: '판매가 종료됐어요!',
       soldOut: '상품이 매진되었어요!',
       requiredOptionSoldOut: '필수 선택 옵션이 모두 품절되어 구매할 수 없어요!',

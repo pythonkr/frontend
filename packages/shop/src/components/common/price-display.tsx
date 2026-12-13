@@ -15,6 +15,6 @@ export const PriceDisplay: FC<{
   /** 금액 앞에 붙일 라벨. 지정하면 `라벨 : 금액` 형태로 표시된다. */
   label?: string
 }> = Suspense.with({ fallback: <CircularProgress /> }, ({ price, label }) => {
-  const { t } = useShopTranslation()
-  return <>{(label ? `${label} : ` : '') + price.toLocaleString() + t('priceDisplay.currency')}</>
+  const { t, i18n } = useShopTranslation()
+  return <>{(label ? `${label} : ` : '') + price.toLocaleString(i18n.language) + t('priceDisplay.currency')}</>
 })
