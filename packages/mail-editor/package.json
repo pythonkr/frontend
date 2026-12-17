@@ -1,0 +1,5 @@
+{
+  "name": "@frontend/mail-editor",
+  "type": "module",
+  "private": true
+}

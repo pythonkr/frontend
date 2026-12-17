@@ -4,7 +4,7 @@
   "private": true,
   "dependencies": {
     "@frontend/common": "workspace:*",
-    "@frontend/shop": "workspace:*",
-    "@mu-software/mail-editor": "^0.4.0"
+    "@frontend/mail-editor": "workspace:*",
+    "@frontend/shop": "workspace:*"
   }
 }

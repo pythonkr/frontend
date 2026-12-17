@@ -32,6 +32,8 @@
       "@apps/pyconkr-participant-portal/*": ["./apps/pyconkr-participant-portal/src/*"],
       "@frontend/common": ["./packages/common/src/index.ts"],
       "@frontend/common/*": ["./packages/common/src/*"],
+      "@frontend/mail-editor": ["./packages/mail-editor/src/index.ts"],
+      "@frontend/mail-editor/*": ["./packages/mail-editor/src/*"],
       "@frontend/shop": ["./packages/shop/src/index.ts"],
       "@frontend/shop/*": ["./packages/shop/src/*"],
       "@frontend/site/*": ["./packages/site/src/*"]
