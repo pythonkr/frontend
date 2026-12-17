@@ -1,0 +1,1926 @@
+{
+ "/v1/admin-api/allauth/emailaddress/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "email",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "primary",
+     "schema": {
+      "type": "boolean"
+     }
+    },
+    {
+     "in": "query",
+     "name": "user",
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "user_username",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "verified",
+     "schema": {
+      "type": "boolean"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/allauth/socialaccount/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "date_joined_after",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "date_joined_before",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "last_login_after",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "last_login_before",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "provider",
+     "schema": {
+      "items": {
+       "title": "제공자",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "in": "query",
+     "name": "uid",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "user",
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "user_email",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "user_username",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/allauth/socialapp/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/cms/domaingroup/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/cms/page/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "created_at__year",
+     "schema": {
+      "type": "number"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "show_bottom_sponsor_banner",
+     "schema": {
+      "type": "boolean"
+     }
+    },
+    {
+     "in": "query",
+     "name": "show_top_title_banner",
+     "schema": {
+      "type": "boolean"
+     }
+    },
+    {
+     "in": "query",
+     "name": "subtitle",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "title",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/cms/sitemap/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "domain_group",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/document/documenttemplate/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/document/issueddocument/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "created_after",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "created_before",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "description": "* `confirmation_of_participation` - 참가확인서",
+     "explode": true,
+     "in": "query",
+     "name": "document_type",
+     "schema": {
+      "items": {
+       "enum": [
+        "confirmation_of_participation"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "in": "query",
+     "name": "is_revoked",
+     "schema": {
+      "type": "boolean"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "template",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/event/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/presentation/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "event",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "type",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/presentationcategory/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "type",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/presentationspeaker/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "presentation",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/presentationtype/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "event",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "name",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/room/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "event",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "name",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/roomschedule/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "event",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "presentation",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "room",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/sponsor/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "event",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "name",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "explode": true,
+     "in": "query",
+     "name": "tag",
+     "schema": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "tier",
+     "schema": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/sponsortag/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "event",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "name",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/event/sponsortier/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "event",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "name",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/external_api/googleoauth2/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/file/publicfile/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "created_after",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "created_at__year",
+     "schema": {
+      "type": "number"
+     }
+    },
+    {
+     "in": "query",
+     "name": "created_before",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "created_by",
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "hash",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "mimetype",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/internal_api/registrationdeskconfig/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "event",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/notification/emailnotificationhistory/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "created_by__username",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "template",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/notification/emailnotificationtemplate/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "code",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "title",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/notification/nhncloudkakaoalimtalknotificationhistory/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "created_by__username",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "template",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/notification/nhncloudkakaoalimtalknotificationtemplate/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "code",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "title",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/notification/nhncloudsmsnotificationhistory/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "created_by__username",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "template",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/notification/nhncloudsmsnotificationtemplate/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "code",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "title",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/participant_portal_api/modificationaudit/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "* `create` - 생성\n* `update` - 수정\n* `delete` - 삭제",
+     "explode": true,
+     "in": "query",
+     "name": "action",
+     "schema": {
+      "items": {
+       "enum": [
+        "create",
+        "delete",
+        "update"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "in": "query",
+     "name": "created_after",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "created_before",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "instance_type",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "* `requested` - 수정 심사 요청됨\n* `approved` - 수정 요청이 승인되어 적용됨\n* `rejected` - 운영자에 의해 수정 요청 반려됨\n* `cancelled` - 수정 요청자가 철회함",
+     "explode": true,
+     "in": "query",
+     "name": "status",
+     "schema": {
+      "items": {
+       "enum": [
+        "approved",
+        "cancelled",
+        "rejected",
+        "requested"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/shop/category/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "event",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "group",
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "is_ticket",
+     "schema": {
+      "type": "boolean"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/shop/categorygroup/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/shop/optiongroup/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/shop/order/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "category_group_id",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "category_id",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "in": "query",
+     "name": "created_at_after",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "created_at_before",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "email",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "event_id",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "in": "query",
+     "name": "first_paid_at_after",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "first_paid_at_before",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "id",
+     "schema": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "imp_id",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "name",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "price_max",
+     "schema": {
+      "type": "number"
+     }
+    },
+    {
+     "in": "query",
+     "name": "price_min",
+     "schema": {
+      "type": "number"
+     }
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "product_id",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "status",
+     "schema": {
+      "items": {
+       "enum": [
+        "completed",
+        "partial_refunded",
+        "pending",
+        "refunded"
+       ],
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "in": "query",
+     "name": "status_changed_at_after",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "status_changed_at_before",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "user_id",
+     "schema": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "user_unique_id",
+     "schema": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/shop/order/import-template/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "product_id",
+     "required": true,
+     "schema": {
+      "format": "uuid",
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/shop/orderproductrelationtag/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/shop/product/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "category",
+     "schema": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "category_group",
+     "schema": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "id",
+     "schema": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "name",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "price_max",
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "price_min",
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "status",
+     "schema": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    },
+    {
+     "description": "Multiple values may be separated by commas.",
+     "explode": false,
+     "in": "query",
+     "name": "tag",
+     "schema": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "style": "form"
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/shop/tag/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/user/mcptoken/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "user",
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/user/organization/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/user/userext/": {
+  "get": {
+   "parameters": [
+    {
+     "in": "query",
+     "name": "date_joined_after",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "date_joined_before",
+     "schema": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "email",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "in": "query",
+     "name": "is_staff",
+     "schema": {
+      "type": "boolean"
+     }
+    },
+    {
+     "in": "query",
+     "name": "is_superuser",
+     "schema": {
+      "type": "boolean"
+     }
+    },
+    {
+     "in": "query",
+     "name": "nickname",
+     "schema": {
+      "type": "string"
+     }
+    },
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "username",
+     "schema": {
+      "type": "string"
+     }
+    }
+   ]
+  }
+ },
+ "/v1/admin-api/user/usermergehistory/": {
+  "get": {
+   "parameters": [
+    {
+     "description": "페이지네이션된 결과 집합 내의 페이지 번호.",
+     "in": "query",
+     "name": "page",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "description": "페이지당 반환할 결과 수.",
+     "in": "query",
+     "name": "page_size",
+     "required": false,
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "reverted",
+     "schema": {
+      "type": "boolean"
+     }
+    },
+    {
+     "in": "query",
+     "name": "source",
+     "schema": {
+      "type": "integer"
+     }
+    },
+    {
+     "in": "query",
+     "name": "target",
+     "schema": {
+      "type": "integer"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -162,6 +162,29 @@
       }
     },
     {
+      "files": ["packages/mock-server/src/**"],
+      "env": {
+        "node": true
+      },
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@apps/**", "@frontend/site/**"],
+                "message": "mock 서버는 common·shop의 타입에만 의존합니다."
+              },
+              {
+                "regex": "(^|/)\\.\\.(/|$)",
+                "message": "상위 경로(../) 대신 #mock/… 별칭으로 import하세요."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["apps/pyconkr-2025/src/**"],
       "rules": {
         "no-restricted-imports": [

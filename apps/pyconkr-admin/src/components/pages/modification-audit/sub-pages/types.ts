@@ -7,7 +7,7 @@ export type { ModificationAuditPreviewSchema } from '@frontend/common/schemas/ba
 export type PresentationPreviewSchema = {
   type: string
   categories: string[]
-  image: string | null
+  image_id: string | null
   title_ko: string
   title_en: string
   summary_ko: string
@@ -21,7 +21,7 @@ export type PresentationPreviewSchema = {
       nickname_ko: string
       nickname_en: string
     }
-    image: string | null
+    image_id: string | null
     biography_ko: string
     biography_en: string
   }[]
@@ -29,8 +29,9 @@ export type PresentationPreviewSchema = {
 
 export type UserPreviewSchema = {
   id: number
+  username: string
   email: string
-  image: string | null
+  image_id: string | null
   nickname_ko: string
   nickname_en: string
 }

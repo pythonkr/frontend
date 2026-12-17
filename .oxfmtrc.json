@@ -7,7 +7,7 @@
   "trailingComma": "es5",
   "sortPackageJson": false,
   "sortImports": {
-    "internalPattern": ["@frontend/", "@apps/"]
+    "internalPattern": ["@frontend/", "@apps/", "#mock/"]
   },
-  "ignorePatterns": ["pnpm-lock.yaml", ".claude"]
+  "ignorePatterns": ["pnpm-lock.yaml", ".claude", "packages/mock-server/src/generated"]
 }

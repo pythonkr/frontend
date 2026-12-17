@@ -16,7 +16,7 @@ const isSpeakerModified = (original: PresentationPreviewSchema['speakers'][numbe
     original.user.id !== modified.user.id ||
     original.biography_ko !== modified.biography_ko ||
     original.biography_en !== modified.biography_en ||
-    original.image !== modified.image
+    original.image_id !== modified.image_id
   )
 }
 

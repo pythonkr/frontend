@@ -2,6 +2,7 @@ import type { BackendAPIClient } from '@frontend/common/apis/client'
 import type {
   Cart,
   CartItemAppendRequest,
+  CartItemAppendResponse,
   CertificateIssueRequest,
   CustomerInfo,
   EmailSignInRequest,
@@ -73,17 +74,16 @@ export const retrieveCart = (client: BackendAPIClient) => () => client.get<Cart 
 
 /**
  * 장바구니에 상품을 추가합니다.
- * @returns 현재 장바구니 상태
+ * @returns 장바구니에 담은 상품. 장바구니 전체 상태는 `retrieveCart`로 다시 조회해야 합니다.
  */
 export const appendItemToCart = (client: BackendAPIClient) => (data: CartItemAppendRequest) =>
-  client.post<Cart, CartItemAppendRequest>('v1/shop/orders/cart/products/', data)
+  client.post<CartItemAppendResponse, CartItemAppendRequest>('v1/shop/orders/cart/products/', data)
 
 /**
- * 장바구니에서 특정 상품을 제거합니다.
- * @returns 현재 장바구니 상태
+ * 장바구니에서 특정 상품을 제거합니다. 백엔드는 본문 없이 204를 반환합니다.
  */
 export const removeItemFromCart = (client: BackendAPIClient) => (data: { cartProductId: string }) =>
-  client.delete<Cart>(`v1/shop/orders/cart/products/${data.cartProductId}/`)
+  client.delete<void>(`v1/shop/orders/cart/products/${data.cartProductId}/`)
 
 /**
  * 단일 상품 즉시 결제를 PortOne에 등록합니다.

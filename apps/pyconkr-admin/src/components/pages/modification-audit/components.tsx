@@ -176,7 +176,7 @@ export const PreviewImageField: FC<SharedPreviewFieldProps> = ({ originalDataset
 type SimplifiedModificationAudit = {
   id: string
   created_at: string
-  created_by: string
+  created_by: string | null
   status: string
   comments?: {
     content: string

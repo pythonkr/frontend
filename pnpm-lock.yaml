@@ -423,6 +423,15 @@ importers:
 
   packages/common: {}
 
+  packages/mock-server:
+    dependencies:
+      '@frontend/common':
+        specifier: workspace:*
+        version: link:../common
+      '@frontend/shop':
+        specifier: workspace:*
+        version: link:../shop
+
   packages/shop:
     dependencies:
       '@frontend/common':
