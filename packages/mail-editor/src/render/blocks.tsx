@@ -1,9 +1,10 @@
 import { Fragment, type ReactElement } from 'react'
 
-import { Button, Heading, Hr, Img, Link, Text } from '@frontend/mail-editor/email'
+import { Button, Heading, Img, Link } from '@frontend/mail-editor/email'
 import {
   buttonContainerStyle,
   buttonStyle,
+  descriptionListStyle,
   headingStyle,
   hrStyle,
   imageContainerStyle,
@@ -37,7 +38,7 @@ const toHref = (href: string, sample: SampleValues): string | undefined => {
 }
 
 const renderTextBlock = (block: TextBlock, sample: SampleValues) => (
-  <Text style={textStyle(block.styles)} dangerouslySetInnerHTML={{ __html: toHtml(block.content, sample) }} />
+  <p style={textStyle(block.styles)} dangerouslySetInnerHTML={{ __html: toHtml(block.content, sample) }} />
 )
 
 const renderHeadingBlock = (block: HeadingBlock, sample: SampleValues) => (
@@ -64,7 +65,7 @@ const renderButtonBlock = (block: ButtonBlock, sample: SampleValues) => (
   </span>
 )
 
-const renderHrBlock = (block: HrBlock) => <Hr style={hrStyle(block.styles)} />
+const renderHrBlock = (block: HrBlock) => <hr style={hrStyle(block.styles)} />
 
 const renderSpacerBlock = (block: SpacerBlock) => <div style={{ height: block.height, lineHeight: 0 }} />
 
@@ -85,7 +86,7 @@ const renderUnorderedListBlock = (block: UnorderedListBlock, sample: SampleValue
 )
 
 const renderDescriptionListBlock = (block: DescriptionListBlock, sample: SampleValues) => (
-  <dl style={textStyle(block.styles)}>
+  <dl style={descriptionListStyle(block.styles)}>
     {block.items.map((item, i) => (
       <Fragment key={i}>
         <dt style={{ fontWeight: 'bold' }} dangerouslySetInnerHTML={{ __html: toHtml(item.term, sample) }} />
