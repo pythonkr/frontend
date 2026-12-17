@@ -1,4 +1,4 @@
-import { current, isDraft, type Draft } from 'immer'
+import { current } from 'immer'
 import { createContext, createElement, useContext, type FC, type ReactNode } from 'react'
 import { useStore } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
@@ -8,7 +8,7 @@ import type { DocumentActions, Selection } from '@frontend/mail-editor/store/typ
 import type { EmailDocument } from '@frontend/mail-editor/types/schema'
 import { swapInPlace } from '@frontend/mail-editor/utils/array'
 import { cloneBlockWithNewId, cloneRowWithNewIds, createBlock, createEmptyColumn, createEmptyRow } from '@frontend/mail-editor/utils/factories'
-import { findBlockContext, findColumn, findColumnWithRow, findRow } from '@frontend/mail-editor/utils/locate'
+import { findBlock, findBlockContext, findColumn, findColumnWithRow, findRow } from '@frontend/mail-editor/utils/locate'
 import { getAtPath, setAtPath } from '@frontend/mail-editor/utils/path'
 
 const HISTORY_LIMIT = 100
@@ -96,10 +96,8 @@ const resolveTarget = (doc: EmailDocument, target: Selection): Record<string, un
       return findRow(doc, target.id)
     case 'column':
       return findColumn(doc, target.id)
-    case 'block': {
-      const ctx = findBlockContext(doc, target.id)
-      return ctx ? ctx.col.blocks[ctx.index] : undefined
-    }
+    case 'block':
+      return findBlock(doc, target.id)
   }
 }
 
@@ -110,9 +108,6 @@ const sameSelection = (a: Selection | null, b: Selection | null): boolean => {
   if (a.kind === 'document') return true
   return (a as { id: string }).id === (b as { id: string }).id
 }
-
-// `current` only accepts drafts; a recipe may assign a plain object (replaceDocument).
-const snapshot = (doc: Draft<EmailDocument>): EmailDocument => (isDraft(doc) ? current(doc) : doc)
 
 export type DocumentStore = StoreApi<DocumentState>
 
@@ -125,9 +120,9 @@ export const createDocumentStore = (initialDocument: EmailDocument): DocumentSto
       // Records history only when the recipe changed the document, so no-op actions keep undo/redo intact.
       const withHistory = (recipe: (draft: DocumentState) => void, coalesce?: CoalesceInfo) =>
         set((draft) => {
-          const before = snapshot(draft.doc)
+          const before = current(draft.doc)
           recipe(draft)
-          if (snapshot(draft.doc) === before) return
+          if (current(draft.doc) === before) return
           const canMerge =
             coalesce !== undefined &&
             lastEdit !== null &&
@@ -192,11 +187,6 @@ export const createDocumentStore = (initialDocument: EmailDocument): DocumentSto
             resetCoalesce()
           }),
 
-        replaceDocument: (doc) =>
-          withHistory((draft) => {
-            draft.doc = doc
-          }),
-
         addRow: (atIndex, blockType) =>
           withHistory((draft) => {
             const idx = Math.max(0, Math.min(atIndex, draft.doc.rows.length))
@@ -256,13 +246,6 @@ export const createDocumentStore = (initialDocument: EmailDocument): DocumentSto
             if (draft.selection?.kind === 'column' && draft.selection.id === columnId) {
               draft.selection = null
             }
-          }),
-
-        addBlock: (columnId, type) =>
-          withHistory((draft) => {
-            const col = findColumn(draft.doc, columnId)
-            if (!col) return
-            col.blocks.push(createBlock(type))
           }),
 
         insertBlockBefore: (blockId, type) =>

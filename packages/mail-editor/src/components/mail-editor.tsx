@@ -16,7 +16,6 @@ import { exportHTML } from '@frontend/mail-editor/render/export-html'
 import { createDocumentStore, DocumentStoreProvider } from '@frontend/mail-editor/store/store'
 import type { EmailDocument } from '@frontend/mail-editor/types/schema'
 import { createEmptyDocument } from '@frontend/mail-editor/utils/factories'
-import { stringifyEmailDocument } from '@frontend/mail-editor/utils/json-io'
 
 const Resizer = styled(Separator)({
   background: '#ccc',
@@ -42,7 +41,6 @@ type Mode = 'edit' | 'preview'
 
 export type MailEditorHandle = {
   exportEmailDocument: () => EmailDocument
-  exportJson: () => string
   exportHTML: () => Promise<string>
   // Replaces the document and clears undo/redo, e.g. after importing JSON.
   loadDocument: (doc: EmailDocument) => void
@@ -81,7 +79,6 @@ export const MailEditor: FC<MailEditorProps> = ({ initialDocument, ref }) => {
     ref,
     () => ({
       exportEmailDocument: () => store.getState().doc,
-      exportJson: () => stringifyEmailDocument(store.getState().doc),
       exportHTML: () => exportHTML(store.getState().doc),
       loadDocument: (doc) => store.getState().resetDocument(doc),
     }),

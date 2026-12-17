@@ -20,25 +20,31 @@ import type {
   HrBlock,
   ImageBlock,
   OrderedListBlock,
+  SampleValues,
   SpacerBlock,
   TextBlock,
   UnorderedListBlock,
 } from '@frontend/mail-editor/types/schema'
 import { sanitizeHtml } from '@frontend/mail-editor/utils/html'
+import { validateHref } from '@frontend/mail-editor/utils/validation'
 
-type Sample = Record<string, string>
+const toHtml = (html: string, sample: SampleValues): string => sanitizeHtml(substituteVariablesInHtml(html, sample))
 
-const toHtml = (html: string, sample: Sample): string => sanitizeHtml(substituteVariablesInHtml(html, sample))
+// 입력 필드의 검사는 JSON 불러오기와 저장된 문서를 거치지 않으므로, 렌더할 때도 위험한 스킴을 뺀다.
+const toHref = (href: string, sample: SampleValues): string | undefined => {
+  const url = substituteVariables(href, sample)
+  return validateHref(url, { required: false }).ok ? url : undefined
+}
 
-const renderTextBlock = (block: TextBlock, sample: Sample) => (
+const renderTextBlock = (block: TextBlock, sample: SampleValues) => (
   <Text style={textStyle(block.styles)} dangerouslySetInnerHTML={{ __html: toHtml(block.content, sample) }} />
 )
 
-const renderHeadingBlock = (block: HeadingBlock, sample: Sample) => (
+const renderHeadingBlock = (block: HeadingBlock, sample: SampleValues) => (
   <Heading as={`h${block.level}`} style={headingStyle(block.styles)} dangerouslySetInnerHTML={{ __html: toHtml(block.content, sample) }} />
 )
 
-const renderImageBlock = (block: ImageBlock, sample: Sample) => {
+const renderImageBlock = (block: ImageBlock, sample: SampleValues) => {
   const img = (
     <Img
       src={substituteVariables(block.src, sample)}
@@ -48,13 +54,13 @@ const renderImageBlock = (block: ImageBlock, sample: Sample) => {
       style={imageInlineStyle(block.styles)}
     />
   )
-  const wrapped = block.href ? <Link href={substituteVariables(block.href, sample)}>{img}</Link> : img
+  const wrapped = block.href ? <Link href={toHref(block.href, sample)}>{img}</Link> : img
   return <span style={imageContainerStyle(block.styles)}>{wrapped}</span>
 }
 
-const renderButtonBlock = (block: ButtonBlock, sample: Sample) => (
+const renderButtonBlock = (block: ButtonBlock, sample: SampleValues) => (
   <span style={buttonContainerStyle(block.styles)}>
-    <Button href={substituteVariables(block.href, sample)} label={toHtml(block.label, sample)} style={buttonStyle(block.styles)} />
+    <Button href={toHref(block.href, sample)} label={toHtml(block.label, sample)} style={buttonStyle(block.styles)} />
   </span>
 )
 
@@ -62,7 +68,7 @@ const renderHrBlock = (block: HrBlock) => <Hr style={hrStyle(block.styles)} />
 
 const renderSpacerBlock = (block: SpacerBlock) => <div style={{ height: block.height, lineHeight: 0 }} />
 
-const renderOrderedListBlock = (block: OrderedListBlock, sample: Sample) => (
+const renderOrderedListBlock = (block: OrderedListBlock, sample: SampleValues) => (
   <ol style={listStyle(block.styles)}>
     {block.items.map((item, i) => (
       <li key={i} dangerouslySetInnerHTML={{ __html: toHtml(item, sample) }} />
@@ -70,7 +76,7 @@ const renderOrderedListBlock = (block: OrderedListBlock, sample: Sample) => (
   </ol>
 )
 
-const renderUnorderedListBlock = (block: UnorderedListBlock, sample: Sample) => (
+const renderUnorderedListBlock = (block: UnorderedListBlock, sample: SampleValues) => (
   <ul style={listStyle(block.styles)}>
     {block.items.map((item, i) => (
       <li key={i} dangerouslySetInnerHTML={{ __html: toHtml(item, sample) }} />
@@ -78,7 +84,7 @@ const renderUnorderedListBlock = (block: UnorderedListBlock, sample: Sample) => 
   </ul>
 )
 
-const renderDescriptionListBlock = (block: DescriptionListBlock, sample: Sample) => (
+const renderDescriptionListBlock = (block: DescriptionListBlock, sample: SampleValues) => (
   <dl style={textStyle(block.styles)}>
     {block.items.map((item, i) => (
       <Fragment key={i}>
@@ -89,7 +95,7 @@ const renderDescriptionListBlock = (block: DescriptionListBlock, sample: Sample)
   </dl>
 )
 
-export const renderBlock = (block: Block, sample: Sample): ReactElement => {
+export const renderBlock = (block: Block, sample: SampleValues): ReactElement => {
   switch (block.type) {
     case 'text':
       return renderTextBlock(block, sample)

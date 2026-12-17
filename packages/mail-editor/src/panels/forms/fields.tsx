@@ -8,6 +8,7 @@ import type { SelectOption } from '@frontend/mail-editor/editor/schemas'
 import { withSwapped } from '@frontend/mail-editor/utils/array'
 import { preventLinkNavigation } from '@frontend/mail-editor/utils/events'
 import { sanitizeHtml } from '@frontend/mail-editor/utils/html'
+import type { ValidationResult } from '@frontend/mail-editor/utils/validation'
 
 type ClickToEditFieldProps = {
   label: string
@@ -67,7 +68,7 @@ const useImeSafeBinding = (
   external: string,
   onCommit: (v: string) => void,
   options?: {
-    blockingValidate?: (v: string) => { ok: boolean; message?: string }
+    blockingValidate?: (v: string) => ValidationResult
     // An empty value is never committed; leaving the field restores the stored value.
     required?: boolean
   }
@@ -92,7 +93,7 @@ const useImeSafeBinding = (
     if (blockingValidate) {
       const result = blockingValidate(v)
       if (!result.ok) {
-        if (result.message) window.alert(result.message)
+        window.alert(result.message)
         setLocal(external)
         return
       }
@@ -130,7 +131,7 @@ type DeferredTextFieldProps = {
   label: string
   value: string
   onCommit: (v: string) => void
-  blockingValidate?: (v: string) => { ok: boolean; message?: string }
+  blockingValidate?: (v: string) => ValidationResult
   required?: boolean
 } & Omit<
   React.ComponentProps<typeof TextField>,
@@ -220,9 +221,9 @@ export const DeferredColorField: FC<DeferredColorFieldProps> = ({ label, value, 
 
 type SelectFieldProps = {
   label: string
-  value: string | number | boolean | undefined
+  value: string | number | undefined
   options: readonly SelectOption[]
-  onCommit: (v: string | number | boolean) => void
+  onCommit: (v: string | number) => void
 }
 
 export const SelectField: FC<SelectFieldProps> = ({ label, value, options, onCommit }) => {

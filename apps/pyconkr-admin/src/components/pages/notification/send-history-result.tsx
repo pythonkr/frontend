@@ -29,6 +29,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { BackendAdminSignInGuard } from '@apps/pyconkr-admin/components/elements/admin-signin-guard'
 import { ErrorFallback } from '@apps/pyconkr-admin/components/elements/error-fallback'
 import { PageHeader } from '@apps/pyconkr-admin/components/elements/page-header'
+import { TEMPLATE_FRAME_SANDBOX } from '@apps/pyconkr-admin/components/elements/template-render-result'
 import type { NotificationChannel } from '@apps/pyconkr-admin/components/pages/notification/channels'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import {
@@ -330,6 +331,7 @@ const InnerAdminNotificationHistoryEditor: FC<AdminNotificationHistoryEditorProp
                 ) : (
                   <iframe
                     title="알림 렌더링 결과"
+                    sandbox={TEMPLATE_FRAME_SANDBOX}
                     srcDoc={renderQuery.data ?? ''}
                     style={{ width: '100%', minHeight: 500, border: '1px solid #ccc', borderRadius: 4 }}
                   />

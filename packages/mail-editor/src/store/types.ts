@@ -4,7 +4,6 @@ export type Selection = { kind: 'document' } | { kind: 'row'; id: string } | { k
 
 export type DocumentActions = {
   resetDocument: (doc: EmailDocument) => void
-  replaceDocument: (doc: EmailDocument) => void
 
   addRow: (atIndex: number, blockType?: Block['type']) => void
   removeRow: (rowId: string) => void
@@ -16,7 +15,6 @@ export type DocumentActions = {
   moveColumn: (columnId: string, direction: 'left' | 'right') => void
   removeColumn: (columnId: string) => void
 
-  addBlock: (columnId: string, type: Block['type']) => void
   insertBlockBefore: (blockId: string, type: Block['type']) => void
   insertBlockAfter: (blockId: string, type: Block['type']) => void
   removeBlock: (blockId: string) => void

@@ -2,7 +2,7 @@ import { useShallow } from 'zustand/shallow'
 
 import { useDocumentStore } from '@frontend/mail-editor/store/store'
 import type { DocumentActions, Selection, UndoControls } from '@frontend/mail-editor/store/types'
-import type { Block, Column, EmailDocument, Row } from '@frontend/mail-editor/types/schema'
+import type { Block, Column, EmailDocument, Row, SampleValues } from '@frontend/mail-editor/types/schema'
 import { findBlock, findColumn, findRow } from '@frontend/mail-editor/utils/locate'
 
 export const useDocument = <T>(selector: (doc: EmailDocument) => T): T => useDocumentStore((state) => selector(state.doc))
@@ -11,13 +11,14 @@ export const useSelection = (): Selection | null => useDocumentStore((state) => 
 
 export const useShowRawVariables = (): boolean => useDocumentStore((state) => state.showRawVariables)
 
+const NO_SAMPLE_VALUES: SampleValues = {}
+
+export const useSampleValues = (): SampleValues => useDocumentStore((state) => (state.showRawVariables ? NO_SAMPLE_VALUES : state.doc.sampleValues))
+
 export const useSetShowRawVariables = (): ((value: boolean) => void) => useDocumentStore((state) => state.setShowRawVariables)
 
-export const useSelectedBlockId = (): string | null => useDocumentStore((state) => (state.selection?.kind === 'block' ? state.selection.id : null))
-
-export const useSelectedRowId = (): string | null => useDocumentStore((state) => (state.selection?.kind === 'row' ? state.selection.id : null))
-
-export const useSelectedColumnId = (): string | null => useDocumentStore((state) => (state.selection?.kind === 'column' ? state.selection.id : null))
+export const useIsSelected = (kind: 'row' | 'column' | 'block', id: string): boolean =>
+  useDocumentStore((state) => state.selection?.kind === kind && state.selection.id === id)
 
 export const useSelectedTarget = ():
   | { kind: 'document'; obj: EmailDocument }
@@ -48,11 +49,9 @@ export const useSelectedTarget = ():
     })
   )
 
-export const useActions = (): DocumentActions =>
+export const useActions = (): Omit<DocumentActions, 'resetDocument'> =>
   useDocumentStore(
     useShallow((state) => ({
-      resetDocument: state.resetDocument,
-      replaceDocument: state.replaceDocument,
       addRow: state.addRow,
       removeRow: state.removeRow,
       moveRow: state.moveRow,
@@ -61,7 +60,6 @@ export const useActions = (): DocumentActions =>
       insertColumnAfter: state.insertColumnAfter,
       moveColumn: state.moveColumn,
       removeColumn: state.removeColumn,
-      addBlock: state.addBlock,
       insertBlockBefore: state.insertBlockBefore,
       insertBlockAfter: state.insertBlockAfter,
       removeBlock: state.removeBlock,

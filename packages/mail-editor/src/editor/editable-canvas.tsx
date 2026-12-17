@@ -4,9 +4,8 @@ import { useState, type FC, type MouseEvent } from 'react'
 
 import { BlockTypeMenu } from '@frontend/mail-editor/editor/block-type-menu'
 import { EditableRow } from '@frontend/mail-editor/editor/editable-row'
-import { useActions, useDocument, useSelection, useShowRawVariables } from '@frontend/mail-editor/hooks/use-document'
-
-const EMPTY_SAMPLE: Record<string, string> = {}
+import { useActions, useDocument, useSelection } from '@frontend/mail-editor/hooks/use-document'
+import { DEFAULT_CONTENT_WIDTH } from '@frontend/mail-editor/render/styles'
 
 const AddRowButton: FC<{ atIndex: number }> = ({ atIndex }) => {
   const { addRow } = useActions()
@@ -24,9 +23,6 @@ const AddRowButton: FC<{ atIndex: number }> = ({ atIndex }) => {
 export const EditableCanvas = () => {
   const styles = useDocument((d) => d.styles)
   const rows = useDocument((d) => d.rows)
-  const docSampleValues = useDocument((d) => d.sampleValues)
-  const showRawVariables = useShowRawVariables()
-  const sampleValues = showRawVariables ? EMPTY_SAMPLE : docSampleValues
   const selection = useSelection()
   const { setSelection } = useActions()
 
@@ -47,12 +43,11 @@ export const EditableCanvas = () => {
         backgroundColor: styles.backgroundColor ?? '#f4f4f4',
       }}>
       <Box
-        onClick={selectDocument}
         sx={{
           margin: '0 auto',
           position: 'relative',
           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
-          width: styles.width ?? 600,
+          width: styles.width ?? DEFAULT_CONTENT_WIDTH,
           height: 'fit-content',
           backgroundColor: styles.contentBackgroundColor ?? '#ffffff',
           fontFamily: styles.fontFamily,
@@ -61,7 +56,7 @@ export const EditableCanvas = () => {
         }}>
         <AddRowButton atIndex={0} />
         {rows.map((row, idx) => (
-          <EditableRow key={row.id} row={row} sampleValues={sampleValues} isFirst={idx === 0} isLast={idx === rows.length - 1} />
+          <EditableRow key={row.id} row={row} isFirst={idx === 0} isLast={idx === rows.length - 1} />
         ))}
         <AddRowButton atIndex={rows.length} />
       </Box>

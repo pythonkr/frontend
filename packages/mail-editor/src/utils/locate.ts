@@ -13,13 +13,8 @@ export const findColumnWithRow = (doc: EmailDocument, columnId: string): { row: 
 export const findColumn = (doc: EmailDocument, columnId: string): Column | undefined => findColumnWithRow(doc, columnId)?.col
 
 export const findBlock = (doc: EmailDocument, blockId: string): Block | undefined => {
-  for (const row of doc.rows) {
-    for (const col of row.columns) {
-      const b = col.blocks.find((blk) => blk.id === blockId)
-      if (b) return b
-    }
-  }
-  return undefined
+  const ctx = findBlockContext(doc, blockId)
+  return ctx?.col.blocks[ctx.index]
 }
 
 export const findBlockContext = (doc: EmailDocument, blockId: string): { col: Column; index: number } | undefined => {

@@ -1,6 +1,7 @@
 import { Box } from '@mui/material'
 
 import { useDocument } from '@frontend/mail-editor/hooks/use-document'
+import { stringifyEmailDocument } from '@frontend/mail-editor/utils/json-io'
 
 export const JsonPanel = () => {
   const doc = useDocument((d) => d)
@@ -19,7 +20,7 @@ export const JsonPanel = () => {
         lineHeight: 1.5,
         userSelect: 'text',
       }}>
-      {JSON.stringify(doc, null, 2)}
+      {stringifyEmailDocument(doc)}
     </Box>
   )
 }

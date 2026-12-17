@@ -2,15 +2,13 @@ import { cloneElement, memo, useState, type CSSProperties, type FC, type ReactEl
 
 import { BlockShell } from '@frontend/mail-editor/editor/block-shell'
 import { InlineTextEditor } from '@frontend/mail-editor/editor/inline-text-editor'
-import { useActions } from '@frontend/mail-editor/hooks/use-document'
+import { useActions, useSampleValues } from '@frontend/mail-editor/hooks/use-document'
 import { renderBlock } from '@frontend/mail-editor/render/blocks'
 import { buttonContainerStyle, buttonStyle, headingStyle, textStyle } from '@frontend/mail-editor/render/styles'
-import type { Block, ButtonBlock, HeadingBlock, TextBlock } from '@frontend/mail-editor/types/schema'
+import type { Block, ButtonBlock, HeadingBlock, SampleValues, TextBlock } from '@frontend/mail-editor/types/schema'
 
 const withClickHandler = (element: ReactElement, onClick: () => void): ReactElement =>
   cloneElement(element as ReactElement<{ onClick?: () => void }>, { onClick })
-
-type Sample = Record<string, string>
 
 const HEADING_LEVEL_FONT_SIZE: Record<HeadingBlock['level'], string> = {
   1: '2em',
@@ -28,7 +26,7 @@ const headingEditStyle = (block: HeadingBlock): CSSProperties => ({
   ...headingStyle(block.styles),
 })
 
-const EditableText: FC<{ block: TextBlock; sample: Sample }> = ({ block, sample }) => {
+const EditableText: FC<{ block: TextBlock; sample: SampleValues }> = ({ block, sample }) => {
   const { updateFieldAt } = useActions()
   const [editing, setEditing] = useState(false)
 
@@ -54,7 +52,7 @@ const EditableText: FC<{ block: TextBlock; sample: Sample }> = ({ block, sample 
   return withClickHandler(renderBlock(block, sample), () => setEditing(true))
 }
 
-const EditableHeading: FC<{ block: HeadingBlock; sample: Sample }> = ({ block, sample }) => {
+const EditableHeading: FC<{ block: HeadingBlock; sample: SampleValues }> = ({ block, sample }) => {
   const { updateFieldAt } = useActions()
   const [editing, setEditing] = useState(false)
 
@@ -80,7 +78,7 @@ const EditableHeading: FC<{ block: HeadingBlock; sample: Sample }> = ({ block, s
   return withClickHandler(renderBlock(block, sample), () => setEditing(true))
 }
 
-const EditableButton: FC<{ block: ButtonBlock; sample: Sample }> = ({ block, sample }) => {
+const EditableButton: FC<{ block: ButtonBlock; sample: SampleValues }> = ({ block, sample }) => {
   const { updateFieldAt } = useActions()
   const [editing, setEditing] = useState(false)
 
@@ -108,33 +106,35 @@ const EditableButton: FC<{ block: ButtonBlock; sample: Sample }> = ({ block, sam
   return withClickHandler(renderBlock(block, sample), () => setEditing(true))
 }
 
+const BlockContent: FC<{ block: Block }> = ({ block }) => {
+  const sample = useSampleValues()
+  switch (block.type) {
+    case 'text':
+      return <EditableText block={block} sample={sample} />
+    case 'heading':
+      return <EditableHeading block={block} sample={sample} />
+    case 'button':
+      return <EditableButton block={block} sample={sample} />
+    case 'image':
+    case 'hr':
+    case 'spacer':
+    case 'orderedList':
+    case 'unorderedList':
+    case 'descriptionList':
+      return renderBlock(block, sample)
+  }
+}
+
 type EditableBlockProps = {
   block: Block
-  sample: Sample
   canDelete: boolean
   isFirst: boolean
   isLast: boolean
 }
 
-export const EditableBlock = memo<EditableBlockProps>(({ block, sample, canDelete, isFirst, isLast }) => (
+export const EditableBlock = memo<EditableBlockProps>(({ block, canDelete, isFirst, isLast }) => (
   <BlockShell blockId={block.id} canDelete={canDelete} isFirst={isFirst} isLast={isLast}>
-    {(() => {
-      switch (block.type) {
-        case 'text':
-          return <EditableText block={block} sample={sample} />
-        case 'heading':
-          return <EditableHeading block={block} sample={sample} />
-        case 'button':
-          return <EditableButton block={block} sample={sample} />
-        case 'image':
-        case 'hr':
-        case 'spacer':
-        case 'orderedList':
-        case 'unorderedList':
-        case 'descriptionList':
-          return renderBlock(block, sample)
-      }
-    })()}
+    <BlockContent block={block} />
   </BlockShell>
 ))
 EditableBlock.displayName = 'EditableBlock'

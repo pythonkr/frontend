@@ -5,31 +5,16 @@ import { TooltipIconButton } from '@frontend/mail-editor/components/tooltip-icon
 import { EditableColumn } from '@frontend/mail-editor/editor/editable-column'
 import { HoverToolbar, SelectableShell } from '@frontend/mail-editor/editor/selectable-shell'
 import { Row as EmailRow, Section } from '@frontend/mail-editor/email'
-import { useActions, useSelectedRowId } from '@frontend/mail-editor/hooks/use-document'
-import { rowSectionStyle } from '@frontend/mail-editor/render/styles'
+import { useActions } from '@frontend/mail-editor/hooks/use-document'
+import { rowSectionStyle, rowTotalWidth } from '@frontend/mail-editor/render/styles'
 import type { Row } from '@frontend/mail-editor/types/schema'
 
-type Sample = Record<string, string>
-
-// oxlint-disable-next-line react/function-component-definition -- memo keeps the display name only from a named function
-export const EditableRow = memo(function EditableRow({
-  row,
-  sampleValues,
-  isFirst,
-  isLast,
-}: {
-  row: Row
-  sampleValues: Sample
-  isFirst: boolean
-  isLast: boolean
-}) {
+export const EditableRow = memo(function EditableRow({ row, isFirst, isLast }: { row: Row; isFirst: boolean; isLast: boolean }) {
   const { moveRow, duplicateRow, removeRow, setSelection } = useActions()
-  const selectedId = useSelectedRowId()
-  const selected = selectedId === row.id
-  const totalWidth = row.columns.reduce((s, c) => s + (c.width || 1), 0)
+  const totalWidth = rowTotalWidth(row)
 
   return (
-    <SelectableShell kind="row" id={row.id} selected={selected} outlineOffset="-2px" hoverReveals={['row-controls']}>
+    <SelectableShell kind="row" id={row.id} outlineOffset="-2px" hoverReveals={['row-controls']}>
       <HoverToolbar
         className="row-controls"
         spacing={0.25}
@@ -55,14 +40,7 @@ export const EditableRow = memo(function EditableRow({
       <Section style={rowSectionStyle(row.styles)}>
         <EmailRow>
           {row.columns.map((col, idx) => (
-            <EditableColumn
-              key={col.id}
-              column={col}
-              index={idx}
-              siblingCount={row.columns.length}
-              totalWidth={totalWidth}
-              sampleValues={sampleValues}
-            />
+            <EditableColumn key={col.id} column={col} index={idx} siblingCount={row.columns.length} totalWidth={totalWidth} />
           ))}
         </EmailRow>
       </Section>

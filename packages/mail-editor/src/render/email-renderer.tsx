@@ -2,14 +2,12 @@ import { cloneElement, type FC } from 'react'
 
 import { Body, Column, Container, Head, Html, Preview, Row, Section } from '@frontend/mail-editor/email'
 import { renderBlock } from '@frontend/mail-editor/render/blocks'
-import { columnPadding, columnTdStyle, rowSectionStyle } from '@frontend/mail-editor/render/styles'
+import { columnPadding, columnTdStyle, DEFAULT_CONTENT_WIDTH, rowSectionStyle, rowTotalWidth } from '@frontend/mail-editor/render/styles'
 import { substituteVariables } from '@frontend/mail-editor/render/variables'
-import type { EmailDocument, Row as RowT } from '@frontend/mail-editor/types/schema'
+import type { EmailDocument, Row as RowT, SampleValues } from '@frontend/mail-editor/types/schema'
 
-type Sample = Record<string, string>
-
-const renderRow = (row: RowT, sample: Sample) => {
-  const totalWidth = row.columns.reduce((acc, c) => acc + (c.width || 1), 0)
+const renderRow = (row: RowT, sample: SampleValues) => {
+  const totalWidth = rowTotalWidth(row)
   return (
     <Section key={row.id} style={rowSectionStyle(row.styles)}>
       <Row>
@@ -39,7 +37,7 @@ export const EmailDocumentRenderer: FC<{ doc: EmailDocument }> = ({ doc }) => (
       }}>
       <Container
         style={{
-          maxWidth: doc.styles.width ?? 600,
+          maxWidth: doc.styles.width ?? DEFAULT_CONTENT_WIDTH,
           backgroundColor: doc.styles.contentBackgroundColor,
           margin: '0 auto',
         }}>

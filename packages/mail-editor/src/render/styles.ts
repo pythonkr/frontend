@@ -84,6 +84,10 @@ export const rowSectionStyle = (s: Row['styles']): CSSProperties => {
   }
 }
 
+export const DEFAULT_CONTENT_WIDTH = 600
+
+export const rowTotalWidth = (row: Row): number => row.columns.reduce((sum, c) => sum + (c.width || 1), 0)
+
 export const columnTdStyle = (col: Column, totalWidth: number): CSSProperties => {
   const safeWidth = col.width || 1
   const widthPct = `${((safeWidth / totalWidth) * 100).toFixed(4)}%`

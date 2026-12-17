@@ -4,10 +4,10 @@ import type { ReactElement } from 'react'
 import type { Block } from '@frontend/mail-editor/types/schema'
 import { validateHref, warnIfAltMissing, type ValidationResult } from '@frontend/mail-editor/utils/validation'
 
-export type PropertyType = 'text' | 'number' | 'color' | 'select' | 'boolean' | 'stringList' | 'descriptionItems'
+export type PropertyType = 'text' | 'number' | 'color' | 'select' | 'stringList' | 'descriptionItems'
 
 export type SelectOption = {
-  value: string | number | boolean
+  value: string | number
   label: string
 }
 
@@ -20,7 +20,6 @@ export type PropertyDef = {
   default?: unknown
   description?: string
   options?: readonly SelectOption[]
-  group?: PropertyGroup
   warn?: (value: unknown) => string | undefined
   validate?: (value: unknown) => ValidationResult
   // The schema requires this path, so the field never commits an empty value.
@@ -44,10 +43,9 @@ const SPACING_KEYS = new Set(['paddingY', 'paddingX'])
 const BACKGROUND_KEYS = new Set(['backgroundColor', 'contentBackgroundColor'])
 
 export const groupOfProperty = (def: PropertyDef): PropertyGroup => {
-  if (def.group) return def.group
   const key = def.path[def.path.length - 1]
   if (BACKGROUND_KEYS.has(key)) return 'background'
-  if (typeof key === 'string' && key.startsWith('border')) return 'border'
+  if (key.startsWith('border')) return 'border'
   if (SPACING_KEYS.has(key)) return 'spacing'
   if (TYPOGRAPHY_KEYS.has(key)) return 'typography'
   return 'content'

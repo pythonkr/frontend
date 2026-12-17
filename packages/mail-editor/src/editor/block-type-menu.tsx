@@ -1,4 +1,4 @@
-import { ListItemIcon, ListItemText, Menu, MenuItem, type PopoverOrigin } from '@mui/material'
+import { ListItemIcon, ListItemText, Menu, MenuItem } from '@mui/material'
 import type { FC } from 'react'
 
 import { BLOCK_TYPES } from '@frontend/mail-editor/editor/schemas'
@@ -9,19 +9,15 @@ type BlockTypeMenuProps = {
   open: boolean
   onClose: () => void
   onSelect: (type: Block['type']) => void
-  anchorOrigin?: PopoverOrigin
-  transformOrigin?: PopoverOrigin
 }
 
-export const BlockTypeMenu: FC<BlockTypeMenuProps> = ({
-  anchorEl,
-  open,
-  onClose,
-  onSelect,
-  anchorOrigin = { vertical: 'bottom', horizontal: 'center' },
-  transformOrigin = { vertical: 'top', horizontal: 'center' },
-}) => (
-  <Menu anchorEl={anchorEl} open={open} onClose={onClose} anchorOrigin={anchorOrigin} transformOrigin={transformOrigin}>
+export const BlockTypeMenu: FC<BlockTypeMenuProps> = ({ anchorEl, open, onClose, onSelect }) => (
+  <Menu
+    anchorEl={anchorEl}
+    open={open}
+    onClose={onClose}
+    anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+    transformOrigin={{ vertical: 'top', horizontal: 'center' }}>
     {BLOCK_TYPES.map((opt) => (
       <MenuItem
         key={opt.type}

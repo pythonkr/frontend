@@ -5,7 +5,7 @@ import { useState, type FC, type MouseEvent, type ReactNode } from 'react'
 import { TooltipIconButton } from '@frontend/mail-editor/components/tooltip-icon-button'
 import { BlockTypeMenu } from '@frontend/mail-editor/editor/block-type-menu'
 import { HoverToolbar, SelectableShell } from '@frontend/mail-editor/editor/selectable-shell'
-import { useActions, useSelectedBlockId } from '@frontend/mail-editor/hooks/use-document'
+import { useActions } from '@frontend/mail-editor/hooks/use-document'
 import type { Block } from '@frontend/mail-editor/types/schema'
 import { stopAnd } from '@frontend/mail-editor/utils/events'
 
@@ -47,8 +47,6 @@ type BlockShellProps = {
 
 export const BlockShell: FC<BlockShellProps> = ({ blockId, canDelete, isFirst, isLast, children }) => {
   const { moveBlock, duplicateBlock, removeBlock, insertBlockBefore, insertBlockAfter, setSelection } = useActions()
-  const selectedId = useSelectedBlockId()
-  const selected = selectedId === blockId
 
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null)
   const [menuMode, setMenuMode] = useState<InsertMode>('after')
@@ -69,7 +67,6 @@ export const BlockShell: FC<BlockShellProps> = ({ blockId, canDelete, isFirst, i
     <SelectableShell
       kind="block"
       id={blockId}
-      selected={selected}
       outlineOffset="2px"
       hoverOutline="1px dashed #4a9eff"
       hoverReveals={['block-controls', 'block-insert']}>

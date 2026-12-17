@@ -149,8 +149,8 @@
                 "message": "패키지는 앱에 의존할 수 없습니다."
               },
               {
-                "group": ["@frontend/shop", "@frontend/shop/**", "@frontend/site/**"],
-                "message": "common은 shop·site에 의존할 수 없습니다."
+                "group": ["@frontend/**", "!@frontend/common/**"],
+                "message": "common은 다른 패키지에 의존할 수 없습니다."
               },
               {
                 "regex": "(^|/)\\.\\.(/|$)",
@@ -173,7 +173,7 @@
                 "message": "패키지는 앱에 의존할 수 없습니다."
               },
               {
-                "group": ["@frontend/common", "@frontend/common/**", "@frontend/shop", "@frontend/shop/**", "@frontend/site/**"],
+                "group": ["@frontend/**", "!@frontend/mail-editor/**"],
                 "message": "mail-editor는 다른 패키지에 의존할 수 없습니다."
               },
               {

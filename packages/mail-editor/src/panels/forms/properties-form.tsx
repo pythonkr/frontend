@@ -30,12 +30,6 @@ const FieldFor: FC<FieldForProps> = ({ def, value, onCommit }) => {
   ) : (
     def.description
   )
-  const blockingValidate = def.validate
-    ? (v: string) => {
-        const r = def.validate!(v === '' ? undefined : v)
-        return r.ok ? { ok: true } : { ok: false, message: r.message }
-      }
-    : undefined
   switch (def.type) {
     case 'text':
       return (
@@ -44,7 +38,7 @@ const FieldFor: FC<FieldForProps> = ({ def, value, onCommit }) => {
           value={(value as string | undefined) ?? ''}
           onCommit={(v) => onCommit(v === '' ? undefined : v)}
           helperText={helperText}
-          blockingValidate={blockingValidate}
+          blockingValidate={def.validate}
           required={def.required}
         />
       )
@@ -56,13 +50,11 @@ const FieldFor: FC<FieldForProps> = ({ def, value, onCommit }) => {
       )
     case 'select':
       if (!def.options) return null
-      return <SelectField label={def.label} value={value as string | number | boolean | undefined} options={def.options} onCommit={onCommit} />
+      return <SelectField label={def.label} value={value as string | number | undefined} options={def.options} onCommit={onCommit} />
     case 'stringList':
       return <StringListField label={def.label} value={(value as string[] | undefined) ?? []} onCommit={onCommit} />
     case 'descriptionItems':
       return <DescriptionItemsField label={def.label} value={(value as DescriptionItem[] | undefined) ?? []} onCommit={onCommit} />
-    case 'boolean':
-      return null
   }
 }
 

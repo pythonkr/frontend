@@ -9,11 +9,8 @@ import {
   type SvgIconComponent,
 } from '@mui/icons-material'
 import { Box, Button, Menu, Stack, type SxProps, type Theme } from '@mui/material'
-import { Color } from '@tiptap/extension-color'
 import HighlightExt from '@tiptap/extension-highlight'
-import LinkExt from '@tiptap/extension-link'
-import { TextStyle } from '@tiptap/extension-text-style'
-import UnderlineExt from '@tiptap/extension-underline'
+import { Color, TextStyle } from '@tiptap/extension-text-style'
 import { type Editor, EditorContent, Extension, useEditor, useEditorState } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { useEffect, useRef, useState, type CSSProperties, type FC } from 'react'
@@ -67,19 +64,10 @@ type InlineTextEditorProps = {
   onChange?: (html: string) => void
   onCancel: () => void
   style?: CSSProperties
-  contentSx?: Exclude<SxProps<Theme>, readonly unknown[] | ((...args: never[]) => unknown)>
   toolbarPosition?: 'floating' | 'inline'
 }
 
-export const InlineTextEditor: FC<InlineTextEditorProps> = ({
-  initialHtml,
-  onCommit,
-  onChange,
-  onCancel,
-  style,
-  contentSx,
-  toolbarPosition = 'floating',
-}) => {
+export const InlineTextEditor: FC<InlineTextEditorProps> = ({ initialHtml, onCommit, onChange, onCancel, style, toolbarPosition = 'floating' }) => {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -91,13 +79,11 @@ export const InlineTextEditor: FC<InlineTextEditorProps> = ({
         code: false,
         horizontalRule: false,
         heading: false,
-        link: false,
+        link: { openOnClick: false },
       }),
-      UnderlineExt,
       TextStyle,
       Color,
       HighlightExt.configure({ multicolor: true }),
-      LinkExt.configure({ openOnClick: false }),
       ValidatedFormatShortcuts,
     ],
     content: `<p>${initialHtml}</p>`,
@@ -282,7 +268,6 @@ export const InlineTextEditor: FC<InlineTextEditorProps> = ({
           background: 'rgba(74, 158, 255, 0.05)',
           '& .ProseMirror': { outline: 'none', minHeight: '1em' },
           '& .ProseMirror p': { margin: 0 },
-          ...contentSx,
         }}>
         <EditorContent editor={editor} />
       </Box>

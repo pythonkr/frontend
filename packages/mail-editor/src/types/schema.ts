@@ -198,3 +198,4 @@ export type Block = z.infer<typeof BlockSchema>
 export type Column = z.infer<typeof ColumnSchema>
 export type Row = z.infer<typeof RowSchema>
 export type EmailDocument = z.infer<typeof EmailDocumentSchema>
+export type SampleValues = EmailDocument['sampleValues']

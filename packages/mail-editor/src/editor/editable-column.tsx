@@ -7,12 +7,10 @@ import { BlockTypeMenu } from '@frontend/mail-editor/editor/block-type-menu'
 import { EditableBlock } from '@frontend/mail-editor/editor/editable-block'
 import { HoverToolbar, SelectableShell } from '@frontend/mail-editor/editor/selectable-shell'
 import { Column as EmailColumn } from '@frontend/mail-editor/email'
-import { useActions, useSelectedColumnId } from '@frontend/mail-editor/hooks/use-document'
+import { useActions } from '@frontend/mail-editor/hooks/use-document'
 import { columnPadding, columnTdStyle } from '@frontend/mail-editor/render/styles'
 import type { Block, Column } from '@frontend/mail-editor/types/schema'
 import { stopAnd } from '@frontend/mail-editor/utils/events'
-
-type Sample = Record<string, string>
 
 const ColumnInsertHandle: FC<{
   position: 'before' | 'after'
@@ -51,13 +49,10 @@ type EditableColumnProps = {
   index: number
   siblingCount: number
   totalWidth: number
-  sampleValues: Sample
 }
 
-export const EditableColumn = memo<EditableColumnProps>(({ column, index, siblingCount, totalWidth, sampleValues }) => {
+export const EditableColumn = memo<EditableColumnProps>(({ column, index, siblingCount, totalWidth }) => {
   const { moveColumn, insertColumnBefore, insertColumnAfter, removeColumn, setSelection } = useActions()
-  const selectedId = useSelectedColumnId()
-  const selected = selectedId === column.id
   const isFirst = index === 0
   const isLast = index === siblingCount - 1
   const canMoveOrDelete = siblingCount > 1
@@ -67,7 +62,6 @@ export const EditableColumn = memo<EditableColumnProps>(({ column, index, siblin
       <SelectableShell
         kind="column"
         id={column.id}
-        selected={selected}
         outlineOffset="-2px"
         hoverOutline="1px dashed #4a9eff"
         hoverOutlineOffset="-1px"
@@ -109,7 +103,6 @@ export const EditableColumn = memo<EditableColumnProps>(({ column, index, siblin
           <EditableBlock
             key={block.id}
             block={block}
-            sample={sampleValues}
             canDelete={column.blocks.length > 1}
             isFirst={i === 0}
             isLast={i === column.blocks.length - 1}

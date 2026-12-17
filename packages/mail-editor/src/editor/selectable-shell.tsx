@@ -1,16 +1,10 @@
 import { Box, Stack } from '@mui/material'
 import type { FC, MouseEvent, ReactNode } from 'react'
 
-import { useActions } from '@frontend/mail-editor/hooks/use-document'
+import { useActions, useIsSelected } from '@frontend/mail-editor/hooks/use-document'
 import { preventLinkNavigation } from '@frontend/mail-editor/utils/events'
 
 type SelectableKind = 'row' | 'column' | 'block'
-
-const DATA_ATTR: Record<SelectableKind, string> = {
-  row: 'data-row-id',
-  column: 'data-column-id',
-  block: 'data-block-id',
-}
 
 const SELECTED_OUTLINE = '2px solid #4a9eff'
 
@@ -19,7 +13,6 @@ type SxObject = Record<string, unknown>
 type SelectableShellProps = {
   kind: SelectableKind
   id: string
-  selected: boolean
   outlineOffset: string
   hoverOutline?: string
   hoverOutlineOffset?: string
@@ -31,7 +24,6 @@ type SelectableShellProps = {
 export const SelectableShell: FC<SelectableShellProps> = ({
   kind,
   id,
-  selected,
   outlineOffset,
   hoverOutline = SELECTED_OUTLINE,
   hoverOutlineOffset = outlineOffset,
@@ -40,10 +32,10 @@ export const SelectableShell: FC<SelectableShellProps> = ({
   children,
 }) => {
   const { setSelection } = useActions()
+  const selected = useIsSelected(kind, id)
   const reveal: SxObject = Object.fromEntries(hoverReveals.map((c) => [`&:hover > .${c}`, { display: 'flex' }]))
   return (
     <Box
-      {...{ [DATA_ATTR[kind]]: id }}
       onClick={(e: MouseEvent) => {
         e.stopPropagation()
         preventLinkNavigation(e)
