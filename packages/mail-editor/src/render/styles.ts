@@ -1,13 +1,16 @@
 import type { CSSProperties } from 'react'
 
-import type { ButtonBlock, Column, HeadingBlock, HrBlock, ImageBlock, Row } from '@frontend/mail-editor/types/schema'
-
-type TextLikeStyles = {
-  color?: string
-  fontSize?: number
-  textAlign?: 'left' | 'center' | 'right'
-  lineHeight?: number
-}
+import type {
+  ButtonBlock,
+  Column,
+  DescriptionListBlock,
+  HeadingBlock,
+  HrBlock,
+  ImageBlock,
+  OrderedListBlock,
+  Row,
+  TextBlock,
+} from '@frontend/mail-editor/types/schema'
 
 type BorderStyles = {
   borderWidth?: number
@@ -30,7 +33,7 @@ export const borderStyleProps = (s: BorderStyles | undefined): CSSProperties => 
 }
 
 // 줄 높이 기본값 24px은 기본 글자 크기에 맞춘 값이라, 글자 크기를 지정했다면 줄이 겹치지 않도록 넣지 않는다.
-export const textStyle = (s: TextLikeStyles | undefined): CSSProperties => ({
+export const textStyle = (s: TextBlock['styles']): CSSProperties => ({
   fontSize: `${s?.fontSize ?? 14}px`,
   lineHeight: s?.lineHeight ?? (s?.fontSize === undefined ? '24px' : undefined),
   color: s?.color,
@@ -64,22 +67,23 @@ export const imageInlineStyle = (s: ImageBlock['styles']): CSSProperties => ({
   ...borderStyleProps(s),
 })
 
-export const descriptionListStyle = (s: TextLikeStyles | undefined): CSSProperties => ({
+export const descriptionListStyle = (s: DescriptionListBlock['styles']): CSSProperties => ({
   color: s?.color,
   fontSize: s?.fontSize !== undefined ? `${s.fontSize}px` : undefined,
-  textAlign: s?.textAlign,
   lineHeight: s?.lineHeight,
   margin: 0,
 })
 
-export const listStyle = (s: TextLikeStyles | undefined): CSSProperties => ({ ...descriptionListStyle(s), paddingLeft: 24 })
+export const listStyle = (s: OrderedListBlock['styles']): CSSProperties => ({ ...descriptionListStyle(s), paddingLeft: 24 })
+
+export const DEFAULT_HR_COLOR = '#eaeaea'
 
 export const hrStyle = (s: HrBlock['styles']): CSSProperties => ({
   width: '100%',
   border: 'none',
   // 저장된 색이 잘못된 값이어도 기본 구분선은 남도록 따로 덮어쓴다.
-  borderTop: '1px solid #eaeaea',
-  borderColor: s?.color ?? '#eaeaea',
+  borderTop: `1px solid ${DEFAULT_HR_COLOR}`,
+  borderColor: s?.color ?? DEFAULT_HR_COLOR,
   borderTopWidth: s?.thickness ?? 1,
 })
 

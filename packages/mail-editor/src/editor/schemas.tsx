@@ -1,6 +1,7 @@
 import { FormatListBulleted, FormatListNumbered, HorizontalRule, Image, Notes, SmartButton, SpaceBar, TextFields, Title } from '@mui/icons-material'
 import type { ReactElement } from 'react'
 
+import { DEFAULT_HR_COLOR } from '@frontend/mail-editor/render/styles'
 import type { Block } from '@frontend/mail-editor/types/schema'
 import { validateHref, warnIfAltMissing, type ValidationResult } from '@frontend/mail-editor/utils/validation'
 
@@ -239,7 +240,7 @@ export const BLOCK_TYPES: readonly BlockTypeDef[] = [
     label: '구분선',
     icon: <HorizontalRule fontSize="small" />,
     properties: [
-      { path: ['styles', 'color'], label: '색상', type: 'color', default: '#eaeaea' },
+      { path: ['styles', 'color'], label: '색상', type: 'color', default: DEFAULT_HR_COLOR },
       { path: ['styles', 'thickness'], label: '두께 (px)', type: 'number' },
     ],
   },
