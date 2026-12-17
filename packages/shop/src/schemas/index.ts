@@ -256,6 +256,7 @@ export type CartItemAppendRequest = {
   donation_price?: number
   ticket_info?: TicketInfoRequest // 티켓 상품(product.is_ticket === true)인 경우 필수.
 }
+export type CartItemAppendResponse = Pick<CartItemAppendRequest, 'product' | 'options'> & { donation_price: number }
 export type OneItemOrderRequest = CartItemAppendRequest & { customer_info: CustomerInfo }
 
 export type OneItemRefundRequest = {
