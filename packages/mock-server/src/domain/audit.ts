@@ -74,7 +74,7 @@ export const requestPresentationChange = (
       throw invalid(`Speaker with ID ${requested.id} not found or does not belong to this presentation.`, 'speakers')
     }
     const changes = pickChanges(speaker, requested, SPEAKER_FIELDS)
-    return Object.keys(changes).length > 0 ? [{ ...speaker, ...changes }] : []
+    return Object.keys(changes).length > 0 ? [{ id: speaker.id, ...changes }] : []
   })
   const { speakers: _speakers, ...fields } = request
   const changes = pickChanges<PresentationRow, (typeof PRESENTATION_FIELDS)[number]>(presentation, fields, PRESENTATION_FIELDS)
@@ -88,7 +88,7 @@ export const requestPresentationChange = (
     original: { presentation: { ...presentation }, speakers: speakers.map((speaker) => ({ ...speaker })) },
     changes: {
       presentation: changes,
-      speakers: speakerChanges.map(({ id, biography_ko, biography_en, image }) => ({ id, biography_ko, biography_en, image })),
+      speakers: speakerChanges,
     },
   }) as AuditOf<'presentation'>
 }

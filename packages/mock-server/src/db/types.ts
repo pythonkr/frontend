@@ -231,7 +231,7 @@ export type RegistrationDeskConfigRow = BaseRow & {
 }
 
 export type AuditComment = { id: string; content: string; created_by: number; created_at: string; updated_at: string }
-export type SpeakerPatch = Pick<PresentationSpeakerRow, 'id' | 'biography_ko' | 'biography_en' | 'image'>
+export type SpeakerPatch = Pick<PresentationSpeakerRow, 'id'> & Partial<Pick<PresentationSpeakerRow, 'biography_ko' | 'biography_en' | 'image'>>
 export type PresentationPatch = Partial<
   Pick<PresentationRow, 'title_ko' | 'title_en' | 'summary_ko' | 'summary_en' | 'description_ko' | 'description_en' | 'slideshow_url' | 'image'>
 >

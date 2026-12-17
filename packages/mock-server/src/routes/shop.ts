@@ -22,7 +22,14 @@ import {
   validateCustomerInfo,
 } from '#mock/domain/shop.ts'
 import { type Context, escapeHtml, html, invalid, json, notFound, readJson, requireUser, type Router } from '#mock/http.ts'
-import type { CartItemAppendRequest, CustomerInfo, OneItemOrderRequest, OrderProductPatchRequest, Patron } from '@frontend/shop/schemas'
+import type {
+  CartItemAppendRequest,
+  CartItemAppendResponse,
+  CustomerInfo,
+  OneItemOrderRequest,
+  OrderProductPatchRequest,
+  Patron,
+} from '@frontend/shop/schemas'
 
 const findMyOrder = (ctx: Context): OrderRow => {
   const order = db.orders.get(ctx.params.order)
@@ -79,7 +86,8 @@ export const registerShopRoutes = (router: Router) => {
     const cart = findCart(user.id) ?? createOrder(user.id)
     cart.products.push(item)
     const { product, donation_price } = item
-    return json({ product, options: item.options.map(({ id: _id, ...option }) => option), donation_price }, 201)
+    const response: CartItemAppendResponse = { product, options: item.options.map(({ id: _id, ...option }) => option), donation_price }
+    return json(response, 201)
   })
   router.on('DELETE', '/v1/shop/orders/cart/products/:item/', (ctx) => {
     const cart = findCart(requireUser(ctx).id)
