@@ -198,7 +198,14 @@ const registerAuditRoutes = (router: Router) => {
       }
     }),
   })
-  const toUser = ({ id, image, email, nickname_ko, nickname_en }: UserRow) => ({ id, image_id: image, email, nickname_ko, nickname_en })
+  const toUser = ({ id, username, image, email, nickname_ko, nickname_en }: UserRow) => ({
+    id,
+    username,
+    image_id: image,
+    email,
+    nickname_ko,
+    nickname_en,
+  })
   const preview = (audit: ModificationAuditRow) => {
     if (audit.instance_type === 'userext') {
       return { original: toUser(audit.original), modified: toUser({ ...audit.original, ...audit.changes }) }

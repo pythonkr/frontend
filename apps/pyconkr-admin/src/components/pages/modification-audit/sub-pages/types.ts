@@ -29,6 +29,7 @@ export type PresentationPreviewSchema = {
 
 export type UserPreviewSchema = {
   id: number
+  username: string
   email: string
   image_id: string | null
   nickname_ko: string
