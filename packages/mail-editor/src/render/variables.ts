@@ -1,6 +1,7 @@
-import { escapeHtml } from '@frontend/mail-editor/utils/html'
+import { escapeHtml } from '@frontend/mail-editor/utils/entities'
 
-export const VAR_PATTERN = /\{\{\s*(\w+)\s*\}\}/g
+// 점 경로와 필터가 붙은 변수까지 찾는다: {{ user.name }}, {{ name|default:"고객" }}
+export const VAR_PATTERN = /\{\{\s*([\w.]+)\s*(?:\|[^{}]*)?\}\}/g
 
 const substitute = (text: string, sampleValues: Record<string, string>, encode: (value: string) => string): string => {
   if (!text.includes('{{')) return text

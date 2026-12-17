@@ -10,6 +10,12 @@ import type { Block, ButtonBlock, HeadingBlock, SampleValues, TextBlock } from '
 const withClickHandler = (element: ReactElement, onClick: () => void): ReactElement =>
   cloneElement(element as ReactElement<{ onClick?: () => void }>, { onClick })
 
+// 내용이 비면 높이가 0이 되어 다시 클릭할 수 없으므로 한 줄 높이를 남긴다.
+const renderTextLike = (block: TextBlock | HeadingBlock, sample: SampleValues): ReactElement => {
+  const element = renderBlock(block, sample) as ReactElement<{ style?: CSSProperties }>
+  return block.content ? element : cloneElement(element, { style: { ...element.props.style, minHeight: '1.5em' } })
+}
+
 const HEADING_LEVEL_FONT_SIZE: Record<HeadingBlock['level'], string> = {
   1: '2em',
   2: '1.5em',
@@ -49,7 +55,7 @@ const EditableText: FC<{ block: TextBlock; sample: SampleValues }> = ({ block, s
     )
   }
 
-  return withClickHandler(renderBlock(block, sample), () => setEditing(true))
+  return withClickHandler(renderTextLike(block, sample), () => setEditing(true))
 }
 
 const EditableHeading: FC<{ block: HeadingBlock; sample: SampleValues }> = ({ block, sample }) => {
@@ -75,7 +81,7 @@ const EditableHeading: FC<{ block: HeadingBlock; sample: SampleValues }> = ({ bl
     )
   }
 
-  return withClickHandler(renderBlock(block, sample), () => setEditing(true))
+  return withClickHandler(renderTextLike(block, sample), () => setEditing(true))
 }
 
 const EditableButton: FC<{ block: ButtonBlock; sample: SampleValues }> = ({ block, sample }) => {

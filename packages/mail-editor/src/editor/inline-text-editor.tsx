@@ -13,7 +13,7 @@ import HighlightExt from '@tiptap/extension-highlight'
 import { Color, TextStyle } from '@tiptap/extension-text-style'
 import { type Editor, EditorContent, Extension, useEditor, useEditorState } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
-import { useEffect, useRef, useState, type CSSProperties, type FC } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FC } from 'react'
 
 import { TooltipIconButton } from '@frontend/mail-editor/components/tooltip-icon-button'
 import { validateHref, validateVariableMarkIntegrity } from '@frontend/mail-editor/utils/validation'
@@ -35,11 +35,17 @@ const runWithIntegrity = (editor: Editor, apply: () => void) => {
   }
 }
 
+// tiptap 기본 단축키도 모두 가로채 변수 검사를 거치게 한다.
 const FORMAT_SHORTCUTS = {
   'Mod-b': (c: ReturnType<Editor['chain']>) => c.toggleBold(),
+  'Mod-B': (c: ReturnType<Editor['chain']>) => c.toggleBold(),
   'Mod-i': (c: ReturnType<Editor['chain']>) => c.toggleItalic(),
+  'Mod-I': (c: ReturnType<Editor['chain']>) => c.toggleItalic(),
   'Mod-u': (c: ReturnType<Editor['chain']>) => c.toggleUnderline(),
+  'Mod-U': (c: ReturnType<Editor['chain']>) => c.toggleUnderline(),
   'Mod-Shift-x': (c: ReturnType<Editor['chain']>) => c.toggleStrike(),
+  'Mod-Shift-s': (c: ReturnType<Editor['chain']>) => c.toggleStrike(),
+  'Mod-Shift-h': (c: ReturnType<Editor['chain']>) => c.toggleHighlight(),
 } as const
 
 const ValidatedFormatShortcuts = Extension.create({
@@ -79,7 +85,8 @@ export const InlineTextEditor: FC<InlineTextEditorProps> = ({ initialHtml, onCom
         code: false,
         horizontalRule: false,
         heading: false,
-        link: { openOnClick: false },
+        // {{ user.email }} 같은 변수가 도메인으로 인식되지 않도록 주소 전체를 적은 경우만 자동으로 링크한다.
+        link: { openOnClick: false, shouldAutoLink: (url) => /^https?:\/\//i.test(url) },
       }),
       TextStyle,
       Color,
@@ -95,8 +102,18 @@ export const InlineTextEditor: FC<InlineTextEditorProps> = ({ initialHtml, onCom
     onChangeRef.current = onChange
   }, [onChange])
 
-  useEffect(() => {
+  const initialOutputRef = useRef<string | null>(null)
+
+  // 언마운트할 때 DOM이 제거되며 blur가 발생한다. 그 전에 리스너가 풀려야 취소한 내용이 커밋되지 않으므로 layout effect를 쓴다.
+  useLayoutEffect(() => {
     if (!editor) return
+    // 에디터는 지원하지 않는 태그를 읽을 때 버리므로, 손대지 않았다면 그 결과로 원본을 덮어쓰지 않는다.
+    initialOutputRef.current ??= normalize(editor.getHTML())
+    const finish = () => {
+      const html = normalize(editor.getHTML())
+      if (html === initialOutputRef.current) onCancel()
+      else onCommit(html)
+    }
     // A direct editor prop runs before the keymaps, so Enter commits before StarterKit splits the paragraph
     // (which would leave a <br>). Shift+Enter still inserts a line break, and ProseMirror does not dispatch
     // keys while an IME is composing.
@@ -104,7 +121,7 @@ export const InlineTextEditor: FC<InlineTextEditorProps> = ({ initialHtml, onCom
       editorProps: {
         handleKeyDown: (_view, event) => {
           if (event.key === 'Enter' && !event.shiftKey) {
-            onCommit(normalize(editor.getHTML()))
+            finish()
             return true
           }
           if (event.key === 'Escape') {
@@ -118,7 +135,7 @@ export const InlineTextEditor: FC<InlineTextEditorProps> = ({ initialHtml, onCom
     const onBlur = ({ event }: { event: FocusEvent }) => {
       const next = event.relatedTarget as HTMLElement | null
       if (next?.closest('[data-mail-toolbar]')) return
-      onCommit(normalize(editor.getHTML()))
+      finish()
     }
     const onUpdate = () => onChangeRef.current?.(normalize(editor.getHTML()))
     editor.on('blur', onBlur)

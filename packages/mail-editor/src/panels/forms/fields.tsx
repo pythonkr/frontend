@@ -1,6 +1,6 @@
 import { Add, ArrowDownward, ArrowUpward, Close } from '@mui/icons-material'
 import { Box, Button, FormControl, InputLabel, MenuItem, Select, Stack, TextField, Typography } from '@mui/material'
-import { useEffect, useRef, useState, type FC } from 'react'
+import { useEffect, useRef, useState, type FC, type MouseEvent } from 'react'
 
 import { TooltipIconButton } from '@frontend/mail-editor/components/tooltip-icon-button'
 import { InlineTextEditor } from '@frontend/mail-editor/editor/inline-text-editor'
@@ -17,11 +17,12 @@ type ClickToEditFieldProps = {
 }
 
 const ClickToEditField: FC<ClickToEditFieldProps> = ({ label, value, onCommit }) => {
-  const [editing, setEditing] = useState(false)
+  // 입력하는 대로 커밋되므로, 취소하면 되돌릴 값을 들고 있는다. 편집 중이 아니면 undefined.
+  const [original, setOriginal] = useState<string>()
   return (
     <Box>
       <Typography sx={{ fontSize: 11, color: 'text.secondary', mb: 0.5 }}>{label}</Typography>
-      {editing ? (
+      {original !== undefined ? (
         <InlineTextEditor
           initialHtml={value}
           toolbarPosition="inline"
@@ -30,15 +31,18 @@ const ClickToEditField: FC<ClickToEditFieldProps> = ({ label, value, onCommit })
           }}
           onCommit={(v) => {
             if (v !== value) onCommit(v)
-            setEditing(false)
+            setOriginal(undefined)
           }}
-          onCancel={() => setEditing(false)}
+          onCancel={() => {
+            if (value !== original) onCommit(original)
+            setOriginal(undefined)
+          }}
         />
       ) : (
         <Box
           onClick={(e) => {
             preventLinkNavigation(e)
-            setEditing(true)
+            setOriginal(value)
           }}
           sx={{
             minHeight: 36,
@@ -249,6 +253,47 @@ export const SelectField: FC<SelectFieldProps> = ({ label, value, options, onCom
   )
 }
 
+const useListItems = <T,>(items: readonly T[], onCommit: (v: T[]) => void) => {
+  // 항목의 위치가 바뀌면 key를 바꿔 열려 있던 편집기를 닫는다. 그대로 두면 다른 항목에 내용을 쓴다.
+  const [revision, setRevision] = useState(0)
+  const rearrange = (next: T[]) => {
+    setRevision((r) => r + 1)
+    onCommit(next)
+  }
+  return {
+    keyOf: (i: number) => `${revision}-${i}`,
+    removeItem: (i: number) => rearrange(items.filter((_, idx) => idx !== i)),
+    moveItem: (i: number, dir: 'up' | 'down') => {
+      const next = withSwapped(items, i, dir === 'up' ? i - 1 : i + 1)
+      if (next) rearrange(next)
+    },
+  }
+}
+
+// 누르는 순간 편집기가 blur로 닫히면 버튼이 밀려 클릭이 무시되므로 포커스를 유지한다.
+const keepFocus = (e: MouseEvent) => e.preventDefault()
+
+type ListItemButtonsProps = {
+  index: number
+  count: number
+  onMove: (i: number, dir: 'up' | 'down') => void
+  onRemove: (i: number) => void
+}
+
+const ListItemButtons: FC<ListItemButtonsProps> = ({ index, count, onMove, onRemove }) => (
+  <>
+    <TooltipIconButton title="위로" icon={ArrowUpward} disabled={index === 0} onMouseDown={keepFocus} onClick={() => onMove(index, 'up')} />
+    <TooltipIconButton
+      title="아래로"
+      icon={ArrowDownward}
+      disabled={index === count - 1}
+      onMouseDown={keepFocus}
+      onClick={() => onMove(index, 'down')}
+    />
+    <TooltipIconButton title="삭제" icon={Close} disabled={count <= 1} onMouseDown={keepFocus} onClick={() => onRemove(index)} />
+  </>
+)
+
 type StringListFieldProps = {
   label: string
   value: readonly string[]
@@ -259,26 +304,26 @@ export const StringListField: FC<StringListFieldProps> = ({ label, value, onComm
   const items = value
   const updateItem = (i: number, next: string) => onCommit(items.map((item, idx) => (idx === i ? next : item)))
   const addItem = () => onCommit([...items, ''])
-  const removeItem = (i: number) => onCommit(items.filter((_, idx) => idx !== i))
-  const moveItem = (i: number, dir: 'up' | 'down') => {
-    const next = withSwapped(items, i, dir === 'up' ? i - 1 : i + 1)
-    if (next) onCommit(next)
-  }
+  const { keyOf, moveItem, removeItem } = useListItems(items, onCommit)
   return (
     <Box>
       {label && <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 0.5 }}>{label}</Typography>}
       <Stack spacing={0.5}>
         {items.map((item, i) => (
-          <Stack key={i} direction="row" spacing={0.5} sx={{ alignItems: 'flex-end' }}>
+          <Stack key={keyOf(i)} direction="row" spacing={0.5} sx={{ alignItems: 'flex-end' }}>
             <Box sx={{ flex: 1, minWidth: 0 }}>
               <ClickToEditField label={`${i + 1}`} value={item} onCommit={(v) => updateItem(i, v)} />
             </Box>
-            <TooltipIconButton title="위로" icon={ArrowUpward} disabled={i === 0} onClick={() => moveItem(i, 'up')} />
-            <TooltipIconButton title="아래로" icon={ArrowDownward} disabled={i === items.length - 1} onClick={() => moveItem(i, 'down')} />
-            <TooltipIconButton title="삭제" icon={Close} disabled={items.length <= 1} onClick={() => removeItem(i)} />
+            <ListItemButtons index={i} count={items.length} onMove={moveItem} onRemove={removeItem} />
           </Stack>
         ))}
-        <Button startIcon={<Add />} size="small" variant="outlined" onClick={addItem} sx={{ alignSelf: 'flex-start', textTransform: 'none' }}>
+        <Button
+          startIcon={<Add />}
+          size="small"
+          variant="outlined"
+          onMouseDown={keepFocus}
+          onClick={addItem}
+          sx={{ alignSelf: 'flex-start', textTransform: 'none' }}>
           항목 추가
         </Button>
       </Stack>
@@ -298,28 +343,28 @@ export const DescriptionItemsField: FC<DescriptionItemsFieldProps> = ({ label, v
   const items = value
   const updateItem = (i: number, patch: Partial<DescriptionItem>) => onCommit(items.map((item, idx) => (idx === i ? { ...item, ...patch } : item)))
   const addItem = () => onCommit([...items, { term: '용어', description: '정의' }])
-  const removeItem = (i: number) => onCommit(items.filter((_, idx) => idx !== i))
-  const moveItem = (i: number, dir: 'up' | 'down') => {
-    const next = withSwapped(items, i, dir === 'up' ? i - 1 : i + 1)
-    if (next) onCommit(next)
-  }
+  const { keyOf, moveItem, removeItem } = useListItems(items, onCommit)
   return (
     <Box>
       {label && <Typography sx={{ fontSize: 12, color: 'text.secondary', mb: 0.5 }}>{label}</Typography>}
       <Stack spacing={1}>
         {items.map((item, i) => (
-          <Stack key={i} spacing={0.5} sx={{ p: 1, border: '1px solid #eee', borderRadius: 0.5 }}>
+          <Stack key={keyOf(i)} spacing={0.5} sx={{ p: 1, border: '1px solid #eee', borderRadius: 0.5 }}>
             <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
               <Typography sx={{ fontSize: 11, color: 'text.secondary', flex: 1 }}>#{i + 1}</Typography>
-              <TooltipIconButton title="위로" icon={ArrowUpward} disabled={i === 0} onClick={() => moveItem(i, 'up')} />
-              <TooltipIconButton title="아래로" icon={ArrowDownward} disabled={i === items.length - 1} onClick={() => moveItem(i, 'down')} />
-              <TooltipIconButton title="삭제" icon={Close} disabled={items.length <= 1} onClick={() => removeItem(i)} />
+              <ListItemButtons index={i} count={items.length} onMove={moveItem} onRemove={removeItem} />
             </Stack>
             <ClickToEditField label="용어" value={item.term} onCommit={(v) => updateItem(i, { term: v })} />
             <ClickToEditField label="정의" value={item.description} onCommit={(v) => updateItem(i, { description: v })} />
           </Stack>
         ))}
-        <Button startIcon={<Add />} size="small" variant="outlined" onClick={addItem} sx={{ alignSelf: 'flex-start', textTransform: 'none' }}>
+        <Button
+          startIcon={<Add />}
+          size="small"
+          variant="outlined"
+          onMouseDown={keepFocus}
+          onClick={addItem}
+          sx={{ alignSelf: 'flex-start', textTransform: 'none' }}>
           항목 추가
         </Button>
       </Stack>

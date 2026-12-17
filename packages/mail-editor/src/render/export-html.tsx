@@ -2,10 +2,12 @@ import { render } from '@react-email/render'
 
 import { EmailDocumentRenderer } from '@frontend/mail-editor/render/email-renderer'
 import type { EmailDocument } from '@frontend/mail-editor/types/schema'
+import { restoreTemplateTags } from '@frontend/mail-editor/utils/template-tags'
 
 export const exportHTML = async (doc: EmailDocument): Promise<string> => {
   const exportDoc: EmailDocument = { ...doc, sampleValues: {} }
-  return render(<EmailDocumentRenderer doc={exportDoc} />, { pretty: true })
+  // pretty는 긴 줄을 접으면서 템플릿 태그 안에서도 줄을 바꾼다.
+  return restoreTemplateTags(await render(<EmailDocumentRenderer doc={exportDoc} />, { pretty: true }))
 }
 
 export type PreviewTheme = 'light' | 'dark-invert' | 'dark-bg'

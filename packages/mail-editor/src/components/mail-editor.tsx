@@ -145,7 +145,9 @@ const MailEditorLayout: FC = () => {
   const trackPropsCollapsed = () => setPropsCollapsed(propsRef.current?.isCollapsed() ?? false)
 
   return (
-    <ScopedCssBaseline sx={{ height: '100%' }}>
+    <ScopedCssBaseline
+      // 템플릿의 position: fixed 요소가 에디터 밖의 admin 화면을 덮지 못하게 한다.
+      sx={{ height: '100%', overflow: 'hidden', contain: 'layout' }}>
       <Group
         orientation="horizontal"
         id="mail-editor-h"

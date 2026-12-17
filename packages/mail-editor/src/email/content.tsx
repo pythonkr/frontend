@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef, CSSProperties } from 'react'
 
-import { decodeEntities, escapeHtml } from '@frontend/mail-editor/utils/html'
+import { decodeEntities, escapeHtml } from '@frontend/mail-editor/utils/entities'
 
 // Outlook (Word rendering engine) ignores CSS padding on <a>, so buttons there
 // collapse to the label size. These MSO-only `mso-*` properties re-create the

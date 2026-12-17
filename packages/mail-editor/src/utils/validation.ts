@@ -1,4 +1,4 @@
-import { VAR_PATTERN } from '@frontend/mail-editor/render/variables'
+import { TEMPLATE_TAG_PATTERN } from '@frontend/mail-editor/utils/template-tags'
 
 export type ValidationOk = { ok: true }
 export type ValidationFail = { ok: false; message: string }
@@ -6,7 +6,7 @@ export type ValidationResult = ValidationOk | ValidationFail
 
 const VALID: ValidationOk = { ok: true }
 
-const DANGEROUS_HREF_PATTERN = /^\s*(javascript|vbscript)\s*:/i
+const DANGEROUS_HREF_PATTERN = /^(javascript|vbscript):/i
 
 export const validateHref = (value: unknown, options: { required: boolean }): ValidationResult => {
   const raw = typeof value === 'string' ? value : ''
@@ -14,7 +14,8 @@ export const validateHref = (value: unknown, options: { required: boolean }): Va
   if (trimmed === '') {
     return options.required ? { ok: false, message: 'href는 비워둘 수 없습니다.' } : VALID
   }
-  if (DANGEROUS_HREF_PATTERN.test(trimmed)) {
+  // 브라우저는 스킴 사이의 공백과 제어 문자를 무시한다.
+  if (DANGEROUS_HREF_PATTERN.test(trimmed.replace(/[\s\p{Cc}]/gu, ''))) {
     return {
       ok: false,
       message: `위험한 URL 스킴이 감지되었습니다: "${trimmed.split(':')[0]}:". 이런 링크는 메일 클라이언트에서 차단되거나 보안 위험이 됩니다.`,
@@ -117,7 +118,7 @@ export const validateVariableMarkIntegrity = (html: string): ValidationResult =>
   const marks: Marks[] = []
   walkForMarks(container, ZERO_MARKS, text, marks)
   const joined = text.join('')
-  for (const match of joined.matchAll(VAR_PATTERN)) {
+  for (const match of joined.matchAll(TEMPLATE_TAG_PATTERN)) {
     const start = match.index ?? 0
     const end = start + match[0].length
     const first = marks[start]
