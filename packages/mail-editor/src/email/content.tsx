@@ -8,17 +8,9 @@ import { decodeEntities, escapeHtml } from '@frontend/mail-editor/utils/entities
 // and `mso-text-raise` are not in React's CSSProperties, so we widen the type.
 type MsoStyle = CSSProperties & { msoPaddingAlt?: string; msoTextRaise?: string; msoHide?: string }
 
-const defaultTextStyle: CSSProperties = { fontSize: '14px', lineHeight: '24px' }
-
-export const Text = ({ style, ...props }: ComponentPropsWithoutRef<'p'>) => <p style={{ ...defaultTextStyle, ...style }} {...props} />
-
 type HeadingProps = ComponentPropsWithoutRef<'h1'> & { as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' }
 
 export const Heading = ({ as: Tag = 'h1', ...props }: HeadingProps) => <Tag {...props} />
-
-const defaultHrStyle: CSSProperties = { width: '100%', border: 'none', borderTop: '1px solid #eaeaea' }
-
-export const Hr = ({ style, ...props }: ComponentPropsWithoutRef<'hr'>) => <hr style={{ ...defaultHrStyle, ...style }} {...props} />
 
 // Reset the quirks email clients apply to images (spacing, borders, underline).
 const defaultImgStyle: CSSProperties = { display: 'block', outline: 'none', border: 'none', textDecoration: 'none' }

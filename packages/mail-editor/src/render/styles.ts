@@ -29,16 +29,14 @@ export const borderStyleProps = (s: BorderStyles | undefined): CSSProperties => 
   }
 }
 
-export const textStyle = (s: TextLikeStyles | undefined): CSSProperties => {
-  if (!s) return { margin: 0 }
-  return {
-    color: s.color,
-    fontSize: s.fontSize !== undefined ? `${s.fontSize}px` : undefined,
-    textAlign: s.textAlign,
-    lineHeight: s.lineHeight,
-    margin: 0,
-  }
-}
+// 줄 높이 기본값 24px은 기본 글자 크기에 맞춘 값이라, 글자 크기를 지정했다면 줄이 겹치지 않도록 넣지 않는다.
+export const textStyle = (s: TextLikeStyles | undefined): CSSProperties => ({
+  fontSize: `${s?.fontSize ?? 14}px`,
+  lineHeight: s?.lineHeight ?? (s?.fontSize === undefined ? '24px' : undefined),
+  color: s?.color,
+  textAlign: s?.textAlign,
+  margin: 0,
+})
 
 export const headingStyle = (s: HeadingBlock['styles']): CSSProperties => ({ color: s?.color, textAlign: s?.textAlign, margin: 0 })
 
@@ -66,12 +64,24 @@ export const imageInlineStyle = (s: ImageBlock['styles']): CSSProperties => ({
   ...borderStyleProps(s),
 })
 
-export const listStyle = (s: TextLikeStyles | undefined): CSSProperties => ({ ...textStyle(s), paddingLeft: 24 })
+export const descriptionListStyle = (s: TextLikeStyles | undefined): CSSProperties => ({
+  color: s?.color,
+  fontSize: s?.fontSize !== undefined ? `${s.fontSize}px` : undefined,
+  textAlign: s?.textAlign,
+  lineHeight: s?.lineHeight,
+  margin: 0,
+})
 
-export const hrStyle = (s: HrBlock['styles']): CSSProperties => {
-  if (!s) return {}
-  return { borderColor: s.color, borderTopWidth: s.thickness }
-}
+export const listStyle = (s: TextLikeStyles | undefined): CSSProperties => ({ ...descriptionListStyle(s), paddingLeft: 24 })
+
+export const hrStyle = (s: HrBlock['styles']): CSSProperties => ({
+  width: '100%',
+  border: 'none',
+  // 저장된 색이 잘못된 값이어도 기본 구분선은 남도록 따로 덮어쓴다.
+  borderTop: '1px solid #eaeaea',
+  borderColor: s?.color ?? '#eaeaea',
+  borderTopWidth: s?.thickness ?? 1,
+})
 
 export const rowSectionStyle = (s: Row['styles']): CSSProperties => {
   if (!s) return {}
