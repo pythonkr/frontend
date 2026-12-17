@@ -1,0 +1,5434 @@
+{
+ "allauth/emailaddress": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "email": {
+      "format": "email",
+      "type": "string"
+     },
+     "id": {
+      "readOnly": true,
+      "type": "integer"
+     },
+     "primary": {
+      "default": false,
+      "type": "boolean"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "user": {
+      "type": "integer"
+     },
+     "verified": {
+      "default": false,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "user",
+     "email"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "user": {
+     "ui:options": {
+      "choiceApp": "user",
+      "choiceResource": "userext"
+     }
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "allauth/socialaccount": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "date_joined": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "extra_data": {
+      "readOnly": true,
+      "type": "object"
+     },
+     "id": {
+      "readOnly": true,
+      "type": "integer"
+     },
+     "last_login": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "provider": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "uid": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "user": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {}
+  },
+  "meta_schema": {}
+ },
+ "allauth/socialapp": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "client_id": {
+      "description": "앱 아이디 또는 컨슈머 아이디",
+      "maxLength": 191,
+      "type": "string"
+     },
+     "id": {
+      "readOnly": true,
+      "type": "integer"
+     },
+     "key": {
+      "description": "키",
+      "maxLength": 191,
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 40,
+      "type": "string"
+     },
+     "provider": {
+      "maxLength": 30,
+      "type": "string"
+     },
+     "provider_id": {
+      "maxLength": 200,
+      "type": "string"
+     },
+     "secret": {
+      "description": "API 비밀 키, 클라이언트 비밀 키, 또는 컨슈머 비밀 키",
+      "maxLength": 191,
+      "type": "string"
+     },
+     "settings": {
+      "type": "object"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "provider",
+     "name",
+     "client_id"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {}
+  },
+  "meta_schema": {}
+ },
+ "cms/domaingroup": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "domains": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name": {
+      "description": "예: '2025년 PyConKR 홈페이지'",
+      "maxLength": 128,
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "domains"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {}
+  },
+  "meta_schema": {
+   "domains": {
+    "filter": "search",
+    "label": "도메인",
+    "type": "string"
+   }
+  }
+ },
+ "cms/page": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "css": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "show_bottom_sponsor_banner": {
+      "description": "페이지 하단에 스폰서 배너를 표시할지 여부",
+      "type": "boolean"
+     },
+     "show_top_title_banner": {
+      "description": "페이지 상단에 타이틀 배너를 표시할지 여부",
+      "type": "boolean"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "title_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "title_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "translation_fields": [
+    "title"
+   ],
+   "ui_schema": {
+    "css": {
+     "ui:widget": "textarea"
+    }
+   }
+  },
+  "meta_schema": {
+   "show_bottom_sponsor_banner": {
+    "label": "하단 스폰서 배너",
+    "type": "boolean"
+   },
+   "show_top_title_banner": {
+    "label": "상단 타이틀 배너",
+    "type": "boolean"
+   },
+   "subtitle": {
+    "filter": "search",
+    "label": "부제목",
+    "type": "string"
+   }
+  }
+ },
+ "cms/sitemap": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "domain_group": {
+      "description": "이 Sitemap이 노출될 frontend 도메인 그룹",
+      "type": "string"
+     },
+     "external_link": {
+      "description": "외부 링크인 경우 Page를 지정하는 대신 URL을 입력하세요.",
+      "maxLength": 200,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "hide": {
+      "description": "이 Sitemap을 숨길지 여부",
+      "type": "boolean"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "order": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "page": {
+      "description": "Sitemap 클릭 시 보여질 Page",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "parent_sitemap": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "route_code": {
+      "default": "",
+      "maxLength": 256,
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "domain_group"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {
+    "domain_group": {
+     "ui:options": {
+      "choiceApp": "cms",
+      "choiceResource": "domaingroup"
+     }
+    },
+    "page": {
+     "ui:options": {
+      "choiceApp": "cms",
+      "choiceResource": "page"
+     }
+    },
+    "parent_sitemap": {
+     "ui:options": {
+      "choiceApp": "cms",
+      "choiceResource": "sitemap"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "domain_group": {
+    "filter": "select",
+    "label": "도메인 그룹",
+    "type": "string"
+   },
+   "hide": {
+    "label": "숨김",
+    "type": "boolean"
+   },
+   "order": {
+    "label": "순서",
+    "type": "number"
+   }
+  }
+ },
+ "document/documenttemplate": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "body": {
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "document_type": {
+      "enum": [
+       "confirmation_of_participation"
+      ],
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "document_type",
+     "body"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "body": {
+     "ui:widget": "textarea"
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "document/issueddocument": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "context": {
+      "type": "object"
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "document_number": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "issuable": {
+      "properties": {
+       "app_label": {
+        "readOnly": true,
+        "type": "string"
+       },
+       "db_table": {
+        "readOnly": true,
+        "type": "string"
+       },
+       "id": {
+        "readOnly": true,
+        "type": "string"
+       },
+       "label": {
+        "readOnly": true,
+        "type": "string"
+       }
+      },
+      "readOnly": true,
+      "type": "object"
+     },
+     "revoked_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "revoked_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template": {
+      "properties": {
+       "document_type": {
+        "enum": [
+         "confirmation_of_participation"
+        ],
+        "readOnly": true,
+        "type": "string"
+       },
+       "id": {
+        "format": "uuid",
+        "readOnly": true,
+        "type": "string"
+       }
+      },
+      "type": "object"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "template",
+     "context"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "template": {
+     "ui:options": {
+      "choiceApp": "document",
+      "choiceResource": "documenttemplate"
+     }
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "event/event": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "event_end_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "event_start_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "logo": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "organization": {
+      "type": "string"
+     },
+     "stats_end_date": {
+      "format": "date",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "stats_start_date": {
+      "format": "date",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "organization"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {
+    "logo": {
+     "ui:options": {
+      "choiceApp": "file",
+      "choiceResource": "publicfile"
+     }
+    },
+    "organization": {
+     "ui:options": {
+      "choiceApp": "user",
+      "choiceResource": "organization"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "organization": {
+    "filter": "select",
+    "label": "조직",
+    "type": "string"
+   },
+   "started_at": {
+    "filter": "search",
+    "label": "시작일",
+    "type": "string"
+   }
+  }
+ },
+ "event/presentation": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "categories": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "description_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "description_ko": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "image": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "public_slideshow_file": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "slideshow_url": {
+      "description": "발표자가 제출한 발표 자료 URL",
+      "maxLength": 200,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "summary_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "summary_ko": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "title_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "title_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "type": {
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "type"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "description",
+    "summary",
+    "title"
+   ],
+   "ui_schema": {
+    "categories": {
+     "ui:field": "m2m_select",
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "presentationcategory"
+     }
+    },
+    "description_en": {
+     "ui:field": "markdown",
+     "ui:widget": "textarea"
+    },
+    "description_ko": {
+     "ui:field": "markdown",
+     "ui:widget": "textarea"
+    },
+    "image": {
+     "ui:options": {
+      "choiceApp": "file",
+      "choiceResource": "publicfile"
+     }
+    },
+    "public_slideshow_file": {
+     "ui:options": {
+      "choiceApp": "file",
+      "choiceResource": "publicfile"
+     }
+    },
+    "summary_en": {
+     "ui:widget": "textarea"
+    },
+    "summary_ko": {
+     "ui:widget": "textarea"
+    },
+    "type": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "presentationtype"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "event": {
+    "filter": "select",
+    "label": "이벤트",
+    "type": "string"
+   },
+   "type": {
+    "filter": "select",
+    "label": "발표 타입",
+    "type": "string"
+   }
+  }
+ },
+ "event/presentationcategory": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "type": {
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "type"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {
+    "type": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "presentationtype"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "event": {
+    "filter": "select",
+    "label": "이벤트",
+    "type": "string"
+   },
+   "type": {
+    "filter": "select",
+    "label": "발표 타입",
+    "type": "string"
+   }
+  }
+ },
+ "event/presentationspeaker": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "biography_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "biography_ko": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "image": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "presentation": {
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "user": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "presentation",
+     "user"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "biography"
+   ],
+   "ui_schema": {
+    "biography_en": {
+     "ui:field": "markdown",
+     "ui:widget": "textarea"
+    },
+    "biography_ko": {
+     "ui:field": "markdown",
+     "ui:widget": "textarea"
+    },
+    "image": {
+     "ui:options": {
+      "choiceApp": "file",
+      "choiceResource": "publicfile"
+     }
+    },
+    "presentation": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "presentation"
+     }
+    },
+    "user": {
+     "ui:options": {
+      "choiceApp": "user",
+      "choiceResource": "userext"
+     }
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "event/presentationtype": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "event"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {
+    "event": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "event"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "event": {
+    "filter": "select",
+    "label": "이벤트",
+    "type": "string"
+   }
+  }
+ },
+ "event/room": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "order": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "event"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {
+    "event": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "event"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "event": {
+    "filter": "select",
+    "label": "이벤트",
+    "type": "string"
+   },
+   "order": {
+    "label": "순서",
+    "type": "number"
+   }
+  }
+ },
+ "event/roomschedule": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "end_at": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "presentation": {
+      "type": "string"
+     },
+     "room": {
+      "type": "string"
+     },
+     "start_at": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "required": [
+     "room",
+     "start_at",
+     "end_at",
+     "presentation"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "presentation": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "presentation"
+     }
+    },
+    "room": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "room"
+     }
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "event/sponsor": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "description_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "description_ko": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "event": {
+      "type": "string"
+     },
+     "fixed_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "logo_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "logo_ko": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "tags": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+     },
+     "tiers": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "event",
+     "tiers",
+     "tags"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "description",
+    "name"
+   ],
+   "ui_schema": {
+    "description_en": {
+     "ui:field": "markdown",
+     "ui:widget": "textarea"
+    },
+    "description_ko": {
+     "ui:field": "markdown",
+     "ui:widget": "textarea"
+    },
+    "event": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "event"
+     }
+    },
+    "logo_en": {
+     "ui:options": {
+      "choiceApp": "file",
+      "choiceResource": "publicfile"
+     }
+    },
+    "logo_ko": {
+     "ui:options": {
+      "choiceApp": "file",
+      "choiceResource": "publicfile"
+     }
+    },
+    "tags": {
+     "ui:field": "m2m_select",
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "sponsortag"
+     }
+    },
+    "tiers": {
+     "ui:field": "m2m_select",
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "sponsortier"
+     }
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "event/sponsortag": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "color": {
+      "description": "태그 표시 색상 (예: #3498db). 지정하지 않으면 프론트엔드 기본색을 사용합니다.",
+      "maxLength": 7,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "event"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {
+    "color": {
+     "ui:widget": "color"
+    },
+    "event": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "event"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "event": {
+    "filter": "select",
+    "label": "이벤트",
+    "type": "string"
+   }
+  }
+ },
+ "event/sponsortier": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "order": {
+      "default": 0,
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "event"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {
+    "event": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "event"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "event": {
+    "filter": "select",
+    "label": "이벤트",
+    "type": "string"
+   },
+   "order": {
+    "label": "순서",
+    "type": "number"
+   }
+  }
+ },
+ "external_api/googleoauth2": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "refresh_token": {
+      "maxLength": 512,
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "refresh_token"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {}
+  },
+  "meta_schema": {}
+ },
+ "file/publicfile": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "file": {
+      "format": "binary",
+      "readOnly": true,
+      "type": "string"
+     },
+     "hash": {
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "mimetype": {
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "size": {
+      "readOnly": true,
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "file": {
+     "ui:field": "file"
+    }
+   }
+  },
+  "meta_schema": {
+   "created_at": {
+    "display": "year",
+    "filter": "select",
+    "filterOnly": true,
+    "label": "추가 연도",
+    "type": "string"
+   },
+   "created_by": {
+    "filter": "select",
+    "filterOnly": true,
+    "label": "추가한 사람",
+    "type": "string"
+   },
+   "mimetype": {
+    "filter": "select",
+    "label": "형식",
+    "type": "string"
+   },
+   "preview": {
+    "display": "image",
+    "label": "미리보기",
+    "type": "string"
+   },
+   "size": {
+    "display": "filesize",
+    "label": "크기",
+    "type": "number"
+   }
+  }
+ },
+ "internal_api/registrationdeskconfig": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "categories": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "end_date": {
+      "format": "date",
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "logo_url": {
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name": {
+      "maxLength": 100,
+      "type": "string"
+     },
+     "start_date": {
+      "format": "date",
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "event",
+     "categories"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "categories": {
+     "ui:field": "m2m_select",
+     "ui:options": {
+      "choiceApp": "shop",
+      "choiceResource": "category"
+     }
+    },
+    "event": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "event"
+     }
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "notification/emailnotificationhistory": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sent_from": {
+      "default": "",
+      "format": "email",
+      "maxLength": 254,
+      "type": "string"
+     },
+     "sent_to_list": {
+      "items": {
+       "properties": {
+        "context": {
+         "type": "object"
+        },
+        "created_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "created_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "dedupe_key": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "deleted_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "deleted_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "failure_reason": {
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "id": {
+         "format": "uuid",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "recipient": {
+         "maxLength": 256,
+         "type": "string"
+        },
+        "status": {
+         "enum": [
+          "CREATED",
+          "SENDING",
+          "SENT",
+          "FAILED"
+         ],
+         "readOnly": true,
+         "type": "string"
+        },
+        "str_repr": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "updated_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "updated_by": {
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "required": [
+        "recipient"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "sent_to_status_summary": {
+      "properties": {
+       "created": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "failed": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "sending": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "sent": {
+        "readOnly": true,
+        "type": "integer"
+       }
+      },
+      "readOnly": true,
+      "type": "object"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "template_code": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template_data": {
+      "default": "",
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "sent_to_list"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "template": {
+     "ui:options": {
+      "choiceApp": "notification",
+      "choiceResource": "emailnotificationtemplate"
+     }
+    },
+    "template_data": {
+     "ui:widget": "textarea"
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "notification/emailnotificationtemplate": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "code": {
+      "maxLength": 128,
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "data": {
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "editor_source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sent_from": {
+      "format": "email",
+      "maxLength": 254,
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template_variables": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "title": {
+      "maxLength": 256,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "title",
+     "data",
+     "sent_from"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "data": {
+     "ui:widget": "textarea"
+    },
+    "description": {
+     "ui:widget": "textarea"
+    },
+    "editor_source": {
+     "ui:widget": "textarea"
+    }
+   }
+  },
+  "meta_schema": {
+   "code": {
+    "filter": "search",
+    "label": "코드",
+    "type": "string"
+   },
+   "description": {
+    "filter": "search",
+    "label": "설명",
+    "type": "string"
+   },
+   "sent_from": {
+    "filter": "select",
+    "label": "발신",
+    "type": "string"
+   }
+  }
+ },
+ "notification/nhncloudkakaoalimtalknotificationhistory": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sent_from": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "sent_to_list": {
+      "items": {
+       "properties": {
+        "context": {
+         "type": "object"
+        },
+        "created_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "created_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "dedupe_key": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "deleted_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "deleted_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "failure_reason": {
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "id": {
+         "format": "uuid",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "recipient": {
+         "maxLength": 256,
+         "type": "string"
+        },
+        "status": {
+         "enum": [
+          "CREATED",
+          "SENDING",
+          "SENT",
+          "FAILED"
+         ],
+         "readOnly": true,
+         "type": "string"
+        },
+        "str_repr": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "updated_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "updated_by": {
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "required": [
+        "recipient"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "sent_to_status_summary": {
+      "properties": {
+       "created": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "failed": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "sending": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "sent": {
+        "readOnly": true,
+        "type": "integer"
+       }
+      },
+      "readOnly": true,
+      "type": "object"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template": {
+      "type": "string"
+     },
+     "template_code": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template_data": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "template",
+     "sent_to_list"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "template": {
+     "ui:options": {
+      "choiceApp": "notification",
+      "choiceResource": "nhncloudkakaoalimtalknotificationtemplate"
+     }
+    },
+    "template_data": {
+     "ui:widget": "textarea"
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "notification/nhncloudkakaoalimtalknotificationtemplate": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "code": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "data": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "description": {
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "editor_source": {
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sent_from": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template_variables": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "title": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "data": {
+     "ui:widget": "textarea"
+    },
+    "description": {
+     "ui:widget": "textarea"
+    },
+    "editor_source": {
+     "ui:widget": "textarea"
+    }
+   }
+  },
+  "meta_schema": {
+   "code": {
+    "filter": "search",
+    "label": "코드",
+    "type": "string"
+   },
+   "description": {
+    "filter": "search",
+    "label": "설명",
+    "type": "string"
+   },
+   "sent_from": {
+    "filter": "select",
+    "label": "발신",
+    "type": "string"
+   }
+  }
+ },
+ "notification/nhncloudsmsnotificationhistory": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sent_from": {
+      "default": "",
+      "maxLength": 13,
+      "type": "string"
+     },
+     "sent_to_list": {
+      "items": {
+       "properties": {
+        "context": {
+         "type": "object"
+        },
+        "created_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "created_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "dedupe_key": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "deleted_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "deleted_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "failure_reason": {
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "id": {
+         "format": "uuid",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "recipient": {
+         "maxLength": 256,
+         "type": "string"
+        },
+        "status": {
+         "enum": [
+          "CREATED",
+          "SENDING",
+          "SENT",
+          "FAILED"
+         ],
+         "readOnly": true,
+         "type": "string"
+        },
+        "str_repr": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "updated_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "updated_by": {
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "required": [
+        "recipient"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "sent_to_status_summary": {
+      "properties": {
+       "created": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "failed": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "sending": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "sent": {
+        "readOnly": true,
+        "type": "integer"
+       }
+      },
+      "readOnly": true,
+      "type": "object"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "template_code": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template_data": {
+      "default": "",
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "sent_to_list"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "template": {
+     "ui:options": {
+      "choiceApp": "notification",
+      "choiceResource": "nhncloudsmsnotificationtemplate"
+     }
+    },
+    "template_data": {
+     "ui:widget": "textarea"
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "notification/nhncloudsmsnotificationtemplate": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "code": {
+      "maxLength": 128,
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "data": {
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "description": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "editor_source": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sent_from": {
+      "maxLength": 13,
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "template_variables": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "title": {
+      "maxLength": 256,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "title",
+     "data",
+     "sent_from"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "data": {
+     "ui:widget": "textarea"
+    },
+    "description": {
+     "ui:widget": "textarea"
+    },
+    "editor_source": {
+     "ui:widget": "textarea"
+    }
+   }
+  },
+  "meta_schema": {
+   "code": {
+    "filter": "search",
+    "label": "코드",
+    "type": "string"
+   },
+   "description": {
+    "filter": "search",
+    "label": "설명",
+    "type": "string"
+   },
+   "sent_from": {
+    "filter": "select",
+    "label": "발신",
+    "type": "string"
+   }
+  }
+ },
+ "participant_portal_api/modificationaudit": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "comments": {
+      "items": {
+       "properties": {
+        "content": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "created_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": "string"
+        },
+        "created_by": {
+         "properties": {
+          "id": {
+           "readOnly": true,
+           "type": "integer"
+          },
+          "is_superuser": {
+           "description": "이 사용자에게 명시적으로 권한을 부여하지 않더라도 모든 권한을 갖도록 지정합니다.",
+           "readOnly": true,
+           "type": "boolean"
+          },
+          "nickname": {
+           "readOnly": true,
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "readOnly": true,
+         "type": "object"
+        },
+        "id": {
+         "format": "uuid",
+         "readOnly": true,
+         "type": "string"
+        },
+        "updated_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "readOnly": true,
+      "type": "array"
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": "string"
+     },
+     "instance": {
+      "properties": {
+       "app": {
+        "readOnly": true,
+        "type": "string"
+       },
+       "id": {
+        "type": "string"
+       },
+       "model": {
+        "type": "string"
+       }
+      },
+      "readOnly": true,
+      "required": [
+       "model",
+       "id"
+      ],
+      "type": "object"
+     },
+     "modification_data": {
+      "readOnly": true,
+      "type": "object"
+     },
+     "status": {
+      "enum": [
+       "requested",
+       "approved",
+       "rejected",
+       "cancelled"
+      ],
+      "readOnly": true,
+      "type": "string"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {}
+  },
+  "meta_schema": {}
+ },
+ "shop/category": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "event": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "group": {
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "is_ticket": {
+      "type": "boolean"
+     },
+     "name": {
+      "maxLength": 100,
+      "type": "string"
+     },
+     "priority": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "group",
+     "name"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "event": {
+     "ui:options": {
+      "choiceApp": "event",
+      "choiceResource": "event"
+     }
+    },
+    "group": {
+     "ui:options": {
+      "choiceApp": "shop",
+      "choiceResource": "categorygroup"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "event": {
+    "filter": "select",
+    "label": "이벤트",
+    "type": "string"
+   },
+   "group": {
+    "filter": "select",
+    "label": "그룹",
+    "type": "string"
+   },
+   "is_ticket": {
+    "label": "티켓",
+    "type": "boolean"
+   }
+  }
+ },
+ "shop/categorygroup": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "categories": {
+      "items": {
+       "properties": {
+        "created_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "created_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "deleted_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "deleted_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "event": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "group": {
+         "type": "string"
+        },
+        "id": {
+         "description": "기존 Category 수정 시 PK 전달, 새로 추가 시 생략",
+         "format": "uuid",
+         "type": "string"
+        },
+        "is_ticket": {
+         "type": "boolean"
+        },
+        "name": {
+         "maxLength": 100,
+         "type": "string"
+        },
+        "priority": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "str_repr": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "updated_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "updated_by": {
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "required": [
+        "name"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "category_count": {
+      "readOnly": true,
+      "type": "integer"
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name": {
+      "maxLength": 100,
+      "type": "string"
+     },
+     "priority": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {}
+  },
+  "meta_schema": {
+   "priority": {
+    "label": "순서",
+    "type": "number"
+   }
+  }
+ },
+ "shop/optiongroup": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "custom_response_pattern": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "is_custom_response": {
+      "type": "boolean"
+     },
+     "max_quantity_per_product": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "max_quantity_per_user": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "min_quantity_per_product": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "name_en": {
+      "maxLength": 100,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 100,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "options": {
+      "items": {
+       "properties": {
+        "additional_price": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": 0,
+         "type": "integer"
+        },
+        "created_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "created_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "deleted_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "deleted_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "group": {
+         "type": "string"
+        },
+        "id": {
+         "description": "기존 Option 수정 시 PK 전달, 새로 추가 시 생략",
+         "format": "uuid",
+         "type": "string"
+        },
+        "leftover_stock": {
+         "readOnly": true,
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "max_quantity_per_user": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "name_en": {
+         "maxLength": 100,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "name_ko": {
+         "maxLength": 100,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "priority": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "sold_count": {
+         "readOnly": true,
+         "type": "integer"
+        },
+        "stock": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "str_repr": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "updated_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "updated_by": {
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "orderable_ends_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "orderable_starts_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "placeholder_mode": {
+      "enum": [
+       "hidden",
+       "optional",
+       "required"
+      ],
+      "type": "string"
+     },
+     "priority": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "product": {
+      "type": "string"
+     },
+     "response_modifiable_ends_at": {
+      "description": "답변 수정 마감 시간. None인 경우 수정 불가.",
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "visible_ends_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "visible_starts_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "product"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {
+    "custom_response_pattern": {
+     "ui:widget": "textarea"
+    },
+    "product": {
+     "ui:options": {
+      "choiceApp": "shop",
+      "choiceResource": "product"
+     }
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "shop/order": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "current_paid_price": {
+      "readOnly": true,
+      "type": "integer"
+     },
+     "current_status": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "customer_info": {
+      "properties": {
+       "email": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "organization": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "phone": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "phone",
+       "email"
+      ],
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "first_paid_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "first_paid_price": {
+      "readOnly": true,
+      "type": "integer"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "latest_imp_id": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "name_en": {
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "payment_histories": {
+      "items": {
+       "properties": {
+        "created_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": "string"
+        },
+        "id": {
+         "format": "uuid",
+         "readOnly": true,
+         "type": "string"
+        },
+        "imp_id": {
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "price": {
+         "readOnly": true,
+         "type": "integer"
+        },
+        "status": {
+         "enum": [
+          "pending",
+          "completed",
+          "partial_refunded",
+          "refunded"
+         ],
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "readOnly": true,
+      "type": "array"
+     },
+     "products": {
+      "items": {
+       "properties": {
+        "donation_price": {
+         "readOnly": true,
+         "type": "integer"
+        },
+        "id": {
+         "format": "uuid",
+         "readOnly": true,
+         "type": "string"
+        },
+        "options": {
+         "items": {
+          "properties": {
+           "custom_response": {
+            "readOnly": true,
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+           },
+           "option_group_name_en": {
+            "readOnly": true,
+            "type": "string"
+           },
+           "option_group_name_ko": {
+            "readOnly": true,
+            "type": "string"
+           },
+           "option_name_en": {
+            "readOnly": true,
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "option_name_ko": {
+            "readOnly": true,
+            "type": [
+             "string",
+             "null"
+            ]
+           }
+          },
+          "type": "object"
+         },
+         "readOnly": true,
+         "type": "array"
+        },
+        "price": {
+         "readOnly": true,
+         "type": "integer"
+        },
+        "product": {
+         "properties": {
+          "id": {
+           "format": "uuid",
+           "readOnly": true,
+           "type": "string"
+          },
+          "name_en": {
+           "readOnly": true,
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "name_ko": {
+           "readOnly": true,
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "price": {
+           "readOnly": true,
+           "type": "integer"
+          }
+         },
+         "readOnly": true,
+         "type": "object"
+        },
+        "status": {
+         "enum": [
+          "pending",
+          "paid",
+          "used",
+          "refunded"
+         ],
+         "type": "string"
+        },
+        "tags": {
+         "items": {
+          "properties": {
+           "code": {
+            "maxLength": 50,
+            "type": "string"
+           },
+           "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+           },
+           "name": {
+            "maxLength": 100,
+            "type": "string"
+           }
+          },
+          "required": [
+           "code",
+           "name"
+          ],
+          "type": "object"
+         },
+         "readOnly": true,
+         "type": "array"
+        },
+        "ticket_info": {
+         "properties": {
+          "contribution_message": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "email": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "organization": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "phone": {
+           "type": "string"
+          }
+         },
+         "readOnly": true,
+         "required": [
+          "name",
+          "phone",
+          "email"
+         ],
+         "type": [
+          "object",
+          "null"
+         ]
+        }
+       },
+       "type": "object"
+      },
+      "readOnly": true,
+      "type": "array"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "user": {
+      "properties": {
+       "email": {
+        "format": "email",
+        "readOnly": true,
+        "type": "string"
+       },
+       "id": {
+        "readOnly": true,
+        "type": "integer"
+       },
+       "unique_id": {
+        "format": "uuid",
+        "readOnly": true,
+        "type": "string"
+       },
+       "username": {
+        "description": "필수 항목입니다. 150자 이하의 문자, 숫자, @/./+/-/_만 가능합니다.",
+        "readOnly": true,
+        "type": "string"
+       }
+      },
+      "readOnly": true,
+      "type": "object"
+     }
+    },
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {
+    "name_en": {
+     "ui:widget": "textarea"
+    },
+    "name_ko": {
+     "ui:widget": "textarea"
+    }
+   }
+  },
+  "meta_schema": {}
+ },
+ "shop/orderproductrelationtag": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "code": {
+      "maxLength": 50,
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name": {
+      "maxLength": 100,
+      "type": "string"
+     },
+     "priority": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "name"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {}
+  },
+  "meta_schema": {}
+ },
+ "shop/product": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "category": {
+      "type": "string"
+     },
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "current_status": {
+      "enum": [
+       "out_of_visible_period",
+       "out_of_orderable_period",
+       "active"
+      ],
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "description_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "description_ko": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "donation_allowed": {
+      "type": "boolean"
+     },
+     "donation_max_price": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "donation_min_price": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "image": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "leftover_stock": {
+      "readOnly": true,
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "max_quantity_per_user": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "name_en": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "option_groups": {
+      "items": {
+       "properties": {
+        "created_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "created_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "custom_response_pattern": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "deleted_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "deleted_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "id": {
+         "format": "uuid",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "is_custom_response": {
+         "type": "boolean"
+        },
+        "max_quantity_per_product": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "max_quantity_per_user": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "min_quantity_per_product": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "name_en": {
+         "maxLength": 100,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "name_ko": {
+         "maxLength": 100,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "options": {
+         "items": {
+          "properties": {
+           "additional_price": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "type": "integer"
+           },
+           "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "created_by": {
+            "readOnly": true,
+            "type": "string"
+           },
+           "deleted_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "deleted_by": {
+            "readOnly": true,
+            "type": "string"
+           },
+           "group": {
+            "type": "string"
+           },
+           "id": {
+            "description": "기존 Option 수정 시 PK 전달, 새로 추가 시 생략",
+            "format": "uuid",
+            "type": "string"
+           },
+           "leftover_stock": {
+            "readOnly": true,
+            "type": [
+             "integer",
+             "null"
+            ]
+           },
+           "max_quantity_per_user": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+           },
+           "name_en": {
+            "maxLength": 100,
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "name_ko": {
+            "maxLength": 100,
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "priority": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+           },
+           "sold_count": {
+            "readOnly": true,
+            "type": "integer"
+           },
+           "stock": {
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "type": "integer"
+           },
+           "str_repr": {
+            "readOnly": true,
+            "type": "string"
+           },
+           "updated_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": [
+             "string",
+             "null"
+            ]
+           },
+           "updated_by": {
+            "readOnly": true,
+            "type": "string"
+           }
+          },
+          "type": "object"
+         },
+         "type": "array"
+        },
+        "orderable_ends_at": {
+         "format": "date-time",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "orderable_starts_at": {
+         "format": "date-time",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "placeholder_mode": {
+         "enum": [
+          "hidden",
+          "optional",
+          "required"
+         ],
+         "type": "string"
+        },
+        "priority": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "product": {
+         "type": "string"
+        },
+        "response_modifiable_ends_at": {
+         "description": "답변 수정 마감 시간. None인 경우 수정 불가.",
+         "format": "date-time",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "str_repr": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "updated_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "updated_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "visible_ends_at": {
+         "format": "date-time",
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "visible_starts_at": {
+         "format": "date-time",
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "product"
+       ],
+       "type": "object"
+      },
+      "readOnly": true,
+      "type": "array"
+     },
+     "orderable_ends_at": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "orderable_starts_at": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "price": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "priority": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "refundable_ends_at": {
+      "description": "환불 가능 마감 시간. null인 경우 환불 불가. 항상 환불 가능한 상품을 만들려면 9999-12-31같은 먼 미래 날짜로 설정해주세요.",
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sold_count": {
+      "readOnly": true,
+      "type": "integer"
+     },
+     "stock": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "tag_set": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+     },
+     "tag_set_detail": {
+      "items": {
+       "properties": {
+        "created_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "created_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "deleted_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "deleted_by": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "id": {
+         "format": "uuid",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "leftover_stock": {
+         "readOnly": true,
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "max_quantity_per_user": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "name_en": {
+         "maxLength": 100,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "name_ko": {
+         "maxLength": 100,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "sold_count": {
+         "readOnly": true,
+         "type": "integer"
+        },
+        "stock": {
+         "format": "int64",
+         "maximum": 9223372036854775807,
+         "minimum": -9223372036854775808,
+         "type": "integer"
+        },
+        "str_repr": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "updated_at": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "updated_by": {
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "readOnly": true,
+      "type": "array"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "visible_ends_at": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "visible_starts_at": {
+      "format": "date-time",
+      "type": "string"
+     }
+    },
+    "required": [
+     "price",
+     "category"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "description",
+    "name"
+   ],
+   "ui_schema": {
+    "category": {
+     "ui:options": {
+      "choiceApp": "shop",
+      "choiceResource": "category"
+     }
+    },
+    "description_en": {
+     "ui:widget": "textarea"
+    },
+    "description_ko": {
+     "ui:widget": "textarea"
+    },
+    "image": {
+     "ui:options": {
+      "choiceApp": "file",
+      "choiceResource": "publicfile"
+     }
+    },
+    "name_en": {
+     "ui:widget": "textarea"
+    },
+    "name_ko": {
+     "ui:widget": "textarea"
+    },
+    "tag_set": {
+     "ui:field": "m2m_select",
+     "ui:options": {
+      "choiceApp": "shop",
+      "choiceResource": "tag"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "category": {
+    "filter": "select",
+    "label": "카테고리",
+    "type": "string"
+   },
+   "price": {
+    "label": "가격",
+    "type": "number"
+   },
+   "status": {
+    "filter": "select",
+    "label": "상태",
+    "type": "string"
+   },
+   "stock": {
+    "label": "재고",
+    "type": "number"
+   }
+  }
+ },
+ "shop/tag": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "leftover_stock": {
+      "readOnly": true,
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "max_quantity_per_user": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "name_en": {
+      "maxLength": 100,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 100,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "sold_count": {
+      "readOnly": true,
+      "type": "integer"
+     },
+     "stock": {
+      "format": "int64",
+      "maximum": 9223372036854775807,
+      "minimum": -9223372036854775808,
+      "type": "integer"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {}
+  },
+  "meta_schema": {}
+ },
+ "user/mcptoken": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "last_used_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "user": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {}
+  },
+  "meta_schema": {}
+ },
+ "user/organization": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_en": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "name_ko": {
+      "maxLength": 256,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "translation_fields": [
+    "name"
+   ],
+   "ui_schema": {}
+  },
+  "meta_schema": {}
+ },
+ "user/userext": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "date_joined": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+     },
+     "dooray_account_info": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "dooray_api_key": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "email": {
+      "format": "email",
+      "maxLength": 254,
+      "type": "string"
+     },
+     "email_addresses": {
+      "items": {
+       "properties": {
+        "email": {
+         "format": "email",
+         "type": "string"
+        },
+        "id": {
+         "description": "기존 EmailAddress 수정 시 PK 전달, 새로 추가 시 생략",
+         "type": "integer"
+        },
+        "primary": {
+         "type": "boolean"
+        },
+        "user": {
+         "type": "integer"
+        },
+        "verified": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "email"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "id": {
+      "readOnly": true,
+      "type": "integer"
+     },
+     "image": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "is_active": {
+      "description": "이 사용자를 활성 상태로 처리할지 여부를 나타냅니다. 계정을 삭제하는 대신 이 옵션을 해제하세요.",
+      "type": "boolean"
+     },
+     "is_superuser": {
+      "description": "이 사용자에게 명시적으로 권한을 부여하지 않더라도 모든 권한을 갖도록 지정합니다.",
+      "type": "boolean"
+     },
+     "last_login": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "nickname_en": {
+      "maxLength": 128,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "nickname_ko": {
+      "maxLength": 128,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "social_accounts": {
+      "items": {
+       "properties": {
+        "date_joined": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": "string"
+        },
+        "extra_data": {
+         "readOnly": true,
+         "type": "object"
+        },
+        "id": {
+         "type": "integer"
+        },
+        "last_login": {
+         "format": "date-time",
+         "readOnly": true,
+         "type": "string"
+        },
+        "provider": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "uid": {
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "required": [
+        "id"
+       ],
+       "type": "object"
+      },
+      "type": "array"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "username": {
+      "description": "필수 항목입니다. 150자 이하의 문자, 숫자, @/./+/-/_만 가능합니다.",
+      "maxLength": 150,
+      "type": "string"
+     }
+    },
+    "required": [
+     "username"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [
+    "nickname"
+   ],
+   "ui_schema": {
+    "dooray_api_key": {
+     "ui:widget": "textarea"
+    },
+    "image": {
+     "ui:options": {
+      "choiceApp": "file",
+      "choiceResource": "publicfile"
+     }
+    }
+   }
+  },
+  "meta_schema": {
+   "email": {
+    "filter": "search",
+    "label": "이메일",
+    "type": "string"
+   },
+   "is_active": {
+    "label": "활성",
+    "type": "boolean"
+   },
+   "is_superuser": {
+    "label": "스태프",
+    "type": "boolean"
+   },
+   "nickname": {
+    "filter": "search",
+    "label": "닉네임",
+    "type": "string"
+   }
+  }
+ },
+ "user/usermergehistory": {
+  "json_schema": {
+   "schema": {
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "properties": {
+     "created_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "created_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "deleted_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "deleted_by": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "is_self_merge": {
+      "readOnly": true,
+      "type": "boolean"
+     },
+     "merged_objects": {
+      "items": {
+       "properties": {
+        "field_names": {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        "id": {
+         "format": "uuid",
+         "readOnly": true,
+         "type": "string"
+        },
+        "target_id": {
+         "maxLength": 255,
+         "type": "string"
+        },
+        "target_type_app": {
+         "readOnly": true,
+         "type": "string"
+        },
+        "target_type_resource": {
+         "readOnly": true,
+         "type": "string"
+        }
+       },
+       "required": [
+        "target_id",
+        "field_names"
+       ],
+       "type": "object"
+      },
+      "readOnly": true,
+      "type": "array"
+     },
+     "reverted_at": {
+      "format": "date-time",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "source": {
+      "type": "integer"
+     },
+     "str_repr": {
+      "readOnly": true,
+      "type": "string"
+     },
+     "target": {
+      "type": "integer"
+     },
+     "updated_at": {
+      "format": "date-time",
+      "readOnly": true,
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "updated_by": {
+      "readOnly": true,
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "target"
+    ],
+    "type": "object"
+   },
+   "translation_fields": [],
+   "ui_schema": {
+    "source": {
+     "ui:options": {
+      "choiceApp": "user",
+      "choiceResource": "userext"
+     }
+    },
+    "target": {
+     "ui:options": {
+      "choiceApp": "user",
+      "choiceResource": "userext"
+     }
+    }
+   }
+  },
+  "meta_schema": {}
+ }
+}

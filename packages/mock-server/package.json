@@ -1,0 +1,12 @@
+{
+  "name": "@frontend/mock-server",
+  "type": "module",
+  "private": true,
+  "imports": {
+    "#mock/*": "./src/*"
+  },
+  "dependencies": {
+    "@frontend/common": "workspace:*",
+    "@frontend/shop": "workspace:*"
+  }
+}

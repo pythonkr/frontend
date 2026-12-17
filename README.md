@@ -9,6 +9,7 @@
 - `apps/pyconkr-admin` — 관리자 페이지
 - `apps/pyconkr-participant-portal` — 참가자 포털
 - `packages/common`, `packages/shop` — 앱들이 공유하는 코드
+- `packages/mock-server` — 백엔드 없이 개발할 때 쓰는 mock 백엔드
 - `dotenv/` — 모든 앱이 공유하는 환경변수 파일
 
 ## 요구 사항
@@ -53,6 +54,14 @@ pnpm dev:@apps/pyconkr-participant-portal
 ```
 
 백엔드 호출은 vite proxy(`/v1`, `/api`)로 forward되므로 별도 `/etc/hosts` 설정은 필요 없습니다. CORS와 쿠키(`Secure`, `Domain` 속성)도 proxy 단에서 자동으로 처리합니다.
+
+### 백엔드 없이 개발하기
+
+`dev:mock:` 스크립트는 메모리 기반 mock 백엔드와 앱을 함께 켭니다. 로그인과 결제도 흉내 내고, 쓰기 요청은 서버를 끌 때까지 유지됩니다. 자세한 내용은 [packages/mock-server](packages/mock-server/README.md)를 보세요.
+
+```bash
+pnpm dev:mock:@apps/pyconkr-2026
+```
 
 ## 빌드 / 프리뷰
 
