@@ -162,6 +162,30 @@
       }
     },
     {
+      "files": ["packages/mail-editor/src/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@apps/**"],
+                "message": "패키지는 앱에 의존할 수 없습니다."
+              },
+              {
+                "group": ["@frontend/common", "@frontend/common/**", "@frontend/shop", "@frontend/shop/**", "@frontend/site/**"],
+                "message": "mail-editor는 다른 패키지에 의존할 수 없습니다."
+              },
+              {
+                "regex": "(^|/)\\.\\.(/|$)",
+                "message": "상위 경로(../) 대신 @apps/… 또는 @frontend/… 별칭으로 import하세요."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["packages/mock-server/src/**"],
       "env": {
         "node": true

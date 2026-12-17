@@ -1,4 +1,3 @@
-import { type EmailDocument, MailEditor, type MailEditorHandle, parseEmailDocument } from '@mu-software/mail-editor'
 import { Add, Save, UploadFile } from '@mui/icons-material'
 import { Alert, Box, Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from '@mui/material'
 import { ErrorBoundary, Suspense } from '@suspensive/react'
@@ -13,6 +12,7 @@ import { DEFAULT_INITIAL_DOCUMENT } from '@apps/pyconkr-admin/components/pages/n
 import { textFieldBinder } from '@apps/pyconkr-admin/utils/form'
 import { addErrorSnackbar, addSnackbar } from '@apps/pyconkr-admin/utils/snackbar'
 import { useBackendAdminClient, useCreateMutation, useRetrieveQuery, useUpdateMutation } from '@frontend/common/hooks/useAdminAPI'
+import { type EmailDocument, MailEditor, type MailEditorHandle, parseEmailDocument } from '@frontend/mail-editor'
 
 const APP = 'notification'
 const RESOURCE = 'emailnotificationtemplate'
@@ -69,9 +69,8 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
     const [importDialogOpen, setImportDialogOpen] = useState(false)
     const [importJson, setImportJson] = useState('')
     const [overwriteDialogOpen, setOverwriteDialogOpen] = useState(false)
-    // MailEditor는 initialDocument가 바뀌거나 서스펜스에서 재개될 때 이 문서로 되돌아가므로,
-    // 불러오기/저장 때마다 최신 문서로 갱신해야 편집 내용이 유실되지 않습니다.
-    const [initialDocument, setInitialDocument] = useState<EmailDocument>(() => toInitialDocument(retrievedData?.editor_source))
+    // MailEditor는 마운트할 때만 initialDocument를 읽습니다. 이후 문서를 바꾸려면 loadDocument를 써야 합니다.
+    const [initialDocument] = useState<EmailDocument>(() => toInitialDocument(retrievedData?.editor_source))
 
     const editorRef = useRef<MailEditorHandle>(null)
 
@@ -113,8 +112,6 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
         return
       }
 
-      // 저장 성공 시 쿼리가 reset되며 에디터가 initialDocument로 되돌아가므로, 방금 저장한 문서로 맞춰둡니다.
-      setInitialDocument(emailDocument)
       const payload: EmailTemplatePayload = { ...meta, data, editor_source: JSON.stringify(emailDocument, null, 2) }
       if (id) {
         updateMutation.mutate(payload, {
@@ -143,9 +140,13 @@ const InnerAdminEmailTemplateEditor: FC = ErrorBoundary.with(
     }
 
     const handleImport = () => {
+      if (!editorRef.current) {
+        addSnackbar('에디터가 아직 준비되지 않았습니다.', 'error')
+        return
+      }
       try {
         // parseEmailDocument는 검증 실패 사유를 메시지에 담아 throw합니다.
-        setInitialDocument(parseEmailDocument(importJson))
+        editorRef.current.loadDocument(parseEmailDocument(importJson))
         setImportJson('')
         setImportDialogOpen(false)
         addSnackbar('JSON을 불러왔습니다. 저장해야 반영됩니다.', 'success')

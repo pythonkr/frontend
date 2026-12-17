@@ -9,6 +9,7 @@
 - `apps/pyconkr-admin` — 관리자 페이지
 - `apps/pyconkr-participant-portal` — 참가자 포털
 - `packages/common`, `packages/shop` — 앱들이 공유하는 코드
+- `packages/mail-editor` — admin의 이메일 템플릿 에디터
 - `packages/mock-server` — 백엔드 없이 개발할 때 쓰는 mock 백엔드
 - `dotenv/` — 모든 앱이 공유하는 환경변수 파일
 
